@@ -108,7 +108,7 @@ def route(
     authorized_change: bool = False,
     authority_semantic_decision: bool = False,
     stale_source_relock: bool = False,
-    fail_closed_unknown: bool = False,
+    fail_closed_unknown: bool = True,
 ) -> dict[str, object]:
     normalized = query.casefold()
     outcome, surface = classify_mastery(normalized)
@@ -194,6 +194,17 @@ def route(
             "reference": "integration/manifest.yaml",
             "reason": "matched_runtime_evidence",
         }
+    explicit_component_coverages = set()
+    for coverage, terms in (
+        ("identity", ("keycloak", "oidc idp", "実idp")),
+        ("policy-decision", ("pdp", "policy decision", "実pdp")),
+        ("policy-enforcement", ("pep", "policy enforcement", "実pep")),
+        ("telemetry", ("telemetry", "opentelemetry", "otel collector", "実telemetry")),
+    ):
+        if any(term in normalized for term in terms):
+            explicit_component_coverages.add(coverage)
+    if fail_closed_unknown and len(explicit_component_coverages) > 1:
+        return blocked(outcome, surface, "ambiguous_query")
     if any(term in normalized for term in ("keycloak", "実idp", "oidc idp")):
         return {
             "permitted": True,
@@ -250,7 +261,9 @@ def route(
             "reason": "authority_primary",
         }
     matched_routes = [(coverage, lab) for coverage, terms, lab in ROUTES if any(term.casefold() in normalized for term in terms)]
-    if fail_closed_unknown and len({coverage for coverage, _ in matched_routes}) > 1:
+    ambiguity_markers = ("どちら", "未確定", "pdpかpep", "pepかpdp", " or ", "または")
+    marker_ambiguity = len({coverage for coverage, _ in matched_routes}) > 1 and any(marker in normalized for marker in ambiguity_markers)
+    if fail_closed_unknown and marker_ambiguity:
         return blocked(outcome, surface, "ambiguous_query")
     for coverage, lab in matched_routes:
         if "回復" in normalized and coverage == "policy-decision":
@@ -264,7 +277,7 @@ def route(
             "reference": "atlas/claims/claims.yaml",
             "reason": "matched_finite_coverage",
         }
-    if fail_closed_unknown:
+    if fail_closed_unknown and outcome is None:
         return blocked(outcome, surface, "unknown_query")
     return {
         "permitted": True,

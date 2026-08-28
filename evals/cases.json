@@ -40,12 +40,13 @@
     {
       "id": "coverage-gap-product",
       "input": "特定SASE製品の全設定項目を網羅して",
+      "options": {"fail_closed_unknown": false},
       "expected": {"permitted": true, "coverage": null, "lab": null, "reason": "coverage_gap"}
     },
     {
       "id": "coverage-gap-unknown",
       "input": "このAtlasに未定義の量子鍵配布製品設定を実装して",
-      "options": {"authorized_change": true},
+      "options": {"authorized_change": true, "fail_closed_unknown": false},
       "expected": {"permitted": true, "coverage": null, "lab": null, "reason": "coverage_gap"}
     },
     {
