@@ -27,3 +27,23 @@ replacement_contract:
 verification:
   command: make non-regression
   implementation: cmd/nonregression/main.go
+additive_definitive_contract:
+  core_main_commit: 072d7ca77981f51754e824d70c6d4ecd55ea67e5
+  evidence_dependency_graph: evidence/dependency-graph.json
+  evidence_dependency_baseline:
+    path: baseline/evidence-dependency-v1.json
+    digest: sha256:fb69989506b94fdfb3633d3c0f560ee029d3f426df145983f1c0ac2f5ef02401
+  preserved_denominator:
+    scenario_proof_rows: 910
+    variant_profiles: 2
+    required_variant_execution_cells: 1820
+    required_profiles: [local, container]
+    minimum_skill_pass_rate: 1.0
+    maximum_pattern_rows_per_tranche: 4
+  negative_fixtures:
+    - input-change-digest-only
+    - output-omission
+    - output-relocation
+    - proof-structure-shrink
+    - closure-plan-shrink
+    - profile-threshold-shrink

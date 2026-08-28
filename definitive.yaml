@@ -2,9 +2,17 @@ schema_version: 2
 atlas_id: zero-trust-reference-atlas
 epoch: "2026-08-28"
 completion_class: subject-definitive
+authority_extraction: authority/extraction.snapshot.json
+authority_body_inventory: authority/body-inventory.snapshot.json
+authority_body_review: authority/review-queue.snapshot.json
 surface_inventory: surface.inventory.yaml
 verification_matrix: verification.matrix.yaml
+scenario_proofs: evidence/scenarios/index.json
+scenario_closure_plan: evidence/scenarios/closure-plan.json
+evidence_durability: artifacts/pattern-scenarios/results.json
+evidence_dependency_graph: evidence/dependency-graph.json
 skill_eval: evals/zero-trust-router.definitive-skill-eval.json
+skill_router: evals/definitive-skill-router.json
 certificate: evidence/definitive-certificate.json
 historical_certificates:
   - path: evidence/history/v1.0.0/completion-certificate.json

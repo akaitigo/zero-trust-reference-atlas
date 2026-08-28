@@ -1,9 +1,9 @@
-CORE_COMMIT := be19ddaa411fe60dcf12f0f5d457902bb57b9eb3
+CORE_COMMIT := 072d7ca77981f51754e824d70c6d4ecd55ea67e5
 ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test atomic-evidence-test dedicated-runtime-report authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
+.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test atomic-evidence-test dedicated-runtime-report evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -19,6 +19,7 @@ evidence:
 	python3 scripts/generate_skill_evidence.py
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
 	python3 scripts/generate_reference_proofs.py
+	python3 scripts/generate_evidence_dependency.py
 
 evidence-check:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --check --profile local --output evidence/generated
@@ -27,6 +28,7 @@ evidence-check:
 	python3 scripts/generate_reference_proofs.py --check
 	python3 scripts/test_reference_proof_contract.py
 	python3 scripts/test_atomic_evidence_reporter.py
+	python3 scripts/generate_evidence_dependency.py --check
 
 reference-proofs:
 	python3 scripts/generate_reference_proofs.py
@@ -44,6 +46,17 @@ atomic-evidence-test:
 dedicated-runtime-report:
 	test -n "$(RUN_INPUT)"
 	python3 scripts/report_dedicated_runtime.py --run-input "$(RUN_INPUT)"
+
+evidence-dependency:
+	python3 scripts/generate_evidence_dependency.py
+
+evidence-dependency-check:
+	python3 scripts/generate_evidence_dependency.py --check
+	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas audit "$(CURDIR)" --gate evidence-dependency
+
+evidence-dependency-negative-test:
+	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" build -o "$(CURDIR)/.cache/atlas-core-evidence-dependency" ./cmd/atlas
+	python3 scripts/test_evidence_dependency.py --atlas-bin "$(CURDIR)/.cache/atlas-core-evidence-dependency"
 
 authority-extraction:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritycheck --check
@@ -121,6 +134,6 @@ certificate-verify:
 dco:
 	git log --format='%H%x00%B%x00' | python3 scripts/check_dco.py
 
-check: fmt-check vet test manifest-validate audit evidence-check authority-extraction closure non-regression container-config skill-eval skill-validate neutral-language legal dco
+check: fmt-check vet test manifest-validate audit evidence-check evidence-dependency-check evidence-dependency-negative-test authority-extraction closure non-regression container-config skill-eval skill-validate neutral-language legal dco
 
 release-check: check definitive-release-gate certificate-verify

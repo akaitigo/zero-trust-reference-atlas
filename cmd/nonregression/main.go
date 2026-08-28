@@ -221,7 +221,116 @@ func checkSnapshot(root, path string) error {
 	if err := checkCI(root, s.CI); err != nil {
 		return err
 	}
+	if err := checkEvidenceDependencyAddition(root); err != nil {
+		return err
+	}
 	fmt.Printf("非後退検証済み: source=%s targets/claims/proofs/evidence/sources/skill/labs/ci preserved\n", s.SourceCommit[:12])
+	return nil
+}
+
+func checkEvidenceDependencyAddition(root string) error {
+	migrationData, err := os.ReadFile(filepath.Join(root, "migrations/non-regression-v1.yaml"))
+	if err != nil {
+		return err
+	}
+	migration, err := decodeMap(migrationData)
+	if err != nil {
+		return err
+	}
+	addition, ok := migration["additive_definitive_contract"].(map[string]any)
+	if !ok || fmt.Sprint(addition["core_main_commit"]) != "072d7ca77981f51754e824d70c6d4ecd55ea67e5" {
+		return fmt.Errorf("Evidence Dependency GraphのCore main pinがありません")
+	}
+	baselineRef, ok := addition["evidence_dependency_baseline"].(map[string]any)
+	if !ok {
+		return fmt.Errorf("Evidence Dependency Graphの加法Baseline参照がありません")
+	}
+	baselinePath := fmt.Sprint(baselineRef["path"])
+	baselineData, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(baselinePath)))
+	if err != nil || digest(baselineData) != fmt.Sprint(baselineRef["digest"]) {
+		return fmt.Errorf("Evidence Dependency Graphの加法Baseline digestが一致しません")
+	}
+	baseline, err := decodeMap(baselineData)
+	if err != nil {
+		return err
+	}
+	graphPath := fmt.Sprint(addition["evidence_dependency_graph"])
+	graphData, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(graphPath)))
+	if err != nil {
+		return err
+	}
+	graph, err := decodeMap(graphData)
+	if err != nil {
+		return err
+	}
+	policy, ok := graph["policy"].(map[string]any)
+	if !ok {
+		return fmt.Errorf("Evidence Dependency Graph policyがありません")
+	}
+	for _, key := range []string{"transitive_staleness", "digest_only_closure_forbidden", "actual_rerun_required", "missing_rerun_targets_fail", "proof_structure_invariant", "closure_plan_structure_invariant"} {
+		if policy[key] != true {
+			return fmt.Errorf("Evidence Dependency Graph policyを格下げできません: %s", key)
+		}
+	}
+	graphPaths := map[string]bool{}
+	outputs, ok := graph["outputs"].([]any)
+	if !ok {
+		return fmt.Errorf("Evidence Dependency Graph outputsが不正です")
+	}
+	for _, raw := range outputs {
+		item, ok := raw.(map[string]any)
+		if !ok || fmt.Sprint(item["path"]) == "" {
+			return fmt.Errorf("Evidence Dependency Graph output entryが不正です")
+		}
+		graphPaths[fmt.Sprint(item["path"])] = true
+	}
+	requiredPaths := map[string]bool{}
+	requiredOutputs, ok := graph["required_outputs"].([]any)
+	if !ok {
+		return fmt.Errorf("Evidence Dependency Graph required_outputsが不正です")
+	}
+	for _, raw := range requiredOutputs {
+		requiredPaths[fmt.Sprint(raw)] = true
+	}
+	baselineOutputs, ok := baseline["required_output_paths"].([]any)
+	if !ok {
+		return fmt.Errorf("Evidence Dependency Graph Baseline required_output_pathsが不正です")
+	}
+	for _, raw := range baselineOutputs {
+		path := fmt.Sprint(raw)
+		if !graphPaths[path] || !requiredPaths[path] {
+			return fmt.Errorf("Evidence Dependency outputを削除・退避できません: %s", path)
+		}
+	}
+	baselineContract, _ := baseline["non_regression"].(map[string]any)
+	migrationContract, _ := addition["preserved_denominator"].(map[string]any)
+	for _, key := range []string{"scenario_proof_rows", "variant_profiles", "required_variant_execution_cells", "required_profiles", "minimum_skill_pass_rate", "maximum_pattern_rows_per_tranche"} {
+		if err := requireSubset(migrationContract[key], baselineContract[key], "evidence-dependency."+key); err != nil {
+			return err
+		}
+	}
+	atlasData, err := os.ReadFile(filepath.Join(root, "atlas.yaml"))
+	if err != nil {
+		return err
+	}
+	atlas, err := decodeMap(atlasData)
+	if err != nil {
+		return err
+	}
+	completion, _ := atlas["completion"].(map[string]any)
+	if err := requireSubset(baselineContract["required_profiles"], completion["required_profiles"], "evidence-dependency.required-profiles"); err != nil {
+		return err
+	}
+	fixtures, _ := addition["negative_fixtures"].([]any)
+	if len(fixtures) != 6 {
+		return fmt.Errorf("Evidence Dependency negative fixture数が不正です: %d", len(fixtures))
+	}
+	for _, raw := range fixtures {
+		id := fmt.Sprint(raw)
+		if _, err := os.Stat(filepath.Join(root, "fixtures/evidence-dependency", id+".fixture.json")); err != nil {
+			return fmt.Errorf("Evidence Dependency negative fixtureがありません: %s", id)
+		}
+	}
 	return nil
 }
 

@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: akaitigo/reference-atlas-core
-          ref: be19ddaa411fe60dcf12f0f5d457902bb57b9eb3
+          ref: 072d7ca77981f51754e824d70c6d4ecd55ea67e5
           path: .deps/reference-atlas-core
       - name: Incomplete branchの回帰・Inventory・Container構成を検証
         run: make check ATLAS_CORE_DIR=.deps/reference-atlas-core

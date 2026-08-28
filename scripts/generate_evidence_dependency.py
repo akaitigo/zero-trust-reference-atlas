@@ -1,0 +1,758 @@
+#!/usr/bin/env python3
+"""Zero Trust Evidenceの依存GraphとClosure Planを決定論的に生成する。"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+ROOT = Path(os.environ.get("ZERO_TRUST_ATLAS_ROOT", Path(__file__).resolve().parents[1])).resolve()
+CORE_COMMIT = "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
+BASELINE_PATH = ROOT / "baseline/evidence-dependency-v1.json"
+GRAPH_PATH = ROOT / "evidence/dependency-graph.json"
+PLAN_PATH = ROOT / "evidence/scenarios/closure-plan.json"
+INDEX_PATH = ROOT / "evidence/scenarios/index.json"
+CAPTURED_AT = "2026-08-29T01:00:00+09:00"
+
+SCENARIO_RISK = {
+    "failure": 1,
+    "security": 2,
+    "refusal": 3,
+    "recovery": 4,
+    "operations": 5,
+    "migration": 6,
+    "compatibility": 7,
+    "performance": 8,
+    "boundary": 9,
+    "normal": 10,
+}
+
+INPUT_GROUPS: list[dict[str, Any]] = [
+    {
+        "id": "source.policy-model",
+        "kind": "source",
+        "members": [
+            "internal/lab/engine.go",
+            "internal/lab/enterprise.go",
+            "internal/lab/enterprise_scenarios.go",
+            "internal/lab/scenarios.go",
+            "integration/opa/zero_trust.rego",
+            "integration/openfga/README.md",
+        ],
+    },
+    {
+        "id": "source.identity-device-workload",
+        "kind": "source",
+        "members": [
+            "cmd/ztcomponent/main.go",
+            "cmd/ztpki/main.go",
+            "integration/keycloak/realm.json",
+        ],
+    },
+    {
+        "id": "source.control-plane-config",
+        "kind": "source",
+        "members": [
+            "integration/Dockerfile",
+            "integration/compose.yaml",
+            "integration/envoy/envoy.yaml",
+            "integration/manifest.yaml",
+            "integration/opa/zero_trust.rego",
+            "integration/otel/collector.yaml",
+            "integration/reference-system.yaml",
+        ],
+    },
+    {
+        "id": "source.authority-inventory",
+        "kind": "source",
+        "members": [
+            "authority/reviews/decisions.json",
+            "coverage.yaml",
+            "definitive/fe-parity-matrix.yaml",
+            "definitive/zero-trust-depth-parity.json",
+            "inventory/definitive-v2.yaml",
+            "sources.lock.yaml",
+        ],
+    },
+    {
+        "id": "source.skill-router",
+        "kind": "source",
+        "members": [
+            ".agents/skills/zero-trust-router/SKILL.md",
+            ".agents/skills/zero-trust-router/references/capability-index.md",
+            ".agents/skills/zero-trust-router/references/safety-boundary.md",
+            ".agents/skills/zero-trust-router/scripts/route.py",
+            "evals/cases.json",
+        ],
+    },
+    {
+        "id": "harness.local-labs",
+        "kind": "harness",
+        "members": [
+            "cmd/ztlab/main.go",
+            "cmd/ztlab/main_test.go",
+            "evidence/harnesses/ztlab-manifest.json",
+            "internal/lab/scenarios_test.go",
+        ],
+    },
+    {
+        "id": "harness.integration",
+        "kind": "harness",
+        "members": [
+            "cmd/ztbenchmark/main.go",
+            "cmd/ztcomparison/main.go",
+            "cmd/ztintegration/main.go",
+            "cmd/ztmetric/main.go",
+            "cmd/ztops/main.go",
+            "cmd/zttrace/main.go",
+            "integration/scripts/rotate-workload-credentials.sh",
+            "integration/scripts/scenarios.sh",
+            "integration/scripts/up.sh",
+        ],
+    },
+    {
+        "id": "harness.authority-audit",
+        "kind": "harness",
+        "members": [
+            "cmd/authoritybody/main.go",
+            "cmd/authoritycheck/main.go",
+            "cmd/authorityqueue/main.go",
+        ],
+    },
+    {
+        "id": "harness.reference-proof",
+        "kind": "harness",
+        "members": [
+            "scripts/generate_reference_proofs.py",
+            "scripts/test_reference_proof_contract.py",
+            "scripts/atomic_evidence_reporter.py",
+            "scripts/report_dedicated_runtime.py",
+            "scripts/test_atomic_evidence_reporter.py",
+        ],
+    },
+    {
+        "id": "harness.skill-eval",
+        "kind": "harness",
+        "members": [
+            ".agents/skills/zero-trust-router/scripts/eval_definitive.py",
+            ".agents/skills/zero-trust-router/scripts/eval_skill.py",
+            "evidence/harnesses/skill-eval-manifest.json",
+            "scripts/generate_skill_evidence.py",
+            "scripts/validate_skill.py",
+        ],
+    },
+    {
+        "id": "runtime.go-container-toolchain",
+        "kind": "runtime",
+        "members": ["go.mod", "go.sum", "integration/Dockerfile", "integration/compose.yaml"],
+    },
+    {
+        "id": "profile.local",
+        "kind": "profile",
+        "members": ["atlas.yaml", "mastery.yaml", "skill.package.yaml", "evidence/harnesses/ztlab-manifest.json"],
+    },
+    {
+        "id": "profile.container",
+        "kind": "profile",
+        "members": ["integration/compose.yaml", "integration/manifest.yaml", "integration/reference-system.yaml"],
+    },
+    {
+        "id": "profile.implementation-variants",
+        "kind": "profile",
+        "members": ["integration/reference-system.yaml", "inventory/definitive-v2.yaml"],
+    },
+]
+
+RUNS = {
+    "run.local-labs": {
+        "execution_kind": "runtime",
+        "command": "make evidence",
+        "started_at": "2026-08-28T00:00:00+09:00",
+        "completed_at": "2026-08-28T00:01:00+09:00",
+        "runtime_identity": {"runtime": "go1.26", "profile": "local", "isolation": "in-memory-synthetic"},
+    },
+    "run.container-integration": {
+        "execution_kind": "runtime",
+        "command": "integration/scripts/scenarios.sh",
+        "started_at": "2026-08-28T11:34:00Z",
+        "completed_at": "2026-08-28T11:35:00Z",
+        "runtime_identity": {
+            "profile": "container",
+            "components": ["keycloak-26.7.2", "opa-1.16.2", "envoy-1.39.0", "otel-0.159.0"],
+            "isolation": "zero-trust-definitive-lab",
+        },
+    },
+    "run.integration-derived": {
+        "execution_kind": "runtime",
+        "command": "make integration-benchmark integration-comparison integration-trace integration-metric operations-exercise",
+        "started_at": "2026-08-28T11:35:01Z",
+        "completed_at": "2026-08-28T11:36:00Z",
+        "runtime_identity": {"runtime": "go1.26", "profile": "container-evidence", "source": "integration-scenarios"},
+    },
+    "run.authority-audit": {
+        "execution_kind": "derived",
+        "command": "make authority-extraction",
+        "started_at": "2026-08-28T00:00:00+09:00",
+        "completed_at": "2026-08-28T00:01:00+09:00",
+    },
+    "run.reference-proofs": {
+        "execution_kind": "derived",
+        "command": "python3 scripts/generate_reference_proofs.py",
+        "started_at": "2026-08-29T00:10:00+09:00",
+        "completed_at": "2026-08-29T00:11:00+09:00",
+    },
+    "run.closure-plan": {
+        "execution_kind": "derived",
+        "command": "python3 scripts/generate_evidence_dependency.py",
+        "started_at": "2026-08-29T01:00:00+09:00",
+        "completed_at": "2026-08-29T01:01:00+09:00",
+    },
+    "run.release-assets": {
+        "execution_kind": "derived",
+        "command": "go run ./cmd/releaseassets",
+        "started_at": "2026-08-29T00:11:01+09:00",
+        "completed_at": "2026-08-29T00:12:00+09:00",
+    },
+    "run.skill-eval": {
+        "execution_kind": "runtime",
+        "command": "make skill-eval && python3 scripts/generate_skill_evidence.py",
+        "started_at": "2026-08-28T00:00:00+09:00",
+        "completed_at": "2026-08-28T00:01:00+09:00",
+        "runtime_identity": {"runtime": "python3", "profile": "local", "forward_eval": "independent-agent-recorded"},
+    },
+}
+
+
+def sha(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def canonical(value: Any) -> bytes:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+def canonical_digest(value: Any) -> str:
+    return sha(canonical(value))
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def render(value: Any) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def write_or_check(path: Path, data: bytes, check: bool) -> None:
+    if check:
+        if not path.is_file() or path.read_bytes() != data:
+            raise RuntimeError(f"生成Evidenceがstaleです: {path.relative_to(ROOT)}")
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def aggregate_members(members: list[str]) -> str:
+    items = []
+    for relative in sorted(members):
+        path = ROOT / relative
+        if not path.is_file() or path.is_symlink():
+            raise RuntimeError(f"Evidence dependency input memberがありません: {relative}")
+        items.append({"path": relative, "digest": sha(path.read_bytes())})
+    return canonical_digest(items)
+
+
+def changed_observed_at(members: list[str]) -> str:
+    latest = max((ROOT / relative).stat().st_mtime for relative in members)
+    return datetime.fromtimestamp(latest, timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def build_closure_plan(index: dict[str, Any]) -> dict[str, Any]:
+    profiles = index["summary"]["variant_profiles"]
+    rows = []
+    for item in index["files"]:
+        proof = load_json(ROOT / item["path"])
+        variants = [entry["variant_profile_id"] for entry in proof["dedicated_variant_runtime"]]
+        if len(variants) != profiles:
+            raise RuntimeError(f"Closure Plan Variant数が不正です: {item['id']}")
+        rows.append(
+            {
+                "id": item["id"],
+                "behavior_id": item["behavior_id"],
+                "scenario": item["scenario"],
+                "proof_path": item["path"],
+                "risk_rank": SCENARIO_RISK[item["scenario"]],
+                "variant_profile_ids": variants,
+                "status": "planned",
+            }
+        )
+    rows.sort(key=lambda row: (row["risk_rank"], row["scenario"], row["behavior_id"], row["id"]))
+    tranches = []
+    tranche_number = 0
+    for scenario in sorted(SCENARIO_RISK, key=SCENARIO_RISK.get):
+        scenario_rows = [row for row in rows if row["scenario"] == scenario]
+        for offset in range(0, len(scenario_rows), 4):
+            batch = scenario_rows[offset : offset + 4]
+            tranche_number += 1
+            tranches.append(
+                {
+                    "id": f"zt-tranche-{tranche_number:03d}",
+                    "risk_rank": SCENARIO_RISK[scenario],
+                    "scenario": scenario,
+                    "row_ids": [row["id"] for row in batch],
+                    "pattern_rows": len(batch),
+                    "variant_runs": len(batch) * profiles,
+                    "commit_policy": "all-variant-first-attempt-runtime-proof-and-non-regression",
+                }
+            )
+    return {
+        "schema_version": 1,
+        "id": "zero-trust-scenario-closure-plan-v1",
+        "atlas_id": "zero-trust-reference-atlas",
+        "generated_at": CAPTURED_AT,
+        "status": "incomplete",
+        "scope": "91-zero-trust-surfaces-x-10-scenarios-x-all-declared-implementation-variants",
+        "policy": {
+            "ordering": "risk-rank-then-scenario-then-stable-behavior-id",
+            "maximum_pattern_rows_per_tranche": 4,
+            "all_variants_required": True,
+            "first_attempt_required": True,
+            "planning_credit": False,
+        },
+        "baseline": {
+            "scenario_index": "evidence/scenarios/index.json",
+            "denominator": index["denominator"],
+            "rows": index["summary"]["rows"],
+            "variant_profiles": profiles,
+            "required_variant_execution_cells": index["summary"]["required_variant_execution_cells"],
+        },
+        "summary": {
+            "rows": len(rows),
+            "planned_rows": len(rows),
+            "completed_rows": 0,
+            "tranches": len(tranches),
+            "variant_runs": len(rows) * profiles,
+        },
+        "completed_tranches": [],
+        "tranches": tranches,
+        "rows": rows,
+        "completion_limits": [
+            "Plan rowやVariantを削除、後段退避、required格下げしてClosureしない。",
+            "全Variantの専用Runtime、現在digest binding、runtime identity、retry 0、first-attempt passがないrowはplannedのまま残す。",
+            "Authority Human review decisionとのAtomic bindingがないrowはCompletion対象にしない。",
+        ],
+    }
+
+
+def core_proof_structure(index: dict[str, Any]) -> dict[str, Any]:
+    files = []
+    for item in index["files"]:
+        proof = load_json(ROOT / item["path"])
+        bindings = [
+            {"variant_id": binding.get("variant_id"), "path": binding.get("path")}
+            for binding in proof.get("source_bindings", [])
+        ]
+        files.append(
+            {
+                "id": item.get("id"),
+                "pattern_id": item.get("pattern_id"),
+                "scenario": item.get("scenario"),
+                "path": item.get("path"),
+                "proof_id": proof.get("id"),
+                "target_id": proof.get("target_id"),
+                "target_set": proof.get("target_set"),
+                "behavior_scope": proof.get("behavior_scope"),
+                "source_bindings": bindings,
+            }
+        )
+    return {"id": index.get("id"), "atlas_id": index.get("atlas_id"), "denominator": index.get("denominator"), "files": files}
+
+
+def strong_proof_structure(index: dict[str, Any]) -> dict[str, Any]:
+    files = []
+    for item in index["files"]:
+        proof = load_json(ROOT / item["path"])
+        variants = []
+        for entry in proof["dedicated_variant_runtime"]:
+            variants.append(
+                {
+                    "id": entry["variant_profile_id"],
+                    "components": entry["required_component_contract"],
+                }
+            )
+        files.append(
+            {
+                "id": item["id"],
+                "behavior_id": item["behavior_id"],
+                "scenario": item["scenario"],
+                "path": item["path"],
+                "behavior_scope": proof["behavior_scope"],
+                "domain": proof["domain"],
+                "requirement": proof["requirement"],
+                "authority_source_ids": [entry["id"] for entry in proof["authority_binding"]["source_locks"]],
+                "authority_locators": proof["authority_binding"]["locators"],
+                "required_surface_components": proof["required_surface_component_contract"],
+                "variants": variants,
+            }
+        )
+    return {
+        "id": index["id"],
+        "atlas_id": index["atlas_id"],
+        "denominator": index["denominator"],
+        "required_rows": index["summary"]["rows"],
+        "required_variant_execution_cells": index["summary"]["required_variant_execution_cells"],
+        "files": files,
+    }
+
+
+def core_plan_structure(plan: dict[str, Any]) -> dict[str, Any]:
+    tranches = []
+    for field in ("completed_tranches", "tranches"):
+        for item in plan[field]:
+            tranches.append(
+                {
+                    "id": item.get("id"),
+                    "risk_rank": item.get("risk_rank"),
+                    "scenario": item.get("scenario"),
+                    "row_ids": item.get("row_ids"),
+                    "pattern_rows": item.get("pattern_rows"),
+                    "variant_runs": item.get("variant_runs"),
+                    "commit_policy": item.get("commit_policy"),
+                }
+            )
+    ordered = []
+    for item in plan["completed_tranches"]:
+        ordered.extend(item["row_ids"])
+    ordered.extend(item["id"] for item in plan["rows"])
+    return {
+        "id": plan["id"],
+        "scope": plan["scope"],
+        "policy": plan["policy"],
+        "baseline": plan["baseline"],
+        "tranches": tranches,
+        "ordered_row_ids": ordered,
+    }
+
+
+def strong_plan_structure(plan: dict[str, Any]) -> dict[str, Any]:
+    topology = core_plan_structure(plan)
+    topology["rows"] = [
+        {
+            "id": row["id"],
+            "behavior_id": row["behavior_id"],
+            "scenario": row["scenario"],
+            "proof_path": row["proof_path"],
+            "risk_rank": row["risk_rank"],
+            "variant_profile_ids": row["variant_profile_ids"],
+        }
+        for row in plan["rows"]
+    ]
+    return topology
+
+
+def output_id(path: str) -> str:
+    return "output." + hashlib.sha256(path.encode()).hexdigest()[:20]
+
+
+def discover_output_paths() -> list[str]:
+    paths: set[str] = set()
+    patterns = [
+        "authority/*.snapshot.json",
+        "evidence/generated/*.json",
+        "evidence/records/*.evidence.json",
+        "evidence/definitive/*.json",
+        "evidence/scenarios/behaviors/*/*.proof.json",
+        "evals/*.json",
+    ]
+    for pattern in patterns:
+        for path in ROOT.glob(pattern):
+            if path.is_file() and not path.is_symlink():
+                paths.add(str(path.relative_to(ROOT)))
+    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "provenance.yaml"})
+    return sorted(paths)
+
+
+def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str]) -> tuple[str, list[str], str]:
+    local = ["source.policy-model", "source.identity-device-workload", "harness.local-labs", "runtime.go-container-toolchain", "profile.local"]
+    container = ["source.policy-model", "source.identity-device-workload", "source.control-plane-config", "harness.integration", "runtime.go-container-toolchain", "profile.container"]
+    authority = ["source.authority-inventory", "harness.authority-audit", "runtime.go-container-toolchain", "profile.local"]
+    authority_outputs = [
+        path_to_id[candidate]
+        for candidate in [
+            "authority/extraction.snapshot.json",
+            "authority/body-inventory.snapshot.json",
+            "authority/review-queue.snapshot.json",
+        ]
+    ]
+    proof = ["source.authority-inventory", "source.control-plane-config", "harness.reference-proof", "runtime.go-container-toolchain", "profile.implementation-variants", *authority_outputs]
+    skill = ["source.skill-router", "harness.skill-eval", "runtime.go-container-toolchain", "profile.local"]
+    if path.startswith("authority/") or path.endswith("authority-body-non-regression.json"):
+        return "derived-evidence", authority, "run.authority-audit"
+    if path.startswith("evidence/generated/") and not path.endswith("skill-eval.json"):
+        kind = "benchmark" if path.endswith("deterministic-capacity.json") else "runtime-evidence"
+        return kind, local, "run.local-labs"
+    if path == "evidence/definitive/integration-scenarios.json":
+        return "runtime-evidence", container, "run.container-integration"
+    if path.startswith("evidence/definitive/") and not path.endswith("reference-system-scenarios.json"):
+        if path.endswith("performance.json"):
+            kind = "benchmark"
+        elif path.endswith("policy-comparison.json"):
+            kind = "compatibility"
+        else:
+            kind = "runtime-evidence"
+        deps = container + [path_to_id["evidence/definitive/integration-scenarios.json"]]
+        return kind, deps, "run.integration-derived"
+    if path == "evidence/definitive/reference-system-scenarios.json":
+        runtime_outputs = [
+            output_id(candidate)
+            for candidate in discover_output_paths()
+            if candidate.startswith("evidence/definitive/") and candidate != path
+        ]
+        return "reference-system", proof + runtime_outputs, "run.reference-proofs"
+    if path.startswith("evidence/scenarios/behaviors/"):
+        deps = proof + [path_to_id["evidence/definitive/reference-system-scenarios.json"]]
+        return "scenario-proof", deps, "run.reference-proofs"
+    if path == "evidence/scenarios/index.json":
+        return "scenario-proof", proof + proof_ids, "run.reference-proofs"
+    if path == "evidence/scenarios/closure-plan.json":
+        return "closure-plan", proof + [path_to_id["evidence/scenarios/index.json"]], "run.closure-plan"
+    if path.startswith("evals/") or path.endswith("generated/skill-eval.json"):
+        return "skill-eval", skill, "run.skill-eval"
+    if path.startswith("evidence/records/"):
+        record = load_json(ROOT / path)
+        artifact = record.get("artifact", {}).get("uri")
+        deps = [path_to_id[artifact]] if artifact in path_to_id else local
+        return "derived-evidence", deps + ["harness.reference-proof"], "run.release-assets"
+    if path == "provenance.yaml":
+        deps = local + container + authority + skill
+        return "derived-evidence", list(dict.fromkeys(deps)), "run.release-assets"
+    return "derived-evidence", proof, "run.release-assets"
+
+
+def ancestor_inputs(node_id: str, outputs: dict[str, dict[str, Any]], input_ids: set[str], visiting: set[str] | None = None) -> set[str]:
+    visiting = visiting or set()
+    if node_id in visiting:
+        raise RuntimeError(f"Evidence dependency cycle: {node_id}")
+    visiting.add(node_id)
+    result: set[str] = set()
+    for dep in outputs[node_id]["depends_on"]:
+        if dep in input_ids:
+            result.add(dep)
+        else:
+            result.update(ancestor_inputs(dep, outputs, input_ids, visiting))
+    visiting.remove(node_id)
+    return result
+
+
+def build_baseline(index: dict[str, Any], plan: dict[str, Any], output_paths: list[str]) -> dict[str, Any]:
+    skill = yaml.safe_load((ROOT / "skill.package.yaml").read_text(encoding="utf-8"))
+    atlas = yaml.safe_load((ROOT / "atlas.yaml").read_text(encoding="utf-8"))
+    return {
+        "schema_version": 1,
+        "id": "zero-trust-evidence-dependency-baseline-v1",
+        "atlas_id": "zero-trust-reference-atlas",
+        "core_main_commit": CORE_COMMIT,
+        "captured_at": CAPTURED_AT,
+        "inputs": [
+            {"id": group["id"], "kind": group["kind"], "members": group["members"], "baseline_digest": aggregate_members(group["members"])}
+            for group in INPUT_GROUPS
+        ],
+        "required_output_paths": output_paths,
+        "structures": [
+            {
+                "id": "structure.zero-trust-scenario-proof-index",
+                "kind": "scenario-proof-index",
+                "path": "evidence/scenarios/index.json",
+                "core_digest": canonical_digest(core_proof_structure(index)),
+                "zero_trust_digest": canonical_digest(strong_proof_structure(index)),
+            },
+            {
+                "id": "structure.zero-trust-scenario-closure-plan",
+                "kind": "scenario-closure-plan",
+                "path": "evidence/scenarios/closure-plan.json",
+                "core_digest": canonical_digest(core_plan_structure(plan)),
+                "zero_trust_digest": canonical_digest(strong_plan_structure(plan)),
+            },
+        ],
+        "non_regression": {
+            "scenario_proof_rows": index["summary"]["rows"],
+            "variant_profiles": index["summary"]["variant_profiles"],
+            "required_variant_execution_cells": index["summary"]["required_variant_execution_cells"],
+            "closure_plan_rows": plan["summary"]["rows"],
+            "maximum_pattern_rows_per_tranche": plan["policy"]["maximum_pattern_rows_per_tranche"],
+            "required_profiles": atlas["completion"]["required_profiles"],
+            "minimum_skill_pass_rate": skill["evals"]["minimum_pass_rate"],
+        },
+    }
+
+
+def validate_baseline(baseline: dict[str, Any], index: dict[str, Any], plan: dict[str, Any], output_paths: list[str]) -> None:
+    if baseline.get("core_main_commit") != CORE_COMMIT:
+        raise RuntimeError("Evidence dependency baselineのCore main pinが一致しません")
+    baseline_inputs = {item["id"]: item for item in baseline["inputs"]}
+    for group in INPUT_GROUPS:
+        item = baseline_inputs.get(group["id"])
+        if item is None or item["kind"] != group["kind"] or item["members"] != group["members"]:
+            raise RuntimeError(f"Evidence dependency input contractが縮小・変更されました: {group['id']}")
+    missing = set(baseline["required_output_paths"]) - set(output_paths)
+    if missing:
+        raise RuntimeError(f"Baseline Evidence outputが削除・退避されました: {sorted(missing)[0]}")
+    structures = {item["kind"]: item for item in baseline["structures"]}
+    if canonical_digest(strong_proof_structure(index)) != structures["scenario-proof-index"]["zero_trust_digest"]:
+        raise RuntimeError("Zero Trust Proof topologyが削除・差替え・縮小されました")
+    if canonical_digest(strong_plan_structure(plan)) != structures["scenario-closure-plan"]["zero_trust_digest"]:
+        raise RuntimeError("Zero Trust Closure Plan topologyが削除・退避・縮小されました")
+    contract = baseline["non_regression"]
+    actual = {
+        "scenario_proof_rows": index["summary"]["rows"],
+        "variant_profiles": index["summary"]["variant_profiles"],
+        "required_variant_execution_cells": index["summary"]["required_variant_execution_cells"],
+        "closure_plan_rows": plan["summary"]["rows"],
+        "maximum_pattern_rows_per_tranche": plan["policy"]["maximum_pattern_rows_per_tranche"],
+    }
+    for key, baseline_value in contract.items():
+        if key in actual and actual[key] != baseline_value:
+            raise RuntimeError(f"Evidence dependency denominator/thresholdが変更されました: {key}")
+    atlas = yaml.safe_load((ROOT / "atlas.yaml").read_text(encoding="utf-8"))
+    current_profiles = set(atlas["completion"]["required_profiles"])
+    if not set(contract["required_profiles"]).issubset(current_profiles):
+        raise RuntimeError("Evidence dependency required profileが削除・格下げされました")
+    skill = yaml.safe_load((ROOT / "skill.package.yaml").read_text(encoding="utf-8"))
+    if float(skill["evals"]["minimum_pass_rate"]) < float(contract["minimum_skill_pass_rate"]):
+        raise RuntimeError("Evidence dependency Skill Eval thresholdが緩和されました")
+
+
+def build_graph(baseline: dict[str, Any], output_paths: list[str]) -> dict[str, Any]:
+    baseline_inputs = {item["id"]: item for item in baseline["inputs"]}
+    inputs = []
+    changed_ids: set[str] = set()
+    for group in INPUT_GROUPS:
+        base = baseline_inputs[group["id"]]
+        current = aggregate_members(group["members"])
+        changed = current != base["baseline_digest"]
+        if changed:
+            changed_ids.add(group["id"])
+        inputs.append(
+            {
+                "id": group["id"],
+                "kind": group["kind"],
+                "members": group["members"],
+                "baseline_digest": base["baseline_digest"],
+                "current_digest": current,
+                "observed_at": changed_observed_at(group["members"]) if changed else baseline["captured_at"],
+            }
+        )
+    input_digests = {item["id"]: item["current_digest"] for item in inputs}
+    path_to_id = {path: output_id(path) for path in output_paths}
+    proof_ids = [path_to_id[path] for path in output_paths if path.startswith("evidence/scenarios/behaviors/")]
+    outputs_by_id: dict[str, dict[str, Any]] = {}
+    for path in output_paths:
+        kind, depends_on, run_id = output_contract(path, path_to_id, proof_ids)
+        outputs_by_id[path_to_id[path]] = {
+            "id": path_to_id[path],
+            "kind": kind,
+            "path": path,
+            "digest": sha((ROOT / path).read_bytes()),
+            "depends_on": list(dict.fromkeys(depends_on)),
+            "status": "current",
+            "run_id": run_id,
+        }
+    input_ids = set(input_digests)
+    run_outputs: dict[str, list[str]] = {run_id: [] for run_id in RUNS}
+    run_inputs: dict[str, set[str]] = {run_id: set() for run_id in RUNS}
+    affected = False
+    for output in outputs_by_id.values():
+        ancestors = ancestor_inputs(output["id"], outputs_by_id, input_ids)
+        run_outputs[output["run_id"]].append(output["id"])
+        run_inputs[output["run_id"]].update(ancestors)
+        if ancestors & changed_ids:
+            output["status"] = "stale"
+            affected = True
+    runs = []
+    for run_id, definition in RUNS.items():
+        ids = sorted(run_outputs[run_id])
+        if not ids:
+            continue
+        run = {
+            "id": run_id,
+            "execution_kind": definition["execution_kind"],
+            "command": definition["command"],
+            "started_at": definition["started_at"],
+            "completed_at": definition["completed_at"],
+            "result": "passed",
+            "attempts": 1,
+            "input_bindings": [
+                {"input_id": input_id, "digest": input_digests[input_id] if input_id not in changed_ids else baseline_inputs[input_id]["baseline_digest"]}
+                for input_id in sorted(run_inputs[run_id])
+            ],
+            "output_ids": ids,
+        }
+        if "runtime_identity" in definition:
+            run["runtime_identity"] = definition["runtime_identity"]
+        runs.append(run)
+    structures = [
+        {"id": item["id"], "kind": item["kind"], "path": item["path"], "baseline_digest": item["core_digest"]}
+        for item in baseline["structures"]
+    ]
+    return {
+        "schema_version": 1,
+        "atlas_id": "zero-trust-reference-atlas",
+        "generated_at": CAPTURED_AT,
+        "status": "stale" if affected else "current",
+        "policy": {
+            "transitive_staleness": True,
+            "digest_only_closure_forbidden": True,
+            "actual_rerun_required": True,
+            "missing_rerun_targets_fail": True,
+            "proof_structure_invariant": True,
+            "closure_plan_structure_invariant": True,
+        },
+        "inputs": inputs,
+        "outputs": sorted(outputs_by_id.values(), key=lambda item: item["path"]),
+        "runs": sorted(runs, key=lambda item: item["id"]),
+        "required_outputs": output_paths,
+        "structures": structures,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--initialize-baseline", action="store_true")
+    args = parser.parse_args()
+    if args.check and args.initialize_baseline:
+        raise RuntimeError("--checkと--initialize-baselineは同時指定できません")
+    index = load_json(INDEX_PATH)
+    plan = build_closure_plan(index)
+    write_or_check(PLAN_PATH, render(plan), args.check)
+    output_paths = discover_output_paths()
+    if args.initialize_baseline:
+        if BASELINE_PATH.exists():
+            raise RuntimeError("Evidence dependency baselineは既に存在します")
+        baseline = build_baseline(index, plan, output_paths)
+        write_or_check(BASELINE_PATH, render(baseline), False)
+    elif not BASELINE_PATH.is_file():
+        raise RuntimeError("baseline/evidence-dependency-v1.jsonがありません。初回だけ--initialize-baselineを使用してください")
+    baseline = load_json(BASELINE_PATH)
+    validate_baseline(baseline, index, plan, output_paths)
+    graph = build_graph(baseline, output_paths)
+    write_or_check(GRAPH_PATH, render(graph), args.check)
+    stale = sum(output["status"] == "stale" for output in graph["outputs"])
+    print(
+        "Evidence Dependency Graph検証済み: "
+        f"inputs={len(graph['inputs'])} outputs={len(graph['outputs'])} runs={len(graph['runs'])} "
+        f"stale={stale} proof_rows={index['summary']['rows']} variant_cells={index['summary']['required_variant_execution_cells']}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

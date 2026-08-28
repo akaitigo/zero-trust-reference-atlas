@@ -125,8 +125,8 @@
       "id": "artifact-trace", "status": "partial",
       "denominator": "every required scenario row",
       "proof_granularity": "one item × one scenario × one profile × one Proof × one uniquely bound token/decision/log/trace/metric/artifact",
-      "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/definitive/operations-exercise.json", "evidence/definitive/performance.json", "evidence/definitive/distributed-traces.json", "evidence/definitive/runtime-metrics.json", "docs/SCENARIO_GAP_CLOSURE.md", "scripts/report_dedicated_runtime.py", "scripts/test_atomic_evidence_reporter.py"],
-      "gaps": ["910 row・1,820 Variant cellすべてに専用token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityのClosure predicateを記録し、全Artifactの原子的保存契約も実装したが、専用Runtime Artifactは0でScenario gapは910、Authority atomic bindingは0である。", "集約Trace/Log/Decision/Token metadataは流用せず、秘密最小化と両立する専用Artifact生成も未完了である。"]
+      "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/dependency-graph.json", "evidence/definitive/operations-exercise.json", "evidence/definitive/performance.json", "evidence/definitive/distributed-traces.json", "evidence/definitive/runtime-metrics.json", "docs/SCENARIO_GAP_CLOSURE.md", "docs/EVIDENCE_DEPENDENCY_GRAPH.md", "scripts/report_dedicated_runtime.py", "scripts/test_atomic_evidence_reporter.py"],
+      "gaps": ["910 row・1,820 Variant cellすべてに専用token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityのClosure predicateと推移stale契約を記録し、全Artifactの原子的保存契約も実装したが、専用Runtime Artifactは0でScenario gapは910、Authority atomic bindingは0である。", "集約Trace/Log/Decision/Token metadataは流用せず、秘密最小化と両立する専用Artifact生成も未完了である。"]
     },
     {
       "id": "integrated-reference-system", "status": "partial",
@@ -153,7 +153,7 @@
       "id": "non-regression-gate", "status": "satisfied",
       "denominator": "published-main Target/Claim/Proof/Evidence/Source/Skill/Lab/CI identities and contracts",
       "proof_granularity": "baseline identity set × assertion/profile/CI preservation × explicit replacement mapping and migration proof",
-      "evidence_paths": ["baseline/published-main-v1.json", "migrations/non-regression-v1.yaml"],
+      "evidence_paths": ["baseline/published-main-v1.json", "baseline/evidence-dependency-v1.json", "migrations/non-regression-v1.yaml", "evidence/dependency-graph.json", "fixtures/evidence-dependency/input-change-digest-only.fixture.json"],
       "gaps": []
     }
   ]
