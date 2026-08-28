@@ -1,0 +1,23 @@
+schema_version: 2
+atlas_id: zero-trust-reference-atlas
+epoch: "2026-08-28"
+completion_class: subject-definitive
+surface_inventory: surface.inventory.yaml
+verification_matrix: verification.matrix.yaml
+skill_eval: evals/zero-trust-router.definitive-skill-eval.json
+certificate: evidence/definitive-certificate.json
+historical_certificates:
+  - path: evidence/history/v1.0.0/completion-certificate.json
+    classification: bounded-complete
+reference_systems:
+  - id: keycloak-opa-envoy
+    path: integration/manifest.yaml
+    digest: sha256:d2a15a6d8e2b68460f2bdc5cf7a6cff89c2c5a1db4bed575fd9195e8467c4b04
+    behavior_ids:
+      - authentication.token-introspection
+      - device.posture-enforcement
+      - policy.external-decision
+      - enforcement.proxy-mediation
+      - network.spiffe-mtls
+      - telemetry.otlp-export
+comparisons: []

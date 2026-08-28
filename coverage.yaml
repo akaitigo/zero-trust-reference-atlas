@@ -1,7 +1,7 @@
 schema_version: 1
 atlas_id: zero-trust-reference-atlas
 epoch: "2026-08-28"
-authority_lock_digest: sha256:6cbcece46eec5b838049e4a5812e0ebcba47619031b4c4f3d6b4dd0d4baa190f
+authority_lock_digest: sha256:bc500ac7b01df58edf7c0d561136146cc27b6c3d5636578087dbca429607a419
 target_sets:
   - id: identity
     title: ID
@@ -156,7 +156,7 @@ targets:
     state: covered
     rationale: Deviceの適合状態を主体とは独立した判断材料として扱う必要がある。
     claim_ids: [claim.device.posture-input]
-    evidence_ids: [evidence.normal, evidence.deny, evidence.device-posture]
+    evidence_ids: [evidence.normal, evidence.deny, evidence.device-posture, evidence.definitive-integration]
   - id: device.stale-signal-safety
     title: 古いDevice Signalの安全性
     target_set: device
@@ -174,7 +174,7 @@ targets:
     state: covered
     rationale: ID、Device、Resource、Actionを分離せず同じDecisionへ束縛する必要がある。
     claim_ids: [claim.policy-decision.context-composition]
-    evidence_ids: [evidence.normal, evidence.deny]
+    evidence_ids: [evidence.normal, evidence.deny, evidence.definitive-integration]
   - id: policy-decision.fail-closed
     title: 判断障害時のFail Closed
     target_set: policy-decision
@@ -183,7 +183,7 @@ targets:
     state: covered
     rationale: Policy Decision機能が停止してもRestricted Resourceへの権限を増加させてはならない。
     claim_ids: [claim.policy-decision.fail-closed]
-    evidence_ids: [evidence.failure, evidence.recovery]
+    evidence_ids: [evidence.failure, evidence.recovery, evidence.definitive-integration]
   - id: policy-enforcement.complete-mediation
     title: Complete Mediation
     target_set: policy-enforcement
@@ -192,7 +192,7 @@ targets:
     state: covered
     rationale: 保護対象への要求がDecisionなしに処理される迂回経路を許容しない。
     claim_ids: [claim.policy-enforcement.complete-mediation]
-    evidence_ids: [evidence.normal, evidence.deny, evidence.failure]
+    evidence_ids: [evidence.normal, evidence.deny, evidence.failure, evidence.definitive-integration]
   - id: policy-enforcement.revocation-enforcement
     title: 失効強制
     target_set: policy-enforcement
@@ -228,7 +228,7 @@ targets:
     state: covered
     rationale: 任意のDecisionについて入力、Policy版、結果、理由を監査可能にする必要がある。
     claim_ids: [claim.telemetry.decision-reconstruction]
-    evidence_ids: [evidence.normal, evidence.revocation, evidence.failure]
+    evidence_ids: [evidence.normal, evidence.revocation, evidence.failure, evidence.definitive-integration]
   - id: telemetry.evidence-integrity
     title: Evidence Integrity
     target_set: telemetry
@@ -273,7 +273,7 @@ targets:
     state: covered
     rationale: Service間通信もHumanと同様に一意で継続検証可能なIdentityへ結合する必要がある。
     claim_ids: [claim.workload.cryptographic-identity]
-    evidence_ids: [evidence.workload-identity]
+    evidence_ids: [evidence.workload-identity, evidence.definitive-integration]
   - id: network.identity-multitier
     title: NetworkとIdentityの多層Policy
     target_set: network
@@ -309,7 +309,7 @@ targets:
     state: covered
     rationale: DecisionとPEPを経由しない保護Resourceへの経路を許容しない。
     claim_ids: [claim.policy-enforcement.bypass-resistance]
-    evidence_ids: [evidence.enforcement-bypass]
+    evidence_ids: [evidence.enforcement-bypass, evidence.definitive-integration]
   - id: revocation.propagation
     title: 失効伝播
     target_set: revocation
@@ -318,7 +318,7 @@ targets:
     state: covered
     rationale: Identity失効をDecisionとPEPの両方へ伝播し古いContextを無効化する必要がある。
     claim_ids: [claim.revocation.propagation]
-    evidence_ids: [evidence.revocation-propagation]
+    evidence_ids: [evidence.revocation-propagation, evidence.definitive-integration]
   - id: failure-recovery.control-plane
     title: Control Plane障害と回復
     target_set: failure-recovery

@@ -2,7 +2,7 @@
 
 `zero-trust-reference-atlas`は、ゼロトラストを製品一覧ではなく、Resource/Subject/PIP/Decision/EnforcementからIdentity、Device、Workload、Network、Data、継続評価、Telemetry、失効、障害回復、移行、運用、Threat、Skillまでの有限な制御連鎖としてローカル実証するField Atlasです。
 
-現在の状態は`complete`です。Release `v1.0.0`はCoverage Epoch `2026-08-28`、Core Policy `1.0.0`、local Profileに対する固定完成証明であり、世界中の製品・構成を網羅したという意味ではありません。
+現在のDefinitive状態は`incomplete`です。Release `v1.0.0`の旧CertificateはCoverage Epoch `2026-08-28`、Core Policy `1.0.0`、インメモリ制御モデルのlocal Profileに限るbounded historical evidenceです。暗号実装、実Network隔離、Identity Proofing、外部相互運用、実Cloud構成を代替しないため、分野のDefinitive completeとは扱いません。
 
 ## 有限Coverage
 
@@ -42,11 +42,11 @@ make evidence
 make release-check
 ```
 
-`make release-check`はManifest、33 accepted Claim、23 Evidence、30件のRouter Skill Eval、Harness、Provenance、SBOM、Completion Certificate、DCOを検証します。`ATLAS_CORE_DIR`の既定値は`.deps/reference-atlas-core`で、Control Plane v1 commit `cf9e6e2d981305c83f970c1f21a1ddc9c1109263`を要求します。
+既存の`make check`はbounded v1 Evidenceの回帰を維持します。Definitive Gateは細粒度Inventory、container integration、実攻撃・障害ScenarioのArtifact、製品比較、性能・可用性、運用演習を別に要求します。Target数や文書だけではDefinitive Gateを閉じません。
 
 ## Labの安全境界
 
-全22 Labはインメモリの架空主体、架空Device、架空Workload、架空Resourceだけを扱います。攻撃相当Scenarioも状態フラグを評価する防御目的の隔離シナリオで、外部対象を探索・攻撃する機能はありません。全一覧は`labs/README.md`を参照してください。
+既存22 Labはインメモリの架空主体、架空Device、架空Workload、架空Resourceを扱うbounded回帰Harnessです。Definitive v2では、Repository専用Network内の実製品を接続したContainer Labを追加します。攻撃相当Scenarioはその隔離環境だけを対象とし、外部対象を探索・攻撃しません。
 
 ## 正本
 
@@ -58,7 +58,9 @@ make release-check
 - Claims: `atlas/claims/claims.yaml`
 - NIST capability model: `atlas/capabilities/nist-baseline.yaml`
 - Evidence records: `evidence/records/*.evidence.json`
-- Completion Certificate: `evidence/completion-certificate.json`
+- Bounded historical Certificate: `evidence/completion-certificate.json`
+- Certificate境界: `evidence/historical-certificates.yaml`
+- Definitive Inventory: `inventory/definitive-v2.yaml`
 - Artifact provenance: `provenance.yaml`
 - Core migration: `migrations/core-v1.yaml`
 - SPDX SBOM: `sbom.spdx.json`

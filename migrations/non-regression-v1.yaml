@@ -1,0 +1,29 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+baseline:
+  source_commit: fef700605d4aecb7d8f7975a6a4067bfe390ac86
+  artifact: baseline/published-main-v1.json
+  completion_class: bounded-complete
+  counts:
+    target_sets: 18
+    targets: 33
+    claims: 33
+    proof_obligations: 33
+    evidence_records: 23
+    source_locks: 5
+    lab_artifacts: 23
+    skill_eval_cases: 30
+    ci_jobs: 1
+rules:
+  preserve_ids: true
+  preserve_required_state: true
+  preserve_assertions_and_thresholds: true
+  preserve_runtime_profile: true
+  preserve_failure_evidence: true
+  additions_allowed: true
+replacement_contract:
+  required_fields: [old_id, new_id, reason, equivalent_or_stronger_proof_ids, migration_evidence_ids]
+  replacements: []
+verification:
+  command: make non-regression
+  implementation: cmd/nonregression/main.go

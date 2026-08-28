@@ -1,0 +1,24 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+processors:
+  batch: {}
+  attributes/redact:
+    actions:
+      - key: authorization
+        action: delete
+exporters:
+  file:
+    path: /runtime/telemetry/otlp.json
+    rotation:
+      max_megabytes: 10
+      max_days: 1
+      max_backups: 2
+service:
+  pipelines:
+    logs:
+      receivers: [otlp]
+      processors: [attributes/redact, batch]
+      exporters: [file]

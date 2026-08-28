@@ -18,11 +18,13 @@ jobs:
         with:
           go-version: "1.26.x"
           cache: true
-      - name: Core v1正本を固定commitで取得
+      - name: Core Definitive Gate v2正本を固定commitで取得
         uses: actions/checkout@v4
         with:
           repository: akaitigo/reference-atlas-core
-          ref: cf9e6e2d981305c83f970c1f21a1ddc9c1109263
+          ref: be19ddaa411fe60dcf12f0f5d457902bb57b9eb3
           path: .deps/reference-atlas-core
-      - name: Completion Certificateを含む全Release Gateを実行
-        run: make release-check ATLAS_CORE_DIR=.deps/reference-atlas-core
+      - name: Incomplete branchの回帰・Inventory・Container構成を検証
+        run: make check ATLAS_CORE_DIR=.deps/reference-atlas-core
+      - name: Definitive完成主張がまだ拒否されることを検証
+        run: '! make definitive-release-gate ATLAS_CORE_DIR=.deps/reference-atlas-core'

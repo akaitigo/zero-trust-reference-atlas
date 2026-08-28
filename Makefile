@@ -1,9 +1,9 @@
-CORE_COMMIT := cf9e6e2d981305c83f970c1f21a1ddc9c1109263
+CORE_COMMIT := be19ddaa411fe60dcf12f0f5d457902bb57b9eb3
 ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check release-assets release-assets-check manifest-validate audit closure skill-eval skill-validate legal certificate certificate-verify dco check release-check
+.PHONY: fmt-check vet test evidence evidence-check release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config skill-eval skill-validate legal certificate certificate-verify dco check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -32,13 +32,25 @@ release-assets-check:
 
 manifest-validate:
 	test "$$(git -C "$(ATLAS_CORE_DIR)" rev-parse HEAD)" = "$(CORE_COMMIT)"
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas validate "$(CURDIR)/atlas.yaml" "$(CURDIR)/mastery.yaml" "$(CURDIR)/sources.lock.yaml" "$(CURDIR)/coverage.yaml" "$(CURDIR)/skill.package.yaml" "$(CURDIR)/provenance.yaml" "$(CURDIR)/migrations/core-v1.yaml" "$(CURDIR)/third_party/manifest.yaml" "$(CURDIR)"/claims/*.claim.json "$(CURDIR)"/evidence/records/*.evidence.json "$(CURDIR)"/evals/*.skill-eval.json "$(CURDIR)/evidence/completion-certificate.json"
+	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas validate "$(CURDIR)/atlas.yaml" "$(CURDIR)/mastery.yaml" "$(CURDIR)/sources.lock.yaml" "$(CURDIR)/coverage.yaml" "$(CURDIR)/skill.package.yaml" "$(CURDIR)/provenance.yaml" "$(CURDIR)/definitive.yaml" "$(CURDIR)/migrations/core-v1.yaml" "$(CURDIR)/migrations/definitive-v2.yaml" "$(CURDIR)/third_party/manifest.yaml" "$(CURDIR)"/claims/*.claim.json "$(CURDIR)"/evidence/records/*.evidence.json "$(CURDIR)"/evals/*.skill-eval.json "$(CURDIR)"/evals/*.definitive-skill-eval.json "$(CURDIR)/evidence/completion-certificate.json"
 
 audit:
 	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas audit "$(CURDIR)"
 
 closure:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/atlascheck .
+
+non-regression:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/nonregression --root .
+
+definitive-status:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/atlascheck .
+
+definitive-release-gate:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/atlascheck --require-definitive .
+
+container-config:
+	docker compose -f integration/compose.yaml config --quiet
 
 skill-eval:
 	python3 .agents/skills/zero-trust-router/scripts/eval_skill.py
@@ -64,6 +76,6 @@ certificate-verify:
 dco:
 	git log --format='%H%x00%B%x00' | python3 scripts/check_dco.py
 
-check: fmt-check vet test manifest-validate audit evidence-check closure skill-eval skill-validate legal
+check: fmt-check vet test manifest-validate audit evidence-check closure non-regression container-config skill-eval skill-validate legal dco
 
-release-check: check certificate-verify dco
+release-check: check definitive-release-gate certificate-verify

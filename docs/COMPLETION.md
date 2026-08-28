@@ -1,16 +1,17 @@
 # Completion状態
 
-Coverage Epoch `2026-08-28`、Release `v1.0.0`は`complete`です。
+現在のDefinitive状態は`incomplete`です。
 
-次のCompletion Closureを固定しています。
+Release `v1.0.0`のCertificateは、Coverage Epoch `2026-08-28`におけるインメモリ制御モデル、33 Target、local Profileを対象としたbounded historical evidenceとして保持します。この証明は当時のArtifactとGateに対して真正ですが、暗号実装、実Network隔離、Identity Proofing、外部相互運用、実Cloud構成、複数製品の運用を代替しません。
 
-- 共通5 ManifestのSchema適合と`atlas audit`
-- 8 Outcomeと14 SurfaceのMastery Closure
-- 18 Target Set、33 Coverage Target、33 Claim/Proofの閉包
-- 22隔離Labと23 Evidence Recordの再実行成功
-- Router Skill Evalの100%合格
-- Apache-2.0、NOTICE、第三者Manifest、SBOMの存在
-- 個別accepted Claim、実Harness Path、Artifact Provenance、Payload SHA-256付きCompletion Certificate
-- 全CommitのDCOと独立した親オーケストレーター再監査
+Definitive Gate v2では、次をすべて実体で閉じるまでCompletion Certificateを新規発行しません。
 
-Certificateは生成物であり、Source Commitを対象に次Commitで固定します。`payload-sha256`は改ざん検出用の再現可能Digestであり、個人鍵による身元証明ではありません。GitHub公開状態はCompletion Statusと分離し、認証不能でもローカル完成証明は失効しません。
+- 細粒度Authority/Capability Inventoryの未分類・未達Required項目ゼロ
+- 実OIDC/OAuth IdP、Workload Identity、Policy Engine、Enforcement Proxy、Telemetryの接続
+- token theft/replay、stale posture、policy outage、revocation propagation、network bypass、credential rotation、recoveryの隔離Lab
+- 二つ以上のReference環境による相互運用差分と製品横断比較
+- 性能、可用性、Control Plane保護、Privacy、運用演習のArtifact Evidence
+- 実装・診断・運用Closureを評価するRouter Skill Eval
+- Core Definitive Gate v2のSchema/Audit/Certificate検証
+
+旧Certificateは`evidence/completion-certificate.json`に不変で保持し、`evidence/historical-certificates.yaml`がその境界とDigestを固定します。

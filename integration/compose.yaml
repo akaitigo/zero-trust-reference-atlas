@@ -1,0 +1,102 @@
+name: zero-trust-definitive-lab
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.2
+    command: ["start-dev", "--import-realm", "--health-enabled=true"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: lab-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: lab-admin-only
+      KC_HOSTNAME: http://keycloak:8080
+      KC_HOSTNAME_STRICT: "false"
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/zero-trust-realm.json:ro
+    ports:
+      - "127.0.0.1:18091:8080"
+    networks: [control, host-access]
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  opa:
+    image: openpolicyagent/opa:1.16.2
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--log-format=json", "/policy/zero_trust.rego"]
+    volumes:
+      - ./opa:/policy:ro
+    networks: [control]
+
+  posture:
+    build:
+      context: ..
+      dockerfile: integration/Dockerfile
+    command: ["posture"]
+    environment:
+      OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+    ports:
+      - "127.0.0.1:18092:8080"
+    networks: [control, host-access]
+
+  authz:
+    build:
+      context: ..
+      dockerfile: integration/Dockerfile
+    command: ["authz"]
+    environment:
+      KEYCLOAK_ISSUER: http://keycloak:8080/realms/zero-trust
+      KEYCLOAK_INTROSPECTION_CLIENT_ID: zt-introspector
+      KEYCLOAK_INTROSPECTION_CLIENT_SECRET: lab-introspector-only
+      POSTURE_URL: http://posture:8080
+      OPA_URL: http://opa:8181/v1/data/zero_trust/decision
+      OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+    depends_on: [keycloak, opa, posture, otel]
+    networks: [control, edge]
+
+  resource:
+    build:
+      context: ..
+      dockerfile: integration/Dockerfile
+    command: ["resource"]
+    environment:
+      TLS_CERT: /runtime/pki/resource.crt
+      TLS_KEY: /runtime/pki/resource.key
+      TLS_CA: /runtime/pki/ca.crt
+      REQUIRED_CLIENT_SPIFFE_ID: spiffe://zero-trust.test/envoy
+      OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+    volumes:
+      - ./runtime/pki:/runtime/pki:ro
+    networks: [protected]
+
+  envoy:
+    image: envoyproxy/envoy:v1.39.0
+    command: ["envoy", "-c", "/etc/envoy/envoy.yaml", "--log-level", "info"]
+    volumes:
+      - ./envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - ./runtime/pki:/runtime/pki:ro
+    ports:
+      - "127.0.0.1:18090:10000"
+    depends_on: [authz, resource]
+    networks: [edge, protected, host-access]
+
+  otel:
+    image: otel/opentelemetry-collector-contrib:0.159.0
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./otel/collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+      - ./runtime/telemetry:/runtime/telemetry
+    networks: [control]
+
+  runner:
+    image: alpine:3.23.5
+    command: ["sleep", "infinity"]
+    networks: [edge, control]
+
+networks:
+  host-access: {}
+  control:
+    internal: true
+  edge:
+    internal: true
+  protected:
+    internal: true

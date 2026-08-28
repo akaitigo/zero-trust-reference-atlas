@@ -35,6 +35,72 @@
           "referenceLocator": "pkg:golang/gopkg.in/yaml.v3@v3.0.1"
         }
       ]
+    },
+    {
+      "name": "Keycloak",
+      "SPDXID": "SPDXRef-Package-Keycloak",
+      "versionInfo": "26.7.2",
+      "downloadLocation": "https://quay.io/repository/keycloak/keycloak",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:oci/keycloak@26.7.2"}]
+    },
+    {
+      "name": "Open Policy Agent",
+      "SPDXID": "SPDXRef-Package-OPA",
+      "versionInfo": "1.16.2",
+      "downloadLocation": "https://github.com/open-policy-agent/opa",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:oci/opa@1.16.2"}]
+    },
+    {
+      "name": "Envoy",
+      "SPDXID": "SPDXRef-Package-Envoy",
+      "versionInfo": "1.39.0",
+      "downloadLocation": "https://github.com/envoyproxy/envoy",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:oci/envoy@1.39.0"}]
+    },
+    {
+      "name": "OpenTelemetry Collector Contrib",
+      "SPDXID": "SPDXRef-Package-OTelCollector",
+      "versionInfo": "0.159.0",
+      "downloadLocation": "https://github.com/open-telemetry/opentelemetry-collector-contrib",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:oci/opentelemetry-collector-contrib@0.159.0"}]
+    },
+    {
+      "name": "Alpine Linux",
+      "SPDXID": "SPDXRef-Package-Alpine",
+      "versionInfo": "3.23.5",
+      "downloadLocation": "https://hub.docker.com/_/alpine",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:oci/alpine@3.23.5"}]
+    },
+    {
+      "name": "Go container image",
+      "SPDXID": "SPDXRef-Package-GoContainer",
+      "versionInfo": "1.26-alpine",
+      "downloadLocation": "https://hub.docker.com/_/golang",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:oci/golang@1.26-alpine"}]
     }
   ],
   "relationships": [
@@ -47,6 +113,36 @@
       "spdxElementId": "SPDXRef-Package-Atlas",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-YamlV3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Atlas",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-Keycloak"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Atlas",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-OPA"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Atlas",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-Envoy"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Atlas",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-OTelCollector"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Atlas",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-Alpine"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Atlas",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-GoContainer"
     }
   ]
 }

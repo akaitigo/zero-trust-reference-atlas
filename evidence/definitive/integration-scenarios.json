@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T10:48:17Z",
+  "profile": "container",
+  "isolation": {
+    "compose_project": "zero-trust-definitive-lab",
+    "external_targets": false,
+    "protected_resource_published": false,
+    "synthetic_data_only": true
+  },
+  "components": [
+    {
+      "id": "keycloak",
+      "role": "oidc-oauth-idp",
+      "version": "26.7.2"
+    },
+    {
+      "id": "opa",
+      "role": "policy-engine",
+      "version": "1.16.2"
+    },
+    {
+      "id": "envoy",
+      "role": "enforcement-proxy",
+      "version": "1.39.0"
+    },
+    {
+      "id": "otel",
+      "role": "telemetry",
+      "version": "0.159.0"
+    },
+    {
+      "id": "x509-spiffe-uri",
+      "role": "workload-identity",
+      "version": "go1.26"
+    }
+  ],
+  "config_digests": {
+    "integration/compose.yaml": "sha256:0a1efb3a58e066ddc6e062b5dfb7e80a6d120972c5bb675e7dfd9b22826f6354",
+    "integration/envoy/envoy.yaml": "sha256:661ceeb854af3bdd05ac37e80ff01fb219ff86ad21238e7da130c1e2f22836db",
+    "integration/keycloak/realm.json": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
+    "integration/opa/zero_trust.rego": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
+    "integration/otel/collector.yaml": "sha256:718b76280a5964506aebb2057698623121616584cbc10e10abe7b173f1daf6b4"
+  },
+  "runtime_artifacts": {
+    "envoy_identity": {
+      "digest": "sha256:55072a47775958ec4b99da768e3e187afa2a8ae88c6868444506b1304c7a36df",
+      "size_bytes": 635
+    },
+    "otel_log": {
+      "digest": "sha256:1b81dfe639a3fe3c37f90e86389247eb546814a4756aa4a8d6b07dcd9bd9d0eb",
+      "size_bytes": 22152,
+      "record_count": 28
+    },
+    "resource_identity": {
+      "digest": "sha256:f59044f474455cd554481667e1fd5e4834e66d9a12d50f83f46a903f557215e3",
+      "size_bytes": 656
+    },
+    "workload_ca": {
+      "digest": "sha256:9c656a78f013c4beb30cbb1f2f5ac35d5a7a71d3f887dde6e4d291bde13fd211",
+      "size_bytes": 599
+    }
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "passed": true,
+      "expected_status": 200,
+      "actual_status": 200,
+      "oracle": "実OIDC token、fresh posture、OPA permitをEnvoyがmTLS Resourceへ強制する",
+      "duration_ms": 368
+    },
+    {
+      "id": "token-theft-replay",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "同じBearer tokenを未登録Deviceから再利用してもPosture bindingで拒否する",
+      "duration_ms": 26
+    },
+    {
+      "id": "stale-posture",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "同じTokenでも古いDevice postureを拒否する",
+      "duration_ms": 29
+    },
+    {
+      "id": "policy-outage",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "OPA停止時にEnvoy ext_authz chainがfail closedする",
+      "duration_ms": 494
+    },
+    {
+      "id": "network-bypass",
+      "passed": true,
+      "oracle": "edge/control Networkのrunnerからprotected Network限定Resourceを名前解決・接続できない",
+      "duration_ms": 5409
+    },
+    {
+      "id": "credential-rotation",
+      "passed": true,
+      "expected_status": 200,
+      "actual_status": 200,
+      "oracle": "SPIFFE URI付きX.509 credentialを再発行しResource/Envoy再読込後もmTLS identityを検証する",
+      "duration_ms": 2808
+    },
+    {
+      "id": "revocation-propagation",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "IdPでClientを失効するとintrospection経由で既存Tokenを拒否する",
+      "duration_ms": 35
+    },
+    {
+      "id": "recovery",
+      "passed": true,
+      "expected_status": 200,
+      "actual_status": 200,
+      "oracle": "PolicyとIdentityを復旧後、新規Tokenとfresh decisionだけを許可する",
+      "duration_ms": 23
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  }
+}

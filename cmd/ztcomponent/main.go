@@ -1,0 +1,350 @@
+// SPDX-License-Identifier: Apache-2.0
+
+package main
+
+import (
+	"bytes"
+	"crypto/tls"
+	"crypto/x509"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"net/url"
+	"os"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"time"
+)
+
+var decisionCounter atomic.Uint64
+
+func main() {
+	if len(os.Args) != 2 {
+		log.Fatal("usage: ztcomponent authz|posture|resource")
+	}
+	var err error
+	switch os.Args[1] {
+	case "authz":
+		err = runAuthz()
+	case "posture":
+		err = runPosture()
+	case "resource":
+		err = runResource()
+	default:
+		err = fmt.Errorf("unknown component mode: %s", os.Args[1])
+	}
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+type posture struct {
+	DeviceID  string `json:"device_id"`
+	Compliant bool   `json:"compliant"`
+	Fresh     bool   `json:"fresh"`
+	Version   string `json:"version"`
+}
+
+func runPosture() error {
+	current := posture{DeviceID: "managed-001", Compliant: true, Fresh: true, Version: "posture-1"}
+	var mu sync.RWMutex
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	mux.HandleFunc("GET /posture/{device}", func(w http.ResponseWriter, r *http.Request) {
+		mu.RLock()
+		value := current
+		mu.RUnlock()
+		if r.PathValue("device") != value.DeviceID {
+			http.Error(w, `{"error":"unknown_device"}`, http.StatusNotFound)
+			return
+		}
+		writeJSON(w, value)
+	})
+	mux.HandleFunc("POST /admin/{state}", func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		switch r.PathValue("state") {
+		case "fresh":
+			current.Fresh, current.Compliant, current.Version = true, true, "posture-fresh"
+		case "stale":
+			current.Fresh, current.Version = false, "posture-stale"
+		case "noncompliant":
+			current.Compliant, current.Fresh, current.Version = false, true, "posture-noncompliant"
+		default:
+			mu.Unlock()
+			http.Error(w, "unknown posture state", http.StatusBadRequest)
+			return
+		}
+		value := current
+		mu.Unlock()
+		emit("posture", "posture_changed", map[string]any{"state": r.PathValue("state"), "version": value.Version})
+		writeJSON(w, value)
+	})
+	return http.ListenAndServe(":8080", mux)
+}
+
+type introspection struct {
+	Active   bool   `json:"active"`
+	ClientID string `json:"client_id"`
+	Subject  string `json:"sub"`
+	Issuer   string `json:"iss"`
+	Expiry   int64  `json:"exp"`
+}
+
+type opaResponse struct {
+	Result struct {
+		Allow  bool   `json:"allow"`
+		Reason string `json:"reason"`
+	} `json:"result"`
+}
+
+func runAuthz() error {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	mux.HandleFunc("/check/", authorize)
+	mux.HandleFunc("/check", authorize)
+	return http.ListenAndServe(":8080", mux)
+}
+
+func authorize(w http.ResponseWriter, r *http.Request) {
+	decisionID := fmt.Sprintf("runtime-decision-%06d", decisionCounter.Add(1))
+	path := strings.TrimPrefix(r.URL.Path, "/check")
+	if path == "" {
+		path = r.Header.Get("x-envoy-original-path")
+	}
+	if path == "" {
+		path = "/"
+	}
+	token, err := bearer(r.Header.Get("Authorization"))
+	if err != nil {
+		deny(w, decisionID, "missing_or_invalid_bearer", err)
+		return
+	}
+	identity, err := introspect(token)
+	if err != nil || !identity.Active {
+		deny(w, decisionID, "inactive_or_unverifiable_token", err)
+		return
+	}
+	device, err := fetchPosture(r.Header.Get("x-device-id"))
+	if err != nil {
+		deny(w, decisionID, "posture_unavailable", err)
+		return
+	}
+	decision, err := evaluate(identity, device, r.Method, path)
+	if err != nil {
+		deny(w, decisionID, "policy_unavailable", err)
+		return
+	}
+	if !decision.Allow {
+		deny(w, decisionID, decision.Reason, nil)
+		return
+	}
+	w.Header().Set("x-zt-subject", first(identity.Subject, identity.ClientID))
+	w.Header().Set("x-zt-decision-id", decisionID)
+	w.Header().Set("x-zt-reason", decision.Reason)
+	w.WriteHeader(http.StatusOK)
+	emit("authz", "decision", map[string]any{"decision_id": decisionID, "result": "permit", "reason": decision.Reason, "client_id": identity.ClientID, "device": device.DeviceID, "path": path})
+}
+
+func bearer(header string) (string, error) {
+	parts := strings.Fields(header)
+	if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") || parts[1] == "" {
+		return "", errors.New("Bearer tokenがありません")
+	}
+	return parts[1], nil
+}
+
+func introspect(token string) (introspection, error) {
+	issuer := requiredEnv("KEYCLOAK_ISSUER")
+	body := "token=" + urlEncode(token) + "&token_type_hint=access_token"
+	req, err := http.NewRequest(http.MethodPost, issuer+"/protocol/openid-connect/token/introspect", strings.NewReader(body))
+	if err != nil {
+		return introspection{}, err
+	}
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.SetBasicAuth(requiredEnv("KEYCLOAK_INTROSPECTION_CLIENT_ID"), requiredEnv("KEYCLOAK_INTROSPECTION_CLIENT_SECRET"))
+	response, err := client().Do(req)
+	if err != nil {
+		return introspection{}, err
+	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		return introspection{}, fmt.Errorf("introspection status=%d", response.StatusCode)
+	}
+	var result introspection
+	if err := json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result); err != nil {
+		return introspection{}, err
+	}
+	if result.Issuer != "" && result.Issuer != issuer {
+		return introspection{}, fmt.Errorf("issuer mismatch")
+	}
+	return result, nil
+}
+
+func fetchPosture(deviceID string) (posture, error) {
+	if deviceID == "" {
+		return posture{}, errors.New("device idがありません")
+	}
+	response, err := client().Get(requiredEnv("POSTURE_URL") + "/posture/" + deviceID)
+	if err != nil {
+		return posture{}, err
+	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		return posture{}, fmt.Errorf("posture status=%d", response.StatusCode)
+	}
+	var result posture
+	return result, json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result)
+}
+
+func evaluate(identity introspection, device posture, method, path string) (struct {
+	Allow  bool
+	Reason string
+}, error) {
+	payload := map[string]any{"input": map[string]any{
+		"token":   map[string]any{"active": identity.Active, "client_id": identity.ClientID, "subject": identity.Subject},
+		"device":  device,
+		"request": map[string]any{"method": method, "path": path},
+	}}
+	data, _ := json.Marshal(payload)
+	response, err := client().Post(requiredEnv("OPA_URL"), "application/json", bytes.NewReader(data))
+	if err != nil {
+		return struct {
+			Allow  bool
+			Reason string
+		}{}, err
+	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		return struct {
+			Allow  bool
+			Reason string
+		}{}, fmt.Errorf("opa status=%d", response.StatusCode)
+	}
+	var result opaResponse
+	if err := json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result); err != nil {
+		return struct {
+			Allow  bool
+			Reason string
+		}{}, err
+	}
+	return struct {
+		Allow  bool
+		Reason string
+	}{result.Result.Allow, result.Result.Reason}, nil
+}
+
+func deny(w http.ResponseWriter, decisionID, reason string, cause error) {
+	w.Header().Set("x-zt-decision-id", decisionID)
+	w.Header().Set("x-zt-reason", reason)
+	http.Error(w, reason, http.StatusForbidden)
+	fields := map[string]any{"decision_id": decisionID, "result": "deny", "reason": reason}
+	if cause != nil {
+		fields["error_class"] = fmt.Sprintf("%T", cause)
+	}
+	emit("authz", "decision", fields)
+}
+
+func runResource() error {
+	certificate, err := tls.LoadX509KeyPair(requiredEnv("TLS_CERT"), requiredEnv("TLS_KEY"))
+	if err != nil {
+		return err
+	}
+	caData, err := os.ReadFile(requiredEnv("TLS_CA"))
+	if err != nil {
+		return err
+	}
+	pool := x509.NewCertPool()
+	if !pool.AppendCertsFromPEM(caData) {
+		return errors.New("CA certificateを読み込めません")
+	}
+	requiredID := requiredEnv("REQUIRED_CLIENT_SPIFFE_ID")
+	tlsConfig := &tls.Config{
+		MinVersion:   tls.VersionTLS13,
+		Certificates: []tls.Certificate{certificate},
+		ClientAuth:   tls.RequireAndVerifyClientCert,
+		ClientCAs:    pool,
+		VerifyConnection: func(state tls.ConnectionState) error {
+			if len(state.PeerCertificates) == 0 {
+				return errors.New("client certificateがありません")
+			}
+			for _, uri := range state.PeerCertificates[0].URIs {
+				if uri.String() == requiredID {
+					return nil
+				}
+			}
+			return fmt.Errorf("required SPIFFE IDがありません")
+		},
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /protected", func(w http.ResponseWriter, r *http.Request) {
+		decisionID := r.Header.Get("x-zt-decision-id")
+		if decisionID == "" || r.Header.Get("x-zt-subject") == "" {
+			http.Error(w, "verified context missing", http.StatusForbidden)
+			return
+		}
+		writeJSON(w, map[string]any{"resource": "synthetic-record", "classification": "restricted", "decision_id": decisionID, "subject": r.Header.Get("x-zt-subject")})
+		emit("resource", "access", map[string]any{"decision_id": decisionID, "result": "served"})
+	})
+	server := &http.Server{Addr: ":8443", Handler: mux, TLSConfig: tlsConfig, ReadHeaderTimeout: 3 * time.Second}
+	return server.ListenAndServeTLS("", "")
+}
+
+func emit(component, event string, fields map[string]any) {
+	fields["component"], fields["event"] = component, event
+	data, _ := json.Marshal(fields)
+	log.Print(string(data))
+	endpoint := os.Getenv("OTEL_HTTP_ENDPOINT")
+	if endpoint == "" {
+		return
+	}
+	now := fmt.Sprintf("%d", time.Now().UnixNano())
+	payload := map[string]any{"resourceLogs": []any{map[string]any{
+		"resource": map[string]any{"attributes": []any{attribute("service.name", component)}},
+		"scopeLogs": []any{map[string]any{"scope": map[string]any{"name": "zero-trust-definitive-lab"}, "logRecords": []any{map[string]any{
+			"timeUnixNano": now, "severityText": "INFO", "body": map[string]any{"stringValue": string(data)},
+		}}}},
+	}}}
+	encoded, _ := json.Marshal(payload)
+	req, _ := http.NewRequest(http.MethodPost, endpoint, bytes.NewReader(encoded))
+	req.Header.Set("Content-Type", "application/json")
+	response, err := client().Do(req)
+	if err == nil {
+		response.Body.Close()
+	}
+}
+
+func attribute(key, value string) map[string]any {
+	return map[string]any{"key": key, "value": map[string]any{"stringValue": value}}
+}
+
+func requiredEnv(name string) string {
+	value := os.Getenv(name)
+	if value == "" {
+		panic("required environment variable is empty: " + name)
+	}
+	return value
+}
+
+func client() *http.Client { return &http.Client{Timeout: 2 * time.Second} }
+
+func writeJSON(w http.ResponseWriter, value any) {
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(value)
+}
+
+func first(values ...string) string {
+	for _, value := range values {
+		if value != "" {
+			return value
+		}
+	}
+	return "unknown"
+}
+
+func urlEncode(value string) string {
+	return url.QueryEscape(value)
+}

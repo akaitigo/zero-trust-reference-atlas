@@ -1,0 +1,35 @@
+{
+  "artifact": {
+    "digest": "sha256:94ec666b21bbfa1d0292061ce2c5179cdb947a48f79f429c5906298ecfc0d0e0",
+    "media_type": "application/json",
+    "size_bytes": 4034,
+    "uri": "evidence/definitive/integration-scenarios.json"
+  },
+  "atlas_id": "zero-trust-reference-atlas",
+  "claim_ids": [
+    "claim.device.posture-input",
+    "claim.policy-decision.context-composition",
+    "claim.policy-decision.fail-closed",
+    "claim.policy-enforcement.complete-mediation",
+    "claim.policy-enforcement.bypass-resistance",
+    "claim.revocation.propagation",
+    "claim.telemetry.decision-reconstruction",
+    "claim.workload.cryptographic-identity"
+  ],
+  "command": "integration/scripts/scenarios.sh",
+  "created_at": "2026-08-28T10:48:17Z",
+  "environment": {
+    "isolation": "repository-dedicated-container-networks",
+    "manifest_digest": "sha256:0a1efb3a58e066ddc6e062b5dfb7e80a6d120972c5bb675e7dfd9b22826f6354",
+    "profile": "container"
+  },
+  "harness_digest": "sha256:987b7d547c7db780d05f797536bf5cf3a9a0d902dc864ada6aa3061804b23232",
+  "harness_path": "cmd/ztintegration/main.go",
+  "id": "evidence.definitive-integration",
+  "kind": "conformance",
+  "producer": "ztintegration v0.1.0",
+  "retention": "git",
+  "schema_version": 1,
+  "source_digest": "sha256:bc500ac7b01df58edf7c0d561136146cc27b6c3d5636578087dbca429607a419",
+  "verdict": "pass"
+}
