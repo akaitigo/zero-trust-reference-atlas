@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "id": "proof.behavior.failure.policy-outage.normal",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "behavior_scope": "definitive-inventory-item-not-human-reviewed-authority-atomic",
+  "behavior_id": "failure.policy-outage",
+  "domain": "failure-recovery",
+  "scenario": "normal",
+  "status": "behavior-specific-gap",
+  "requirement": "required",
+  "inventory_state": "partial",
+  "implementation_requirement": "実PDP停止とPEPのResource別fail-closed/degraded動作",
+  "verification_requirements": [
+    "restricted deny",
+    "explicit degraded allow only",
+    "recovery fresh decision"
+  ],
+  "authority_binding": {
+    "source_locks": [
+      {
+        "id": "nist-sp-800-207",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+        "digest": "sha256:0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+        "version": "final-2020-08"
+      }
+    ],
+    "locators": [
+      "SP 800-207 policy engine and administrator"
+    ],
+    "human_review_decision_ids": [],
+    "reviewed_atomic_bindings": [],
+    "authority_atomic_behavior": false
+  },
+  "component_runtime_identity": [
+    {
+      "id": "keycloak",
+      "role": "oidc-oauth-idp",
+      "version": "26.7.2",
+      "path": "integration/keycloak/realm.json",
+      "source": {
+        "path": "integration/keycloak/realm.json",
+        "digest": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
+        "bytes": 2204
+      }
+    },
+    {
+      "id": "posture",
+      "role": "device-posture-provider",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    },
+    {
+      "id": "authz",
+      "role": "identity-policy-integration-service",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    },
+    {
+      "id": "opa",
+      "role": "policy-decision-point",
+      "version": "1.16.2",
+      "path": "integration/opa/zero_trust.rego",
+      "source": {
+        "path": "integration/opa/zero_trust.rego",
+        "digest": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
+        "bytes": 628
+      }
+    },
+    {
+      "id": "envoy",
+      "role": "policy-enforcement-point",
+      "version": "1.39.0",
+      "path": "integration/envoy/envoy.yaml",
+      "source": {
+        "path": "integration/envoy/envoy.yaml",
+        "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
+        "bytes": 3421
+      }
+    },
+    {
+      "id": "otel",
+      "role": "telemetry-collector",
+      "version": "0.159.0",
+      "path": "integration/otel/collector.yaml",
+      "source": {
+        "path": "integration/otel/collector.yaml",
+        "digest": "sha256:699dce482796a7ea6d55637c3a187c2fc3452684df492e794c74c9c0ecfa37b8",
+        "bytes": 911
+      }
+    }
+  ],
+  "runtime_identity": {
+    "profile": "container",
+    "generated_at": "2026-08-28T11:34:09Z",
+    "scenario": "normal",
+    "isolation": {
+      "compose_project": "zero-trust-definitive-lab",
+      "external_targets": false,
+      "protected_resource_published": false,
+      "synthetic_data_only": true
+    },
+    "runtime_identity_complete": true
+  },
+  "existing_evidence_records": [
+    {
+      "id": "evidence.failure",
+      "record": {
+        "path": "evidence/records/failure.evidence.json",
+        "digest": "sha256:372f8613f39a9bc436d8d132ece2c8ba9e9777241618bb7eaffe9ee21722bcee",
+        "bytes": 1101
+      },
+      "artifact": {
+        "uri": "evidence/generated/failure.json",
+        "digest": "sha256:3ff2e78aa37d7bf3be61f58e20548f79dcd5cbb28434a1063f421939eb6c584e",
+        "media_type": "application/json",
+        "size_bytes": 1229
+      }
+    },
+    {
+      "id": "evidence.recovery",
+      "record": {
+        "path": "evidence/records/recovery.evidence.json",
+        "digest": "sha256:39e0a742e13a17da01e12b0f72356ca8e40c022f2732ed01b207024c47528ca6",
+        "bytes": 1003
+      },
+      "artifact": {
+        "uri": "evidence/generated/recovery.json",
+        "digest": "sha256:87f405c87772d05d9747957eba6d21a52729111809f649bb5758b1f0dd292ddd",
+        "media_type": "application/json",
+        "size_bytes": 2152
+      }
+    },
+    {
+      "id": "evidence.definitive-integration",
+      "record": {
+        "path": "evidence/records/definitive-integration.evidence.json",
+        "digest": "sha256:b901718c73778ed4fe1011e2402d49603054a01bef92c840bc00a503b0a52c52",
+        "bytes": 1359
+      },
+      "artifact": {
+        "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
+        "media_type": "application/json",
+        "size_bytes": 5714,
+        "uri": "evidence/definitive/integration-scenarios.json"
+      }
+    }
+  ],
+  "behavior_specific_runtime_bindings": [],
+  "integrated_reference": {
+    "manifest": "integration/reference-system.yaml",
+    "result": "evidence/definitive/reference-system-scenarios.json",
+    "scenario": "normal",
+    "source_binding": {
+      "path": "evidence/definitive/integration-scenarios.json",
+      "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
+      "bytes": 5714
+    },
+    "reuse_policy": "context-only-not-behavior-closure"
+  },
+  "signal_artifacts": {
+    "token": {
+      "status": "gap",
+      "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+    },
+    "decision": {
+      "status": "gap",
+      "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+    },
+    "log": {
+      "status": "gap",
+      "reason": "Scenario固有Log sliceがない"
+    },
+    "trace": {
+      "status": "artifact-bound-limited",
+      "artifact": {
+        "path": "evidence/definitive/distributed-traces.json",
+        "digest": "sha256:9a99f863b1068b97fc186b47c4aa5b4cb8a67d156704b106a7a7fb0163e41888",
+        "bytes": 1765
+      },
+      "scope": "permit path sample。normal row専用Traceではない",
+      "completion_effect": "none"
+    },
+    "metric": {
+      "status": "gap",
+      "reason": "Scenario固有Metricがない"
+    }
+  },
+  "closure": {
+    "dedicated_row": true,
+    "dedicated_artifact": true,
+    "component_runtime_identity": true,
+    "behavior_specific_evidence": false,
+    "verification_requirements_closed": false,
+    "integrated_scenario_reused_as_closure": false,
+    "authority_atomic_behavior": false,
+    "completion_eligible": false
+  },
+  "gaps": [
+    "このBehavior×Scenarioを一意に選択するRuntime Artifactがない。",
+    "既存Evidenceは全verification requirementの閉鎖を証明しない。",
+    "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
+  ]
+}

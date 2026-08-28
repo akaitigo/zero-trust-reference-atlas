@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "id": "proof.behavior.telemetry.decision-trace.security",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "behavior_scope": "definitive-inventory-item-not-human-reviewed-authority-atomic",
+  "behavior_id": "telemetry.decision-trace",
+  "domain": "telemetry",
+  "scenario": "security",
+  "status": "behavior-specific-gap",
+  "requirement": "required",
+  "inventory_state": "partial",
+  "implementation_requirement": "IdP/PIP/PDP/PEP/Resource Eventをtrace/decision idで結合",
+  "verification_requirements": [
+    "permit reconstruction",
+    "deny reconstruction",
+    "clock correlation"
+  ],
+  "authority_binding": {
+    "source_locks": [
+      {
+        "id": "nist-sp-800-207",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+        "digest": "sha256:0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+        "version": "final-2020-08"
+      },
+      {
+        "id": "cisa-ztmm-v2",
+        "url": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf",
+        "digest": "sha256:4a95fdff55a64e2468b69af075b7f208176b88c751af92aefc3b7dacad26fdb4",
+        "version": "2.0-2023-04"
+      }
+    ],
+    "locators": [
+      "SP 800-207 logging",
+      "CISA Visibility and Analytics"
+    ],
+    "human_review_decision_ids": [],
+    "reviewed_atomic_bindings": [],
+    "authority_atomic_behavior": false
+  },
+  "component_runtime_identity": [
+    {
+      "id": "authz",
+      "role": "identity-policy-integration-service",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    },
+    {
+      "id": "resource",
+      "role": "protected-resource",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    },
+    {
+      "id": "otel",
+      "role": "telemetry-collector",
+      "version": "0.159.0",
+      "path": "integration/otel/collector.yaml",
+      "source": {
+        "path": "integration/otel/collector.yaml",
+        "digest": "sha256:699dce482796a7ea6d55637c3a187c2fc3452684df492e794c74c9c0ecfa37b8",
+        "bytes": 911
+      }
+    }
+  ],
+  "runtime_identity": {
+    "profile": "container",
+    "generated_at": "2026-08-28T11:34:09Z",
+    "scenario": "security",
+    "isolation": {
+      "compose_project": "zero-trust-definitive-lab",
+      "external_targets": false,
+      "protected_resource_published": false,
+      "synthetic_data_only": true
+    },
+    "runtime_identity_complete": true
+  },
+  "existing_evidence_records": [
+    {
+      "id": "evidence.operations-reconstruction",
+      "record": {
+        "path": "evidence/records/operations-reconstruction.evidence.json",
+        "digest": "sha256:47d3e51238273e960ef57f49a383633a61d36b005ba72d91e9e7b2d9de1b8e68",
+        "bytes": 1178
+      },
+      "artifact": {
+        "uri": "evidence/generated/operations-reconstruction.json",
+        "digest": "sha256:2bf01dba1efd1e2822e0e5aa54a3e574a25841b9501115531910e61a1f1c47e0",
+        "media_type": "application/json",
+        "size_bytes": 2809
+      }
+    },
+    {
+      "id": "evidence.definitive-trace",
+      "record": {
+        "path": "evidence/records/definitive-trace.evidence.json",
+        "digest": "sha256:38d45a62eef18b259c71c2da668e53b152aadc6796062bf47a56ad488f79c13c",
+        "bytes": 1192
+      },
+      "artifact": {
+        "digest": "sha256:9a99f863b1068b97fc186b47c4aa5b4cb8a67d156704b106a7a7fb0163e41888",
+        "media_type": "application/json",
+        "size_bytes": 1765,
+        "uri": "evidence/definitive/distributed-traces.json"
+      }
+    }
+  ],
+  "behavior_specific_runtime_bindings": [],
+  "integrated_reference": {
+    "manifest": "integration/reference-system.yaml",
+    "result": "evidence/definitive/reference-system-scenarios.json",
+    "scenario": "security",
+    "source_binding": {
+      "path": "evidence/definitive/integration-scenarios.json",
+      "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
+      "bytes": 5714
+    },
+    "reuse_policy": "context-only-not-behavior-closure"
+  },
+  "signal_artifacts": {
+    "token": {
+      "status": "gap",
+      "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+    },
+    "decision": {
+      "status": "gap",
+      "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+    },
+    "log": {
+      "status": "gap",
+      "reason": "Scenario固有Log sliceがない"
+    },
+    "trace": {
+      "status": "gap",
+      "reason": "Scenario固有Traceがない"
+    },
+    "metric": {
+      "status": "gap",
+      "reason": "Scenario固有Metricがない"
+    }
+  },
+  "closure": {
+    "dedicated_row": true,
+    "dedicated_artifact": true,
+    "component_runtime_identity": true,
+    "behavior_specific_evidence": false,
+    "verification_requirements_closed": false,
+    "integrated_scenario_reused_as_closure": false,
+    "authority_atomic_behavior": false,
+    "completion_eligible": false
+  },
+  "gaps": [
+    "このBehavior×Scenarioを一意に選択するRuntime Artifactがない。",
+    "既存Evidenceは全verification requirementの閉鎖を証明しない。",
+    "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
+  ]
+}

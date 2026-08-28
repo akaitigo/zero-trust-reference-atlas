@@ -1,0 +1,76 @@
+schema_version: 1
+id: zero-trust-reference-system-v1
+atlas_id: zero-trust-reference-atlas
+status: partial
+reference:
+  repository: frontend-behavior-atlas
+  commit: deadad18b6588d2c907170a451c3b5cea5ea4192
+runtime: repository-isolated-container
+scenario_order: [normal, boundary, refusal, failure, recovery, migration, operations, security, performance, compatibility]
+components:
+  - {id: keycloak, role: oidc-oauth-idp, version: 26.7.2, path: integration/keycloak/realm.json}
+  - {id: posture, role: device-posture-provider, version: go1.26-source, path: cmd/ztcomponent/main.go}
+  - {id: authz, role: identity-policy-integration-service, version: go1.26-source, path: cmd/ztcomponent/main.go}
+  - {id: opa, role: policy-decision-point, version: 1.16.2, path: integration/opa/zero_trust.rego}
+  - {id: openfga, role: comparison-policy-engine, version: 1.18.1, path: integration/openfga/README.md}
+  - {id: envoy, role: policy-enforcement-point, version: 1.39.0, path: integration/envoy/envoy.yaml}
+  - {id: resource, role: protected-resource, version: go1.26-source, path: cmd/ztcomponent/main.go}
+  - {id: workload-ca, role: workload-identity-bootstrap, version: go1.26-source, path: cmd/ztpki/main.go}
+  - {id: otel, role: telemetry-collector, version: 0.159.0, path: integration/otel/collector.yaml}
+  - {id: runner, role: isolated-network-probe, version: 3.23.5, path: integration/compose.yaml}
+scenarios:
+  - id: normal
+    component_ids: [keycloak, posture, authz, opa, envoy, resource, workload-ca, otel]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [normal]}
+    assertions: [oidc-token-issued, fresh-posture, opa-permit, envoy-enforced, mtls-resource]
+    gaps: [Token payloadとper-Scenario Decision IDは秘密最小化のため永続化されていない]
+  - id: boundary
+    component_ids: [posture, authz, opa, envoy]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [stale-posture]}
+    assertions: [stale-posture-denied, no-cached-permit]
+    gaps: [clock-skewとsignal-conflictの境界値は未実行]
+  - id: refusal
+    component_ids: [keycloak, posture, authz, opa, envoy, resource, runner]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [token-theft-replay, network-bypass]}
+    assertions: [stolen-token-context-denied, direct-resource-route-denied]
+    gaps: [DPoP proof replayとspoofed decision headerは未実行]
+  - id: failure
+    component_ids: [keycloak, posture, authz, opa, envoy, otel]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [posture-outage, policy-outage, idp-outage, telemetry-outage-deny]}
+    assertions: [pip-fail-closed, pdp-fail-closed, idp-fail-closed, telemetry-loss-does-not-bypass]
+    gaps: [partition、offline degraded、backup lossは未実行]
+  - id: recovery
+    component_ids: [keycloak, posture, authz, opa, envoy, otel]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [recovery, idp-recovery, telemetry-recovery]}
+    assertions: [fresh-token-required, fresh-decision-required, telemetry-export-resumed]
+    gaps: [backup restoreとpartition healは未実行]
+  - id: migration
+    component_ids: [workload-ca, envoy, resource]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [credential-rotation]}
+    assertions: [credential-reissued, services-reloaded, mtls-path-restored]
+    gaps: [Policy Engine、IdP、PEPのversion cutoverとrollbackは未実行]
+  - id: operations
+    component_ids: [authz, envoy, resource, otel]
+    source: {path: evidence/definitive/operations-exercise.json, selectors: []}
+    assertions: [decision-id-reconstruction, deny-reason-observed, resource-correlation]
+    gaps: [時間制限付き人手handoffとretention access reviewは未実行]
+  - id: security
+    component_ids: [keycloak, posture, authz, opa, envoy, resource, runner, otel]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [token-theft-replay, network-bypass, revocation-propagation]}
+    assertions: [token-replay-contained, network-bypass-contained, revoked-token-denied]
+    gaps: [Control Plane abuse、DPoP replay、Policy bundle改ざんは未実行]
+  - id: performance
+    component_ids: [keycloak, posture, authz, opa, envoy, resource, otel]
+    source: {path: evidence/definitive/performance.json, selectors: []}
+    assertions: [permit-latency-distribution, deny-latency-distribution, concurrent-throughput]
+    gaps: [cache差分、saturation、soak、availability SLO、costは未実行]
+  - id: compatibility
+    component_ids: [opa, openfga]
+    source: {path: evidence/definitive/policy-comparison.json, selectors: []}
+    assertions: [normalized-corpus-compared, intentional-differences-recorded]
+    gaps: [OpenFGAはend-to-end PEP経路へ未接続でIdP、Workload、Telemetry比較も未実行]
+completion_limits:
+  - 10 Scenarioの統合結果を91 Behavior固有のRuntime Proofとして流用しない。
+  - Behavior固有のcomponent、version、runtime identity、Artifact selectionがないrowはgapとする。
+  - Authority raw anchor、locator、既存Control分類だけではAuthority atomic bindingとしない。
+  - 人手Authority decisionとの一意Mappingがない間はcompletion eligible rowを0にする。

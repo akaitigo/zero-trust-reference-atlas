@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "id": "proof.behavior.pip.freshness-provenance.compatibility",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "behavior_scope": "definitive-inventory-item-not-human-reviewed-authority-atomic",
+  "behavior_id": "pip.freshness-provenance",
+  "domain": "policy-information",
+  "scenario": "compatibility",
+  "status": "behavior-specific-gap",
+  "requirement": "required",
+  "inventory_state": "bounded-only",
+  "implementation_requirement": "Identity、Device、Threat、Resource Signalのsource/version/freshness保持",
+  "verification_requirements": [
+    "stale rejection",
+    "unknown source rejection"
+  ],
+  "authority_binding": {
+    "source_locks": [
+      {
+        "id": "nist-sp-800-207",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+        "digest": "sha256:0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+        "version": "final-2020-08"
+      }
+    ],
+    "locators": [
+      "SP 800-207 policy information point"
+    ],
+    "human_review_decision_ids": [],
+    "reviewed_atomic_bindings": [],
+    "authority_atomic_behavior": false
+  },
+  "component_runtime_identity": [
+    {
+      "id": "posture",
+      "role": "device-posture-provider",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    },
+    {
+      "id": "authz",
+      "role": "identity-policy-integration-service",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    },
+    {
+      "id": "opa",
+      "role": "policy-decision-point",
+      "version": "1.16.2",
+      "path": "integration/opa/zero_trust.rego",
+      "source": {
+        "path": "integration/opa/zero_trust.rego",
+        "digest": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
+        "bytes": 628
+      }
+    }
+  ],
+  "runtime_identity": {
+    "profile": "container",
+    "generated_at": "2026-08-28T11:26:11Z",
+    "scenario": "compatibility",
+    "isolation": {
+      "scope": "repository-local-artifact"
+    },
+    "runtime_identity_complete": true
+  },
+  "existing_evidence_records": [
+    {
+      "id": "evidence.policy-information",
+      "record": {
+        "path": "evidence/records/policy-information.evidence.json",
+        "digest": "sha256:0ba7467cd3a3381d824e2575cc572c45034e0c3c0802bd5d5175a8b06af7f78a",
+        "bytes": 1085
+      },
+      "artifact": {
+        "uri": "evidence/generated/policy-information.json",
+        "digest": "sha256:235eba3573cd4d6a2ad6d9c58b2a05161eb1ccb079c7f11c27dbd3a86dd28da0",
+        "media_type": "application/json",
+        "size_bytes": 3994
+      }
+    }
+  ],
+  "behavior_specific_runtime_bindings": [],
+  "integrated_reference": {
+    "manifest": "integration/reference-system.yaml",
+    "result": "evidence/definitive/reference-system-scenarios.json",
+    "scenario": "compatibility",
+    "source_binding": {
+      "path": "evidence/definitive/policy-comparison.json",
+      "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
+      "bytes": 1866
+    },
+    "reuse_policy": "context-only-not-behavior-closure"
+  },
+  "signal_artifacts": {
+    "token": {
+      "status": "gap",
+      "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+    },
+    "decision": {
+      "status": "artifact-bound-limited",
+      "artifact": {
+        "path": "evidence/definitive/policy-comparison.json",
+        "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
+        "bytes": 1866
+      },
+      "scope": "normalized decision corpus。end-to-end PEP resultではない",
+      "completion_effect": "none"
+    },
+    "log": {
+      "status": "gap",
+      "reason": "Scenario固有Log sliceがない"
+    },
+    "trace": {
+      "status": "gap",
+      "reason": "Scenario固有Traceがない"
+    },
+    "metric": {
+      "status": "gap",
+      "reason": "Scenario固有Metricがない"
+    }
+  },
+  "closure": {
+    "dedicated_row": true,
+    "dedicated_artifact": true,
+    "component_runtime_identity": true,
+    "behavior_specific_evidence": false,
+    "verification_requirements_closed": false,
+    "integrated_scenario_reused_as_closure": false,
+    "authority_atomic_behavior": false,
+    "completion_eligible": false
+  },
+  "gaps": [
+    "このBehavior×Scenarioを一意に選択するRuntime Artifactがない。",
+    "既存Evidenceは全verification requirementの閉鎖を証明しない。",
+    "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
+  ]
+}

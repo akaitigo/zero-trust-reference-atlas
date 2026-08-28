@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "id": "proof.behavior.pep.fail-safe.recovery",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "behavior_scope": "definitive-inventory-item-not-human-reviewed-authority-atomic",
+  "behavior_id": "pep.fail-safe",
+  "domain": "policy-enforcement",
+  "scenario": "recovery",
+  "status": "bounded-behavior-runtime-proof",
+  "requirement": "required",
+  "inventory_state": "bounded-only",
+  "implementation_requirement": "PDP/IdP/PIP障害時のResource別fail-closed/degraded動作",
+  "verification_requirements": [
+    "policy outage",
+    "idp outage",
+    "recovery without cached permit"
+  ],
+  "authority_binding": {
+    "source_locks": [
+      {
+        "id": "nist-sp-800-207",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+        "digest": "sha256:0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+        "version": "final-2020-08"
+      }
+    ],
+    "locators": [
+      "SP 800-207 implicit trust removal"
+    ],
+    "human_review_decision_ids": [],
+    "reviewed_atomic_bindings": [],
+    "authority_atomic_behavior": false
+  },
+  "component_runtime_identity": [
+    {
+      "id": "envoy",
+      "role": "policy-enforcement-point",
+      "version": "1.39.0",
+      "path": "integration/envoy/envoy.yaml",
+      "source": {
+        "path": "integration/envoy/envoy.yaml",
+        "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
+        "bytes": 3421
+      }
+    },
+    {
+      "id": "authz",
+      "role": "identity-policy-integration-service",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    },
+    {
+      "id": "resource",
+      "role": "protected-resource",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    }
+  ],
+  "runtime_identity": {
+    "profile": "container",
+    "generated_at": "2026-08-28T11:34:09Z",
+    "scenario": "recovery",
+    "isolation": {
+      "compose_project": "zero-trust-definitive-lab",
+      "external_targets": false,
+      "protected_resource_published": false,
+      "synthetic_data_only": true
+    },
+    "runtime_identity_complete": true
+  },
+  "existing_evidence_records": [
+    {
+      "id": "evidence.failure",
+      "record": {
+        "path": "evidence/records/failure.evidence.json",
+        "digest": "sha256:372f8613f39a9bc436d8d132ece2c8ba9e9777241618bb7eaffe9ee21722bcee",
+        "bytes": 1101
+      },
+      "artifact": {
+        "uri": "evidence/generated/failure.json",
+        "digest": "sha256:3ff2e78aa37d7bf3be61f58e20548f79dcd5cbb28434a1063f421939eb6c584e",
+        "media_type": "application/json",
+        "size_bytes": 1229
+      }
+    },
+    {
+      "id": "evidence.recovery",
+      "record": {
+        "path": "evidence/records/recovery.evidence.json",
+        "digest": "sha256:39e0a742e13a17da01e12b0f72356ca8e40c022f2732ed01b207024c47528ca6",
+        "bytes": 1003
+      },
+      "artifact": {
+        "uri": "evidence/generated/recovery.json",
+        "digest": "sha256:87f405c87772d05d9747957eba6d21a52729111809f649bb5758b1f0dd292ddd",
+        "media_type": "application/json",
+        "size_bytes": 2152
+      }
+    }
+  ],
+  "behavior_specific_runtime_bindings": [
+    {
+      "artifact": {
+        "path": "evidence/definitive/integration-scenarios.json",
+        "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
+        "bytes": 5714
+      },
+      "selectors": [
+        "recovery",
+        "idp-recovery"
+      ],
+      "selected_results": [
+        {
+          "id": "recovery",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "PolicyとIdentityを復旧後、新規Tokenとfresh decisionだけを許可する",
+          "duration_ms": 22
+        },
+        {
+          "id": "idp-recovery",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "IdP復旧後は新規発行Tokenのfresh introspectionだけを許可する",
+          "duration_ms": 40
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-08-28T11:34:09Z",
+        "scenario": "behavior-specific-selection",
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      }
+    }
+  ],
+  "integrated_reference": {
+    "manifest": "integration/reference-system.yaml",
+    "result": "evidence/definitive/reference-system-scenarios.json",
+    "scenario": "recovery",
+    "source_binding": {
+      "path": "evidence/definitive/integration-scenarios.json",
+      "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
+      "bytes": 5714
+    },
+    "reuse_policy": "context-only-not-behavior-closure"
+  },
+  "signal_artifacts": {
+    "token": {
+      "status": "gap",
+      "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+    },
+    "decision": {
+      "status": "gap",
+      "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+    },
+    "log": {
+      "status": "gap",
+      "reason": "Scenario固有Log sliceがない"
+    },
+    "trace": {
+      "status": "gap",
+      "reason": "Scenario固有Traceがない"
+    },
+    "metric": {
+      "status": "gap",
+      "reason": "Scenario固有Metricがない"
+    }
+  },
+  "closure": {
+    "dedicated_row": true,
+    "dedicated_artifact": true,
+    "component_runtime_identity": true,
+    "behavior_specific_evidence": true,
+    "verification_requirements_closed": false,
+    "integrated_scenario_reused_as_closure": false,
+    "authority_atomic_behavior": false,
+    "completion_eligible": false
+  },
+  "gaps": [
+    "既存Evidenceは全verification requirementの閉鎖を証明しない。",
+    "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
+  ]
+}

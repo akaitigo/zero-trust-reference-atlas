@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "proof.behavior.pdp.policy-distribution-integrity.compatibility",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "behavior_scope": "definitive-inventory-item-not-human-reviewed-authority-atomic",
+  "behavior_id": "pdp.policy-distribution-integrity",
+  "domain": "policy-decision",
+  "scenario": "compatibility",
+  "status": "behavior-specific-gap",
+  "requirement": "required",
+  "inventory_state": "planned",
+  "implementation_requirement": "署名・review済みPolicy bundleの配布とrollback",
+  "verification_requirements": [
+    "tampered bundle rejection",
+    "version convergence",
+    "rollback"
+  ],
+  "authority_binding": {
+    "source_locks": [
+      {
+        "id": "nist-sp-800-207",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+        "digest": "sha256:0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+        "version": "final-2020-08"
+      },
+      {
+        "id": "nist-sp-800-207a",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf",
+        "digest": "sha256:bb1af3bab70d8589e71e9fce4a99d3e714a82dd7b2bc7a931c7458a6ab60bb52",
+        "version": "final-2023-09"
+      }
+    ],
+    "locators": [
+      "SP 800-207 policy administrator",
+      "SP 800-207A distributed enforcement"
+    ],
+    "human_review_decision_ids": [],
+    "reviewed_atomic_bindings": [],
+    "authority_atomic_behavior": false
+  },
+  "component_runtime_identity": [
+    {
+      "id": "opa",
+      "role": "policy-decision-point",
+      "version": "1.16.2",
+      "path": "integration/opa/zero_trust.rego",
+      "source": {
+        "path": "integration/opa/zero_trust.rego",
+        "digest": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
+        "bytes": 628
+      }
+    },
+    {
+      "id": "authz",
+      "role": "identity-policy-integration-service",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    }
+  ],
+  "runtime_identity": {
+    "profile": "container",
+    "generated_at": "2026-08-28T11:26:11Z",
+    "scenario": "compatibility",
+    "isolation": {
+      "scope": "repository-local-artifact"
+    },
+    "runtime_identity_complete": true
+  },
+  "existing_evidence_records": [],
+  "behavior_specific_runtime_bindings": [],
+  "integrated_reference": {
+    "manifest": "integration/reference-system.yaml",
+    "result": "evidence/definitive/reference-system-scenarios.json",
+    "scenario": "compatibility",
+    "source_binding": {
+      "path": "evidence/definitive/policy-comparison.json",
+      "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
+      "bytes": 1866
+    },
+    "reuse_policy": "context-only-not-behavior-closure"
+  },
+  "signal_artifacts": {
+    "token": {
+      "status": "gap",
+      "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+    },
+    "decision": {
+      "status": "artifact-bound-limited",
+      "artifact": {
+        "path": "evidence/definitive/policy-comparison.json",
+        "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
+        "bytes": 1866
+      },
+      "scope": "normalized decision corpus。end-to-end PEP resultではない",
+      "completion_effect": "none"
+    },
+    "log": {
+      "status": "gap",
+      "reason": "Scenario固有Log sliceがない"
+    },
+    "trace": {
+      "status": "gap",
+      "reason": "Scenario固有Traceがない"
+    },
+    "metric": {
+      "status": "gap",
+      "reason": "Scenario固有Metricがない"
+    }
+  },
+  "closure": {
+    "dedicated_row": true,
+    "dedicated_artifact": true,
+    "component_runtime_identity": true,
+    "behavior_specific_evidence": false,
+    "verification_requirements_closed": false,
+    "integrated_scenario_reused_as_closure": false,
+    "authority_atomic_behavior": false,
+    "completion_eligible": false
+  },
+  "gaps": [
+    "このBehavior×Scenarioを一意に選択するRuntime Artifactがない。",
+    "既存Evidenceは全verification requirementの閉鎖を証明しない。",
+    "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
+  ]
+}

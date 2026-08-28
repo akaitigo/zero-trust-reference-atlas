@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "id": "proof.behavior.workload.spiffe-attestation.operations",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "behavior_scope": "definitive-inventory-item-not-human-reviewed-authority-atomic",
+  "behavior_id": "workload.spiffe-attestation",
+  "domain": "workload-identity",
+  "scenario": "operations",
+  "status": "behavior-specific-gap",
+  "requirement": "required",
+  "inventory_state": "bounded-only",
+  "implementation_requirement": "実SPIFFE実装によるNode/Workload attestationとSVID発行",
+  "verification_requirements": [
+    "selector mismatch rejection",
+    "unauthorized socket access rejection"
+  ],
+  "authority_binding": {
+    "source_locks": [
+      {
+        "id": "nist-sp-800-207a",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf",
+        "digest": "sha256:bb1af3bab70d8589e71e9fce4a99d3e714a82dd7b2bc7a931c7458a6ab60bb52",
+        "version": "final-2023-09"
+      },
+      {
+        "id": "spiffe-standard",
+        "url": "https://raw.githubusercontent.com/spiffe/spiffe/dc4e9d9b4eff8aa181a54cd330ff9f877186060e/standards/SPIFFE.md",
+        "digest": "sha256:eaeabf4075fe4e7b75e19c0819bf676fd3a6d7673d3b36750f53a766ef93495b",
+        "version": "git-dc4e9d9b4eff8aa181a54cd330ff9f877186060e"
+      },
+      {
+        "id": "spiffe-workload-api",
+        "url": "https://raw.githubusercontent.com/spiffe/spiffe/dc4e9d9b4eff8aa181a54cd330ff9f877186060e/standards/SPIFFE_Workload_API.md",
+        "digest": "sha256:83a234a053dac178637a462f826580ad4782063c8a25d6299201dac35e3ba85e",
+        "version": "git-dc4e9d9b4eff8aa181a54cd330ff9f877186060e"
+      }
+    ],
+    "locators": [
+      "SP 800-207A application identity",
+      "SPIFFE Workload API caller identification"
+    ],
+    "human_review_decision_ids": [],
+    "reviewed_atomic_bindings": [],
+    "authority_atomic_behavior": false
+  },
+  "component_runtime_identity": [
+    {
+      "id": "workload-ca",
+      "role": "workload-identity-bootstrap",
+      "version": "go1.26-source",
+      "path": "cmd/ztpki/main.go",
+      "source": {
+        "path": "cmd/ztpki/main.go",
+        "digest": "sha256:5cd25b81d1bc3d506af787574eade19dd94993f2de004f73b414cd29d215155c",
+        "bytes": 3608
+      }
+    },
+    {
+      "id": "envoy",
+      "role": "policy-enforcement-point",
+      "version": "1.39.0",
+      "path": "integration/envoy/envoy.yaml",
+      "source": {
+        "path": "integration/envoy/envoy.yaml",
+        "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
+        "bytes": 3421
+      }
+    },
+    {
+      "id": "resource",
+      "role": "protected-resource",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go",
+      "source": {
+        "path": "cmd/ztcomponent/main.go",
+        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
+        "bytes": 14240
+      }
+    }
+  ],
+  "runtime_identity": {
+    "profile": "container",
+    "generated_at": "2026-08-28T11:37:21Z",
+    "scenario": "operations",
+    "isolation": {
+      "scope": "repository-local-artifact"
+    },
+    "runtime_identity_complete": true
+  },
+  "existing_evidence_records": [
+    {
+      "id": "evidence.workload-identity",
+      "record": {
+        "path": "evidence/records/workload-identity.evidence.json",
+        "digest": "sha256:463104602835c639b1f712767085e5ab557e486f27640175450967eb11e06e8f",
+        "bytes": 1075
+      },
+      "artifact": {
+        "uri": "evidence/generated/workload-identity.json",
+        "digest": "sha256:12e51a387067ebd4c0e6cb4c43b15f325259524f423892e1050d775d42c9fe88",
+        "media_type": "application/json",
+        "size_bytes": 4111
+      }
+    }
+  ],
+  "behavior_specific_runtime_bindings": [],
+  "integrated_reference": {
+    "manifest": "integration/reference-system.yaml",
+    "result": "evidence/definitive/reference-system-scenarios.json",
+    "scenario": "operations",
+    "source_binding": {
+      "path": "evidence/definitive/operations-exercise.json",
+      "digest": "sha256:1f20a09d9c00d838b7c3ee61c6b363ca6afacd02c12f73b3fa02cc3bc3be63c7",
+      "bytes": 1055
+    },
+    "reuse_policy": "context-only-not-behavior-closure"
+  },
+  "signal_artifacts": {
+    "token": {
+      "status": "gap",
+      "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+    },
+    "decision": {
+      "status": "artifact-bound-limited",
+      "artifact": {
+        "path": "evidence/definitive/operations-exercise.json",
+        "digest": "sha256:1f20a09d9c00d838b7c3ee61c6b363ca6afacd02c12f73b3fa02cc3bc3be63c7",
+        "bytes": 1055
+      },
+      "scope": "aggregate Decision ID reconstruction",
+      "completion_effect": "none"
+    },
+    "log": {
+      "status": "artifact-bound-limited",
+      "artifact": {
+        "path": "evidence/definitive/operations-exercise.json",
+        "digest": "sha256:1f20a09d9c00d838b7c3ee61c6b363ca6afacd02c12f73b3fa02cc3bc3be63c7",
+        "bytes": 1055
+      },
+      "scope": "aggregate OTLP log reconstruction",
+      "completion_effect": "none"
+    },
+    "trace": {
+      "status": "gap",
+      "reason": "Scenario固有Traceがない"
+    },
+    "metric": {
+      "status": "gap",
+      "reason": "Scenario固有Metricがない"
+    }
+  },
+  "closure": {
+    "dedicated_row": true,
+    "dedicated_artifact": true,
+    "component_runtime_identity": true,
+    "behavior_specific_evidence": false,
+    "verification_requirements_closed": false,
+    "integrated_scenario_reused_as_closure": false,
+    "authority_atomic_behavior": false,
+    "completion_eligible": false
+  },
+  "gaps": [
+    "このBehavior×Scenarioを一意に選択するRuntime Artifactがない。",
+    "既存Evidenceは全verification requirementの閉鎖を証明しない。",
+    "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
+  ]
+}
