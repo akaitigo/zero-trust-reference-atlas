@@ -8,7 +8,7 @@ reference:
 status: incomplete
 completion_rule: 全Axisがverified、gapが空、Inventory open_required=0、Core v2 definitive audit成功でなければならない。
 axes:
-  - {id: authority-body-lock, state: partial, evidence_paths: [sources.lock.yaml, authority/extraction.snapshot.json, authority/body-inventory.snapshot.json, baseline/authority-body-inventory-v1.json, evidence/definitive/authority-body-non-regression.json], gap: 16 unique documentはLock本文digestと一致し固定selectorのraw anchor候補を本文非保存で列挙したが、全件pending-humanでSemantic Surface昇格0、PDFはdocument-rootのみ、Authority本文全体の意味的exhaustive判定が未完}
+  - {id: authority-body-lock, state: partial, evidence_paths: [sources.lock.yaml, authority/extraction.snapshot.json, authority/body-inventory.snapshot.json, authority/review-queue.snapshot.json, authority/reviews/decisions.json, baseline/authority-body-inventory-v1.json, evidence/definitive/authority-body-non-regression.json], gap: 16 unique documentの2,786 raw anchorをstable IDで完全Queue化したが全件pending-human、human decision 0、Semantic Surface昇格0、PDFはdocument-rootのみで、Authority本文全体の意味的exhaustive判定が未完}
   - {id: control-behavior-granularity, state: partial, evidence_paths: [inventory/definitive-v2.yaml], gap: 91項目をCore v2専用Target・Claim・Proofへ一対一展開していない}
   - {id: implementation-variants, state: planned, evidence_paths: [], gap: IdP・PDP・Workload・Telemetryの代替実装Variantがない}
   - {id: integrated-reference-system, state: partial, evidence_paths: [integration/compose.yaml, evidence/definitive/integration-scenarios.json], gap: 第二実装LaneとCloud/Hybrid Laneが未実装}

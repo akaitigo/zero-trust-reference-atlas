@@ -231,6 +231,12 @@ func build() (inventory, error) {
 
 func refresh(current inventory) inventory {
 	client := &http.Client{Timeout: 60 * time.Second}
+	previousByID := map[string]document{}
+	if previous, err := readInventory(inventoryPath); err == nil {
+		for _, item := range previous.Documents {
+			previousByID[item.ID] = item
+		}
+	}
 	for index := range current.Documents {
 		item := &current.Documents[index]
 		request, err := http.NewRequest(http.MethodGet, item.CanonicalURL, nil)
@@ -261,6 +267,10 @@ func refresh(current inventory) inventory {
 		item.FetchedBodyDigest = fetchedDigest
 		if fetchedDigest != item.LockedBodyDigest {
 			item.FetchStatus = "stale"
+			item.StaleBoundary = "fetched-body-digest-mismatch; preserved locked anchors are hold-only"
+			if previous := previousByID[item.ID]; previous.LockedBodyDigest == item.LockedBodyDigest {
+				item.Anchors = previous.Anchors
+			}
 			continue
 		}
 		item.FetchStatus = "matched"
@@ -428,8 +438,12 @@ func verify(expected, inputs inventory, write bool) error {
 			if item.FetchedBodyDigest != item.LockedBodyDigest || !item.SelectorExhaustiveForLockedBody || len(item.Anchors) == 0 {
 				return fmt.Errorf("matched documentのdigest/selector/anchorが不正です: %s", item.ID)
 			}
+		} else if item.FetchStatus == "stale" {
+			if item.FetchedBodyDigest == nil || item.FetchedBodyDigest == item.LockedBodyDigest || item.SelectorExhaustiveForLockedBody {
+				return fmt.Errorf("stale documentのdigest/selector hold境界が不正です: %s", item.ID)
+			}
 		} else if len(item.Anchors) != 0 || item.SelectorExhaustiveForLockedBody {
-			return fmt.Errorf("stale/failed/unchecked documentからraw anchorを昇格候補化できません: %s", item.ID)
+			return fmt.Errorf("failed/unchecked documentからraw anchorを昇格候補化できません: %s", item.ID)
 		}
 		currentDocs[item.ID] = item
 		for _, raw := range item.Anchors {

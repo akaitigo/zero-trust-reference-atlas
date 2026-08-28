@@ -27,6 +27,7 @@ evidence-check:
 authority-extraction:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritycheck --check
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritybody
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authorityqueue
 
 release-assets:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
