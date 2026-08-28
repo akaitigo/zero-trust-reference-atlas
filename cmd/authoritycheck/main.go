@@ -152,7 +152,7 @@ func build(root string) (artifact, error) {
 		}
 	}
 	result := artifact{SchemaVersion: 1, AtlasID: sources.AtlasID, GeneratedAt: "2026-08-28T00:00:00+09:00", Status: "incomplete-human-review-required", BodyStorage: "url-metadata-body-digest-and-locator-offset-only"}
-	result.Reference.Repository, result.Reference.Commit = "frontend-behavior-atlas", "cabf687bab769b17928d950acc416f3f77eb4ca3"
+	result.Reference.Repository, result.Reference.Commit = "frontend-behavior-atlas", "841ec2fa399606a10305021a8bcd396713b8cee5"
 	result.Denominator.Basis = "authority-text-entire-body-separate-from-existing-control-projection"
 	result.Denominator.ControlInventoryPath = "inventory/definitive-v2.yaml"
 	result.Denominator.AuthorityTextExhaustive = false

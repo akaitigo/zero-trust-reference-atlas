@@ -32,8 +32,8 @@
       "id": "authority-body-digestion", "status": "partial",
       "denominator": "locked authority sources and locator-level extracted Zero Trust surfaces",
       "proof_granularity": "source response body digest × locator × atomic item × human review",
-      "evidence_paths": ["sources.lock.yaml", "inventory/definitive-v2.yaml", "authority/extraction.snapshot.json"],
-      "gaps": ["第三者本文非保存の候補Locator台帳はあるが、本文全体Surface抽出、offset評価、人手Reviewが未完了。"]
+      "evidence_paths": ["sources.lock.yaml", "inventory/definitive-v2.yaml", "authority/extraction.snapshot.json", "authority/body-inventory.snapshot.json", "baseline/authority-body-inventory-v1.json"],
+      "gaps": ["16 unique documentのLock本文digestを照合し固定selector raw anchorを本文非保存で列挙したが、全件pending-humanでSemantic Surface昇格0、PDFはdocument-rootのみ、Authority本文全体の意味的exhaustive判定が未完了。"]
     },
     {
       "id": "surface-atomic-behavior-variant", "status": "partial",
