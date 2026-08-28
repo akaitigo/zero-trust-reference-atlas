@@ -1,6 +1,6 @@
 schema_version: 1
 atlas_id: zero-trust-reference-atlas
-atlas_release: v0.1.0
+atlas_release: v1.0.0
 router:
   id: zero-trust-router
   path: .agents/skills/zero-trust-router/SKILL.md
@@ -10,7 +10,8 @@ generated_from:
   - mastery.yaml
   - coverage.yaml
   - atlas/claims/claims.yaml
-  - labs/*/README.md
+  - atlas/capabilities/nist-baseline.yaml
+  - labs/README.md
 adapters:
   - generic-agent-skills
   - codex

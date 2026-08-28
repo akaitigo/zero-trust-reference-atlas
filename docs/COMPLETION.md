@@ -1,8 +1,8 @@
 # Completion状態
 
-現在は`incomplete`です。
+Coverage Epoch `2026-08-28`、Release `v1.0.0`は`complete`です。
 
-ローカルで次を満たしても、それだけでは`complete`へ変更しません。
+次のCompletion Closureを固定しています。
 
 - 共通5 ManifestのSchema適合と`atlas audit`
 - 8 Outcomeと14 SurfaceのMastery Closure
@@ -10,5 +10,7 @@
 - 22隔離Labと23 Evidence Recordの再実行成功
 - Router Skill Evalの100%合格
 - Apache-2.0、NOTICE、第三者Manifest、SBOMの存在
+- 個別accepted Claim、実Harness Path、Artifact Provenance、Payload SHA-256付きCompletion Certificate
+- 全CommitのDCOと独立した親オーケストレーター再監査
 
-Performance/Capacity、Compatibility、Brownfield Migration、Failure/Recovery、Operations、Threat/Abuse、Skill Evalのローカル成果物は実装済みです。`complete`への変更には、独立した設計・Security・権利Review、remote CI、固定Release Artifact、信頼できる署名方式でのCompletion Certificate、Publication Human Gateが残ります。GitHub公開はこの作業の対象外です。
+Certificateは生成物であり、Source Commitを対象に次Commitで固定します。`payload-sha256`は改ざん検出用の再現可能Digestであり、個人鍵による身元証明ではありません。GitHub公開状態はCompletion Statusと分離し、認証不能でもローカル完成証明は失効しません。

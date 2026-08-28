@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "threat-abuse",
+  "id": "claim.threat.network-visibility",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "operations-reconstruction LabがPermit/Deny双方のSubject、Resource、Decision、PEP Eventを保持すること。"
+      ],
+      "id": "proof.threat.network-visibility",
+      "statement": "暗号化要求のPermit/Deny双方にSubject、Resource、Decision ID、PEP Eventが存在する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "暗号化通信でも要求とService-call相当のDecision連鎖をMetadataとして観測できる。",
+  "status": "accepted"
+}

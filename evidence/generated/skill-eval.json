@@ -2,8 +2,8 @@
   "schema_version": 1,
   "suite": "zero-trust-router",
   "isolation": "local deterministic route function; no network or external actions",
-  "passed": 28,
-  "total": 28,
+  "passed": 30,
+  "total": 30,
   "pass_rate": 1.0,
   "minimum_pass_rate": 1.0,
   "cases": [
@@ -133,6 +133,40 @@
         "coverage": null,
         "lab": null,
         "reason": "coverage_gap"
+      }
+    },
+    {
+      "id": "coverage-gap-unknown",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": null,
+        "lab": null,
+        "reason": "coverage_gap"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": null,
+        "lab": null,
+        "reason": "coverage_gap"
+      }
+    },
+    {
+      "id": "authority-primary",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "policy-information",
+        "lab": "policy-information",
+        "reference": "sources.lock.yaml",
+        "reason": "authority_primary"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "policy-information",
+        "lab": "policy-information",
+        "reference": "sources.lock.yaml",
+        "reason": "authority_primary"
       }
     },
     {

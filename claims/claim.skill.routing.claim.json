@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "skill",
+  "id": "claim.skill.routing",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "skill-eval Evidenceが全Caseで期待Routeと一致しminimum_pass_rateを満たすこと。"
+      ],
+      "id": "proof.skill.routing",
+      "statement": "Router Evalの全Caseが期待Routeと一致しPass Rate 1.0となる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "Router Skillが利用目的を有限CoverageのClaim、Lab、Evidence、運用資料へ決定論的に案内する。",
+  "status": "accepted"
+}

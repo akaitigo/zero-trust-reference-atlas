@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "network",
+  "id": "claim.network.identity-multitier",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "network-multitier Labが暗号化された正規経路だけを許可し、平文と不正Zoneを拒否すること。"
+      ],
+      "id": "proof.network.identity-multitier",
+      "statement": "Identity要件を満たしても平文通信または不正Zoneならdenyとなる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207a"
+  ],
+  "statement": "Network位置単独を信頼せず、暗号化、Identity、Resource別Zone制約を同じ判断へ結合する。",
+  "status": "accepted"
+}

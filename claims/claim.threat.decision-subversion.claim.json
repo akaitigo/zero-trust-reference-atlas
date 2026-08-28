@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "threat-abuse",
+  "id": "claim.threat.decision-subversion",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "threat-decision-subversion隔離Labが改ざん時deny、信頼済みPolicy復旧後permitを示すこと。"
+      ],
+      "id": "proof.threat.decision-subversion",
+      "statement": "改ざん状態ではpolicy_integrity_failedとなり信頼済みPolicy復旧後だけpermitとなる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "PolicyまたはDecision ProcessのIntegrity喪失を検出した要求はFail Closedする。",
+  "status": "accepted"
+}

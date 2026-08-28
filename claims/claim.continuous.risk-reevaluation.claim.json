@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "continuous-evaluation",
+  "id": "claim.continuous.risk-reevaluation",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "continuous-evaluation Labが初回permit、高Risk時step_up_required、Assurance更新後permitを示すこと。"
+      ],
+      "id": "proof.continuous.risk-reevaluation",
+      "statement": "Threat上昇時にstep_up_requiredとなりAssurance更新後だけpermitとなる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "ThreatとContextの変化を継続評価し、Step-up完了まで既存権限を再利用させない。",
+  "status": "accepted"
+}

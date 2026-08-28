@@ -1,0 +1,21 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "identity",
+  "id": "claim.identity.bounded-revocation",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "revocationとisolated-replay Labが失効前permit、失効後denyを示すこと。"
+      ],
+      "id": "proof.identity.bounded-revocation",
+      "statement": "revoke前permitかつrevoke後denyである。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207",
+    "nist-sp-800-63-4"
+  ],
+  "statement": "主体失効後は以前に許可されたContextを再利用できない。",
+  "status": "accepted"
+}

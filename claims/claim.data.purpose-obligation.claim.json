@@ -1,0 +1,21 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "data",
+  "id": "claim.data.purpose-obligation",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "data-protection Labが正規readへmask_sensitive_fieldsを付与し、不正目的と未定義Actionを拒否すること。"
+      ],
+      "id": "proof.data.purpose-obligation",
+      "statement": "正規PurposeのreadへMask/Audit Obligationを返し不正PurposeとActionを拒否する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207",
+    "nist-sp-1800-35"
+  ],
+  "statement": "Data分類、Action、利用目的を評価し、許可時にMaskとAuditのObligationを返す。",
+  "status": "accepted"
+}

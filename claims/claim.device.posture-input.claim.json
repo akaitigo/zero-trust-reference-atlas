@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "device",
+  "id": "claim.device.posture-input",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "同じ主体とResourceでもcompliantの差によってpermitとdenyが分かれること。"
+      ],
+      "id": "proof.device.posture-input",
+      "statement": "compliant=falseのDevice要求はdevice_non_compliantでdenyとなる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "Device適合性がアクセス判断の独立入力になる。 この主張は固定Coverage Epochの再現可能なローカルEvidenceで検証する。",
+  "status": "accepted"
+}

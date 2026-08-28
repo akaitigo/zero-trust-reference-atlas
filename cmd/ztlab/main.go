@@ -29,6 +29,7 @@ type evidenceRecord struct {
 	Environment   evidenceEnvironment `json:"environment"`
 	SourceDigest  string              `json:"source_digest"`
 	HarnessDigest string              `json:"harness_digest"`
+	HarnessPath   string              `json:"harness_path"`
 	Artifact      evidenceArtifact    `json:"artifact"`
 	Verdict       string              `json:"verdict"`
 	Retention     string              `json:"retention"`
@@ -188,7 +189,7 @@ func verifyAll(output, profile string, check bool) error {
 	if err != nil {
 		return err
 	}
-	harnessDigest, err := filesDigest([]string{
+	harnessPaths := []string{
 		"go.mod",
 		"go.sum",
 		"cmd/ztlab/main.go",
@@ -196,10 +197,16 @@ func verifyAll(output, profile string, check bool) error {
 		"internal/lab/enterprise.go",
 		"internal/lab/enterprise_scenarios.go",
 		"internal/lab/scenarios.go",
-	})
+	}
+	harnessData, err := harnessManifest(harnessPaths)
 	if err != nil {
 		return err
 	}
+	harnessPath := "evidence/harnesses/ztlab-manifest.json"
+	if err := writeOrCheck(harnessPath, harnessData, check); err != nil {
+		return err
+	}
+	harnessDigest := bytesDigest(harnessData)
 
 	for _, name := range lab.Names() {
 		result, err := lab.Run(name)
@@ -248,6 +255,7 @@ func verifyAll(output, profile string, check bool) error {
 			},
 			SourceDigest:  sourceDigest,
 			HarnessDigest: harnessDigest,
+			HarnessPath:   harnessPath,
 			Artifact: evidenceArtifact{
 				URI:       filepath.ToSlash(artifactPath),
 				Digest:    bytesDigest(artifactData),
@@ -316,19 +324,23 @@ func fileDigest(path string) (string, error) {
 	return bytesDigest(data), nil
 }
 
-func filesDigest(paths []string) (string, error) {
-	hash := sha256.New()
+func harnessManifest(paths []string) ([]byte, error) {
+	type harnessFile struct {
+		Path   string `json:"path"`
+		Digest string `json:"digest"`
+	}
+	files := make([]harnessFile, 0, len(paths))
 	for _, path := range paths {
 		data, err := os.ReadFile(path)
 		if err != nil {
-			return "", fmt.Errorf("Harness %sを読み込めません: %w", path, err)
+			return nil, fmt.Errorf("Harness %sを読み込めません: %w", path, err)
 		}
-		hash.Write([]byte(path))
-		hash.Write([]byte{0})
-		hash.Write(data)
-		hash.Write([]byte{0})
+		files = append(files, harnessFile{Path: path, Digest: bytesDigest(data)})
 	}
-	return "sha256:" + hex.EncodeToString(hash.Sum(nil)), nil
+	return marshalJSON(struct {
+		SchemaVersion int           `json:"schema_version"`
+		Files         []harnessFile `json:"files"`
+	}{SchemaVersion: 1, Files: files})
 }
 
 func bytesDigest(data []byte) string {

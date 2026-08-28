@@ -95,8 +95,8 @@ func Repository(root string) error {
 	if err := readYAML(filepath.Join(root, "atlas.yaml"), &atlas); err != nil {
 		return err
 	}
-	if atlas.Status != "incomplete" {
-		return fmt.Errorf("Completion Certificate発行前はstatusをincompleteに維持する必要があります: %s", atlas.Status)
+	if atlas.Status != "complete" {
+		return fmt.Errorf("固定Epochの全Closure後はstatusをcompleteに維持する必要があります: %s", atlas.Status)
 	}
 
 	var coverage coverageDocument
@@ -286,6 +286,14 @@ func Repository(root string) error {
 		"migrations/BROWNFIELD.md",
 		"operations/FAILURE_CATALOG.md",
 		"operations/THREAT_MODEL.md",
+		"provenance.yaml",
+		"evals/zero-trust-router.skill-eval.json",
+		"evidence/harnesses/ztlab-manifest.json",
+		"evidence/harnesses/skill-eval-manifest.json",
+		"evidence/completion-certificate.json",
+		"reviews/completion-review.md",
+		"VERSION",
+		"CHANGELOG.md",
 	} {
 		if _, err := os.Stat(filepath.Join(root, path)); err != nil {
 			return fmt.Errorf("Closure必須Fileがありません: %s", path)

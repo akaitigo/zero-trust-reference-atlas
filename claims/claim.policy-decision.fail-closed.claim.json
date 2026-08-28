@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "policy-decision",
+  "id": "claim.policy-decision.fail-closed",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "failure Labがpolicy_unavailableでdenyとなり、recovery後だけpermitへ戻ること。"
+      ],
+      "id": "proof.policy-decision.fail-closed",
+      "statement": "Policy停止中はpolicy_unavailableでdenyとなる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "Policy Decision停止時にRestricted Resourceへの要求を許可しない。",
+  "status": "accepted"
+}

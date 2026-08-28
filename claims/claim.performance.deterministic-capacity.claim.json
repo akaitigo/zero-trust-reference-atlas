@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "policy-decision",
+  "id": "claim.performance.deterministic-capacity",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "deterministic-capacity Labが64固有Decisionと64 Enforcement Eventの一対一対応を示すこと。"
+      ],
+      "id": "proof.performance.deterministic-capacity",
+      "statement": "64固有Decisionと64 Enforcement Eventが一対一に対応する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "64件のDecisionを欠落、重複、PEP未強制なしで決定論的に処理できる。",
+  "status": "accepted"
+}

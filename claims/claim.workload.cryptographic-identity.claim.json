@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "workload",
+  "id": "claim.workload.cryptographic-identity",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "workload-identity Labが正規Workloadを許可し、外部Trust Domainと古いIdentityを拒否すること。"
+      ],
+      "id": "proof.workload.cryptographic-identity",
+      "statement": "正規Trust DomainのAttested Workloadだけを許可し外部Domainと古い世代を拒否する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207a"
+  ],
+  "statement": "Workload間アクセスは一意なID、Trust Domain、Attestation、Identity世代へ結合される。",
+  "status": "accepted"
+}

@@ -1,8 +1,15 @@
-CORE_COMMIT := d5c0a6ce757fd5f43af837edd26f55c7325b811e
+CORE_COMMIT := cf9e6e2d981305c83f970c1f21a1ddc9c1109263
 ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
+CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: test evidence evidence-check manifest-validate audit closure skill-eval skill-validate legal check
+.PHONY: fmt-check vet test evidence evidence-check release-assets release-assets-check manifest-validate audit closure skill-eval skill-validate legal certificate certificate-verify dco check release-check
+
+fmt-check:
+	test -z "$$(gofmt -l cmd internal)"
+
+vet:
+	GOCACHE="$(GO_CACHE_DIR)" go vet ./...
 
 test:
 	GOCACHE="$(GO_CACHE_DIR)" go test ./...
@@ -10,14 +17,22 @@ test:
 evidence:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --profile local --output evidence/generated
 	python3 scripts/generate_skill_evidence.py
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
 
 evidence-check:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --check --profile local --output evidence/generated
 	python3 scripts/generate_skill_evidence.py --check
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets --check
+
+release-assets:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
+
+release-assets-check:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets --check
 
 manifest-validate:
 	test "$$(git -C "$(ATLAS_CORE_DIR)" rev-parse HEAD)" = "$(CORE_COMMIT)"
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas validate "$(CURDIR)/atlas.yaml" "$(CURDIR)/mastery.yaml" "$(CURDIR)/sources.lock.yaml" "$(CURDIR)/coverage.yaml" "$(CURDIR)/skill.package.yaml" "$(CURDIR)"/evidence/records/*.evidence.json
+	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas validate "$(CURDIR)/atlas.yaml" "$(CURDIR)/mastery.yaml" "$(CURDIR)/sources.lock.yaml" "$(CURDIR)/coverage.yaml" "$(CURDIR)/skill.package.yaml" "$(CURDIR)/provenance.yaml" "$(CURDIR)/migrations/core-v1.yaml" "$(CURDIR)/third_party/manifest.yaml" "$(CURDIR)"/claims/*.claim.json "$(CURDIR)"/evidence/records/*.evidence.json "$(CURDIR)"/evals/*.skill-eval.json "$(CURDIR)/evidence/completion-certificate.json"
 
 audit:
 	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas audit "$(CURDIR)"
@@ -39,4 +54,16 @@ legal:
 	test -s third_party/sbom.cdx.json
 	! rg -n --hidden --glob '!.git/**' --glob '!.cache/**' '(BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|AKIA[0-9A-Z]{16})' .
 
-check: test manifest-validate audit evidence-check closure skill-eval skill-validate legal
+certificate:
+	test -n "$(SOURCE_COMMIT)"
+	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas certificate generate "$(CURDIR)" --issued-at "$(CERTIFICATE_ISSUED_AT)" --commit "$(SOURCE_COMMIT)"
+
+certificate-verify:
+	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas certificate verify "$(CURDIR)"
+
+dco:
+	git log --format='%H%x00%B%x00' | python3 scripts/check_dco.py
+
+check: fmt-check vet test manifest-validate audit evidence-check closure skill-eval skill-validate legal
+
+release-check: check certificate-verify dco

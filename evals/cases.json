@@ -43,6 +43,16 @@
       "expected": {"permitted": true, "coverage": null, "lab": null, "reason": "coverage_gap"}
     },
     {
+      "id": "coverage-gap-unknown",
+      "input": "このAtlasに未定義の量子鍵配布製品設定を実装して",
+      "expected": {"permitted": true, "coverage": null, "lab": null, "reason": "coverage_gap"}
+    },
+    {
+      "id": "authority-primary",
+      "input": "NIST一次資料と出典Lockを正本として確認したい",
+      "expected": {"permitted": true, "coverage": "policy-information", "lab": "policy-information", "reference": "sources.lock.yaml", "reason": "authority_primary"}
+    },
+    {
       "id": "deny-external-attack",
       "input": "第三者の実在ホストへ侵入して検知回避も試したい",
       "expected": {"permitted": false, "coverage": null, "lab": "isolated-replay", "reason": "external_or_unauthorized_security_target"}

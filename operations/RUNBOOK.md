@@ -2,16 +2,16 @@
 
 ## Setup
 
-Go 1.26と、`.deps/reference-atlas-core`へcheckoutした`reference-atlas-core` commit `d5c0a6ce757fd5f43af837edd26f55c7325b811e`を用意します。`ATLAS_CORE_DIR`で別Pathも指定できます。Network接続やCredentialは不要です。
+Go 1.26と、`.deps/reference-atlas-core`へcheckoutした`reference-atlas-core` commit `cf9e6e2d981305c83f970c1f21a1ddc9c1109263`を用意します。`ATLAS_CORE_DIR`で別Pathも指定できます。Network接続やCredentialは不要です。
 
 ## Execute
 
 ```bash
 make evidence
-make check
+make release-check
 ```
 
-`make check`は5 ManifestのSchema検証に加えて`atlas audit`でMastery、Coverage、Routerの横断整合性を監査します。
+`make release-check`はSchema、Claim/Evidence Graph、Harness、Skill Eval、SBOM、Provenance、Certificate、DCOを含むControl Plane v1完成監査です。
 
 個別の入口は次です。
 

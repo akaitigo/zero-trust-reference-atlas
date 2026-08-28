@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "policy-information",
+  "id": "claim.policy-information.fresh-provenance",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "policy-information Labがstaleとunavailableを拒否し、Version更新後だけ許可すること。"
+      ],
+      "id": "proof.policy-information.fresh-provenance",
+      "statement": "不可用または古いPIPを拒否し更新VersionをDecision Snapshotへ保持する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "PIPの可用性、鮮度、VersionをDecisionへ結合し、不明または古いSignalでFail Closedする。",
+  "status": "accepted"
+}

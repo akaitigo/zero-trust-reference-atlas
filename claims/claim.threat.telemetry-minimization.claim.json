@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "threat-abuse",
+  "id": "claim.threat.telemetry-minimization",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "operations-reconstruction ArtifactにCredential、Token、Payload本文がなく合成識別子だけを記録すること。"
+      ],
+      "id": "proof.threat.telemetry-minimization",
+      "statement": "Operations ArtifactにCredential、Token、Payload本文がなく架空IDとDecision Metadataだけが存在する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "Control PlaneとTelemetryの蓄積情報をDecision再構成に必要な架空ID、世代、理由、Versionへ限定する。",
+  "status": "accepted"
+}

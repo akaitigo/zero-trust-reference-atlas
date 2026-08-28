@@ -1,0 +1,21 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "identity",
+  "id": "claim.identity.lifecycle-assurance",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "identity-lifecycle Labがinactive_subject、insufficient_assurance、再認証後permitを順に示すこと。"
+      ],
+      "id": "proof.identity.lifecycle-assurance",
+      "statement": "無効IdentityとAssurance不足を拒否しAssurance復元後だけpermitとなる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207",
+    "nist-sp-800-63-4"
+  ],
+  "statement": "無効IdentityとResource要件未満のAuthentication Assuranceを拒否し、再認証後だけ許可する。",
+  "status": "accepted"
+}

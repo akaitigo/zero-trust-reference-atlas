@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "policy-enforcement",
+  "id": "claim.policy-enforcement.bypass-resistance",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "enforcement-bypass Labが迂回とPEP停止を拒否し、PEP復旧後の媒介要求だけを許可すること。"
+      ],
+      "id": "proof.policy-enforcement.bypass-resistance",
+      "statement": "Bypass要求とPEP停止を拒否しPEP復旧後の媒介要求だけを許可する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "保護ResourceへのPEP迂回とPEP停止を許可経路として扱わない。",
+  "status": "accepted"
+}

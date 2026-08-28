@@ -1,0 +1,21 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "identity",
+  "id": "claim.identity.subject-binding",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "normal LabのDecisionにsubject_idとsubject_epochが記録され、結果がpermitであること。"
+      ],
+      "id": "proof.identity.subject-binding",
+      "statement": "Decisionのsubject_idとsubject_epochが要求値と一致する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207",
+    "nist-sp-800-63-4"
+  ],
+  "statement": "許可された要求は明示的な主体IDとContext世代へ結合される。",
+  "status": "accepted"
+}

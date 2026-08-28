@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: akaitigo/reference-atlas-core
-          ref: d5c0a6ce757fd5f43af837edd26f55c7325b811e
+          ref: cf9e6e2d981305c83f970c1f21a1ddc9c1109263
           path: .deps/reference-atlas-core
-      - name: atlas validateと全Gateを実行
-        run: make check ATLAS_CORE_DIR=.deps/reference-atlas-core
+      - name: Completion Certificateを含む全Release Gateを実行
+        run: make release-check ATLAS_CORE_DIR=.deps/reference-atlas-core

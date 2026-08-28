@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "telemetry",
+  "id": "claim.telemetry.evidence-integrity",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "全Evidence Recordが4種類のSHA-256を持ち、check modeが差分時に失敗すること。"
+      ],
+      "id": "proof.telemetry.evidence-integrity",
+      "statement": "Artifactを1 byte変更するとverify --checkが失敗する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "Source、Harness、Environment、Artifactの変更をDigest差分として検出できる。",
+  "status": "accepted"
+}

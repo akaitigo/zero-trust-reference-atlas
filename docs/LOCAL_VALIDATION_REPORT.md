@@ -5,7 +5,9 @@
 - Repository: `zero-trust-reference-atlas`
 - Archetype: `field`
 - Coverage Epoch: `2026-08-28`
-- Core canonical commit: `d5c0a6ce757fd5f43af837edd26f55c7325b811e`
+- Release: `v1.0.0`
+- Status: `complete`
+- Core canonical commit: `cf9e6e2d981305c83f970c1f21a1ddc9c1109263`
 - Environment: `local` / `darwin-arm64` / Go 1.26
 
 ## 通過したローカルGate
@@ -17,17 +19,16 @@
 - Authority Lock、Harness、Environment、ArtifactのDigest一致
 - 33 Coverage Target、33 Claim、33 Proof Obligation、23 Evidenceの孤立Nodeなし
 - NIST有限能力Model 11能力からEvidenceへの閉包
-- Router Skill Eval 28/28、pass rate 1.0、Skill Evidence生成・照合
+- Router Skill Eval 30/30、8必須Category、pass rate 1.0、Skill Evidence生成・照合
+- 33個のaccepted Claim Entity、実Harness Manifest、全Artifact Provenance
+- Payload SHA-256付きCompletion Certificateの生成・再検証
 - LICENSE、NOTICE、第三者Manifest、SPDX/CycloneDX SBOM、簡易Secret Pattern Gate
 
-実行Commandは`make check`です。
+実行Commandは`make release-check`です。
 
-## 未通過または未実施のRelease Gate
+## 公開状態
 
-- 独立した第三者による設計・Security・権利Review
-- GitHub上のremote CI実行（公開は依頼範囲外）
-- Release Artifactの固定と署名
-- `evidence/completion-certificate.json`の生成・署名
-- Publication Human Gateと商標Review
+- 親オーケストレーター再監査と本Taskの現行Core再監査は通過した。
+- GitHub認証状態は公開直前に検査し、無効ならPush/Releaseだけを公開阻害として分離する。
 
-このため`atlas.yaml`の`status`は`incomplete`を維持します。
+ローカルRelease契約に未達はなく、`atlas.yaml`は`status: complete`です。

@@ -1,34 +1,24 @@
 schema_version: 1
-core:
-  repository: reference-atlas-core
-  commit: d5c0a6ce757fd5f43af837edd26f55c7325b811e
-  policy_version: 1.0.0
-mastery:
-  contract_version: 1.0.0
-  manifest: mastery.yaml
-  outcomes: [understand, choose, build, verify, operate, troubleshoot, evolve, delegate]
-  surfaces: 14
-  added_subject_fields: []
-source:
-  repository_id: zero-trust-engineering
-  title: Zero Trust Engineering — Executable Reference & Assurance Baseline
-target:
-  repository_id: zero-trust-reference-atlas
-  title: ゼロトラスト 技術実証アトラス
-  archetype: field
-id_map:
-  human-identity: identity
-  device-posture: device
-  authorization-decision: policy-decision
-  enforcement-point: policy-enforcement
-  protected-resource: resource
-  visibility-and-analytics: telemetry
-preserved_research:
-  - 凍結Baselineに対する完全性だけを主張する
-  - 製品を規範ではなく交換可能な実装として扱う
-  - 正常、拒否、攻撃、障害、回復、証拠を接続する
-  - 暗黙の信頼と迂回経路を検証対象にする
-legacy_artifacts:
-  found: false
-  rationale: 以前の成果は会話上の調査・設計であり、移行時点で破壊を避けるべきローカル実装Evidenceは存在しなかった。
-unmapped_ids: []
+atlas_id: zero-trust-reference-atlas
+from: scaffold-mastery-v1
+to: core-v1
+generated_at: "2026-08-28T00:00:00+09:00"
+id_mappings:
+  - {legacy_id: human-identity, target_id: identity, disposition: preserved}
+  - {legacy_id: device-posture, target_id: device, disposition: preserved}
+  - {legacy_id: authorization-decision, target_id: policy-decision, disposition: preserved}
+  - {legacy_id: enforcement-point, target_id: policy-enforcement, disposition: preserved}
+  - {legacy_id: protected-resource, target_id: resource, disposition: preserved}
+  - {legacy_id: visibility-and-analytics, target_id: telemetry, disposition: preserved}
+  - legacy_id: aggregate-claim-manifest
+    target_id: assurance.claim-entities
+    disposition: split
+    reason: Aggregate Claimを33個のaccepted Claim Entityへ非破壊で展開した。
+  - legacy_id: aggregate-harness-digest
+    target_id: assurance.harness-manifest
+    disposition: split
+    reason: 結合DigestをPath検証可能なHarness ManifestとEvidence Bindingへ分割した。
+compatibility:
+  classification: breaking
+  legacy_paths_preserved: true
+  sunset_date: null

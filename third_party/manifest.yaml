@@ -1,16 +1,23 @@
 schema_version: 1
 artifacts:
-  - id: gopkg-in-yaml-v3
-    kind: source-dependency
+  - id: yaml-v3
     name: gopkg.in/yaml.v3
+    kind: go-module
     version: v3.0.1
-    license: MIT
     source: https://gopkg.in/yaml.v3
+    license: MIT
     redistribution: allowed
-    purpose: Canonical ManifestとClaimのローカル閉包検証
-authority_references:
-  manifest: sources.lock.yaml
-  bundled: false
-sbom:
-  canonical: sbom.spdx.json
-  supplemental: third_party/sbom.cdx.json
+  - id: actions-checkout
+    name: actions/checkout
+    kind: github-action
+    version: v4
+    source: https://github.com/actions/checkout
+    license: MIT
+    redistribution: link-only
+  - id: actions-setup-go
+    name: actions/setup-go
+    kind: github-action
+    version: v5
+    source: https://github.com/actions/setup-go
+    license: MIT
+    redistribution: link-only

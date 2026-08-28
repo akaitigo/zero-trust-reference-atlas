@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "device",
+  "id": "claim.device.stale-signal-safety",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "isolated-replay Labが古いContextをstale_subject_contextで拒否すること。"
+      ],
+      "id": "proof.device.stale-signal-safety",
+      "statement": "古いContext世代はstale_subject_contextでdenyとなる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "古いDeviceまたは主体Contextは権限を増加させない。",
+  "status": "accepted"
+}

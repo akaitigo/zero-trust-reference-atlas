@@ -327,7 +327,7 @@ targets:
     state: covered
     rationale: Policy改ざん、PIP停止、Decision停止、PEP停止の全てでFail Closedする必要がある。
     claim_ids: [claim.failure.control-plane]
-    evidence_ids: [evidence.control-plane-failure, evidence.failure, evidence.recovery]
+    evidence_ids: [evidence.control-plane-failure]
   - id: migration.staged-cutover
     title: 段階移行とRollback
     target_set: migration

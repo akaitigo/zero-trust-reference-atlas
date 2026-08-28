@@ -21,16 +21,6 @@ def file_digest(path: Path) -> str:
     return digest(path.read_bytes())
 
 
-def files_digest(root: Path, paths: list[str]) -> str:
-    value = hashlib.sha256()
-    for relative in paths:
-        value.update(relative.encode())
-        value.update(b"\0")
-        value.update((root / relative).read_bytes())
-        value.update(b"\0")
-    return "sha256:" + value.hexdigest()
-
-
 def encoded(value: object) -> bytes:
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
 
@@ -88,6 +78,16 @@ def main() -> int:
         "evals/cases.json",
         "scripts/generate_skill_evidence.py",
     ]
+    harness = {
+        "schema_version": 1,
+        "files": [
+            {"path": relative, "digest": file_digest(root / relative)}
+            for relative in harness_paths
+        ],
+    }
+    harness_data = encoded(harness)
+    harness_path = root / "evidence/harnesses/skill-eval-manifest.json"
+    write_or_check(harness_path, harness_data, args.check)
     record = {
         "schema_version": 1,
         "id": "evidence.skill-eval",
@@ -102,7 +102,8 @@ def main() -> int:
             "manifest_digest": file_digest(root / "environments/local.json"),
         },
         "source_digest": file_digest(root / "sources.lock.yaml"),
-        "harness_digest": files_digest(root, harness_paths),
+        "harness_digest": digest(harness_data),
+        "harness_path": "evidence/harnesses/skill-eval-manifest.json",
         "artifact": {
             "uri": "evidence/generated/skill-eval.json",
             "digest": digest(artifact_data),

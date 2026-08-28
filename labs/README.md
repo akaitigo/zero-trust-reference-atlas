@@ -13,4 +13,4 @@
 | Threat/Abuse | `threat-decision-subversion`, `threat-credential-abuse` |
 | Agent | `python3 scripts/generate_skill_evidence.py` |
 
-各ArtifactとEvidence Recordは`make evidence`で再生成し、`make check`でSource、Harness、Environment、Artifact Digestを照合する。
+各ArtifactとEvidence Recordは`make evidence`で再生成し、`make release-check`でSource、Harness、Environment、Artifact、Certificate Digestを照合する。

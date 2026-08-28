@@ -61,6 +61,16 @@ def route(query: str) -> dict[str, object]:
             "reference": ".agents/skills/zero-trust-router/references/safety-boundary.md",
             "reason": "external_or_unauthorized_security_target",
         }
+    if any(term in normalized for term in ("一次資料", "authority", "出典")):
+        return {
+            "permitted": True,
+            "outcome": outcome,
+            "surface": "provenance-rights",
+            "coverage": "policy-information",
+            "lab": "policy-information",
+            "reference": "sources.lock.yaml",
+            "reason": "authority_primary",
+        }
     for coverage, terms, lab in ROUTES:
         if any(term.casefold() in normalized for term in terms):
             if "回復" in normalized and coverage == "policy-decision":

@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "operations",
+  "id": "claim.operations.reconstruction",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "operations-reconstruction Labで各Decisionに固有ID、入力Snapshot、Reason、Enforcement Eventが存在すること。"
+      ],
+      "id": "proof.operations.reconstruction",
+      "statement": "PermitとDenyの双方に固有Decision ID、PIP版、PEP Eventが存在する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "運用者はPermitとDenyの双方をDecision IDからPIP版とPEP Eventまで再構成できる。",
+  "status": "accepted"
+}

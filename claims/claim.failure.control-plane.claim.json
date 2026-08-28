@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "failure-recovery",
+  "id": "claim.failure.control-plane",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "control-plane-failure Labが3障害を固有Reasonで全てdenyすること。"
+      ],
+      "id": "proof.failure.control-plane",
+      "statement": "Policy Integrity、PE、PIPの各障害が固有Reasonでdenyとなる。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "Policy改ざん、Decision停止、PIP停止のいずれもRestricted Resourceの権限を増加させない。",
+  "status": "accepted"
+}

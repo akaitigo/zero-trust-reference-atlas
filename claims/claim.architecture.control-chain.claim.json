@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "subject",
+  "id": "claim.architecture.control-chain",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "architecture-flow Labが全入力、PIP版、Decision ID、PEP Eventを一つのArtifactに保持すること。"
+      ],
+      "id": "proof.architecture.control-chain",
+      "statement": "architecture-flowのDecisionにSubject、Resource、PIP版があり同じIDのenforced Eventが存在する。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "Resource、Subject、Policy Information、Policy Decision、Policy Administration、Policy Enforcementの責任と記録を分離し、全要求を同じ制御連鎖へ通す。",
+  "status": "accepted"
+}

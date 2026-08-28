@@ -2,7 +2,7 @@
 
 `zero-trust-reference-atlas`は、ゼロトラストを製品一覧ではなく、Resource/Subject/PIP/Decision/EnforcementからIdentity、Device、Workload、Network、Data、継続評価、Telemetry、失効、障害回復、移行、運用、Threat、Skillまでの有限な制御連鎖としてローカル実証するField Atlasです。
 
-現在の状態は`incomplete`です。Coverage Epoch `2026-08-28`に対する全Completion Gate、独立Review、Completion Certificateが揃うまで`complete`とは表記しません。
+現在の状態は`complete`です。Release `v1.0.0`はCoverage Epoch `2026-08-28`、Core Policy `1.0.0`、local Profileに対する固定完成証明であり、世界中の製品・構成を網羅したという意味ではありません。
 
 ## 有限Coverage
 
@@ -39,10 +39,10 @@
 go run ./cmd/ztlab list
 go run ./cmd/ztlab run normal
 make evidence
-make check
+make release-check
 ```
 
-`make check`は共通5 Manifestの`atlas validate`、`atlas audit`、Go Test、Coverage/Claim/Evidence閉包、生成Evidence一致、Router Skill Eval、権利関連Fileを検証します。`ATLAS_CORE_DIR`の既定値は`.deps/reference-atlas-core`で、commit `d5c0a6ce757fd5f43af837edd26f55c7325b811e`を要求します。
+`make release-check`はManifest、33 accepted Claim、23 Evidence、30件のRouter Skill Eval、Harness、Provenance、SBOM、Completion Certificate、DCOを検証します。`ATLAS_CORE_DIR`の既定値は`.deps/reference-atlas-core`で、Control Plane v1 commit `cf9e6e2d981305c83f970c1f21a1ddc9c1109263`を要求します。
 
 ## Labの安全境界
 
@@ -58,6 +58,8 @@ make check
 - Claims: `atlas/claims/claims.yaml`
 - NIST capability model: `atlas/capabilities/nist-baseline.yaml`
 - Evidence records: `evidence/records/*.evidence.json`
+- Completion Certificate: `evidence/completion-certificate.json`
+- Artifact provenance: `provenance.yaml`
 - Core migration: `migrations/core-v1.yaml`
 - SPDX SBOM: `sbom.spdx.json`
 

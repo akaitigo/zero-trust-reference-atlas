@@ -1,0 +1,20 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "capability_id": "telemetry",
+  "id": "claim.telemetry.decision-reconstruction",
+  "proof_obligations": [
+    {
+      "acceptance_criteria": [
+        "全ArtifactのDecisionに一意ID、入力Snapshot、Revision、Result、Reasonが存在すること。"
+      ],
+      "id": "proof.telemetry.decision-reconstruction",
+      "statement": "Decisionの必須ProvenanceがJSON Artifactへ保持される。"
+    }
+  ],
+  "schema_version": 1,
+  "source_ids": [
+    "nist-sp-800-207"
+  ],
+  "statement": "Decision IDから入力、Policy版、結果、理由を再構成できる。",
+  "status": "accepted"
+}

@@ -40,7 +40,7 @@ Authority Lock Digest
   -> Evidence Record
 ```
 
-全値はSHA-256で固定されます。Digestが一つでも変われば`make check`が既存Evidenceを失効させます。
+全値はSHA-256で固定されます。Digestが一つでも変われば`make release-check`が既存EvidenceまたはCompletion Certificateを失効させます。
 
 ## Boundary
 
