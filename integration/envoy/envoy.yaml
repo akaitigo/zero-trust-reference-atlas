@@ -39,6 +39,8 @@ static_resources:
                               - exact: x-zt-subject
                               - exact: x-zt-decision-id
                               - exact: x-zt-reason
+                              - exact: x-zt-trace-id
+                              - exact: x-zt-authz-span-id
                   - name: envoy.filters.http.router
                     typed_config:
                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router

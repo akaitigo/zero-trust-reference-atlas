@@ -24,7 +24,7 @@ axes:
   - {id: token-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
   - {id: decision-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
   - {id: log-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
-  - {id: trace-artifact, state: planned, evidence_paths: [], gap: 分散TraceとSpan linkを出力していない}
+  - {id: trace-artifact, state: partial, evidence_paths: [evidence/definitive/distributed-traces.json], gap: Authz→Resourceのparent/child Spanは実証したがEnvoy・IdP・Posture・PDP Spanと拒否系Traceがない}
   - {id: metric-artifact, state: partial, evidence_paths: [evidence/definitive/performance.json], gap: 実測BenchmarkはあるがOTLP Metric・error budget・costがない}
   - {id: threat-refusal-bypass, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: DPoP replay・header/decision spoof・control-plane abuseが未実装}
   - {id: failure-recovery, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: partition・offline/degraded・backup restoreが未実装}

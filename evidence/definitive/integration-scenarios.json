@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "atlas_id": "zero-trust-reference-atlas",
-  "generated_at": "2026-08-28T11:20:13Z",
+  "generated_at": "2026-08-28T11:30:38Z",
   "profile": "container",
   "isolation": {
     "compose_project": "zero-trust-definitive-lab",
@@ -43,27 +43,32 @@
   ],
   "config_digests": {
     "integration/compose.yaml": "sha256:9f80c22eaba6e1592e36c28b1ab8a5a228994549e70ab7bfd4b85d7046b5c9bb",
-    "integration/envoy/envoy.yaml": "sha256:661ceeb854af3bdd05ac37e80ff01fb219ff86ad21238e7da130c1e2f22836db",
+    "integration/envoy/envoy.yaml": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
     "integration/keycloak/realm.json": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
     "integration/opa/zero_trust.rego": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
-    "integration/otel/collector.yaml": "sha256:718b76280a5964506aebb2057698623121616584cbc10e10abe7b173f1daf6b4"
+    "integration/otel/collector.yaml": "sha256:98113f2ae27992faf8f4bc7c993b237c373ada825463de5c0c28e0108bd96b50"
   },
   "runtime_artifacts": {
     "envoy_identity": {
-      "digest": "sha256:df27747d739c6df16655f82925a37570f76c18ec0fb7200b679bddbce97e4df1",
+      "digest": "sha256:d41f22c5f8166e2c713def61a12cde9299935e387e5ff0da8da24a9019ab4857",
       "size_bytes": 635
     },
     "otel_log": {
-      "digest": "sha256:acf1793a637b9575cf1ce6d62b8008f213974ec2d7080538e5b8d34552df4652",
-      "size_bytes": 622518,
-      "record_count": 76
+      "digest": "sha256:a9f0a861063e6c87743527c6878f1dd9e6332e35436a0a59070336d214ee2b0d",
+      "size_bytes": 871023,
+      "record_count": 94
+    },
+    "otel_trace": {
+      "digest": "sha256:5481cf5a72a82e0095fef0b508d51c034635b86a7401a49d39f72124d4cac54b",
+      "size_bytes": 5650,
+      "record_count": 5
     },
     "resource_identity": {
-      "digest": "sha256:8701c1ca6bed71eb159e1bc763a7754a2d172fb22888f5092e321643bee4beec",
+      "digest": "sha256:841396b3229b0a9dfb6aab4216d7e3062b476a49820a446d3fd056fea6a66298",
       "size_bytes": 660
     },
     "workload_ca": {
-      "digest": "sha256:9edf3e41c799dd55cf9d109cbad98e3db1e343f15ef5146144d32fa01abe3300",
+      "digest": "sha256:4d35fb6d5018eac46a1e1fb7c120b327b470e62559a13fd76350f879a595dfdb",
       "size_bytes": 603
     }
   },
@@ -74,7 +79,7 @@
       "expected_status": 200,
       "actual_status": 200,
       "oracle": "実OIDC token、fresh posture、OPA permitをEnvoyがmTLS Resourceへ強制する",
-      "duration_ms": 22
+      "duration_ms": 44
     },
     {
       "id": "token-theft-replay",
@@ -90,7 +95,7 @@
       "expected_status": 403,
       "actual_status": 403,
       "oracle": "同じTokenでも古いDevice postureを拒否する",
-      "duration_ms": 6
+      "duration_ms": 7
     },
     {
       "id": "posture-outage",
@@ -98,7 +103,7 @@
       "expected_status": 403,
       "actual_status": 403,
       "oracle": "Posture PIP停止時は推測済み状態を再利用せずfail closedする",
-      "duration_ms": 19
+      "duration_ms": 8
     },
     {
       "id": "policy-outage",
@@ -106,13 +111,13 @@
       "expected_status": 403,
       "actual_status": 403,
       "oracle": "OPA停止時にEnvoy ext_authz chainがfail closedする",
-      "duration_ms": 22
+      "duration_ms": 20
     },
     {
       "id": "network-bypass",
       "passed": true,
       "oracle": "edge/control Networkのrunnerからprotected Network限定Resourceを名前解決・接続できない",
-      "duration_ms": 182
+      "duration_ms": 192
     },
     {
       "id": "credential-rotation",
@@ -120,7 +125,7 @@
       "expected_status": 200,
       "actual_status": 200,
       "oracle": "SPIFFE URI付きX.509 credentialを再発行しResource/Envoy再読込後もmTLS identityを検証する",
-      "duration_ms": 1865
+      "duration_ms": 2042
     },
     {
       "id": "revocation-propagation",
@@ -128,7 +133,7 @@
       "expected_status": 403,
       "actual_status": 403,
       "oracle": "IdPでClientを失効するとintrospection経由で既存Tokenを拒否する",
-      "duration_ms": 7
+      "duration_ms": 13
     },
     {
       "id": "recovery",
@@ -136,7 +141,7 @@
       "expected_status": 200,
       "actual_status": 200,
       "oracle": "PolicyとIdentityを復旧後、新規Tokenとfresh decisionだけを許可する",
-      "duration_ms": 7
+      "duration_ms": 15
     },
     {
       "id": "idp-outage",
@@ -144,7 +149,7 @@
       "expected_status": 403,
       "actual_status": 403,
       "oracle": "実IdP停止中は既存Bearerを自己申告だけで許可せずintrospection failureで拒否する",
-      "duration_ms": 5
+      "duration_ms": 6
     },
     {
       "id": "idp-recovery",
@@ -152,7 +157,7 @@
       "expected_status": 200,
       "actual_status": 200,
       "oracle": "IdP復旧後は新規発行Tokenのfresh introspectionだけを許可する",
-      "duration_ms": 39
+      "duration_ms": 43
     },
     {
       "id": "telemetry-outage-deny",
@@ -160,7 +165,7 @@
       "expected_status": 403,
       "actual_status": 403,
       "oracle": "Telemetry Collector停止中も未知Deviceの拒否を迂回しない",
-      "duration_ms": 8
+      "duration_ms": 15
     },
     {
       "id": "telemetry-recovery",
@@ -168,7 +173,7 @@
       "expected_status": 200,
       "actual_status": 200,
       "oracle": "Collector復旧後もfresh decisionを経由しOTLP exportを再開する",
-      "duration_ms": 24
+      "duration_ms": 19
     }
   ],
   "summary": {

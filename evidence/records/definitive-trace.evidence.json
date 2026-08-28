@@ -1,0 +1,30 @@
+{
+  "artifact": {
+    "digest": "sha256:4dce491e06c00dda822fa74f36db47574bca62d7e38cd611de0c7b189a5458af",
+    "media_type": "application/json",
+    "size_bytes": 1764,
+    "uri": "evidence/definitive/distributed-traces.json"
+  },
+  "atlas_id": "zero-trust-reference-atlas",
+  "claim_ids": [
+    "claim.telemetry.decision-reconstruction"
+  ],
+  "command": "make integration-trace",
+  "created_at": "2026-08-28T11:32:16Z",
+  "environment": {
+    "isolation": "repository-dedicated-container-networks",
+    "manifest_digest": "sha256:9f80c22eaba6e1592e36c28b1ab8a5a228994549e70ab7bfd4b85d7046b5c9bb",
+    "profile": "container",
+    "source_trace_digest": "sha256:7e81d41042c106012d75386f2cd4a85494e0a148f1e84890c0db7537c4ed67b5",
+    "source_trace_uri": "integration/runtime/telemetry/otlp-traces.json"
+  },
+  "harness_digest": "sha256:72da47cb27ccbfbcaaaff40c17e8b661df29432a575b5668aa7555fc5b40a798",
+  "harness_path": "cmd/zttrace/main.go",
+  "id": "evidence.definitive-trace",
+  "kind": "trace",
+  "producer": "zttrace v0.1.0",
+  "retention": "git",
+  "schema_version": 1,
+  "source_digest": "sha256:bc500ac7b01df58edf7c0d561136146cc27b6c3d5636578087dbca429607a419",
+  "verdict": "pass"
+}

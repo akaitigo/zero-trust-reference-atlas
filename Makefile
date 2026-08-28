@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
+.PHONY: fmt-check vet test evidence evidence-check release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison integration-trace operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -57,6 +57,9 @@ integration-benchmark:
 
 integration-comparison:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztcomparison --output evidence/definitive/policy-comparison.json
+
+integration-trace:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/zttrace --output evidence/definitive/distributed-traces.json
 
 operations-exercise:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztops --output evidence/definitive/operations-exercise.json

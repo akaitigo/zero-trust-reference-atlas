@@ -4,8 +4,10 @@ package main
 
 import (
 	"bytes"
+	"crypto/rand"
 	"crypto/tls"
 	"crypto/x509"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -110,6 +112,8 @@ func runAuthz() error {
 }
 
 func authorize(w http.ResponseWriter, r *http.Request) {
+	started := time.Now()
+	traceID, authzSpanID := traceIdentifiers()
 	decisionID := fmt.Sprintf("runtime-decision-%06d", decisionCounter.Add(1))
 	path := strings.TrimPrefix(r.URL.Path, "/check")
 	if path == "" {
@@ -145,8 +149,11 @@ func authorize(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("x-zt-subject", first(identity.Subject, identity.ClientID))
 	w.Header().Set("x-zt-decision-id", decisionID)
 	w.Header().Set("x-zt-reason", decision.Reason)
+	w.Header().Set("x-zt-trace-id", traceID)
+	w.Header().Set("x-zt-authz-span-id", authzSpanID)
 	w.WriteHeader(http.StatusOK)
 	emit("authz", "decision", map[string]any{"decision_id": decisionID, "result": "permit", "reason": decision.Reason, "client_id": identity.ClientID, "device": device.DeviceID, "path": path})
+	emitSpan("authz", "zero-trust.authz.permit", traceID, authzSpanID, "", decisionID, "permit", started)
 }
 
 func bearer(header string) (string, error) {
@@ -281,13 +288,18 @@ func runResource() error {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /protected", func(w http.ResponseWriter, r *http.Request) {
+		started := time.Now()
 		decisionID := r.Header.Get("x-zt-decision-id")
-		if decisionID == "" || r.Header.Get("x-zt-subject") == "" {
+		traceID := r.Header.Get("x-zt-trace-id")
+		parentSpanID := r.Header.Get("x-zt-authz-span-id")
+		if decisionID == "" || r.Header.Get("x-zt-subject") == "" || len(traceID) != 32 || len(parentSpanID) != 16 {
 			http.Error(w, "verified context missing", http.StatusForbidden)
 			return
 		}
 		writeJSON(w, map[string]any{"resource": "synthetic-record", "classification": "restricted", "decision_id": decisionID, "subject": r.Header.Get("x-zt-subject")})
 		emit("resource", "access", map[string]any{"decision_id": decisionID, "result": "served"})
+		_, resourceSpanID := traceIdentifiers()
+		emitSpan("resource", "zero-trust.resource.served", traceID, resourceSpanID, parentSpanID, decisionID, "served", started)
 	})
 	server := &http.Server{Addr: ":8443", Handler: mux, TLSConfig: tlsConfig, ReadHeaderTimeout: 3 * time.Second}
 	return server.ListenAndServeTLS("", "")
@@ -319,6 +331,44 @@ func emit(component, event string, fields map[string]any) {
 
 func attribute(key, value string) map[string]any {
 	return map[string]any{"key": key, "value": map[string]any{"stringValue": value}}
+}
+
+func traceIdentifiers() (string, string) {
+	traceID, spanID := make([]byte, 16), make([]byte, 8)
+	if _, err := rand.Read(traceID); err != nil {
+		panic(err)
+	}
+	if _, err := rand.Read(spanID); err != nil {
+		panic(err)
+	}
+	return hex.EncodeToString(traceID), hex.EncodeToString(spanID)
+}
+
+func emitSpan(component, name, traceID, spanID, parentSpanID, decisionID, result string, started time.Time) {
+	endpoint := os.Getenv("OTEL_HTTP_ENDPOINT")
+	if endpoint == "" {
+		return
+	}
+	span := map[string]any{
+		"traceId": traceID, "spanId": spanID, "name": name, "kind": 1,
+		"startTimeUnixNano": fmt.Sprintf("%d", started.UnixNano()), "endTimeUnixNano": fmt.Sprintf("%d", time.Now().UnixNano()),
+		"attributes": []any{attribute("zero_trust.decision_id", decisionID), attribute("zero_trust.result", result)},
+		"status":     map[string]any{"code": 1},
+	}
+	if parentSpanID != "" {
+		span["parentSpanId"] = parentSpanID
+	}
+	payload := map[string]any{"resourceSpans": []any{map[string]any{
+		"resource":   map[string]any{"attributes": []any{attribute("service.name", component)}},
+		"scopeSpans": []any{map[string]any{"scope": map[string]any{"name": "zero-trust-definitive-lab"}, "spans": []any{span}}},
+	}}}
+	encoded, _ := json.Marshal(payload)
+	req, _ := http.NewRequest(http.MethodPost, strings.TrimSuffix(endpoint, "/v1/logs")+"/v1/traces", bytes.NewReader(encoded))
+	req.Header.Set("Content-Type", "application/json")
+	response, err := client().Do(req)
+	if err == nil {
+		response.Body.Close()
+	}
 }
 
 func requiredEnv(name string) string {

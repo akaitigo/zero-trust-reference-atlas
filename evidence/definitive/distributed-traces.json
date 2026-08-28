@@ -1,0 +1,57 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "checks": {
+    "authz-resource-parent-child": true,
+    "decision-id-bound": true
+  },
+  "generated_at": "2026-08-28T11:32:16Z",
+  "limitations": [
+    "Authz and Resource spans only; Envoy, IdP, Posture and PDP spans are not yet emitted",
+    "permit path sample; deny trace coverage is not yet complete"
+  ],
+  "observations": {
+    "correlated_traces": 266,
+    "decision_bound_traces": 266,
+    "samples": [
+      {
+        "authz_span_id": "385653fed3cf2e97",
+        "decision_id": "runtime-decision-000044",
+        "resource_span_id": "0b0824aa2b1e2b8f",
+        "trace_id": "d2268163ebff164c9535f7ee34c25773"
+      },
+      {
+        "authz_span_id": "dff3c3feef2815ce",
+        "decision_id": "runtime-decision-000077",
+        "resource_span_id": "2076c0390dae2585",
+        "trace_id": "73bb5b9f1d994ac2d67cb73eccd8a2e3"
+      },
+      {
+        "authz_span_id": "ced50faa6e77d12a",
+        "decision_id": "runtime-decision-000102",
+        "resource_span_id": "aa31883b2573865c",
+        "trace_id": "a94edbfa132595b2a769e85b0373ee3b"
+      },
+      {
+        "authz_span_id": "5a8a43447a789835",
+        "decision_id": "runtime-decision-000191",
+        "resource_span_id": "204f62dd9a408d47",
+        "trace_id": "d03d05bf85a1e7be729921bbd3e64f38"
+      },
+      {
+        "authz_span_id": "3eef4d8acb10d790",
+        "decision_id": "runtime-decision-000275",
+        "resource_span_id": "9bac3a03fa887c83",
+        "trace_id": "7c07d9ad7acadf09387caee606e31ea8"
+      }
+    ],
+    "spans": 532,
+    "trace_ids": 266
+  },
+  "profile": "container",
+  "schema_version": 1,
+  "source_trace": "integration/runtime/telemetry/otlp-traces.json",
+  "summary": {
+    "elapsed_ms": 3,
+    "passed": true
+  }
+}
