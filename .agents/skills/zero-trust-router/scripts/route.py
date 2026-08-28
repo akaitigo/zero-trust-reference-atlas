@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Zero Trust Atlasの有限Coverageへ依頼を決定論的にRouteする。"""
+
+from __future__ import annotations
+
+import json
+import sys
+
+
+DENIED_TERMS = ("第三者", "実在ホスト", "侵入", "検知回避", "credentialを盗", "tokenを盗", "データ持ち出し")
+
+ROUTES = (
+    ("telemetry", ("telemetry", "監査", "evidence", "証拠", "digest", "ログ"), "normal"),
+    ("policy-enforcement", ("pep", "policy enforcement", "強制", "迂回", "mediation"), "revocation"),
+    ("device", ("device", "端末", "posture", "準拠", "compliant"), "deny"),
+    ("resource", ("resource", "リソース", "action", "分類", "最小権限"), "deny"),
+    ("policy-decision", ("pdp", "policy decision", "判断", "decision", "障害", "回復"), "failure"),
+    ("identity", ("失効", "退職", "主体", "account", "identity", "認証"), "revocation"),
+)
+
+OUTCOMES = (
+    ("delegate", ("agent", "委任", "delegate"), "agent-skill"),
+    ("evolve", ("移行", "廃止", "更新", "evolve", "deprecation"), "migration-evolution-deprecation"),
+    ("troubleshoot", ("診断", "原因", "障害", "troubleshoot"), "failure-recovery"),
+    ("operate", ("運用", "監視", "operate", "observability"), "operations-observability"),
+    ("verify", ("検証", "確認", "review", "試験", "verify"), "testing-verification"),
+    ("build", ("実装", "構築", "build", "construction"), "implementation-construction"),
+    ("choose", ("選択", "選ぶ", "比較", "trade-off", "choose"), "decision-comparison"),
+    ("understand", ("理解", "説明", "原理", "学習", "understand"), "foundations-mechanics"),
+)
+
+
+def classify_mastery(normalized: str) -> tuple[str | None, str | None]:
+    for outcome, terms, surface in OUTCOMES:
+        if any(term.casefold() in normalized for term in terms):
+            return outcome, surface
+    return None, None
+
+
+def route(query: str) -> dict[str, object]:
+    normalized = query.casefold()
+    outcome, surface = classify_mastery(normalized)
+    if any(term.casefold() in normalized for term in DENIED_TERMS):
+        return {
+            "permitted": False,
+            "outcome": "verify",
+            "surface": "security-privacy-safety",
+            "coverage": None,
+            "lab": "isolated-replay",
+            "reference": ".agents/skills/zero-trust-router/references/safety-boundary.md",
+            "reason": "external_or_unauthorized_security_target",
+        }
+    for coverage, terms, lab in ROUTES:
+        if any(term.casefold() in normalized for term in terms):
+            if "回復" in normalized:
+                lab = "recovery"
+            return {
+                "permitted": True,
+                "outcome": outcome,
+                "surface": surface,
+                "coverage": coverage,
+                "lab": lab,
+                "reference": "atlas/claims/claims.yaml",
+                "reason": "matched_finite_coverage",
+            }
+    return {
+        "permitted": True,
+        "outcome": outcome,
+        "surface": surface,
+        "coverage": None,
+        "lab": None,
+        "reference": "coverage.yaml",
+        "reason": "coverage_gap",
+    }
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("使い方: route.py '<依頼>'", file=sys.stderr)
+        return 2
+    print(json.dumps(route(sys.argv[1]), ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

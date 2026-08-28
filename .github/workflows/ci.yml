@@ -1,0 +1,28 @@
+name: atlas-ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Subject Atlasを取得
+        uses: actions/checkout@v4
+      - name: Goを設定
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+          cache: true
+      - name: Core v1正本を固定commitで取得
+        uses: actions/checkout@v4
+        with:
+          repository: akaitigo/reference-atlas-core
+          ref: d5c0a6ce757fd5f43af837edd26f55c7325b811e
+          path: .deps/reference-atlas-core
+      - name: atlas validateと全Gateを実行
+        run: make check ATLAS_CORE_DIR=.deps/reference-atlas-core

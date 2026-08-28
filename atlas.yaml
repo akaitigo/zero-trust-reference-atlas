@@ -1,0 +1,52 @@
+schema_version: 1
+id: zero-trust-reference-atlas
+title: ゼロトラスト 技術実証アトラス
+owner:
+  github: akaitigo
+repository:
+  url: https://github.com/akaitigo/zero-trust-reference-atlas
+  visibility: public
+  default_branch: main
+archetypes: [field]
+stage: 1
+status: incomplete
+language:
+  primary: ja
+  identifiers: en
+coverage:
+  epoch: "2026-08-28"
+  manifest: coverage.yaml
+authority:
+  lockfile: sources.lock.yaml
+  policy: primary-first
+mastery:
+  manifest: mastery.yaml
+  contract_version: 1.0.0
+scope:
+  statement: ID、Device、Policy Decision、Policy Enforcement、Resource、Telemetryの有限な制御連鎖を、ローカルの再現可能なLabと証拠で実証する。
+  exclusions:
+    - 特定製品の導入だけをゼロトラスト達成の証拠とすること
+    - 実在する第三者環境を対象にした探索、侵入、回避、権限取得
+    - クラウド事業者や市販製品の全機能・全組合せの網羅
+integrates_with:
+  - security-engineering-reference-atlas
+  - identity-access-reference-atlas
+  - observability-reference-atlas
+skills:
+  router:
+    id: zero-trust-router
+    path: .agents/skills/zero-trust-router/SKILL.md
+  package_manifest: skill.package.yaml
+  evals: evals/
+completion:
+  policy_version: 1.0.0
+  required_profiles: [local]
+  certificate: evidence/completion-certificate.json
+license:
+  default: Apache-2.0
+  notice: NOTICE
+  third_party_manifest: third_party/manifest.yaml
+  sbom: sbom.spdx.json
+security:
+  disclosure: SECURITY.md
+  defensive_only: true

@@ -1,0 +1,27 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+proof_obligations:
+  - id: proof.identity.subject-binding
+    oracle: Decisionのsubject_idとsubject_epochが要求値と一致する。
+  - id: proof.identity.bounded-revocation
+    oracle: revoke前permitかつrevoke後denyである。
+  - id: proof.device.posture-input
+    oracle: compliant=falseのDevice要求はdevice_non_compliantでdenyとなる。
+  - id: proof.device.stale-signal-safety
+    oracle: 古いContext世代はstale_subject_contextでdenyとなる。
+  - id: proof.policy-decision.context-composition
+    oracle: Decision Snapshotに主体、Device、Resource、Actionが欠落しない。
+  - id: proof.policy-decision.fail-closed
+    oracle: Policy停止中はpolicy_unavailableでdenyとなる。
+  - id: proof.policy-enforcement.complete-mediation
+    oracle: 各Decisionに同じIDのenforced Telemetry Eventが存在する。
+  - id: proof.policy-enforcement.revocation-enforcement
+    oracle: 失効後のEnforcement結果がdenyとなる。
+  - id: proof.resource.classified-action
+    oracle: 登録済みrestricted Resourceのreadだけが適合Contextでpermitとなる。
+  - id: proof.resource.default-deny
+    oracle: 未知Resourceと未定義Actionがdenyとなる。
+  - id: proof.telemetry.decision-reconstruction
+    oracle: Decisionの必須ProvenanceがJSON Artifactへ保持される。
+  - id: proof.telemetry.evidence-integrity
+    oracle: Artifactを1 byte変更するとverify --checkが失敗する。

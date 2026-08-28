@@ -1,0 +1,52 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "zero-trust-reference-atlas-sbom",
+  "documentNamespace": "https://github.com/akaitigo/zero-trust-reference-atlas/sbom/v0.1.0",
+  "creationInfo": {
+    "created": "2026-08-28T05:31:00Z",
+    "creators": ["Tool: zero-trust-reference-atlas-local-sbom-1.0"]
+  },
+  "packages": [
+    {
+      "name": "zero-trust-reference-atlas",
+      "SPDXID": "SPDXRef-Package-Atlas",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright 2026 Nakayama Ryusei"
+    },
+    {
+      "name": "gopkg.in/yaml.v3",
+      "SPDXID": "SPDXRef-Package-YamlV3",
+      "versionInfo": "v3.0.1",
+      "downloadLocation": "https://gopkg.in/yaml.v3",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/gopkg.in/yaml.v3@v3.0.1"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Atlas"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Atlas",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-YamlV3"
+    }
+  ]
+}

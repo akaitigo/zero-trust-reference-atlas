@@ -1,0 +1,156 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+epoch: "2026-08-28"
+authority_lock_digest: sha256:6cbcece46eec5b838049e4a5812e0ebcba47619031b4c4f3d6b4dd0d4baa190f
+target_sets:
+  - id: identity
+    title: ID
+    sequence: 1
+    completion_required: true
+    exit_criteria:
+      - 主体と認証済みContextがDecisionへ結合されること
+      - 主体失効が既存Contextの再利用を拒否すること
+  - id: device
+    title: Device
+    sequence: 2
+    completion_required: true
+    exit_criteria:
+      - Device Postureがアクセス判断へ入力されること
+      - 不適合または古いPostureが権限を増加させないこと
+  - id: policy-decision
+    title: Policy Decision
+    sequence: 3
+    completion_required: true
+    exit_criteria:
+      - 主体、Device、Resource、Actionを一つの判断へ束縛すること
+      - 判断機能の障害時にRestricted Resourceを許可しないこと
+  - id: policy-enforcement
+    title: Policy Enforcement
+    sequence: 4
+    completion_required: true
+    exit_criteria:
+      - 保護Resourceへの全経路が同じDecisionを強制すること
+      - 失効後の古いContextをEnforcement Pointが拒否すること
+  - id: resource
+    title: Resource
+    sequence: 5
+    completion_required: true
+    exit_criteria:
+      - Resource分類とAction単位で最小権限を評価すること
+      - 未知Resourceまたは未定義Actionを既定拒否すること
+  - id: telemetry
+    title: Telemetry
+    sequence: 6
+    completion_required: true
+    exit_criteria:
+      - Decision IDから入力、Policy版、結果、理由を再構成できること
+      - EvidenceのSource、Harness、Environment、Artifact Digestを検証できること
+targets:
+  - id: identity.subject-binding
+    title: 主体Binding
+    target_set: identity
+    kind: capability
+    requirement: required
+    state: covered
+    rationale: ネットワーク位置ではなく明示的な主体Contextを判断へ結合する必要がある。
+    claim_ids: [claim.identity.subject-binding]
+    evidence_ids: [evidence.normal]
+  - id: identity.bounded-revocation
+    title: 有界失効
+    target_set: identity
+    kind: security
+    requirement: required
+    state: covered
+    rationale: 退職や侵害後に以前のContextが権限を保持し続けないことを実証する必要がある。
+    claim_ids: [claim.identity.bounded-revocation]
+    evidence_ids: [evidence.revocation, evidence.isolated-replay]
+  - id: device.posture-input
+    title: Device Posture入力
+    target_set: device
+    kind: capability
+    requirement: required
+    state: covered
+    rationale: Deviceの適合状態を主体とは独立した判断材料として扱う必要がある。
+    claim_ids: [claim.device.posture-input]
+    evidence_ids: [evidence.normal, evidence.deny]
+  - id: device.stale-signal-safety
+    title: 古いDevice Signalの安全性
+    target_set: device
+    kind: failure
+    requirement: required
+    state: covered
+    rationale: 古いDevice Contextの再利用によって権限が増加しないことを実証する必要がある。
+    claim_ids: [claim.device.stale-signal-safety]
+    evidence_ids: [evidence.isolated-replay]
+  - id: policy-decision.context-composition
+    title: Context合成判断
+    target_set: policy-decision
+    kind: capability
+    requirement: required
+    state: covered
+    rationale: ID、Device、Resource、Actionを分離せず同じDecisionへ束縛する必要がある。
+    claim_ids: [claim.policy-decision.context-composition]
+    evidence_ids: [evidence.normal, evidence.deny]
+  - id: policy-decision.fail-closed
+    title: 判断障害時のFail Closed
+    target_set: policy-decision
+    kind: failure
+    requirement: required
+    state: covered
+    rationale: Policy Decision機能が停止してもRestricted Resourceへの権限を増加させてはならない。
+    claim_ids: [claim.policy-decision.fail-closed]
+    evidence_ids: [evidence.failure, evidence.recovery]
+  - id: policy-enforcement.complete-mediation
+    title: Complete Mediation
+    target_set: policy-enforcement
+    kind: security
+    requirement: required
+    state: covered
+    rationale: 保護対象への要求がDecisionなしに処理される迂回経路を許容しない。
+    claim_ids: [claim.policy-enforcement.complete-mediation]
+    evidence_ids: [evidence.normal, evidence.deny, evidence.failure]
+  - id: policy-enforcement.revocation-enforcement
+    title: 失効強制
+    target_set: policy-enforcement
+    kind: security
+    requirement: required
+    state: covered
+    rationale: 失効通知後に古い許可結果を再利用できないことをEnforcement Pointで検証する。
+    claim_ids: [claim.policy-enforcement.revocation-enforcement]
+    evidence_ids: [evidence.revocation, evidence.isolated-replay]
+  - id: resource.classified-action
+    title: 分類済みResourceとAction
+    target_set: resource
+    kind: capability
+    requirement: required
+    state: covered
+    rationale: Resource分類と要求Actionの組で最小権限を決定する必要がある。
+    claim_ids: [claim.resource.classified-action]
+    evidence_ids: [evidence.normal, evidence.deny]
+  - id: resource.default-deny
+    title: 未知ResourceのDefault Deny
+    target_set: resource
+    kind: security
+    requirement: required
+    state: covered
+    rationale: 未登録Resourceや未定義Actionを暗黙に許可しないことを実証する必要がある。
+    claim_ids: [claim.resource.default-deny]
+    evidence_ids: [evidence.deny]
+  - id: telemetry.decision-reconstruction
+    title: Decision再構成
+    target_set: telemetry
+    kind: operation
+    requirement: required
+    state: covered
+    rationale: 任意のDecisionについて入力、Policy版、結果、理由を監査可能にする必要がある。
+    claim_ids: [claim.telemetry.decision-reconstruction]
+    evidence_ids: [evidence.normal, evidence.revocation, evidence.failure]
+  - id: telemetry.evidence-integrity
+    title: Evidence Integrity
+    target_set: telemetry
+    kind: security
+    requirement: required
+    state: covered
+    rationale: Source、Harness、Environment、Artifactの変更をDigest差分として検出する必要がある。
+    claim_ids: [claim.telemetry.evidence-integrity]
+    evidence_ids: [evidence.normal, evidence.deny, evidence.revocation, evidence.failure, evidence.recovery, evidence.isolated-replay]

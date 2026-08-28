@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "scenario": "deny",
+  "purpose": "不適合Device、未知Resource、未定義Actionを既定拒否する",
+  "isolation": "in-memory synthetic subjects, devices and resources; no network access",
+  "expected": [
+    "device_non_compliant",
+    "unknown_resource",
+    "undefined_action"
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-001",
+      "result": "deny",
+      "reason": "device_non_compliant",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 1,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": false,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "read"
+      }
+    },
+    {
+      "decision_id": "decision-002",
+      "result": "deny",
+      "reason": "unknown_resource",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 1,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "unknown-001",
+        "resource_classification": "unknown",
+        "action": "read"
+      }
+    },
+    {
+      "decision_id": "decision-003",
+      "result": "deny",
+      "reason": "undefined_action",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 1,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "delete"
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "enforced",
+      "decision_id": "decision-001",
+      "subject_id": "employee-001",
+      "result": "deny",
+      "reason": "device_non_compliant",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 2,
+      "type": "enforced",
+      "decision_id": "decision-002",
+      "subject_id": "employee-001",
+      "result": "deny",
+      "reason": "unknown_resource",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 3,
+      "type": "enforced",
+      "decision_id": "decision-003",
+      "subject_id": "employee-001",
+      "result": "deny",
+      "reason": "undefined_action",
+      "at": "2026-08-28T00:00:00+09:00"
+    }
+  ],
+  "passed": true
+}

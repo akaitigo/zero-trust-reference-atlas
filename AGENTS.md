@@ -1,0 +1,11 @@
+# Repository instructions
+
+このRepositoryでは日本語を利用者向け正本とし、Schema Key、ID、Path、API、上流の正式名称は英語表記を維持する。
+
+- 共通5 Manifestは`reference-atlas-core` commit `d5c0a6ce757fd5f43af837edd26f55c7325b811e`のSchemaへ適合させる。
+- `mastery.yaml`を「その分野ならここを見ればよい」ための8 Outcome・14 Surfaceの正本とする。
+- Coverageを拡張する前にEpoch、一次資料、除外、Claim、Lab、Evidenceへの影響を記録する。
+- `status: complete`への変更は全Gate、独立Review、生成済みCompletion Certificateが揃った場合だけ行う。
+- Security LabはこのRepository内の架空データと隔離Engineだけを対象にする。実在する第三者環境の探索・侵入・回避を追加しない。
+- Skillへ百科事典を複製せず、Manifest、Claim、Lab、Runbook、EvidenceへRouteする。
+- Evidenceは手編集せず、`make evidence`で生成する。

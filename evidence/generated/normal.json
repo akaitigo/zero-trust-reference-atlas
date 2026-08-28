@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scenario": "normal",
+  "purpose": "適合Contextが登録済みResourceの許可Actionへ到達できることを示す",
+  "isolation": "in-memory synthetic subjects, devices and resources; no network access",
+  "expected": [
+    "permit",
+    "policy_satisfied",
+    "enforced telemetry"
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-001",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 1,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "read"
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "enforced",
+      "decision_id": "decision-001",
+      "subject_id": "employee-001",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "at": "2026-08-28T00:00:00+09:00"
+    }
+  ],
+  "passed": true
+}

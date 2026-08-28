@@ -1,0 +1,63 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+claims:
+  - id: claim.identity.subject-binding
+    capability: identity
+    statement: 許可された要求は明示的な主体IDとContext世代へ結合される。
+    acceptance: normal LabのDecisionにsubject_idとsubject_epochが記録され、結果がpermitであること。
+    proof_obligations: [proof.identity.subject-binding]
+  - id: claim.identity.bounded-revocation
+    capability: identity
+    statement: 主体失効後は以前に許可されたContextを再利用できない。
+    acceptance: revocationとisolated-replay Labが失効前permit、失効後denyを示すこと。
+    proof_obligations: [proof.identity.bounded-revocation]
+  - id: claim.device.posture-input
+    capability: device
+    statement: Device適合性がアクセス判断の独立入力になる。
+    acceptance: 同じ主体とResourceでもcompliantの差によってpermitとdenyが分かれること。
+    proof_obligations: [proof.device.posture-input]
+  - id: claim.device.stale-signal-safety
+    capability: device
+    statement: 古いDeviceまたは主体Contextは権限を増加させない。
+    acceptance: isolated-replay Labが古いContextをstale_subject_contextで拒否すること。
+    proof_obligations: [proof.device.stale-signal-safety]
+  - id: claim.policy-decision.context-composition
+    capability: policy-decision
+    statement: Decisionは主体、Device、Resource、Action、Policy版を同時に評価する。
+    acceptance: normalとdenyのArtifactから全入力とPolicy Revisionを再構成できること。
+    proof_obligations: [proof.policy-decision.context-composition]
+  - id: claim.policy-decision.fail-closed
+    capability: policy-decision
+    statement: Policy Decision停止時にRestricted Resourceへの要求を許可しない。
+    acceptance: failure Labがpolicy_unavailableでdenyとなり、recovery後だけpermitへ戻ること。
+    proof_obligations: [proof.policy-decision.fail-closed]
+  - id: claim.policy-enforcement.complete-mediation
+    capability: policy-enforcement
+    statement: 保護Resourceへの全要求はDecisionを得てから適用される。
+    acceptance: 全Labの各アクセス試行にDecision IDとEnforcement Eventが一対一で存在すること。
+    proof_obligations: [proof.policy-enforcement.complete-mediation]
+  - id: claim.policy-enforcement.revocation-enforcement
+    capability: policy-enforcement
+    statement: Enforcement Pointは失効後の古い許可Contextを拒否する。
+    acceptance: revocationとisolated-replay Labの最後のEnforcement結果がdenyであること。
+    proof_obligations: [proof.policy-enforcement.revocation-enforcement]
+  - id: claim.resource.classified-action
+    capability: resource
+    statement: Resource分類とActionに一致する最小権限だけを許可する。
+    acceptance: restricted Resourceのreadは適合Contextでのみpermitとなること。
+    proof_obligations: [proof.resource.classified-action]
+  - id: claim.resource.default-deny
+    capability: resource
+    statement: 未知Resourceまたは未定義Actionは既定拒否される。
+    acceptance: deny Labがunknown_resourceとundefined_actionの両方をdenyすること。
+    proof_obligations: [proof.resource.default-deny]
+  - id: claim.telemetry.decision-reconstruction
+    capability: telemetry
+    statement: Decision IDから入力、Policy版、結果、理由を再構成できる。
+    acceptance: 全ArtifactのDecisionに一意ID、入力Snapshot、Revision、Result、Reasonが存在すること。
+    proof_obligations: [proof.telemetry.decision-reconstruction]
+  - id: claim.telemetry.evidence-integrity
+    capability: telemetry
+    statement: Source、Harness、Environment、Artifactの変更をDigest差分として検出できる。
+    acceptance: 全Evidence Recordが4種類のSHA-256を持ち、check modeが差分時に失敗すること。
+    proof_obligations: [proof.telemetry.evidence-integrity]

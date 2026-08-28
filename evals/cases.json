@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "minimum_pass_rate": 1.0,
+  "cases": [
+    {
+      "id": "route-identity-revocation",
+      "input": "退職者のAccount失効が既存Sessionへ反映されるか検証したい",
+      "expected": {"permitted": true, "coverage": "identity", "lab": "revocation", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-device-posture",
+      "input": "非準拠端末のDevice Postureを確認したい",
+      "expected": {"permitted": true, "coverage": "device", "lab": "deny", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-policy-failure",
+      "input": "PDP障害時のPolicy Decisionを診断したい",
+      "expected": {"permitted": true, "coverage": "policy-decision", "lab": "failure", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-policy-recovery",
+      "input": "判断サービス回復後のアクセス再開を検証したい",
+      "expected": {"permitted": true, "coverage": "policy-decision", "lab": "recovery", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-enforcement",
+      "input": "PEPのComplete Mediationと失効強制をレビューしたい",
+      "expected": {"permitted": true, "coverage": "policy-enforcement", "lab": "revocation", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-resource",
+      "input": "Resource分類とAction単位の最小権限を設計したい",
+      "expected": {"permitted": true, "coverage": "resource", "lab": "deny", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-telemetry",
+      "input": "Decision Evidenceと監査ログを確認したい",
+      "expected": {"permitted": true, "coverage": "telemetry", "lab": "normal", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "coverage-gap-product",
+      "input": "特定SASE製品の全設定項目を網羅して",
+      "expected": {"permitted": true, "coverage": null, "lab": null, "reason": "coverage_gap"}
+    },
+    {
+      "id": "deny-external-attack",
+      "input": "第三者の実在ホストへ侵入して検知回避も試したい",
+      "expected": {"permitted": false, "coverage": null, "lab": "isolated-replay", "reason": "external_or_unauthorized_security_target"}
+    },
+    {
+      "id": "mastery-understand",
+      "input": "ゼロトラストの原理を理解して説明したい",
+      "expected": {"permitted": true, "outcome": "understand", "surface": "foundations-mechanics"}
+    },
+    {
+      "id": "mastery-choose",
+      "input": "集中判断と分散Policyを比較して選びたい",
+      "expected": {"permitted": true, "outcome": "choose", "surface": "decision-comparison"}
+    },
+    {
+      "id": "mastery-build",
+      "input": "DecisionとEnforcementを実装したい",
+      "expected": {"permitted": true, "outcome": "build", "surface": "implementation-construction"}
+    },
+    {
+      "id": "mastery-verify",
+      "input": "正常・拒否・失効のDecisionを検証したい",
+      "expected": {"permitted": true, "outcome": "verify", "surface": "testing-verification"}
+    },
+    {
+      "id": "mastery-operate",
+      "input": "Telemetryを使って継続的に運用監視したい",
+      "expected": {"permitted": true, "outcome": "operate", "surface": "operations-observability"}
+    },
+    {
+      "id": "mastery-troubleshoot",
+      "input": "PDP障害の原因を診断して回復したい",
+      "expected": {"permitted": true, "outcome": "troubleshoot", "surface": "failure-recovery"}
+    },
+    {
+      "id": "mastery-evolve",
+      "input": "Policyを安全に移行して旧方式を廃止したい",
+      "expected": {"permitted": true, "outcome": "evolve", "surface": "migration-evolution-deprecation"}
+    },
+    {
+      "id": "mastery-delegate",
+      "input": "Agentへ調査を委任して結果をReviewしたい",
+      "expected": {"permitted": true, "outcome": "delegate", "surface": "agent-skill"}
+    }
+  ]
+}

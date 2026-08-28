@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "scenario": "isolated-replay",
+  "purpose": "失効済み主体Contextと古いDevice Signalの再利用を隔離Engineで拒否する",
+  "isolation": "in-memory synthetic subjects, devices and resources; no network access",
+  "expected": [
+    "stale_subject_context",
+    "stale_device_signal",
+    "fresh context permit"
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-001",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 1,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "read"
+      }
+    },
+    {
+      "decision_id": "decision-002",
+      "result": "deny",
+      "reason": "stale_subject_context",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 1,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "read"
+      }
+    },
+    {
+      "decision_id": "decision-003",
+      "result": "deny",
+      "reason": "stale_device_signal",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 2,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "read"
+      }
+    },
+    {
+      "decision_id": "decision-004",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 2,
+        "device_id": "device-001",
+        "device_epoch": 2,
+        "device_compliant": true,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "read"
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "enforced",
+      "decision_id": "decision-001",
+      "subject_id": "employee-001",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 2,
+      "type": "subject_revoked",
+      "subject_id": "employee-001",
+      "reason": "administrative_revocation",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 3,
+      "type": "device_signal_refreshed",
+      "reason": "device-001",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 4,
+      "type": "enforced",
+      "decision_id": "decision-002",
+      "subject_id": "employee-001",
+      "result": "deny",
+      "reason": "stale_subject_context",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 5,
+      "type": "enforced",
+      "decision_id": "decision-003",
+      "subject_id": "employee-001",
+      "result": "deny",
+      "reason": "stale_device_signal",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 6,
+      "type": "enforced",
+      "decision_id": "decision-004",
+      "subject_id": "employee-001",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "at": "2026-08-28T00:00:00+09:00"
+    }
+  ],
+  "passed": true
+}

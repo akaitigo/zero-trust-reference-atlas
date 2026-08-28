@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "evidence.recovery",
+  "atlas_id": "zero-trust-reference-atlas",
+  "claim_ids": [
+    "claim.policy-decision.fail-closed",
+    "claim.telemetry.evidence-integrity"
+  ],
+  "kind": "recovery",
+  "producer": "ztlab v0.1.0",
+  "command": "go run ./cmd/ztlab run recovery",
+  "created_at": "2026-08-28T00:00:00+09:00",
+  "environment": {
+    "profile": "local",
+    "manifest_digest": "sha256:1e52b1a4b7c297c28bb1dbdc1ceede656136a0a7184b3621887ed862e2348781"
+  },
+  "source_digest": "sha256:6cbcece46eec5b838049e4a5812e0ebcba47619031b4c4f3d6b4dd0d4baa190f",
+  "harness_digest": "sha256:65428d593238cb81803a63325f606a0e9abd2011cc04945059eb4d1ce4106bce",
+  "artifact": {
+    "uri": "evidence/generated/recovery.json",
+    "digest": "sha256:87f405c87772d05d9747957eba6d21a52729111809f649bb5758b1f0dd292ddd",
+    "media_type": "application/json",
+    "size_bytes": 2152
+  },
+  "verdict": "pass",
+  "retention": "git"
+}

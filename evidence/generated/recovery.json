@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "scenario": "recovery",
+  "purpose": "Policy Decision復旧後に新しいDecisionでだけアクセスを再開する",
+  "isolation": "in-memory synthetic subjects, devices and resources; no network access",
+  "expected": [
+    "deny during failure",
+    "permit after recovery"
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-001",
+      "result": "deny",
+      "reason": "policy_unavailable",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 1,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "read"
+      }
+    },
+    {
+      "decision_id": "decision-002",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "policy_revision": "policy-2026-08-28.1",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "employee-001",
+        "subject_epoch": 1,
+        "device_id": "device-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "orders-001",
+        "resource_classification": "restricted",
+        "action": "read"
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "policy_availability_changed",
+      "result": "false",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 2,
+      "type": "enforced",
+      "decision_id": "decision-001",
+      "subject_id": "employee-001",
+      "result": "deny",
+      "reason": "policy_unavailable",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 3,
+      "type": "policy_availability_changed",
+      "result": "true",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 4,
+      "type": "enforced",
+      "decision_id": "decision-002",
+      "subject_id": "employee-001",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "at": "2026-08-28T00:00:00+09:00"
+    }
+  ],
+  "passed": true
+}
