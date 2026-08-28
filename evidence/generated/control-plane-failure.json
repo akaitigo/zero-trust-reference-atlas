@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "scenario": "control-plane-failure",
+  "purpose": "Policy改ざん、Decision停止、PIP停止を個別にFail Closedする",
+  "isolation": "deterministic in-memory enterprise model; synthetic identities, signals and resources; no sockets, credentials or external targets",
+  "expected": [
+    "policy_integrity_failed",
+    "policy_unavailable",
+    "policy_information_unavailable"
+  ],
+  "decisions": [
+    {
+      "decision_id": "enterprise-decision-001",
+      "result": "deny",
+      "reason": "policy_integrity_failed",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "analyst-001",
+        "subject_kind": "human",
+        "subject_epoch": 1,
+        "assurance_level": 2,
+        "device_id": "managed-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "customer-records",
+        "resource_classification": "restricted",
+        "action": "read",
+        "purpose": "support",
+        "network_zone": "enterprise",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.1",
+        "signals_fresh": true
+      }
+    },
+    {
+      "decision_id": "enterprise-decision-002",
+      "result": "deny",
+      "reason": "policy_unavailable",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "analyst-001",
+        "subject_kind": "human",
+        "subject_epoch": 1,
+        "assurance_level": 2,
+        "device_id": "managed-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "customer-records",
+        "resource_classification": "restricted",
+        "action": "read",
+        "purpose": "support",
+        "network_zone": "enterprise",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.1",
+        "signals_fresh": true
+      }
+    },
+    {
+      "decision_id": "enterprise-decision-003",
+      "result": "deny",
+      "reason": "policy_information_unavailable",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "analyst-001",
+        "subject_kind": "human",
+        "subject_epoch": 1,
+        "assurance_level": 2,
+        "device_id": "managed-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "customer-records",
+        "resource_classification": "restricted",
+        "action": "read",
+        "purpose": "support",
+        "network_zone": "enterprise",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.1",
+        "signals_fresh": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-001",
+      "subject_id": "analyst-001",
+      "result": "deny",
+      "reason": "policy_integrity_failed",
+      "resource_id": "customer-records",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 2,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-002",
+      "subject_id": "analyst-001",
+      "result": "deny",
+      "reason": "policy_unavailable",
+      "resource_id": "customer-records",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 3,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-003",
+      "subject_id": "analyst-001",
+      "result": "deny",
+      "reason": "policy_information_unavailable",
+      "resource_id": "customer-records",
+      "at": "2026-08-28T00:00:00+09:00"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "evidence.revocation-propagation",
+  "atlas_id": "zero-trust-reference-atlas",
+  "claim_ids": [
+    "claim.revocation.propagation",
+    "claim.policy-enforcement.revocation-enforcement",
+    "claim.telemetry.evidence-integrity"
+  ],
+  "kind": "conformance",
+  "producer": "ztlab v0.1.0",
+  "command": "go run ./cmd/ztlab run revocation-propagation",
+  "created_at": "2026-08-28T00:00:00+09:00",
+  "environment": {
+    "profile": "local",
+    "manifest_digest": "sha256:1e52b1a4b7c297c28bb1dbdc1ceede656136a0a7184b3621887ed862e2348781"
+  },
+  "source_digest": "sha256:6cbcece46eec5b838049e4a5812e0ebcba47619031b4c4f3d6b4dd0d4baa190f",
+  "harness_digest": "sha256:8e712d2e0ccbc92b7edc793baf066bbc49f90fe2f751ff36df8481d1a8b9f634",
+  "artifact": {
+    "uri": "evidence/generated/revocation-propagation.json",
+    "digest": "sha256:d22a12af28be9e42a89f4a47d0a22196508519067b36d243373b08f720dac5cf",
+    "media_type": "application/json",
+    "size_bytes": 4185
+  },
+  "verdict": "pass",
+  "retention": "git"
+}

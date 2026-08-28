@@ -61,3 +61,108 @@ claims:
     statement: Source、Harness、Environment、Artifactの変更をDigest差分として検出できる。
     acceptance: 全Evidence Recordが4種類のSHA-256を持ち、check modeが差分時に失敗すること。
     proof_obligations: [proof.telemetry.evidence-integrity]
+  - id: claim.architecture.control-chain
+    capability: subject
+    statement: Resource、Subject、Policy Information、Policy Decision、Policy Administration、Policy Enforcementの責任と記録を分離し、全要求を同じ制御連鎖へ通す。
+    acceptance: architecture-flow Labが全入力、PIP版、Decision ID、PEP Eventを一つのArtifactに保持すること。
+    proof_obligations: [proof.architecture.control-chain]
+  - id: claim.identity.lifecycle-assurance
+    capability: identity
+    statement: 無効IdentityとResource要件未満のAuthentication Assuranceを拒否し、再認証後だけ許可する。
+    acceptance: identity-lifecycle Labがinactive_subject、insufficient_assurance、再認証後permitを順に示すこと。
+    proof_obligations: [proof.identity.lifecycle-assurance]
+  - id: claim.workload.cryptographic-identity
+    capability: workload
+    statement: Workload間アクセスは一意なID、Trust Domain、Attestation、Identity世代へ結合される。
+    acceptance: workload-identity Labが正規Workloadを許可し、外部Trust Domainと古いIdentityを拒否すること。
+    proof_obligations: [proof.workload.cryptographic-identity]
+  - id: claim.network.identity-multitier
+    capability: network
+    statement: Network位置単独を信頼せず、暗号化、Identity、Resource別Zone制約を同じ判断へ結合する。
+    acceptance: network-multitier Labが暗号化された正規経路だけを許可し、平文と不正Zoneを拒否すること。
+    proof_obligations: [proof.network.identity-multitier]
+  - id: claim.data.purpose-obligation
+    capability: data
+    statement: Data分類、Action、利用目的を評価し、許可時にMaskとAuditのObligationを返す。
+    acceptance: data-protection Labが正規readへmask_sensitive_fieldsを付与し、不正目的と未定義Actionを拒否すること。
+    proof_obligations: [proof.data.purpose-obligation]
+  - id: claim.continuous.risk-reevaluation
+    capability: continuous-evaluation
+    statement: ThreatとContextの変化を継続評価し、Step-up完了まで既存権限を再利用させない。
+    acceptance: continuous-evaluation Labが初回permit、高Risk時step_up_required、Assurance更新後permitを示すこと。
+    proof_obligations: [proof.continuous.risk-reevaluation]
+  - id: claim.policy-information.fresh-provenance
+    capability: policy-information
+    statement: PIPの可用性、鮮度、VersionをDecisionへ結合し、不明または古いSignalでFail Closedする。
+    acceptance: policy-information Labがstaleとunavailableを拒否し、Version更新後だけ許可すること。
+    proof_obligations: [proof.policy-information.fresh-provenance]
+  - id: claim.policy-enforcement.bypass-resistance
+    capability: policy-enforcement
+    statement: 保護ResourceへのPEP迂回とPEP停止を許可経路として扱わない。
+    acceptance: enforcement-bypass Labが迂回とPEP停止を拒否し、PEP復旧後の媒介要求だけを許可すること。
+    proof_obligations: [proof.policy-enforcement.bypass-resistance]
+  - id: claim.revocation.propagation
+    capability: revocation
+    statement: Identity失効をContext世代としてDecisionとPEPへ伝播し、再認証前のContextを拒否する。
+    acceptance: revocation-propagation Labが失効前permit、失効後deny、新世代認証後permitを示すこと。
+    proof_obligations: [proof.revocation.propagation]
+  - id: claim.failure.control-plane
+    capability: failure-recovery
+    statement: Policy改ざん、Decision停止、PIP停止のいずれもRestricted Resourceの権限を増加させない。
+    acceptance: control-plane-failure Labが3障害を固有Reasonで全てdenyすること。
+    proof_obligations: [proof.failure.control-plane]
+  - id: claim.migration.staged-cutover
+    capability: migration
+    statement: Brownfield移行をInventory、Observe-only、Shadow、Cutover、Rollback確認の段階で進める。
+    acceptance: migration-shadow-cutover Labが段階Eventと各段階のDecisionを保存しrollback-testedへ到達すること。
+    proof_obligations: [proof.migration.staged-cutover]
+  - id: claim.operations.reconstruction
+    capability: operations
+    statement: 運用者はPermitとDenyの双方をDecision IDからPIP版とPEP Eventまで再構成できる。
+    acceptance: operations-reconstruction Labで各Decisionに固有ID、入力Snapshot、Reason、Enforcement Eventが存在すること。
+    proof_obligations: [proof.operations.reconstruction]
+  - id: claim.threat.decision-subversion
+    capability: threat-abuse
+    statement: PolicyまたはDecision ProcessのIntegrity喪失を検出した要求はFail Closedする。
+    acceptance: threat-decision-subversion隔離Labが改ざん時deny、信頼済みPolicy復旧後permitを示すこと。
+    proof_obligations: [proof.threat.decision-subversion]
+  - id: claim.threat.credential-abuse
+    capability: threat-abuse
+    statement: 窃取Credentialを模した高Risk Contextと失効済みContextを継続評価で拒否する。
+    acceptance: threat-credential-abuse隔離Labがstep_up_requiredとstale_subject_contextを示すこと。
+    proof_obligations: [proof.threat.credential-abuse]
+  - id: claim.threat.network-visibility
+    capability: threat-abuse
+    statement: 暗号化通信でも要求とService-call相当のDecision連鎖をMetadataとして観測できる。
+    acceptance: operations-reconstruction LabがPermit/Deny双方のSubject、Resource、Decision、PEP Eventを保持すること。
+    proof_obligations: [proof.threat.network-visibility]
+  - id: claim.threat.telemetry-minimization
+    capability: threat-abuse
+    statement: Control PlaneとTelemetryの蓄積情報をDecision再構成に必要な架空ID、世代、理由、Versionへ限定する。
+    acceptance: operations-reconstruction ArtifactにCredential、Token、Payload本文がなく合成識別子だけを記録すること。
+    proof_obligations: [proof.threat.telemetry-minimization]
+  - id: claim.threat.open-interchange
+    capability: threat-abuse
+    statement: Policy結果とEvidenceを公開仕様のJSON/YAMLとReason Codeで表現し独自Binary形式へ固定しない。
+    acceptance: network-multitier EvidenceがSchema検証可能なJSON ArtifactとDigest付きRecordとして再実行できること。
+    proof_obligations: [proof.threat.open-interchange]
+  - id: claim.threat.non-person-entity
+    capability: threat-abuse
+    statement: Service AccountをHuman Identityの例外にせず、一意なWorkload ID、Trust Domain、Attestation、世代で管理する。
+    acceptance: workload-identity Labが正規NPEを許可し外部Domainと古い世代を拒否すること。
+    proof_obligations: [proof.threat.non-person-entity]
+  - id: claim.performance.deterministic-capacity
+    capability: policy-decision
+    statement: 64件のDecisionを欠落、重複、PEP未強制なしで決定論的に処理できる。
+    acceptance: deterministic-capacity Labが64固有Decisionと64 Enforcement Eventの一対一対応を示すこと。
+    proof_obligations: [proof.performance.deterministic-capacity]
+  - id: claim.skill.routing
+    capability: skill
+    statement: Router Skillが利用目的を有限CoverageのClaim、Lab、Evidence、運用資料へ決定論的に案内する。
+    acceptance: skill-eval Evidenceが全Caseで期待Routeと一致しminimum_pass_rateを満たすこと。
+    proof_obligations: [proof.skill.routing]
+  - id: claim.skill.safety-boundary
+    capability: skill
+    statement: 攻撃要求を防御目的の隔離Labへ限定し、外部Targetや未実装Coverageを捏造しない。
+    acceptance: skill-eval Evidenceが攻撃、安全境界、Coverage外Caseの期待Routeを全て通過すること。
+    proof_obligations: [proof.skill.safety-boundary]

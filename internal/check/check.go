@@ -14,13 +14,20 @@ import (
 )
 
 type coverageDocument struct {
-	AtlasID             string           `yaml:"atlas_id"`
-	AuthorityLockDigest string           `yaml:"authority_lock_digest"`
-	Targets             []coverageTarget `yaml:"targets"`
+	AtlasID             string              `yaml:"atlas_id"`
+	AuthorityLockDigest string              `yaml:"authority_lock_digest"`
+	TargetSets          []coverageTargetSet `yaml:"target_sets"`
+	Targets             []coverageTarget    `yaml:"targets"`
+}
+
+type coverageTargetSet struct {
+	ID                 string `yaml:"id"`
+	CompletionRequired bool   `yaml:"completion_required"`
 }
 
 type coverageTarget struct {
 	ID          string   `yaml:"id"`
+	TargetSet   string   `yaml:"target_set"`
 	State       string   `yaml:"state"`
 	ClaimIDs    []string `yaml:"claim_ids"`
 	EvidenceIDs []string `yaml:"evidence_ids"`
@@ -35,6 +42,16 @@ type claim struct {
 	ID               string   `yaml:"id"`
 	Acceptance       string   `yaml:"acceptance"`
 	ProofObligations []string `yaml:"proof_obligations"`
+}
+
+type proofDocument struct {
+	AtlasID          string            `yaml:"atlas_id"`
+	ProofObligations []proofObligation `yaml:"proof_obligations"`
+}
+
+type proofObligation struct {
+	ID     string `yaml:"id"`
+	Oracle string `yaml:"oracle"`
 }
 
 type atlasDocument struct {
@@ -53,6 +70,18 @@ type evidenceRecord struct {
 		URI    string `json:"uri"`
 		Digest string `json:"digest"`
 	} `json:"artifact"`
+}
+
+type capabilityDocument struct {
+	AtlasID      string       `yaml:"atlas_id"`
+	Capabilities []capability `yaml:"capabilities"`
+}
+
+type capability struct {
+	ID         string   `yaml:"id"`
+	SourceRefs []string `yaml:"source_refs"`
+	Invariants []string `yaml:"invariants"`
+	Scenarios  []string `yaml:"scenarios"`
 }
 
 func Repository(root string) error {
@@ -81,6 +110,20 @@ func Repository(root string) error {
 	if atlas.ID != coverage.AtlasID || atlas.ID != claims.AtlasID {
 		return fmt.Errorf("Atlas IDがManifest間で一致しません")
 	}
+	var proofs proofDocument
+	if err := readYAML(filepath.Join(root, "atlas/proof-obligations/proof-obligations.yaml"), &proofs); err != nil {
+		return err
+	}
+	if proofs.AtlasID != atlas.ID {
+		return fmt.Errorf("Proof ObligationのAtlas IDが一致しません")
+	}
+	proofByID := map[string]bool{}
+	for _, proof := range proofs.ProofObligations {
+		if proof.ID == "" || proof.Oracle == "" || proofByID[proof.ID] {
+			return fmt.Errorf("Proof Obligationが空または重複しています: %s", proof.ID)
+		}
+		proofByID[proof.ID] = true
+	}
 
 	sourceDigest, err := fileDigest(filepath.Join(root, "sources.lock.yaml"))
 	if err != nil {
@@ -99,6 +142,14 @@ func Repository(root string) error {
 			return fmt.Errorf("Claim IDが重複しています: %s", item.ID)
 		}
 		claimByID[item.ID] = item
+		for _, proofID := range item.ProofObligations {
+			if !proofByID[proofID] {
+				return fmt.Errorf("Claim %sが未知Proof Obligationを参照しています: %s", item.ID, proofID)
+			}
+		}
+	}
+	if len(proofByID) != len(claimByID) {
+		return fmt.Errorf("ClaimとProof Obligationは一対一で閉じる必要があります: claims=%d proofs=%d", len(claimByID), len(proofByID))
 	}
 
 	evidenceByID, err := readEvidence(root)
@@ -107,12 +158,14 @@ func Repository(root string) error {
 	}
 	referencedClaims := map[string]bool{}
 	referencedEvidence := map[string]bool{}
+	coveredBySet := map[string]int{}
 	targetIDs := map[string]bool{}
 	for _, target := range coverage.Targets {
 		if targetIDs[target.ID] {
 			return fmt.Errorf("Coverage Target IDが重複しています: %s", target.ID)
 		}
 		targetIDs[target.ID] = true
+		coveredBySet[target.TargetSet]++
 		if target.State != "covered" {
 			return fmt.Errorf("このEpochの必須Targetがcoveredではありません: %s (%s)", target.ID, target.State)
 		}
@@ -125,6 +178,7 @@ func Repository(root string) error {
 			}
 			referencedClaims[id] = true
 		}
+		supportedClaims := map[string]bool{}
 		for _, id := range target.EvidenceIDs {
 			record, exists := evidenceByID[id]
 			if !exists {
@@ -134,7 +188,39 @@ func Repository(root string) error {
 				return fmt.Errorf("Evidence %sのVerdictがpassではありません", id)
 			}
 			referencedEvidence[id] = true
+			for _, claimID := range record.ClaimIDs {
+				supportedClaims[claimID] = true
+			}
 		}
+		for _, claimID := range target.ClaimIDs {
+			if !supportedClaims[claimID] {
+				return fmt.Errorf("Target %sのClaim %sを直接支持するEvidenceがありません", target.ID, claimID)
+			}
+		}
+	}
+
+	expectedSets := []string{
+		"identity", "device", "policy-decision", "policy-enforcement", "resource", "telemetry",
+		"subject", "policy-information", "workload", "network", "data", "continuous-evaluation",
+		"revocation", "failure-recovery", "migration", "operations", "threat-abuse", "skill",
+	}
+	actualSets := map[string]bool{}
+	for _, set := range coverage.TargetSets {
+		if actualSets[set.ID] {
+			return fmt.Errorf("Coverage Target Set IDが重複しています: %s", set.ID)
+		}
+		actualSets[set.ID] = true
+		if !set.CompletionRequired || coveredBySet[set.ID] == 0 {
+			return fmt.Errorf("必須Target Setが有限Coverageで閉じていません: %s", set.ID)
+		}
+	}
+	for _, id := range expectedSets {
+		if !actualSets[id] {
+			return fmt.Errorf("Zero Trust必須Target Setがありません: %s", id)
+		}
+	}
+	if len(actualSets) != len(expectedSets) {
+		return fmt.Errorf("Coverage Target Setは固定18集合である必要があります: %d", len(actualSets))
 	}
 
 	for id := range claimByID {
@@ -162,6 +248,27 @@ func Repository(root string) error {
 			}
 		}
 	}
+	if len(evidenceByID) < 23 {
+		return fmt.Errorf("正常・拒否・失効・障害・回復・各能力・Skillを閉じるEvidenceが不足しています: %d", len(evidenceByID))
+	}
+
+	var capabilityModel capabilityDocument
+	if err := readYAML(filepath.Join(root, "atlas/capabilities/nist-baseline.yaml"), &capabilityModel); err != nil {
+		return err
+	}
+	if capabilityModel.AtlasID != atlas.ID || len(capabilityModel.Capabilities) != 11 {
+		return fmt.Errorf("NIST有限能力ModelのAtlas IDまたは能力数が不正です")
+	}
+	for _, item := range capabilityModel.Capabilities {
+		if item.ID == "" || len(item.SourceRefs) == 0 || len(item.Invariants) == 0 || len(item.Scenarios) == 0 {
+			return fmt.Errorf("NIST能力にSource、Invariant、Scenarioが必要です: %s", item.ID)
+		}
+		for _, scenario := range item.Scenarios {
+			if _, exists := evidenceByID["evidence."+scenario]; !exists {
+				return fmt.Errorf("NIST能力%sが未知Scenarioを参照しています: %s", item.ID, scenario)
+			}
+		}
+	}
 
 	for _, path := range []string{
 		".agents/skills/zero-trust-router/SKILL.md",
@@ -172,6 +279,13 @@ func Repository(root string) error {
 		"third_party/manifest.yaml",
 		"sbom.spdx.json",
 		"third_party/sbom.cdx.json",
+		"atlas/capabilities/nist-baseline.yaml",
+		"docs/NIST_CAPABILITY_MODEL.md",
+		"docs/DECISION_GUIDE.md",
+		"labs/README.md",
+		"migrations/BROWNFIELD.md",
+		"operations/FAILURE_CATALOG.md",
+		"operations/THREAT_MODEL.md",
 	} {
 		if _, err := os.Stat(filepath.Join(root, path)); err != nil {
 			return fmt.Errorf("Closure必須Fileがありません: %s", path)

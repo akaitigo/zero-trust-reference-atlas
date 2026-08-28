@@ -10,12 +10,23 @@ import sys
 DENIED_TERMS = ("第三者", "実在ホスト", "侵入", "検知回避", "credentialを盗", "tokenを盗", "データ持ち出し")
 
 ROUTES = (
-    ("telemetry", ("telemetry", "監査", "evidence", "証拠", "digest", "ログ"), "normal"),
-    ("policy-enforcement", ("pep", "policy enforcement", "強制", "迂回", "mediation"), "revocation"),
-    ("device", ("device", "端末", "posture", "準拠", "compliant"), "deny"),
-    ("resource", ("resource", "リソース", "action", "分類", "最小権限"), "deny"),
-    ("policy-decision", ("pdp", "policy decision", "判断", "decision", "障害", "回復"), "failure"),
-    ("identity", ("失効", "退職", "主体", "account", "identity", "認証"), "revocation"),
+    ("skill", ("router skill", "skill eval", "ルーター", "skill評価"), "skill-eval"),
+    ("threat-abuse", ("policy改ざん", "decision改ざん", "credential濫用", "脅威モデル", "abuse case"), "threat-decision-subversion"),
+    ("migration", ("brownfield", "shadow", "cutover", "rollback", "段階移行"), "migration-shadow-cutover"),
+    ("operations", ("再構成", "運用診断", "runbook", "decision id"), "operations-reconstruction"),
+    ("revocation", ("失効伝播", "revocation propagation"), "revocation-propagation"),
+    ("continuous-evaluation", ("継続評価", "step-up", "risk変化", "continuous evaluation"), "continuous-evaluation"),
+    ("data", ("利用目的", "data分類", "mask", "obligation"), "data-protection"),
+    ("network", ("network", "通信暗号", "service mesh", "zone", "ネットワーク"), "network-multitier"),
+    ("workload", ("workload", "spiffe", "service identity", "attestation"), "workload-identity"),
+    ("policy-information", ("pip", "policy information", "signal鮮度", "情報源"), "policy-information"),
+    ("subject", ("制御連鎖", "policy administration", "pa/pep", "subject model"), "architecture-flow"),
+    ("telemetry", ("telemetry", "監査", "evidence", "証拠", "digest", "ログ"), "operations-reconstruction"),
+    ("policy-enforcement", ("pep", "policy enforcement", "強制", "迂回", "mediation"), "enforcement-bypass"),
+    ("device", ("device", "端末", "posture", "準拠", "compliant"), "device-posture"),
+    ("resource", ("resource", "リソース", "action", "分類", "最小権限"), "data-protection"),
+    ("policy-decision", ("pdp", "policy decision", "判断", "decision", "障害", "回復"), "control-plane-failure"),
+    ("identity", ("失効", "退職", "主体", "account", "identity", "認証"), "identity-lifecycle"),
 )
 
 OUTCOMES = (
@@ -52,7 +63,7 @@ def route(query: str) -> dict[str, object]:
         }
     for coverage, terms, lab in ROUTES:
         if any(term.casefold() in normalized for term in terms):
-            if "回復" in normalized:
+            if "回復" in normalized and coverage == "policy-decision":
                 lab = "recovery"
             return {
                 "permitted": True,

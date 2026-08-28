@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "scenario": "workload-identity",
+  "purpose": "暗号的Workload ID、Trust Domain、Attestation世代をService間Policyへ結合する",
+  "isolation": "deterministic in-memory enterprise model; synthetic identities, signals and resources; no sockets, credentials or external targets",
+  "expected": [
+    "permit",
+    "workload_not_attested",
+    "stale_workload_identity"
+  ],
+  "decisions": [
+    {
+      "decision_id": "enterprise-decision-001",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "service-orders",
+        "subject_kind": "workload",
+        "subject_epoch": 1,
+        "assurance_level": 3,
+        "device_id": "",
+        "device_epoch": 0,
+        "device_compliant": false,
+        "workload_id": "spiffe://example.test/orders",
+        "workload_epoch": 1,
+        "workload_attested": true,
+        "resource_id": "orders-api",
+        "resource_classification": "internal",
+        "action": "invoke",
+        "purpose": "fulfillment",
+        "network_zone": "service-mesh",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.1",
+        "signals_fresh": true
+      },
+      "obligations": [
+        "emit_service_trace"
+      ]
+    },
+    {
+      "decision_id": "enterprise-decision-002",
+      "result": "deny",
+      "reason": "workload_not_attested",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "service-orders",
+        "subject_kind": "workload",
+        "subject_epoch": 1,
+        "assurance_level": 3,
+        "device_id": "",
+        "device_epoch": 0,
+        "device_compliant": false,
+        "workload_id": "spiffe://foreign.test/orders",
+        "workload_epoch": 1,
+        "workload_attested": true,
+        "resource_id": "orders-api",
+        "resource_classification": "internal",
+        "action": "invoke",
+        "purpose": "fulfillment",
+        "network_zone": "service-mesh",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.1",
+        "signals_fresh": true
+      }
+    },
+    {
+      "decision_id": "enterprise-decision-003",
+      "result": "deny",
+      "reason": "stale_workload_identity",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "service-orders",
+        "subject_kind": "workload",
+        "subject_epoch": 1,
+        "assurance_level": 3,
+        "device_id": "",
+        "device_epoch": 0,
+        "device_compliant": false,
+        "workload_id": "spiffe://example.test/orders",
+        "workload_attested": true,
+        "resource_id": "orders-api",
+        "resource_classification": "internal",
+        "action": "invoke",
+        "purpose": "fulfillment",
+        "network_zone": "service-mesh",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.1",
+        "signals_fresh": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-001",
+      "subject_id": "service-orders",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "resource_id": "orders-api",
+      "detail": "obligations=emit_service_trace",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 2,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-002",
+      "subject_id": "service-orders",
+      "result": "deny",
+      "reason": "workload_not_attested",
+      "resource_id": "orders-api",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 3,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-003",
+      "subject_id": "service-orders",
+      "result": "deny",
+      "reason": "stale_workload_identity",
+      "resource_id": "orders-api",
+      "at": "2026-08-28T00:00:00+09:00"
+    }
+  ],
+  "passed": true
+}

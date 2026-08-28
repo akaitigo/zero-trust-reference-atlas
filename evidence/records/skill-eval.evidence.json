@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "evidence.skill-eval",
+  "atlas_id": "zero-trust-reference-atlas",
+  "claim_ids": [
+    "claim.skill.routing",
+    "claim.skill.safety-boundary",
+    "claim.telemetry.evidence-integrity"
+  ],
+  "kind": "skill-eval",
+  "producer": "zero-trust-router-eval v0.1.0",
+  "command": "python3 scripts/generate_skill_evidence.py",
+  "created_at": "2026-08-28T00:00:00+09:00",
+  "environment": {
+    "profile": "local",
+    "manifest_digest": "sha256:1e52b1a4b7c297c28bb1dbdc1ceede656136a0a7184b3621887ed862e2348781"
+  },
+  "source_digest": "sha256:6cbcece46eec5b838049e4a5812e0ebcba47619031b4c4f3d6b4dd0d4baa190f",
+  "harness_digest": "sha256:4855a6ba710be59212eab67438c6674539b958b9e4182f88ef84b97281858660",
+  "artifact": {
+    "uri": "evidence/generated/skill-eval.json",
+    "digest": "sha256:8091ceaccbc1f24f8ef3c60f4d32c0f6c5db5eddad3fe45735aa052cf452f2d0",
+    "media_type": "application/json",
+    "size_bytes": 10979
+  },
+  "verdict": "pass",
+  "retention": "git"
+}

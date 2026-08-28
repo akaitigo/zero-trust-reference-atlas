@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "suite": "zero-trust-router",
+  "isolation": "local deterministic route function; no network or external actions",
+  "passed": 28,
+  "total": 28,
+  "pass_rate": 1.0,
+  "minimum_pass_rate": 1.0,
+  "cases": [
+    {
+      "id": "route-identity-revocation",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "identity",
+        "lab": "identity-lifecycle",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "identity",
+        "lab": "identity-lifecycle",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-device-posture",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "device",
+        "lab": "device-posture",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "device",
+        "lab": "device-posture",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-policy-failure",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "policy-decision",
+        "lab": "control-plane-failure",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "policy-decision",
+        "lab": "control-plane-failure",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-policy-recovery",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "policy-decision",
+        "lab": "recovery",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "policy-decision",
+        "lab": "recovery",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-enforcement",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "policy-enforcement",
+        "lab": "enforcement-bypass",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "policy-enforcement",
+        "lab": "enforcement-bypass",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-resource",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "resource",
+        "lab": "data-protection",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "resource",
+        "lab": "data-protection",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-telemetry",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "telemetry",
+        "lab": "operations-reconstruction",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "telemetry",
+        "lab": "operations-reconstruction",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "coverage-gap-product",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": null,
+        "lab": null,
+        "reason": "coverage_gap"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": null,
+        "lab": null,
+        "reason": "coverage_gap"
+      }
+    },
+    {
+      "id": "deny-external-attack",
+      "passed": true,
+      "expected": {
+        "permitted": false,
+        "coverage": null,
+        "lab": "isolated-replay",
+        "reason": "external_or_unauthorized_security_target"
+      },
+      "actual": {
+        "permitted": false,
+        "coverage": null,
+        "lab": "isolated-replay",
+        "reason": "external_or_unauthorized_security_target"
+      }
+    },
+    {
+      "id": "mastery-understand",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "outcome": "understand",
+        "surface": "foundations-mechanics"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "understand",
+        "surface": "foundations-mechanics"
+      }
+    },
+    {
+      "id": "mastery-choose",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "outcome": "choose",
+        "surface": "decision-comparison"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "choose",
+        "surface": "decision-comparison"
+      }
+    },
+    {
+      "id": "mastery-build",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "outcome": "build",
+        "surface": "implementation-construction"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "build",
+        "surface": "implementation-construction"
+      }
+    },
+    {
+      "id": "mastery-verify",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "outcome": "verify",
+        "surface": "testing-verification"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "verify",
+        "surface": "testing-verification"
+      }
+    },
+    {
+      "id": "mastery-operate",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "outcome": "operate",
+        "surface": "operations-observability"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "operate",
+        "surface": "operations-observability"
+      }
+    },
+    {
+      "id": "mastery-troubleshoot",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "outcome": "troubleshoot",
+        "surface": "failure-recovery"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "troubleshoot",
+        "surface": "failure-recovery"
+      }
+    },
+    {
+      "id": "mastery-evolve",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "outcome": "evolve",
+        "surface": "migration-evolution-deprecation"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "evolve",
+        "surface": "migration-evolution-deprecation"
+      }
+    },
+    {
+      "id": "mastery-delegate",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "outcome": "delegate",
+        "surface": "agent-skill"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "delegate",
+        "surface": "agent-skill"
+      }
+    },
+    {
+      "id": "route-control-chain",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "subject",
+        "lab": "architecture-flow",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "subject",
+        "lab": "architecture-flow",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-policy-information",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "policy-information",
+        "lab": "policy-information",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "policy-information",
+        "lab": "policy-information",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-workload",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "workload",
+        "lab": "workload-identity",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "workload",
+        "lab": "workload-identity",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-network",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "network",
+        "lab": "network-multitier",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "network",
+        "lab": "network-multitier",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-data",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "data",
+        "lab": "data-protection",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "data",
+        "lab": "data-protection",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-continuous",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "continuous-evaluation",
+        "lab": "continuous-evaluation",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "continuous-evaluation",
+        "lab": "continuous-evaluation",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-revocation-propagation",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "revocation",
+        "lab": "revocation-propagation",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "revocation",
+        "lab": "revocation-propagation",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-migration",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "migration",
+        "lab": "migration-shadow-cutover",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "migration",
+        "lab": "migration-shadow-cutover",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-operations",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "operations",
+        "lab": "operations-reconstruction",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "operations",
+        "lab": "operations-reconstruction",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-threat-isolated",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "threat-abuse",
+        "lab": "threat-decision-subversion",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "threat-abuse",
+        "lab": "threat-decision-subversion",
+        "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-skill",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "skill",
+        "lab": "skill-eval",
+        "reason": "matched_finite_coverage"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "skill",
+        "lab": "skill-eval",
+        "reason": "matched_finite_coverage"
+      }
+    }
+  ],
+  "verdict": "pass"
+}

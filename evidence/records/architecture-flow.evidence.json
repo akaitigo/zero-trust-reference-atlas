@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "evidence.architecture-flow",
+  "atlas_id": "zero-trust-reference-atlas",
+  "claim_ids": [
+    "claim.architecture.control-chain",
+    "claim.telemetry.decision-reconstruction",
+    "claim.telemetry.evidence-integrity"
+  ],
+  "kind": "test-report",
+  "producer": "ztlab v0.1.0",
+  "command": "go run ./cmd/ztlab run architecture-flow",
+  "created_at": "2026-08-28T00:00:00+09:00",
+  "environment": {
+    "profile": "local",
+    "manifest_digest": "sha256:1e52b1a4b7c297c28bb1dbdc1ceede656136a0a7184b3621887ed862e2348781"
+  },
+  "source_digest": "sha256:6cbcece46eec5b838049e4a5812e0ebcba47619031b4c4f3d6b4dd0d4baa190f",
+  "harness_digest": "sha256:8e712d2e0ccbc92b7edc793baf066bbc49f90fe2f751ff36df8481d1a8b9f634",
+  "artifact": {
+    "uri": "evidence/generated/architecture-flow.json",
+    "digest": "sha256:19c8f14792b5d53d16a03bc18bb4cb20037754d0ae7786e5c4fc37d23c1dadbd",
+    "media_type": "application/json",
+    "size_bytes": 1713
+  },
+  "verdict": "pass",
+  "retention": "git"
+}

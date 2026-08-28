@@ -28,14 +28,24 @@ type Resource struct {
 }
 
 type Snapshot struct {
-	SubjectID       string `json:"subject_id"`
-	SubjectEpoch    int    `json:"subject_epoch"`
-	DeviceID        string `json:"device_id"`
-	DeviceEpoch     int    `json:"device_epoch"`
-	DeviceCompliant bool   `json:"device_compliant"`
-	ResourceID      string `json:"resource_id"`
-	Classification  string `json:"resource_classification"`
-	Action          string `json:"action"`
+	SubjectID                string `json:"subject_id"`
+	SubjectKind              string `json:"subject_kind,omitempty"`
+	SubjectEpoch             int    `json:"subject_epoch"`
+	AssuranceLevel           int    `json:"assurance_level,omitempty"`
+	DeviceID                 string `json:"device_id"`
+	DeviceEpoch              int    `json:"device_epoch"`
+	DeviceCompliant          bool   `json:"device_compliant"`
+	WorkloadID               string `json:"workload_id,omitempty"`
+	WorkloadEpoch            int    `json:"workload_epoch,omitempty"`
+	WorkloadAttested         bool   `json:"workload_attested,omitempty"`
+	ResourceID               string `json:"resource_id"`
+	Classification           string `json:"resource_classification"`
+	Action                   string `json:"action"`
+	Purpose                  string `json:"purpose,omitempty"`
+	NetworkZone              string `json:"network_zone,omitempty"`
+	NetworkEncrypted         bool   `json:"network_encrypted,omitempty"`
+	PolicyInformationVersion string `json:"policy_information_version,omitempty"`
+	SignalsFresh             bool   `json:"signals_fresh,omitempty"`
 }
 
 type Decision struct {
@@ -45,6 +55,7 @@ type Decision struct {
 	PolicyRevision string   `json:"policy_revision"`
 	EvaluatedAt    string   `json:"evaluated_at"`
 	Snapshot       Snapshot `json:"snapshot"`
+	Obligations    []string `json:"obligations,omitempty"`
 }
 
 type Event struct {
@@ -54,6 +65,8 @@ type Event struct {
 	SubjectID  string `json:"subject_id,omitempty"`
 	Result     string `json:"result,omitempty"`
 	Reason     string `json:"reason,omitempty"`
+	ResourceID string `json:"resource_id,omitempty"`
+	Detail     string `json:"detail,omitempty"`
 	At         string `json:"at"`
 }
 

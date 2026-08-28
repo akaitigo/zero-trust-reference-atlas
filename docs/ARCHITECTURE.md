@@ -3,22 +3,28 @@
 ## Control chain
 
 ```text
-Identity + Device + Resource + Action
-                |
-                v
-        Policy Decision
-                |
-                v
-       Policy Enforcement
-                |
-                v
-            Resource
-                |
-                v
-           Telemetry
+Subject (Human / Workload) + Device / Attestation
+                     + Resource / Action / Purpose
+                     + Network / Threat / History
+                                |
+                  Policy Information Points
+                                |
+                                v
+                     Policy Engine / Decision
+                                |
+                     Policy Administrator
+                                |
+                                v
+                  Policy Enforcement Point
+                                |
+                                v
+                            Resource
+                                |
+                                v
+              Telemetry -> Continuous Evaluation
 ```
 
-ネットワーク位置や所有形態だけで権限は増加しません。ローカルReference Engineは各入力を一つのDecisionへ束縛し、Enforcement結果と理由をTelemetryへ残します。
+ネットワーク位置や所有形態だけで権限は増加しません。ローカルReference Engineは各入力とPIP Versionを一つのDecisionへ束縛し、PA/PEPのEnforcement結果、Reason、ObligationをTelemetryへ残します。責任境界とNIST節の対応は`docs/NIST_CAPABILITY_MODEL.md`を正本とします。
 
 ## Decision result
 

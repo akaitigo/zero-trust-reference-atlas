@@ -10,10 +10,10 @@ description: ゼロトラストの理解、選択、実装、検証、運用、�
 ## Route
 
 1. `mastery.yaml`で依頼が8 Outcomeと14 Surfaceのどこに属するか確認する。
-2. `coverage.yaml`で対象が`identity`、`device`、`policy-decision`、`policy-enforcement`、`resource`、`telemetry`のどれか確認する。
+2. `coverage.yaml`の18 Target Setから、Resource/Subject/PIP/Decision/Enforcement、Identity/Device/Workload、Network/Data、継続評価/Telemetry/失効/障害回復、移行/運用/Threat、Skillのどこに属するか確認する。
 3. 自動Routeが役立つ場合は`scripts/route.py "<依頼>"`を実行する。
 4. 対象ClaimとAcceptanceは`atlas/claims/claims.yaml`、実行手順は返されたLabまたは`operations/RUNBOOK.md`を読む。
-5. 実行を伴う依頼では`go run ./cmd/ztlab run <scenario>`を使い、全体検証では`make check`を使う。
+5. 実行を伴う依頼では`go run ./cmd/ztlab run <scenario>`を使い、Skill自身は`python3 scripts/generate_skill_evidence.py --check`、全体は`make check`で検証する。
 6. Masteryが要求する成果物が未実装なら、存在すると推測せずMastery Gapとして返す。Coverage外の要求は対象外または別Atlasであることを返す。
 
 設計、診断、回復、Reviewの対応表が必要な場合だけ[Capability Index](references/capability-index.md)を読む。攻撃・迂回・侵入に関係する依頼では、実行前に[Safety Boundary](references/safety-boundary.md)を読む。

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "scenario": "policy-information",
+  "purpose": "PIPの鮮度、可用性、VersionをDecisionへ結合し、欠落時はFail Closedする",
+  "isolation": "deterministic in-memory enterprise model; synthetic identities, signals and resources; no sockets, credentials or external targets",
+  "expected": [
+    "stale_policy_information",
+    "policy_information_unavailable",
+    "permit after refresh"
+  ],
+  "decisions": [
+    {
+      "decision_id": "enterprise-decision-001",
+      "result": "deny",
+      "reason": "stale_policy_information",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "analyst-001",
+        "subject_kind": "human",
+        "subject_epoch": 1,
+        "assurance_level": 2,
+        "device_id": "managed-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "customer-records",
+        "resource_classification": "restricted",
+        "action": "read",
+        "purpose": "support",
+        "network_zone": "enterprise",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.1"
+      }
+    },
+    {
+      "decision_id": "enterprise-decision-002",
+      "result": "deny",
+      "reason": "policy_information_unavailable",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "analyst-001",
+        "subject_kind": "human",
+        "subject_epoch": 1,
+        "assurance_level": 2,
+        "device_id": "managed-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "customer-records",
+        "resource_classification": "restricted",
+        "action": "read",
+        "purpose": "support",
+        "network_zone": "enterprise",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.1"
+      }
+    },
+    {
+      "decision_id": "enterprise-decision-003",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "policy_revision": "policy-2026-08-28.2",
+      "evaluated_at": "2026-08-28T00:00:00+09:00",
+      "snapshot": {
+        "subject_id": "analyst-001",
+        "subject_kind": "human",
+        "subject_epoch": 1,
+        "assurance_level": 2,
+        "device_id": "managed-001",
+        "device_epoch": 1,
+        "device_compliant": true,
+        "resource_id": "customer-records",
+        "resource_classification": "restricted",
+        "action": "read",
+        "purpose": "support",
+        "network_zone": "enterprise",
+        "network_encrypted": true,
+        "policy_information_version": "pip-2026-08-28.2",
+        "signals_fresh": true
+      },
+      "obligations": [
+        "mask_sensitive_fields",
+        "emit_audit_event"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-001",
+      "subject_id": "analyst-001",
+      "result": "deny",
+      "reason": "stale_policy_information",
+      "resource_id": "customer-records",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 2,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-002",
+      "subject_id": "analyst-001",
+      "result": "deny",
+      "reason": "policy_information_unavailable",
+      "resource_id": "customer-records",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 3,
+      "type": "policy_information_refreshed",
+      "detail": "pip-2026-08-28.2",
+      "at": "2026-08-28T00:00:00+09:00"
+    },
+    {
+      "sequence": 4,
+      "type": "enforced",
+      "decision_id": "enterprise-decision-003",
+      "subject_id": "analyst-001",
+      "result": "permit",
+      "reason": "policy_satisfied",
+      "resource_id": "customer-records",
+      "detail": "obligations=mask_sensitive_fields,emit_audit_event",
+      "at": "2026-08-28T00:00:00+09:00"
+    }
+  ],
+  "passed": true
+}

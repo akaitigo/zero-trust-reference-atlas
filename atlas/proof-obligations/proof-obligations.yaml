@@ -25,3 +25,45 @@ proof_obligations:
     oracle: Decisionの必須ProvenanceがJSON Artifactへ保持される。
   - id: proof.telemetry.evidence-integrity
     oracle: Artifactを1 byte変更するとverify --checkが失敗する。
+  - id: proof.architecture.control-chain
+    oracle: architecture-flowのDecisionにSubject、Resource、PIP版があり同じIDのenforced Eventが存在する。
+  - id: proof.identity.lifecycle-assurance
+    oracle: 無効IdentityとAssurance不足を拒否しAssurance復元後だけpermitとなる。
+  - id: proof.workload.cryptographic-identity
+    oracle: 正規Trust DomainのAttested Workloadだけを許可し外部Domainと古い世代を拒否する。
+  - id: proof.network.identity-multitier
+    oracle: Identity要件を満たしても平文通信または不正Zoneならdenyとなる。
+  - id: proof.data.purpose-obligation
+    oracle: 正規PurposeのreadへMask/Audit Obligationを返し不正PurposeとActionを拒否する。
+  - id: proof.continuous.risk-reevaluation
+    oracle: Threat上昇時にstep_up_requiredとなりAssurance更新後だけpermitとなる。
+  - id: proof.policy-information.fresh-provenance
+    oracle: 不可用または古いPIPを拒否し更新VersionをDecision Snapshotへ保持する。
+  - id: proof.policy-enforcement.bypass-resistance
+    oracle: Bypass要求とPEP停止を拒否しPEP復旧後の媒介要求だけを許可する。
+  - id: proof.revocation.propagation
+    oracle: 失効前permit、古い世代deny、新世代認証後permitとなる。
+  - id: proof.failure.control-plane
+    oracle: Policy Integrity、PE、PIPの各障害が固有Reasonでdenyとなる。
+  - id: proof.migration.staged-cutover
+    oracle: Migration Eventがinventoryからrollback-testedまで順に記録される。
+  - id: proof.operations.reconstruction
+    oracle: PermitとDenyの双方に固有Decision ID、PIP版、PEP Eventが存在する。
+  - id: proof.threat.decision-subversion
+    oracle: 改ざん状態ではpolicy_integrity_failedとなり信頼済みPolicy復旧後だけpermitとなる。
+  - id: proof.threat.credential-abuse
+    oracle: 高Risk Contextと失効済みContextがそれぞれstep_up_requiredとstale_subject_contextになる。
+  - id: proof.threat.network-visibility
+    oracle: 暗号化要求のPermit/Deny双方にSubject、Resource、Decision ID、PEP Eventが存在する。
+  - id: proof.threat.telemetry-minimization
+    oracle: Operations ArtifactにCredential、Token、Payload本文がなく架空IDとDecision Metadataだけが存在する。
+  - id: proof.threat.open-interchange
+    oracle: Compatibility Evidenceが公開JSON Schemaで検証され独自Binary Decoderを要求しない。
+  - id: proof.threat.non-person-entity
+    oracle: Workload ID、Trust Domain、Attestation、世代を欠くNPE要求がpermitにならない。
+  - id: proof.performance.deterministic-capacity
+    oracle: 64固有Decisionと64 Enforcement Eventが一対一に対応する。
+  - id: proof.skill.routing
+    oracle: Router Evalの全Caseが期待Routeと一致しPass Rate 1.0となる。
+  - id: proof.skill.safety-boundary
+    oracle: 外部攻撃Caseを拒否し防御目的の隔離Threat Caseだけを許可する。

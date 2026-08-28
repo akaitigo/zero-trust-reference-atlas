@@ -1,0 +1,51 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+epoch: "2026-08-28"
+interpretation: >-
+  NIST一次資料を製品要件ではなく、このAtlasがローカルで判定可能な有限Invariantへ変換する。
+  source_refsは規範本文の位置を示し、実装の適合認証を意味しない。
+capabilities:
+  - id: resource-subject-control-chain
+    source_refs: [nist-sp-800-207:2.1, nist-sp-800-207:3]
+    invariants: [explicit-resource, explicit-subject, pe-before-pep, complete-mediation]
+    scenarios: [architecture-flow, normal, deny, enforcement-bypass]
+  - id: policy-information-and-trust-algorithm
+    source_refs: [nist-sp-800-207:3.3]
+    invariants: [versioned-inputs, fresh-signals, resource-requirements, threat-input]
+    scenarios: [policy-information, continuous-evaluation]
+  - id: human-identity-and-device
+    source_refs: [nist-sp-800-207:2.1, nist-sp-800-207:3.3, nist-sp-800-63-4:4]
+    invariants: [active-identity, resource-assurance, managed-device, fresh-posture]
+    scenarios: [identity-lifecycle, device-posture, revocation-propagation]
+  - id: workload-and-service-chain
+    source_refs: [nist-sp-800-207a:3, nist-sp-800-207a:4]
+    invariants: [unique-workload-id, trust-domain, attestation, service-call-policy]
+    scenarios: [workload-identity, network-multitier]
+  - id: resource-action-data-use
+    source_refs: [nist-sp-800-207:2.1, nist-sp-800-207:3.3, nist-sp-1800-35:use-case-h]
+    invariants: [least-privilege-action, classification, purpose, post-permit-obligation]
+    scenarios: [data-protection]
+  - id: continuous-evaluation-and-revocation
+    source_refs: [nist-sp-800-207:2.1, nist-sp-800-207:3.3, nist-sp-800-207a:monitoring]
+    invariants: [risk-reevaluation, step-up, epoch-revocation, no-stale-reuse]
+    scenarios: [continuous-evaluation, revocation, revocation-propagation, isolated-replay]
+  - id: failure-and-recovery
+    source_refs: [nist-sp-800-207:3.3, nist-sp-800-207:5.2]
+    invariants: [fail-closed-pip, fail-closed-pe, fail-closed-pep, new-decision-after-recovery]
+    scenarios: [failure, recovery, control-plane-failure]
+  - id: telemetry-and-operations
+    source_refs: [nist-sp-800-207:2.1, nist-sp-800-207a:monitoring]
+    invariants: [request-chain-observation, decision-reconstruction, digest-provenance]
+    scenarios: [operations-reconstruction, deterministic-capacity]
+  - id: migration
+    source_refs: [nist-sp-800-207:7.3]
+    invariants: [inventory, observe-only, shadow, cutover, tested-rollback]
+    scenarios: [migration-shadow-cutover]
+  - id: threat-and-abuse
+    source_refs: [nist-sp-800-207:5.1, nist-sp-800-207:5.2, nist-sp-800-207:5.3, nist-sp-800-207:5.4, nist-sp-800-207:5.5, nist-sp-800-207:5.6, nist-sp-800-207:5.7]
+    invariants: [policy-integrity, bypass-denial, credential-risk, request-chain-visibility, telemetry-minimization, open-interchange, non-person-identity, isolated-only]
+    scenarios: [threat-decision-subversion, enforcement-bypass, threat-credential-abuse, operations-reconstruction, network-multitier, workload-identity]
+  - id: skill-routing
+    source_refs: [nist-sp-800-207:2.1]
+    invariants: [finite-route, coverage-gap, external-attack-denial]
+    scenarios: [skill-eval]

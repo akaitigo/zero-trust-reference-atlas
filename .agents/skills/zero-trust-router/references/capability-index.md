@@ -4,11 +4,16 @@
 
 | 依頼 | Coverage | 主なLab | 正本 |
 |---|---|---|---|
-| 認証済み主体、退職、Account失効 | `identity` | `normal`, `revocation`, `isolated-replay` | `coverage.yaml`, `atlas/claims/claims.yaml` |
-| 管理Device、Posture、古いSignal | `device` | `deny`, `isolated-replay` | `coverage.yaml`, `environments/local.json` |
-| PDP、Context合成、判断障害 | `policy-decision` | `normal`, `failure`, `recovery` | `docs/ARCHITECTURE.md` |
-| PEP、Complete Mediation、失効強制 | `policy-enforcement` | `deny`, `revocation`, `failure` | `atlas/proof-obligations/proof-obligations.yaml` |
-| Resource分類、Action、Default Deny | `resource` | `normal`, `deny` | `coverage.yaml` |
-| Decision監査、Evidence、Digest | `telemetry` | 全Lab | `evidence/records/`, `operations/RUNBOOK.md` |
+| Resource/Subject/PIP/PE/PA/PEP | `subject`, `policy-information`, `policy-decision`, `policy-enforcement`, `resource` | `architecture-flow`, `policy-information`, `enforcement-bypass` | `docs/NIST_CAPABILITY_MODEL.md` |
+| Human Identity、Assurance、Lifecycle | `identity` | `identity-lifecycle`, `revocation-propagation` | `coverage.yaml`, `atlas/claims/claims.yaml` |
+| 管理Device、Posture、古いSignal | `device` | `device-posture`, `isolated-replay` | `coverage.yaml`, `environments/local.json` |
+| Workload ID、Trust Domain、Attestation | `workload` | `workload-identity` | `docs/NIST_CAPABILITY_MODEL.md` |
+| 暗号化、多層Network/Identity Policy | `network` | `network-multitier` | `docs/DECISION_GUIDE.md` |
+| Data分類、Action、Purpose、Obligation | `data`, `resource` | `data-protection` | `docs/NIST_CAPABILITY_MODEL.md` |
+| 継続評価、Step-up、失効 | `continuous-evaluation`, `revocation` | `continuous-evaluation`, `revocation-propagation` | `operations/RUNBOOK.md` |
+| 障害、回復、Control Plane保護 | `failure-recovery`, `threat-abuse` | `control-plane-failure`, `recovery`, `threat-decision-subversion` | `operations/FAILURE_CATALOG.md`, `operations/THREAT_MODEL.md` |
+| Brownfield移行とRollback | `migration` | `migration-shadow-cutover` | `migrations/BROWNFIELD.md` |
+| Decision監査、Evidence、Digest | `telemetry`, `operations` | `operations-reconstruction`, 全Lab | `evidence/records/`, `operations/RUNBOOK.md` |
+| Routerと安全境界 | `skill` | `skill-eval` | `evidence/generated/skill-eval.json` |
 
-このAtlasが実装するProfileは`local`だけです。Masteryが要求するBenchmark、Product間Compatibility、Brownfield Migration等に未実装成果物がある場合はMastery Gapとして返します。製品固有設定、Cloud Live、組織横断相互運用はCoverage Gapとして返します。
+このAtlasが実装するProfileは`local`だけです。製品固有設定、Cloud Live、組織横断相互運用はCoverage Gapとして返します。

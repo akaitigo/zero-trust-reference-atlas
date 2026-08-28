@@ -16,7 +16,14 @@ type ScenarioResult struct {
 }
 
 func Names() []string {
-	return []string{"normal", "deny", "revocation", "failure", "recovery", "isolated-replay"}
+	return []string{
+		"normal", "deny", "revocation", "failure", "recovery", "isolated-replay",
+		"architecture-flow", "identity-lifecycle", "device-posture", "workload-identity",
+		"network-multitier", "data-protection", "continuous-evaluation", "policy-information",
+		"enforcement-bypass", "revocation-propagation", "control-plane-failure",
+		"migration-shadow-cutover", "operations-reconstruction",
+		"threat-decision-subversion", "threat-credential-abuse", "deterministic-capacity",
+	}
 }
 
 func Run(name string) (ScenarioResult, error) {
@@ -33,6 +40,38 @@ func Run(name string) (ScenarioResult, error) {
 		return runRecovery(), nil
 	case "isolated-replay":
 		return runIsolatedReplay(), nil
+	case "architecture-flow":
+		return runArchitectureFlow(), nil
+	case "identity-lifecycle":
+		return runIdentityLifecycle(), nil
+	case "device-posture":
+		return runDevicePosture(), nil
+	case "workload-identity":
+		return runWorkloadIdentity(), nil
+	case "network-multitier":
+		return runNetworkMultitier(), nil
+	case "data-protection":
+		return runDataProtection(), nil
+	case "continuous-evaluation":
+		return runContinuousEvaluation(), nil
+	case "policy-information":
+		return runPolicyInformation(), nil
+	case "enforcement-bypass":
+		return runEnforcementBypass(), nil
+	case "revocation-propagation":
+		return runRevocationPropagation(), nil
+	case "control-plane-failure":
+		return runControlPlaneFailure(), nil
+	case "migration-shadow-cutover":
+		return runMigration(), nil
+	case "operations-reconstruction":
+		return runOperationsReconstruction(), nil
+	case "threat-decision-subversion":
+		return runThreatDecisionSubversion(), nil
+	case "threat-credential-abuse":
+		return runThreatCredentialAbuse(), nil
+	case "deterministic-capacity":
+		return runDeterministicCapacity(), nil
 	default:
 		return ScenarioResult{}, fmt.Errorf("未知のScenarioです: %s", name)
 	}

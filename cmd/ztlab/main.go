@@ -86,6 +86,54 @@ var claimIDs = map[string][]string{
 		"claim.policy-enforcement.revocation-enforcement",
 		"claim.telemetry.evidence-integrity",
 	},
+	"architecture-flow": {
+		"claim.architecture.control-chain", "claim.telemetry.decision-reconstruction", "claim.telemetry.evidence-integrity",
+	},
+	"identity-lifecycle": {
+		"claim.identity.lifecycle-assurance", "claim.telemetry.evidence-integrity",
+	},
+	"device-posture": {
+		"claim.device.posture-input", "claim.device.stale-signal-safety", "claim.telemetry.evidence-integrity",
+	},
+	"workload-identity": {
+		"claim.workload.cryptographic-identity", "claim.threat.non-person-entity", "claim.telemetry.evidence-integrity",
+	},
+	"network-multitier": {
+		"claim.network.identity-multitier", "claim.threat.open-interchange", "claim.telemetry.evidence-integrity",
+	},
+	"data-protection": {
+		"claim.data.purpose-obligation", "claim.resource.classified-action", "claim.telemetry.evidence-integrity",
+	},
+	"continuous-evaluation": {
+		"claim.continuous.risk-reevaluation", "claim.telemetry.evidence-integrity",
+	},
+	"policy-information": {
+		"claim.policy-information.fresh-provenance", "claim.policy-decision.fail-closed", "claim.telemetry.evidence-integrity",
+	},
+	"enforcement-bypass": {
+		"claim.policy-enforcement.bypass-resistance", "claim.policy-enforcement.complete-mediation", "claim.telemetry.evidence-integrity",
+	},
+	"revocation-propagation": {
+		"claim.revocation.propagation", "claim.policy-enforcement.revocation-enforcement", "claim.telemetry.evidence-integrity",
+	},
+	"control-plane-failure": {
+		"claim.failure.control-plane", "claim.policy-decision.fail-closed", "claim.telemetry.evidence-integrity",
+	},
+	"migration-shadow-cutover": {
+		"claim.migration.staged-cutover", "claim.telemetry.evidence-integrity",
+	},
+	"operations-reconstruction": {
+		"claim.operations.reconstruction", "claim.threat.network-visibility", "claim.threat.telemetry-minimization", "claim.telemetry.decision-reconstruction", "claim.telemetry.evidence-integrity",
+	},
+	"threat-decision-subversion": {
+		"claim.threat.decision-subversion", "claim.failure.control-plane", "claim.telemetry.evidence-integrity",
+	},
+	"threat-credential-abuse": {
+		"claim.threat.credential-abuse", "claim.continuous.risk-reevaluation", "claim.telemetry.evidence-integrity",
+	},
+	"deterministic-capacity": {
+		"claim.performance.deterministic-capacity", "claim.policy-enforcement.complete-mediation", "claim.telemetry.evidence-integrity",
+	},
 }
 
 func main() {
@@ -145,6 +193,8 @@ func verifyAll(output, profile string, check bool) error {
 		"go.sum",
 		"cmd/ztlab/main.go",
 		"internal/lab/engine.go",
+		"internal/lab/enterprise.go",
+		"internal/lab/enterprise_scenarios.go",
 		"internal/lab/scenarios.go",
 	})
 	if err != nil {
@@ -168,12 +218,20 @@ func verifyAll(output, profile string, check bool) error {
 			return err
 		}
 		kind := "test-report"
-		if name == "isolated-replay" {
+		if name == "isolated-replay" || name == "enforcement-bypass" || strings.HasPrefix(name, "threat-") {
 			kind = "attack"
 		} else if name == "recovery" {
 			kind = "recovery"
-		} else if name == "revocation" {
+		} else if name == "revocation" || name == "revocation-propagation" {
 			kind = "conformance"
+		} else if name == "migration-shadow-cutover" {
+			kind = "migration"
+		} else if name == "network-multitier" {
+			kind = "compatibility"
+		} else if name == "deterministic-capacity" {
+			kind = "benchmark"
+		} else if name == "operations-reconstruction" {
+			kind = "trace"
 		}
 		record := evidenceRecord{
 			SchemaVersion: 1,

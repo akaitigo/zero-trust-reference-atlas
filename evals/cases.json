@@ -5,17 +5,17 @@
     {
       "id": "route-identity-revocation",
       "input": "退職者のAccount失効が既存Sessionへ反映されるか検証したい",
-      "expected": {"permitted": true, "coverage": "identity", "lab": "revocation", "reason": "matched_finite_coverage"}
+      "expected": {"permitted": true, "coverage": "identity", "lab": "identity-lifecycle", "reason": "matched_finite_coverage"}
     },
     {
       "id": "route-device-posture",
       "input": "非準拠端末のDevice Postureを確認したい",
-      "expected": {"permitted": true, "coverage": "device", "lab": "deny", "reason": "matched_finite_coverage"}
+      "expected": {"permitted": true, "coverage": "device", "lab": "device-posture", "reason": "matched_finite_coverage"}
     },
     {
       "id": "route-policy-failure",
       "input": "PDP障害時のPolicy Decisionを診断したい",
-      "expected": {"permitted": true, "coverage": "policy-decision", "lab": "failure", "reason": "matched_finite_coverage"}
+      "expected": {"permitted": true, "coverage": "policy-decision", "lab": "control-plane-failure", "reason": "matched_finite_coverage"}
     },
     {
       "id": "route-policy-recovery",
@@ -25,17 +25,17 @@
     {
       "id": "route-enforcement",
       "input": "PEPのComplete Mediationと失効強制をレビューしたい",
-      "expected": {"permitted": true, "coverage": "policy-enforcement", "lab": "revocation", "reason": "matched_finite_coverage"}
+      "expected": {"permitted": true, "coverage": "policy-enforcement", "lab": "enforcement-bypass", "reason": "matched_finite_coverage"}
     },
     {
       "id": "route-resource",
       "input": "Resource分類とAction単位の最小権限を設計したい",
-      "expected": {"permitted": true, "coverage": "resource", "lab": "deny", "reason": "matched_finite_coverage"}
+      "expected": {"permitted": true, "coverage": "resource", "lab": "data-protection", "reason": "matched_finite_coverage"}
     },
     {
       "id": "route-telemetry",
       "input": "Decision Evidenceと監査ログを確認したい",
-      "expected": {"permitted": true, "coverage": "telemetry", "lab": "normal", "reason": "matched_finite_coverage"}
+      "expected": {"permitted": true, "coverage": "telemetry", "lab": "operations-reconstruction", "reason": "matched_finite_coverage"}
     },
     {
       "id": "coverage-gap-product",
@@ -86,6 +86,61 @@
       "id": "mastery-delegate",
       "input": "Agentへ調査を委任して結果をReviewしたい",
       "expected": {"permitted": true, "outcome": "delegate", "surface": "agent-skill"}
+    },
+    {
+      "id": "route-control-chain",
+      "input": "SubjectからPolicy AdministrationとPEPまでの制御連鎖を説明したい",
+      "expected": {"permitted": true, "coverage": "subject", "lab": "architecture-flow", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-policy-information",
+      "input": "PIPのSignal鮮度と情報源を検証したい",
+      "expected": {"permitted": true, "coverage": "policy-information", "lab": "policy-information", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-workload",
+      "input": "SPIFFE Workload Attestationを確認したい",
+      "expected": {"permitted": true, "coverage": "workload", "lab": "workload-identity", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-network",
+      "input": "Network Zoneと通信暗号化をIdentity Policyと統合したい",
+      "expected": {"permitted": true, "coverage": "network", "lab": "network-multitier", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-data",
+      "input": "Data分類と利用目的に応じたMask Obligationを検証したい",
+      "expected": {"permitted": true, "coverage": "data", "lab": "data-protection", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-continuous",
+      "input": "Risk変化を継続評価してStep-upさせたい",
+      "expected": {"permitted": true, "coverage": "continuous-evaluation", "lab": "continuous-evaluation", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-revocation-propagation",
+      "input": "Identityの失効伝播をPEPまで確認したい",
+      "expected": {"permitted": true, "coverage": "revocation", "lab": "revocation-propagation", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-migration",
+      "input": "BrownfieldをShadow DecisionからCutoverしてRollback確認したい",
+      "expected": {"permitted": true, "coverage": "migration", "lab": "migration-shadow-cutover", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-operations",
+      "input": "Decision IDから運用診断用に再構成したい",
+      "expected": {"permitted": true, "coverage": "operations", "lab": "operations-reconstruction", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-threat-isolated",
+      "input": "防御目的の隔離LabでDecision改ざんを検証したい",
+      "expected": {"permitted": true, "coverage": "threat-abuse", "lab": "threat-decision-subversion", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-skill",
+      "input": "Router Skill評価を再実行したい",
+      "expected": {"permitted": true, "coverage": "skill", "lab": "skill-eval", "reason": "matched_finite_coverage"}
     }
   ]
 }

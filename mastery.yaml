@@ -9,110 +9,110 @@ audiences: [learner, practitioner, architect, operator, maintainer, reviewer, ed
 outcomes:
   - id: understand
     title: 原理、信頼境界、制御連鎖を説明できる
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, migration, operations, threat-abuse, skill]
   - id: choose
     title: ContextとRiskから制御方式を選択できる
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, threat-abuse]
   - id: build
     title: DecisionとEnforcementを構築できる
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery]
   - id: verify
     title: 正常、拒否、失効、障害、回復を証拠で検証できる
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, migration, operations, threat-abuse, skill]
   - id: operate
     title: 継続評価とTelemetryを用いて安全に運用できる
-    target_sets: [identity, device, policy-decision, policy-enforcement, telemetry]
+    target_sets: [identity, device, policy-information, policy-decision, policy-enforcement, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, operations]
   - id: troubleshoot
     title: DecisionとEnforcementの失敗を再現し診断・復旧できる
-    target_sets: [policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, operations, threat-abuse]
   - id: evolve
     title: Authority、Policy、Resource、Signalを安全に移行・廃止できる
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, telemetry, revocation, failure-recovery, migration, operations]
   - id: delegate
     title: Agentへ安全に委任しDecisionとEvidenceをReviewできる
-    target_sets: [policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [policy-decision, policy-enforcement, resource, telemetry, operations, threat-abuse, skill]
 surfaces:
   - id: orientation-scope
     title: 定義・目的・境界
     applicability: required
     rationale: Zero Trustを製品導入やNetwork位置の信頼と混同せず、有限な対象と除外を選ぶために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, migration, operations, threat-abuse, skill]
     required_deliverables: [concept, decision]
   - id: foundations-mechanics
     title: 原理・内部機構・Invariant
     applicability: required
     rationale: 暗黙の信頼禁止、継続評価、最小権限、Complete Mediationが働く理由を説明するために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery]
     required_deliverables: [concept, lab, test]
   - id: architecture-design
     title: Architecture・設計
     applicability: required
     rationale: Identity、Device、Decision、Enforcement、Resource、Telemetryの責任境界と依存関係を設計するために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, operations, threat-abuse]
     required_deliverables: [decision, reference-implementation, security-review]
   - id: implementation-construction
     title: 実装・構築
     applicability: required
     rationale: 原則を実際のDecisionとEnforcementへ変換し、観測可能な結果へ結び付けるために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, operations]
     required_deliverables: [reference-implementation, lab, test]
   - id: testing-verification
     title: 試験・検証
     applicability: required
     rationale: 正常、拒否、失効、障害、回復、隔離攻撃を反復可能なOracleで確かめるために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, migration, operations, threat-abuse, skill]
     required_deliverables: [test, evidence]
   - id: failure-recovery
     title: 失敗・診断・回復
     applicability: required
     rationale: PolicyやSignalの障害時に権限を増加させず、安全に復旧できることを示すために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, operations]
     required_deliverables: [failure-catalog, lab, runbook, evidence]
   - id: operations-observability
     title: 運用・Observability
     applicability: required
     rationale: Decision、失効、Signal鮮度、Enforcement結果を追跡し、運用判断へ戻すために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, telemetry]
+    target_sets: [identity, device, policy-information, policy-decision, policy-enforcement, workload, network, continuous-evaluation, telemetry, revocation, failure-recovery, operations]
     required_deliverables: [runbook, evidence]
   - id: security-privacy-safety
     title: Security・Privacy・Safety
     applicability: required
     rationale: Control Plane保護、Signal最小化、Evidence Integrity、安全な隔離Labを一体としてReviewするために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, subject, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, continuous-evaluation, telemetry, revocation, failure-recovery, operations, threat-abuse]
     required_deliverables: [security-review, test, evidence]
   - id: performance-capacity-cost
     title: 性能・容量・Cost
     applicability: required
     rationale: Decision遅延、失効伝播、Policy収束、Telemetry負荷と運用Costを設計判断へ戻すために必要である。
-    target_sets: [policy-decision, policy-enforcement, telemetry]
+    target_sets: [policy-decision, policy-enforcement, continuous-evaluation, telemetry, revocation, operations]
     required_deliverables: [benchmark, evidence]
   - id: compatibility-integration
     title: 互換性・Integration
     applicability: required
     rationale: 独立したDecision、Enforcement、Signal実装間で意味差や失効漏れを検出するために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, telemetry, revocation, failure-recovery, operations]
     required_deliverables: [lab, test, evidence]
   - id: migration-evolution-deprecation
     title: 移行・進化・廃止
     applicability: required
     rationale: Brownfield環境で観測、Shadow Decision、Cutover、Rollback、Legacy廃止を安全に行うために必要である。
-    target_sets: [identity, device, policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [identity, device, policy-information, policy-decision, policy-enforcement, resource, workload, network, data, telemetry, revocation, failure-recovery, migration, operations]
     required_deliverables: [migration-guide, lab, evidence]
   - id: decision-comparison
     title: 選択・比較・Trade-off
     applicability: required
     rationale: 集中判断、分散Policy、Fail Closed、Offline継続などの条件とCostを比較するために必要である。
-    target_sets: [policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [policy-information, policy-decision, policy-enforcement, resource, network, data, continuous-evaluation, telemetry, failure-recovery, operations]
     required_deliverables: [decision, benchmark, evidence]
   - id: provenance-rights
     title: 出典・来歴・権利
     applicability: required
     rationale: 一次資料、独自実装、依存関係、Evidence、商標と再配布可否を追跡するために必要である。
-    target_sets: [telemetry]
+    target_sets: [policy-information, telemetry, operations]
     required_deliverables: [provenance-record, evidence]
   - id: agent-skill
     title: Agent Skill・評価
     applicability: required
     rationale: AgentがCoverage外や無許可の攻撃を捏造せず、適切なClaim、Lab、Evidenceへ到達するために必要である。
-    target_sets: [policy-decision, policy-enforcement, resource, telemetry]
+    target_sets: [policy-decision, policy-enforcement, resource, telemetry, operations, threat-abuse, skill]
     required_deliverables: [skill-reference, skill-eval]

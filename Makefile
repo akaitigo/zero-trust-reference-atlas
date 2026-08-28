@@ -9,9 +9,11 @@ test:
 
 evidence:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --profile local --output evidence/generated
+	python3 scripts/generate_skill_evidence.py
 
 evidence-check:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --check --profile local --output evidence/generated
+	python3 scripts/generate_skill_evidence.py --check
 
 manifest-validate:
 	test "$$(git -C "$(ATLAS_CORE_DIR)" rev-parse HEAD)" = "$(CORE_COMMIT)"
