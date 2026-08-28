@@ -7,7 +7,7 @@
   "behavior_id": "interoperability.policy-engine",
   "domain": "interoperability",
   "scenario": "compatibility",
-  "status": "bounded-behavior-runtime-proof",
+  "status": "behavior-specific-gap",
   "requirement": "required",
   "inventory_state": "partial",
   "implementation_requirement": "二つ以上のPolicy EngineでDecision semanticsを比較",
@@ -32,169 +32,155 @@
     "reviewed_atomic_bindings": [],
     "authority_atomic_behavior": false
   },
-  "component_runtime_identity": [
+  "required_surface_component_contract": [
     {
       "id": "keycloak",
       "role": "oidc-oauth-idp",
       "version": "26.7.2",
-      "path": "integration/keycloak/realm.json",
-      "source": {
-        "path": "integration/keycloak/realm.json",
-        "digest": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
-        "bytes": 2204
-      }
+      "path": "integration/keycloak/realm.json"
     },
     {
       "id": "workload-ca",
       "role": "workload-identity-bootstrap",
       "version": "go1.26-source",
-      "path": "cmd/ztpki/main.go",
-      "source": {
-        "path": "cmd/ztpki/main.go",
-        "digest": "sha256:5cd25b81d1bc3d506af787574eade19dd94993f2de004f73b414cd29d215155c",
-        "bytes": 3608
-      }
+      "path": "cmd/ztpki/main.go"
     },
     {
       "id": "opa",
       "role": "policy-decision-point",
       "version": "1.16.2",
-      "path": "integration/opa/zero_trust.rego",
-      "source": {
-        "path": "integration/opa/zero_trust.rego",
-        "digest": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
-        "bytes": 628
-      }
+      "path": "integration/opa/zero_trust.rego"
     },
     {
       "id": "openfga",
       "role": "comparison-policy-engine",
       "version": "1.18.1",
-      "path": "integration/openfga/README.md",
-      "source": {
-        "path": "integration/openfga/README.md",
-        "digest": "sha256:34b2b42066874dc684a151e598ec623321c54c5ccc229888d2d61a0fbaf0fe78",
-        "bytes": 728
-      }
+      "path": "integration/openfga/README.md"
     },
     {
       "id": "envoy",
       "role": "policy-enforcement-point",
       "version": "1.39.0",
-      "path": "integration/envoy/envoy.yaml",
-      "source": {
-        "path": "integration/envoy/envoy.yaml",
-        "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-        "bytes": 3421
-      }
+      "path": "integration/envoy/envoy.yaml"
     },
     {
       "id": "otel",
       "role": "telemetry-collector",
       "version": "0.159.0",
-      "path": "integration/otel/collector.yaml",
-      "source": {
-        "path": "integration/otel/collector.yaml",
-        "digest": "sha256:699dce482796a7ea6d55637c3a187c2fc3452684df492e794c74c9c0ecfa37b8",
-        "bytes": 911
-      }
+      "path": "integration/otel/collector.yaml"
     }
   ],
-  "runtime_identity": {
-    "profile": "container",
-    "generated_at": "2026-08-28T11:26:11Z",
-    "scenario": "compatibility",
-    "isolation": {
-      "scope": "repository-local-artifact"
-    },
-    "runtime_identity_complete": true
-  },
-  "existing_evidence_records": [
+  "dedicated_variant_runtime": [
     {
-      "id": "evidence.definitive-policy-comparison",
-      "record": {
-        "path": "evidence/records/definitive-policy-comparison.evidence.json",
-        "digest": "sha256:09062699f0d94b22664b997071aadee098e469b8dd199279702ea4547d03bfab",
-        "bytes": 1052
-      },
-      "artifact": {
-        "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
-        "media_type": "application/json",
-        "size_bytes": 1866,
-        "uri": "evidence/definitive/policy-comparison.json"
-      }
-    }
-  ],
-  "behavior_specific_runtime_bindings": [
-    {
-      "artifact": {
-        "path": "evidence/definitive/policy-comparison.json",
-        "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
-        "bytes": 1866
-      },
-      "selectors": [],
-      "selected_results": [],
-      "runtime_identity": {
-        "profile": "container",
-        "generated_at": "2026-08-28T11:26:11Z",
-        "scenario": "behavior-specific-selection",
-        "isolation": {
-          "scope": "repository-local-artifact"
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "required_component_contract": {
+        "identity": {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2"
         },
-        "runtime_identity_complete": true
-      }
+        "policy": {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2"
+        },
+        "enforcement": {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0"
+        },
+        "telemetry": {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0"
+        }
+      },
+      "status": "gap",
+      "dedicated_runtime_record": null,
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": false,
+        "all_required_runtime_roles": false,
+        "retry_zero_first_attempt_pass": false,
+        "dedicated_token_decision_log_trace": false,
+        "artifact_paths_unique": false,
+        "dedicated_oracle": false,
+        "source_digest_verified": false,
+        "harness_digest_verified": false,
+        "runtime_identity_verified": false
+      },
+      "gap_reasons": [
+        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
+      ]
+    },
+    {
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "required_component_contract": {
+        "identity": {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2"
+        },
+        "policy": {
+          "id": "openfga",
+          "role": "comparison-policy-engine",
+          "version": "1.18.1"
+        },
+        "enforcement": {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0"
+        },
+        "telemetry": {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0"
+        }
+      },
+      "status": "gap",
+      "dedicated_runtime_record": null,
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": false,
+        "all_required_runtime_roles": false,
+        "retry_zero_first_attempt_pass": false,
+        "dedicated_token_decision_log_trace": false,
+        "artifact_paths_unique": false,
+        "dedicated_oracle": false,
+        "source_digest_verified": false,
+        "harness_digest_verified": false,
+        "runtime_identity_verified": false
+      },
+      "gap_reasons": [
+        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
+      ]
     }
   ],
   "integrated_reference": {
     "manifest": "integration/reference-system.yaml",
     "result": "evidence/definitive/reference-system-scenarios.json",
     "scenario": "compatibility",
-    "source_binding": {
-      "path": "evidence/definitive/policy-comparison.json",
-      "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
-      "bytes": 1866
-    },
-    "reuse_policy": "context-only-not-behavior-closure"
-  },
-  "signal_artifacts": {
-    "token": {
-      "status": "gap",
-      "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
-    },
-    "decision": {
-      "status": "artifact-bound-limited",
-      "artifact": {
-        "path": "evidence/definitive/policy-comparison.json",
-        "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
-        "bytes": 1866
-      },
-      "scope": "normalized decision corpus。end-to-end PEP resultではない",
-      "completion_effect": "none"
-    },
-    "log": {
-      "status": "gap",
-      "reason": "Scenario固有Log sliceがない"
-    },
-    "trace": {
-      "status": "gap",
-      "reason": "Scenario固有Traceがない"
-    },
-    "metric": {
-      "status": "gap",
-      "reason": "Scenario固有Metricがない"
-    }
+    "reuse_policy": "context-only-not-surface-scenario-closure",
+    "artifact_metadata_reused": false
   },
   "closure": {
     "dedicated_row": true,
     "dedicated_artifact": true,
-    "component_runtime_identity": true,
-    "behavior_specific_evidence": true,
+    "variant_inventory_complete": false,
+    "all_declared_variants_closed": false,
+    "all_variants_retry_zero": false,
+    "all_variants_token_decision_log_trace": false,
+    "all_variants_oracle": false,
+    "all_variants_source_harness_digest": false,
+    "all_variants_runtime_identity": false,
+    "scenario_gap_closed": false,
     "verification_requirements_closed": false,
     "integrated_scenario_reused_as_closure": false,
+    "other_artifact_metadata_reused_as_closure": false,
     "authority_atomic_behavior": false,
     "completion_eligible": false
   },
   "gaps": [
+    "全Variant profileの専用Runtime Closure条件が揃っていない。",
+    "Variant Inventoryがpartialで全Variant denominatorが閉じていない。",
     "既存Evidenceは全verification requirementの閉鎖を証明しない。",
     "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
   ]

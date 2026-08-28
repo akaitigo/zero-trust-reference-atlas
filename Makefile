@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
+.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -25,12 +25,17 @@ evidence-check:
 	python3 scripts/generate_skill_evidence.py --check
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets --check
 	python3 scripts/generate_reference_proofs.py --check
+	python3 scripts/test_reference_proof_contract.py
 
 reference-proofs:
 	python3 scripts/generate_reference_proofs.py
 
 reference-proofs-check:
 	python3 scripts/generate_reference_proofs.py --check
+	python3 scripts/test_reference_proof_contract.py
+
+reference-proof-contract-test:
+	python3 scripts/test_reference_proof_contract.py
 
 authority-extraction:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritycheck --check

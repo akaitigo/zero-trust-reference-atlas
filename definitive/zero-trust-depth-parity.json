@@ -6,6 +6,7 @@
   "reference": {
     "repository": "frontend-behavior-atlas",
     "commit": "4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45",
+    "scenario_gap_closure_commit": "f2e4c4b19156f8e993f48cdcbce23679ad881924",
     "frontend_status": "incomplete",
     "frontend_summary": {"satisfied": 1, "partial": 17, "missing": 0},
     "artifacts": [
@@ -25,7 +26,7 @@
     "transplant_frontend_counts": false,
     "rule": "Control数や文書数ではなく、Zero Trust固有item × scenario × runtime profile × implementation variantの専用Proofで判定する。"
   },
-  "completion_rule": "18軸すべてがsatisfied、gapsが空、91 required itemのCore v2専用Verificationが閉じるまでincompleteを維持する。",
+  "completion_rule": "18軸すべてがsatisfied、gapsが空、91 required Surface×10 Scenario×全Variantをretry 0の専用Runtimeで実行し、token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityを一意に結合してCore v2専用Verificationが閉じるまでincompleteを維持する。",
   "summary": {"satisfied": 1, "partial": 17, "missing": 0},
   "axes": [
     {
@@ -40,98 +41,98 @@
       "denominator": "91 authority-derived required atomic Zero Trust items and applicable implementation variants",
       "proof_granularity": "surface locator × one atomic item × Target × Claim × comparable real implementation variant",
       "evidence_paths": ["inventory/definitive-v2.yaml", "coverage.yaml", "evidence/definitive/policy-comparison.json", "evidence/scenarios/index.json"],
-      "gaps": ["91 Behavior×10 Scenarioを910個の専用Proofへ分割したがBehavior固有Runtime selectionは29、明示gapは881、Authority atomic bindingは0である。", "Core v2専用Target/Claim/Verification closureとOPA/OpenFGA以外の実装Variant比較が未完了。"]
+      "gaps": ["91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定したが、専用Runtime Closureは0、Scenario gapは910、Authority atomic bindingは0である。", "OpenFGA E2E接続、Variant Inventory、Core v2専用Target/Claim/Verification closureが未完了である。"]
     },
     {
       "id": "real-runtime-lab", "status": "partial",
       "denominator": "required item × local/container/cloud-live/hybrid/device runtime profile",
       "proof_granularity": "atomic item × runtime profile × exact component version × source/harness digest × artifact",
-      "evidence_paths": ["integration/compose.yaml", "evidence/definitive/integration-scenarios.json"],
-      "gaps": ["実OIDC/PDP/PEP/Telemetry container proofはあるが、SPIFFE Workload API、実Device posture、cloud-live、hybrid profileがない。"]
+      "evidence_paths": ["integration/compose.yaml", "evidence/definitive/integration-scenarios.json", "integration/reference-system.yaml", "evidence/scenarios/index.json"],
+      "gaps": ["集約OIDC/PDP/PEP/Telemetry container proofはあるが専用Surface×Scenario×Variant実行へ流用せずClosureは0/1,820である。", "SPIFFE Workload API、実Device posture、cloud-live、hybrid profileもない。"]
     },
     {
       "id": "scenario-normal", "status": "partial",
       "denominator": "91 required Zero Trust items",
       "proof_granularity": "one atomic item × normal scenario × dedicated oracle × runtime artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/normal.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは5/91、Authority atomic bindingは0である。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0である。"]
     },
     {
       "id": "scenario-boundary", "status": "partial",
       "denominator": "91 required Zero Trust items with applicable trust and data boundaries",
       "proof_granularity": "one atomic item × boundary input × expected decision/enforcement × dedicated artifact",
       "evidence_paths": ["evidence/generated/deny.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは2/91、Authority atomic bindingは0であり、clock-skew等の境界値も未実行である。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、clock-skew等も未実行である。"]
     },
     {
       "id": "scenario-refusal", "status": "partial",
       "denominator": "91 required Zero Trust items with deny/refusal behavior",
       "proof_granularity": "one atomic item × refusal reason × deny decision × PEP outcome × artifact",
       "evidence_paths": ["evidence/generated/deny.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは2/91、Authority atomic bindingは0である。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0である。"]
     },
     {
       "id": "scenario-failure", "status": "partial",
       "denominator": "91 required Zero Trust items × applicable component/control-plane failure modes",
       "proof_granularity": "one atomic item × injected failure × fail-closed/degraded oracle × artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/failure.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは6/91、Authority atomic bindingは0であり、partition、offline、backup lossも未完了である。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、partition、offline、backup lossも未完了である。"]
     },
     {
       "id": "scenario-recovery", "status": "partial",
       "denominator": "91 required Zero Trust items × applicable recovery modes",
       "proof_granularity": "one failure proof × fresh credential/decision/state recovery × bounded recovery artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/recovery.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは6/91、Authority atomic bindingは0であり、backup restore、partition heal、SVID recoveryも未完了である。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、backup restore、partition heal、SVID recoveryも未完了である。"]
     },
     {
       "id": "scenario-migration", "status": "partial",
       "denominator": "required item × supported source/target product or policy evolution path",
       "proof_granularity": "one atomic item × shadow/cutover/rollback state × old/new decision comparison × artifact",
       "evidence_paths": ["evidence/generated/migration-shadow-cutover.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/definitive/policy-comparison.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは1/91、Authority atomic bindingは0で、実IdP/PDP/PEP upgradeのshadow cutoverとrollbackもない。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、実IdP/PDP/PEP upgradeのshadow cutoverとrollbackもない。"]
     },
     {
       "id": "scenario-operations", "status": "partial",
       "denominator": "required item × operational diagnosis/change/incident workflow",
       "proof_granularity": "decision ID × token/posture/policy/PEP/resource/log correlation × operator outcome × artifact",
       "evidence_paths": ["evidence/definitive/operations-exercise.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは2/91、Authority atomic bindingは0で、時間制限付き人手handoff、retention、access-control演習もない。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、時間制限付き人手handoff、retention、access-control演習もない。"]
     },
     {
       "id": "scenario-security", "status": "partial",
       "denominator": "required item × authority-derived threat/abuse/control-plane case",
       "proof_granularity": "isolated abuse case × observable attack precondition × refusal/containment oracle × artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/threat-credential-abuse.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは2/91、Authority atomic bindingは0で、DPoP、header/decision spoof、control-plane権限濫用も未完了である。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、DPoP、header/decision spoof、control-plane権限濫用も未完了である。"]
     },
     {
       "id": "scenario-performance", "status": "partial",
       "denominator": "required decision/enforcement item × implementation variant × workload/profile",
       "proof_granularity": "component versions × workload × concurrency × latency distribution/throughput × budget × artifact",
       "evidence_paths": ["evidence/definitive/performance.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは1/91、Authority atomic bindingは0で、cache、saturation、soak、availability SLO、cost profileもない。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、cache、saturation、soak、availability SLO、cost profileもない。"]
     },
     {
       "id": "scenario-compatibility", "status": "partial",
       "denominator": "required item × IdP/PDP/PEP/workload/telemetry/network/cloud/hybrid product profile",
       "proof_granularity": "one atomic item × exact cross-product/profile combination × supported/degraded/refused outcome × artifact",
       "evidence_paths": ["evidence/definitive/policy-comparison.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "docs/CLOUD_INTEGRATION.md"],
-      "gaps": ["91専用rowは生成したがBehavior固有Runtime selectionは2/91、Authority atomic bindingは0で、IdP、Workload、Telemetry、cloud/hybrid互換性も未実証である。"]
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、IdP、Workload、Telemetry、cloud/hybrid互換性も未実証である。"]
     },
     {
       "id": "artifact-trace", "status": "partial",
       "denominator": "every required scenario row",
       "proof_granularity": "one item × one scenario × one profile × one Proof × one uniquely bound token/decision/log/trace/metric/artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/definitive/operations-exercise.json", "evidence/definitive/performance.json", "evidence/definitive/distributed-traces.json", "evidence/definitive/runtime-metrics.json"],
-      "gaps": ["910 rowすべてにtoken/decision/log/trace/metricの限定Artifactまたは明示gapを記録したが、Behavior固有Runtime selectionは29、明示gapは881、Authority atomic bindingは0である。", "Authz→Resource以外のSpan、SLO、秘密最小化と両立するBehavior固有Token Artifactが未完了である。"]
+      "gaps": ["910 row・1,820 Variant cellすべてに専用token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityのClosure predicateを記録したが、専用Runtime Artifactは0でScenario gapは910、Authority atomic bindingは0である。", "集約Trace/Log/Decision/Token metadataは流用せず、秘密最小化と両立する専用Artifact生成も未完了である。"]
     },
     {
       "id": "integrated-reference-system", "status": "partial",
       "denominator": "authority-derived Identity/Policy/Enforcement/Resource/Telemetry architecture surfaces",
       "proof_granularity": "reference system manifest × real responsibility boundaries × cross-component failure/recovery × artifact",
       "evidence_paths": ["integration/reference-system.yaml", "integration/manifest.yaml", "integration/compose.yaml", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
-      "gaps": ["10 Scenario統合実行はcomponent/version/runtime identity付きで固定したが、91 Behavior closureへ流用せずcompletion eligibleは0である。", "実Workload API、第二IdP、Telemetry backend、cloud/hybrid systemもない。"]
+      "gaps": ["10 Scenario統合実行は固定したがSurface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 0/910、Variant cell Closure 0/1,820、completion eligible 0である。", "実Workload API、第二IdP、第二PEP、第二Telemetry、cloud/hybrid systemもない。"]
     },
     {
       "id": "skill-eval", "status": "partial",

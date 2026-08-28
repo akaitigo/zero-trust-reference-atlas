@@ -6,12 +6,13 @@
   "status": "bounded-integration-proof-not-behavior-completion",
   "reference": {
     "repository": "frontend-behavior-atlas",
-    "commit": "deadad18b6588d2c907170a451c3b5cea5ea4192"
+    "integrated_scenario_commit": "deadad18b6588d2c907170a451c3b5cea5ea4192",
+    "scenario_gap_closure_commit": "f2e4c4b19156f8e993f48cdcbce23679ad881924"
   },
   "manifest_binding": {
     "path": "integration/reference-system.yaml",
-    "digest": "sha256:6e659b72b82d824d601fc9373ab906c9155c1468fb421673ad2a722cee6b7994",
-    "bytes": 5330
+    "digest": "sha256:957031496369210ace84f1d6f1ef358a9060e16a7509c29193e9245a024695ff",
+    "bytes": 7195
   },
   "summary": {
     "scenarios": 10,
@@ -1323,8 +1324,9 @@
     }
   ],
   "completion_limits": [
-    "10 Scenarioの統合結果を91 Behavior固有のRuntime Proofとして流用しない。",
-    "Behavior固有のcomponent、version、runtime identity、Artifact selectionがないrowはgapとする。",
+    "10 Scenarioの統合結果を91 Surface固有のRuntime Proofとして流用しない。",
+    "Surface×Scenario×全Variantの専用実行、retry 0、token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityの一つでも欠けるrowはgapとする。",
+    "別Artifactのpath、digest、runtime metadataを専用実行の代替として流用しない。",
     "Authority raw anchor、locator、既存Control分類だけではAuthority atomic bindingとしない。",
     "人手Authority decisionとの一意Mappingがない間はcompletion eligible rowを0にする。"
   ]

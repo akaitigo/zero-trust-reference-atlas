@@ -4,7 +4,8 @@ atlas_id: zero-trust-reference-atlas
 status: partial
 reference:
   repository: frontend-behavior-atlas
-  commit: deadad18b6588d2c907170a451c3b5cea5ea4192
+  integrated_scenario_commit: deadad18b6588d2c907170a451c3b5cea5ea4192
+  scenario_gap_closure_commit: f2e4c4b19156f8e993f48cdcbce23679ad881924
 runtime: repository-isolated-container
 scenario_order: [normal, boundary, refusal, failure, recovery, migration, operations, security, performance, compatibility]
 components:
@@ -18,6 +19,33 @@ components:
   - {id: workload-ca, role: workload-identity-bootstrap, version: go1.26-source, path: cmd/ztpki/main.go}
   - {id: otel, role: telemetry-collector, version: 0.159.0, path: integration/otel/collector.yaml}
   - {id: runner, role: isolated-network-probe, version: 3.23.5, path: integration/compose.yaml}
+scenario_gap_closure:
+  dedicated_runtime_report: evidence/scenarios/dedicated-runtime-results.json
+  artifact_root: evidence/scenarios/runtime-artifacts
+  required_runtime_roles: [identity, policy, enforcement, telemetry]
+  required_artifacts: [token, decision, log, trace]
+  execution_contract:
+    outcome: expected
+    attempts: 1
+    retries: 0
+    final_status: passed
+    error: null
+  variant_inventory_status: partial
+  variant_profiles:
+    - id: keycloak-opa-envoy-otel
+      components: {identity: keycloak, policy: opa, enforcement: envoy, telemetry: otel}
+    - id: keycloak-openfga-envoy-otel
+      components: {identity: keycloak, policy: openfga, enforcement: envoy, telemetry: otel}
+  closure_rule:
+    - Surface ID、Scenario ID、Variant profile IDが一致する専用実行だけを当該rowへ結合する。
+    - 全Variant profileをretry 0で実行し、各実行が一意なtoken、decision、log、trace Artifactを持つこと。
+    - token Artifactは合成Credentialの非再利用可能なfingerprint・claims・検証結果に限定し、Bearer値を保存しないこと。
+    - 各実行が専用Oracle、検証可能なSource/Harness digest、実component runtime identityを持つこと。
+    - Artifact pathとdigestを別Surface、Scenario、Variantへ流用しないこと。
+    - 統合Reference System、既存Evidence record、別ArtifactのmetadataはClosure入力にしないこと。
+  gaps:
+    - OpenFGAは現時点でend-to-end PEP経路へ未接続。
+    - 第二IdP、第二PEP、第二Telemetry実装を含むVariant Inventoryが未完成。
 scenarios:
   - id: normal
     component_ids: [keycloak, posture, authz, opa, envoy, resource, workload-ca, otel]
@@ -70,7 +98,8 @@ scenarios:
     assertions: [normalized-corpus-compared, intentional-differences-recorded]
     gaps: [OpenFGAはend-to-end PEP経路へ未接続でIdP、Workload、Telemetry比較も未実行]
 completion_limits:
-  - 10 Scenarioの統合結果を91 Behavior固有のRuntime Proofとして流用しない。
-  - Behavior固有のcomponent、version、runtime identity、Artifact selectionがないrowはgapとする。
+  - 10 Scenarioの統合結果を91 Surface固有のRuntime Proofとして流用しない。
+  - Surface×Scenario×全Variantの専用実行、retry 0、token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityの一つでも欠けるrowはgapとする。
+  - 別Artifactのpath、digest、runtime metadataを専用実行の代替として流用しない。
   - Authority raw anchor、locator、既存Control分類だけではAuthority atomic bindingとしない。
   - 人手Authority decisionとの一意Mappingがない間はcompletion eligible rowを0にする。

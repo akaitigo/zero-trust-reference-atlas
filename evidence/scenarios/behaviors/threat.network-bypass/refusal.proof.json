@@ -39,162 +39,155 @@
     "reviewed_atomic_bindings": [],
     "authority_atomic_behavior": false
   },
-  "component_runtime_identity": [
+  "required_surface_component_contract": [
     {
       "id": "keycloak",
       "role": "oidc-oauth-idp",
       "version": "26.7.2",
-      "path": "integration/keycloak/realm.json",
-      "source": {
-        "path": "integration/keycloak/realm.json",
-        "digest": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
-        "bytes": 2204
-      }
+      "path": "integration/keycloak/realm.json"
     },
     {
       "id": "posture",
       "role": "device-posture-provider",
       "version": "go1.26-source",
-      "path": "cmd/ztcomponent/main.go",
-      "source": {
-        "path": "cmd/ztcomponent/main.go",
-        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
-        "bytes": 14240
-      }
+      "path": "cmd/ztcomponent/main.go"
     },
     {
       "id": "authz",
       "role": "identity-policy-integration-service",
       "version": "go1.26-source",
-      "path": "cmd/ztcomponent/main.go",
-      "source": {
-        "path": "cmd/ztcomponent/main.go",
-        "digest": "sha256:2a2bfeaa0e4b21310fb2e252093efd2e73f349fdd152fac61d4ac5b9e046e076",
-        "bytes": 14240
-      }
+      "path": "cmd/ztcomponent/main.go"
     },
     {
       "id": "opa",
       "role": "policy-decision-point",
       "version": "1.16.2",
-      "path": "integration/opa/zero_trust.rego",
-      "source": {
-        "path": "integration/opa/zero_trust.rego",
-        "digest": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
-        "bytes": 628
-      }
+      "path": "integration/opa/zero_trust.rego"
     },
     {
       "id": "envoy",
       "role": "policy-enforcement-point",
       "version": "1.39.0",
-      "path": "integration/envoy/envoy.yaml",
-      "source": {
-        "path": "integration/envoy/envoy.yaml",
-        "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-        "bytes": 3421
-      }
+      "path": "integration/envoy/envoy.yaml"
     },
     {
       "id": "otel",
       "role": "telemetry-collector",
       "version": "0.159.0",
-      "path": "integration/otel/collector.yaml",
-      "source": {
-        "path": "integration/otel/collector.yaml",
-        "digest": "sha256:699dce482796a7ea6d55637c3a187c2fc3452684df492e794c74c9c0ecfa37b8",
-        "bytes": 911
-      }
+      "path": "integration/otel/collector.yaml"
     }
   ],
-  "runtime_identity": {
-    "profile": "container",
-    "generated_at": "2026-08-28T11:34:09Z",
-    "scenario": "refusal",
-    "isolation": {
-      "compose_project": "zero-trust-definitive-lab",
-      "external_targets": false,
-      "protected_resource_published": false,
-      "synthetic_data_only": true
-    },
-    "runtime_identity_complete": true
-  },
-  "existing_evidence_records": [
+  "dedicated_variant_runtime": [
     {
-      "id": "evidence.enforcement-bypass",
-      "record": {
-        "path": "evidence/records/enforcement-bypass.evidence.json",
-        "digest": "sha256:4b248adc13ab35ff799db8f1aee277b1f7f3386a2d96f96b3987467cb3f040ab",
-        "bytes": 1091
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "required_component_contract": {
+        "identity": {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2"
+        },
+        "policy": {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2"
+        },
+        "enforcement": {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0"
+        },
+        "telemetry": {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0"
+        }
       },
-      "artifact": {
-        "uri": "evidence/generated/enforcement-bypass.json",
-        "digest": "sha256:3c1eade5c0461c4207ff2a7026b8c544a22f6cb182b5ac9b7b25f0de34e2d3a4",
-        "media_type": "application/json",
-        "size_bytes": 3878
-      }
+      "status": "gap",
+      "dedicated_runtime_record": null,
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": false,
+        "all_required_runtime_roles": false,
+        "retry_zero_first_attempt_pass": false,
+        "dedicated_token_decision_log_trace": false,
+        "artifact_paths_unique": false,
+        "dedicated_oracle": false,
+        "source_digest_verified": false,
+        "harness_digest_verified": false,
+        "runtime_identity_verified": false
+      },
+      "gap_reasons": [
+        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
+      ]
     },
     {
-      "id": "evidence.definitive-integration",
-      "record": {
-        "path": "evidence/records/definitive-integration.evidence.json",
-        "digest": "sha256:b901718c73778ed4fe1011e2402d49603054a01bef92c840bc00a503b0a52c52",
-        "bytes": 1359
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "required_component_contract": {
+        "identity": {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2"
+        },
+        "policy": {
+          "id": "openfga",
+          "role": "comparison-policy-engine",
+          "version": "1.18.1"
+        },
+        "enforcement": {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0"
+        },
+        "telemetry": {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0"
+        }
       },
-      "artifact": {
-        "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-        "media_type": "application/json",
-        "size_bytes": 5714,
-        "uri": "evidence/definitive/integration-scenarios.json"
-      }
+      "status": "gap",
+      "dedicated_runtime_record": null,
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": false,
+        "all_required_runtime_roles": false,
+        "retry_zero_first_attempt_pass": false,
+        "dedicated_token_decision_log_trace": false,
+        "artifact_paths_unique": false,
+        "dedicated_oracle": false,
+        "source_digest_verified": false,
+        "harness_digest_verified": false,
+        "runtime_identity_verified": false
+      },
+      "gap_reasons": [
+        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
+      ]
     }
   ],
-  "behavior_specific_runtime_bindings": [],
   "integrated_reference": {
     "manifest": "integration/reference-system.yaml",
     "result": "evidence/definitive/reference-system-scenarios.json",
     "scenario": "refusal",
-    "source_binding": {
-      "path": "evidence/definitive/integration-scenarios.json",
-      "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-      "bytes": 5714
-    },
-    "reuse_policy": "context-only-not-behavior-closure"
-  },
-  "signal_artifacts": {
-    "token": {
-      "status": "gap",
-      "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
-    },
-    "decision": {
-      "status": "gap",
-      "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
-    },
-    "log": {
-      "status": "gap",
-      "reason": "Scenario固有Log sliceがない"
-    },
-    "trace": {
-      "status": "gap",
-      "reason": "Scenario固有Traceがない"
-    },
-    "metric": {
-      "status": "gap",
-      "reason": "Scenario固有Metricがない"
-    }
+    "reuse_policy": "context-only-not-surface-scenario-closure",
+    "artifact_metadata_reused": false
   },
   "closure": {
     "dedicated_row": true,
     "dedicated_artifact": true,
-    "component_runtime_identity": true,
-    "behavior_specific_evidence": false,
+    "variant_inventory_complete": false,
+    "all_declared_variants_closed": false,
+    "all_variants_retry_zero": false,
+    "all_variants_token_decision_log_trace": false,
+    "all_variants_oracle": false,
+    "all_variants_source_harness_digest": false,
+    "all_variants_runtime_identity": false,
+    "scenario_gap_closed": false,
     "verification_requirements_closed": false,
     "integrated_scenario_reused_as_closure": false,
+    "other_artifact_metadata_reused_as_closure": false,
     "authority_atomic_behavior": false,
     "completion_eligible": false
   },
   "gaps": [
-    "このBehavior×Scenarioを一意に選択するRuntime Artifactがない。",
+    "全Variant profileの専用Runtime Closure条件が揃っていない。",
+    "Variant Inventoryがpartialで全Variant denominatorが閉じていない。",
     "既存Evidenceは全verification requirementの閉鎖を証明しない。",
     "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
   ]
