@@ -4,6 +4,7 @@ reference:
   atlas_id: frontend-behavior-atlas
   commit: 4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45
   scenario_gap_closure_commit: f2e4c4b19156f8e993f48cdcbce23679ad881924
+  atomic_evidence_commit: 7175de4305afb308722d5b83475e91c18da64957
   depth_reference: definitive/zero-trust-depth-parity.json
   parity_basis: Authority本文から細粒度Target/Pattern/Variantを導出し、実Runtime、複数状態、失敗・回復、性能、互換性、Evidence、Skill、非後退Gateまで接続する。
 status: incomplete
@@ -12,7 +13,7 @@ axes:
   - {id: authority-body-lock, state: partial, evidence_paths: [sources.lock.yaml, authority/extraction.snapshot.json, authority/body-inventory.snapshot.json, authority/review-queue.snapshot.json, authority/reviews/decisions.json, baseline/authority-body-inventory-v1.json, evidence/definitive/authority-body-non-regression.json], gap: 16 unique documentの2,786 raw anchorをstable IDで完全Queue化したが全件pending-human、human decision 0、Semantic Surface昇格0、PDFはdocument-rootのみで、Authority本文全体の意味的exhaustive判定が未完}
   - {id: control-behavior-granularity, state: partial, evidence_paths: [inventory/definitive-v2.yaml, evidence/scenarios/index.json], gap: 91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定したが、専用Runtime Closureは0、Scenario gapは910、Authority atomic bindingは0でCore v2専用Target・Claim・Verification closureは未完}
   - {id: implementation-variants, state: planned, evidence_paths: [integration/reference-system.yaml, evidence/scenarios/index.json], gap: OPA/OpenFGAの2 profileを宣言したがOpenFGAはE2E未接続で、第二IdP・PEP・Telemetryを含むVariant Inventoryもpartial}
-  - {id: integrated-reference-system, state: partial, evidence_paths: [integration/reference-system.yaml, integration/compose.yaml, evidence/definitive/reference-system-scenarios.json, evidence/scenarios/index.json], gap: 10 Scenarioの統合実行は固定したがSurface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 0/910、Variant cell Closure 0/1,820、Authority atomic binding 0、第二実装LaneとCloud/Hybrid Laneも未実装}
+  - {id: integrated-reference-system, state: partial, evidence_paths: [integration/reference-system.yaml, integration/compose.yaml, evidence/definitive/reference-system-scenarios.json, evidence/scenarios/index.json, scripts/report_dedicated_runtime.py, scripts/test_atomic_evidence_reporter.py], gap: 10 Scenarioの統合実行と原子的Evidence Reporterは固定したがfull dedicated runtime bundleはなく、Surface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 0/910、Variant cell Closure 0/1,820、Authority atomic binding 0、第二実装LaneとCloud/Hybrid Laneも未実装}
   - {id: identity-lifecycle, state: partial, evidence_paths: [integration/keycloak/realm.json, evidence/definitive/integration-scenarios.json], gap: Identity Proofing・WebAuthn・Authenticator recoveryが未実装}
   - {id: device-posture, state: partial, evidence_paths: [cmd/ztcomponent/main.go, evidence/definitive/integration-scenarios.json], gap: 実MDM/EDR attestationと署名済みPostureがない}
   - {id: workload-identity, state: partial, evidence_paths: [cmd/ztpki/main.go, evidence/definitive/integration-scenarios.json], gap: SPIFFE Workload API・attestation・federationが未実装}

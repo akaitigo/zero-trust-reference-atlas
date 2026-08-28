@@ -14,9 +14,19 @@
 - token、decision、log、traceの4 Artifactが専用directoryに存在し、path・digest・sizeを検証できる
 - token Artifactは合成Credentialの非再利用可能なfingerprint・claims・検証結果だけを保持し、Bearer値を保存しない
 - Artifact pathを別Surface、Scenario、Variant profileが共有しない
+- 全Artifactが同一staging directoryで検証され、full-run pass後のdirectory renameによって一世代として公開される
+- `bundle-manifest.json`のfile set、digest、sizeが公開bundleと完全一致する
 - Variant Inventory自体が`complete`である
 
-入力reportは`evidence/scenarios/dedicated-runtime-results.json`に置く。IDは`zero-trust-dedicated-surface-scenario-runtime-v1`とし、各実行を`tests`へ記録する。検証器は入力が存在しない場合をgapとして扱い、未知・重複rowを拒否する。
+Runtime harnessは完成したrunを一時input directoryへ出力し、次のReporterで公開する。
+
+```sh
+make dedicated-runtime-report RUN_INPUT=/absolute/path/to/completed-run
+```
+
+Reporterは全入力を`evidence/scenarios/.dedicated-runtime-next-<transaction>`へcopyし、`results.json`、全Artifact binding、component identity、`bundle-manifest.json`を検証する。91 Surface×10 Scenario×全宣言Variantの全keyが揃い、全件first-attempt passの場合だけ`evidence/scenarios/dedicated-runtime`へdirectory単位でrenameする。全件成功と自己申告された部分runも公開しない。run検証失敗時は直前成功bundleを保持し、swap途中で失敗した場合はbackupをrollbackする。部分上書き、新旧世代の混在、失敗runによる成功Evidence消去は`make atomic-evidence-test`で拒否する。
+
+公開後の入力reportは`evidence/scenarios/dedicated-runtime/results.json`となる。IDは`zero-trust-dedicated-surface-scenario-runtime-v1`とし、各実行を`tests`へ記録する。検証器はbundleが存在しない場合をgapとして扱い、manifest不一致、未知・重複rowを拒否する。この保存契約はfrontend-behavior-atlas commit `7175de4305afb308722d5b83475e91c18da64957`の原子的Evidence方式をZero Trust Runtime bundleへ写像したものである。
 
 ## 非Closure Evidence
 

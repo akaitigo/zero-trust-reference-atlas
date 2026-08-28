@@ -7,12 +7,13 @@
   "reference": {
     "repository": "frontend-behavior-atlas",
     "integrated_scenario_commit": "deadad18b6588d2c907170a451c3b5cea5ea4192",
-    "scenario_gap_closure_commit": "f2e4c4b19156f8e993f48cdcbce23679ad881924"
+    "scenario_gap_closure_commit": "f2e4c4b19156f8e993f48cdcbce23679ad881924",
+    "atomic_evidence_commit": "7175de4305afb308722d5b83475e91c18da64957"
   },
   "manifest_binding": {
     "path": "integration/reference-system.yaml",
-    "digest": "sha256:957031496369210ace84f1d6f1ef358a9060e16a7509c29193e9245a024695ff",
-    "bytes": 7195
+    "digest": "sha256:8c349f0dcd2efd4ed93e4187baeeeb3e8bb55a60629d2c5d912bc92b72877bda",
+    "bytes": 8130
   },
   "summary": {
     "scenarios": 10,
@@ -1325,6 +1326,7 @@
   ],
   "completion_limits": [
     "10 Scenarioの統合結果を91 Surface固有のRuntime Proofとして流用しない。",
+    "原子的Reporterを経ず、bundle manifestが不一致またはretention contractが欠ける専用Runtime結果はClosure入力にしない。",
     "Surface×Scenario×全Variantの専用実行、retry 0、token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityの一つでも欠けるrowはgapとする。",
     "別Artifactのpath、digest、runtime metadataを専用実行の代替として流用しない。",
     "Authority raw anchor、locator、既存Control分類だけではAuthority atomic bindingとしない。",

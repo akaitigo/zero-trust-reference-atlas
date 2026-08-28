@@ -282,16 +282,73 @@ def evidence_record_bindings(items: list[str], record_index: dict[str, tuple[str
     return result
 
 
+def verify_published_runtime_bundle(manifest: dict[str, Any]) -> dict[str, Any] | None:
+    contract = manifest["scenario_gap_closure"]
+    bundle_root_path = contract["dedicated_runtime_root"]
+    bundle_root = ROOT / bundle_root_path
+    if not bundle_root.exists():
+        return None
+    if not bundle_root.is_dir() or bundle_root.is_symlink():
+        raise RuntimeError("専用Runtime bundle rootがdirectoryではありません")
+    manifest_path = contract["bundle_manifest"]
+    expected_manifest = f"{bundle_root_path}/bundle-manifest.json"
+    if manifest_path != expected_manifest:
+        raise RuntimeError("専用Runtime bundle manifest pathがbundle rootと一致しません")
+    bundle = load_json(manifest_path)
+    if (
+        bundle.get("schema_version") != 1
+        or bundle.get("id") != "zero-trust-dedicated-runtime-bundle-v1"
+        or bundle.get("retention_contract") != contract["retention_contract"]
+    ):
+        raise RuntimeError("専用Runtime bundle identityまたはretention contractが不正です")
+    indexed: dict[str, dict[str, Any]] = {}
+    for item in bundle.get("files", []):
+        if not isinstance(item, dict) or set(item) != {"path", "digest", "bytes"}:
+            raise RuntimeError("専用Runtime bundle manifest entryが不正です")
+        relative = item.get("path")
+        if (
+            not isinstance(relative, str)
+            or not relative
+            or relative.startswith("/")
+            or ".." in Path(relative).parts
+            or relative in indexed
+        ):
+            raise RuntimeError(f"専用Runtime bundle manifest pathが不正です: {relative}")
+        indexed[relative] = item
+    actual: dict[str, Path] = {}
+    for path in bundle_root.rglob("*"):
+        if path.is_symlink():
+            raise RuntimeError(f"専用Runtime bundleにsymlinkは使用できません: {path}")
+        if path.is_file() and path.name != "bundle-manifest.json":
+            actual[str(path.relative_to(bundle_root))] = path
+    if set(indexed) != set(actual):
+        raise RuntimeError("専用Runtime bundle manifestと公開file setが一致しません")
+    for relative, path in actual.items():
+        data = path.read_bytes()
+        if indexed[relative] != {"path": relative, "digest": digest(data), "bytes": len(data)}:
+            raise RuntimeError(f"専用Runtime bundle manifestがstaleです: {relative}")
+    report_path = contract["dedicated_runtime_report"]
+    expected_report = f"{bundle_root_path}/results.json"
+    if report_path != expected_report or "results.json" not in actual:
+        raise RuntimeError("専用Runtime results.jsonが原子的bundleに含まれていません")
+    return binding(manifest_path)
+
+
 def dedicated_runtime_records(
     manifest: dict[str, Any], expected_keys: set[tuple[str, str, str]]
-) -> tuple[dict[str, Any] | None, dict[tuple[str, str, str], dict[str, Any]], Counter[str]]:
+) -> tuple[dict[str, Any] | None, dict[tuple[str, str, str], dict[str, Any]], Counter[str], dict[str, Any] | None]:
+    bundle_binding = verify_published_runtime_bundle(manifest)
     report_path = manifest["scenario_gap_closure"]["dedicated_runtime_report"]
     path = ROOT / report_path
     if not path.is_file():
-        return None, {}, Counter()
+        if bundle_binding is not None:
+            raise RuntimeError("公開済み専用Runtime bundleにresults.jsonがありません")
+        return None, {}, Counter(), None
     report = load_json(report_path)
     if report.get("schema_version") != 1 or report.get("id") != "zero-trust-dedicated-surface-scenario-runtime-v1":
         raise RuntimeError("専用Runtime reportのidentityが不正です")
+    if report.get("status") != "passed" or report.get("retention_contract") != manifest["scenario_gap_closure"]["retention_contract"]:
+        raise RuntimeError("専用Runtime reportがfull-run passまたはretention contractを満たしません")
     records: dict[tuple[str, str, str], dict[str, Any]] = {}
     artifact_paths: list[str] = []
     for record in report.get("tests", []):
@@ -311,7 +368,7 @@ def dedicated_runtime_records(
                 for component in identity["components"]
                 if isinstance(component, dict) and isinstance(component.get("identity_artifact"), dict)
             )
-    return report, records, Counter(artifact_paths)
+    return report, records, Counter(artifact_paths), bundle_binding
 
 
 def evaluate_dedicated_record(
@@ -459,7 +516,9 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
         for scenario_id in manifest["scenario_order"]
         for profile in profiles
     }
-    dedicated_report, dedicated_records, artifact_path_counts = dedicated_runtime_records(manifest, expected_runtime_keys)
+    dedicated_report, dedicated_records, artifact_path_counts, dedicated_bundle = dedicated_runtime_records(
+        manifest, expected_runtime_keys
+    )
 
     files = []
     proofs = []
@@ -520,6 +579,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
                 "closure": {
                     "dedicated_row": True,
                     "dedicated_artifact": True,
+                    "atomic_evidence_bundle_verified": dedicated_bundle is not None,
                     "variant_inventory_complete": variant_inventory_complete,
                     "all_declared_variants_closed": all_declared_variants_closed,
                     "all_variants_retry_zero": all(
@@ -547,6 +607,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
                 "gaps": [
                     *([] if required_surface_components else ["このSurfaceの実装component contractがない。"]),
                     *([] if all_declared_variants_closed else ["全Variant profileの専用Runtime Closure条件が揃っていない。"]),
+                    *([] if dedicated_bundle is not None else ["原子的に公開・検証された専用Runtime bundleがない。"]),
                     *([] if variant_inventory_complete else ["Variant Inventoryがpartialで全Variant denominatorが閉じていない。"]),
                     "既存Evidenceは全verification requirementの閉鎖を証明しない。",
                     "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。",
@@ -588,6 +649,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
         SCENARIO_OUTPUT,
     ]
     dedicated_report_path = manifest["scenario_gap_closure"]["dedicated_runtime_report"]
+    dedicated_bundle_path = manifest["scenario_gap_closure"]["bundle_manifest"]
     legacy_mappings = [
         {
             "old_proof_id": f"proof.behavior.{behavior_id}.{scenario_id}",
@@ -617,6 +679,9 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
         "dedicated_runtime_report": binding(dedicated_report_path) if dedicated_report is not None else gap(
             "Surface×Scenario×Variant専用Runtime reportがまだ存在しない"
         ),
+        "dedicated_runtime_bundle": dedicated_bundle if dedicated_bundle is not None else gap(
+            "原子的に公開・検証された専用Runtime bundleがまだ存在しない"
+        ),
         "contract_migration": {
             "from_commit": "922b699aac73d3d34c9cd2383592c947bd3c6066",
             "mapping_policy": "proof-id-and-path-preserved",
@@ -645,6 +710,8 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
         "completion_limits": [
             "10 Scenario統合成功と別Artifact metadataを910 Surface×Scenario rowの専用Runtime Proofとして流用しない。",
             "全Variantをretry 0で駆動し、専用token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityが揃う場合だけScenario gapを閉じる。",
+            "全Artifactはstagingで検証し、full-run pass後だけdirectory renameで公開する。失敗runは直前成功bundleを保持し、swap失敗はrollbackする。",
+            f"{dedicated_bundle_path}のfile set、digest、sizeが公開bundleと完全一致しない場合はClosure入力にしない。",
             "Artifact path/digestはSurface×Scenario×Variant cell間で一意でなければならない。",
             "Variant Inventoryがpartialの間は全Variant denominatorをClosureしない。",
             "既存Inventory authority_ids/locatorsはHuman review済みAtomic bindingではない。",
