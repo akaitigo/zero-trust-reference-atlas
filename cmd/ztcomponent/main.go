@@ -22,7 +22,12 @@ import (
 	"time"
 )
 
-var decisionCounter atomic.Uint64
+var (
+	decisionCounter      atomic.Uint64
+	authzPermitCounter   atomic.Uint64
+	authzDenyCounter     atomic.Uint64
+	resourceServeCounter atomic.Uint64
+)
 
 func main() {
 	if len(os.Args) != 2 {
@@ -153,6 +158,7 @@ func authorize(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("x-zt-authz-span-id", authzSpanID)
 	w.WriteHeader(http.StatusOK)
 	emit("authz", "decision", map[string]any{"decision_id": decisionID, "result": "permit", "reason": decision.Reason, "client_id": identity.ClientID, "device": device.DeviceID, "path": path})
+	emitMetric("authz", "zero_trust.authz.decisions", "permit", authzPermitCounter.Add(1))
 	emitSpan("authz", "zero-trust.authz.permit", traceID, authzSpanID, "", decisionID, "permit", started)
 }
 
@@ -253,6 +259,7 @@ func deny(w http.ResponseWriter, decisionID, reason string, cause error) {
 		fields["error_class"] = fmt.Sprintf("%T", cause)
 	}
 	emit("authz", "decision", fields)
+	emitMetric("authz", "zero_trust.authz.decisions", "deny", authzDenyCounter.Add(1))
 }
 
 func runResource() error {
@@ -298,6 +305,7 @@ func runResource() error {
 		}
 		writeJSON(w, map[string]any{"resource": "synthetic-record", "classification": "restricted", "decision_id": decisionID, "subject": r.Header.Get("x-zt-subject")})
 		emit("resource", "access", map[string]any{"decision_id": decisionID, "result": "served"})
+		emitMetric("resource", "zero_trust.resource.requests", "served", resourceServeCounter.Add(1))
 		_, resourceSpanID := traceIdentifiers()
 		emitSpan("resource", "zero-trust.resource.served", traceID, resourceSpanID, parentSpanID, decisionID, "served", started)
 	})
@@ -364,6 +372,29 @@ func emitSpan(component, name, traceID, spanID, parentSpanID, decisionID, result
 	}}}
 	encoded, _ := json.Marshal(payload)
 	req, _ := http.NewRequest(http.MethodPost, strings.TrimSuffix(endpoint, "/v1/logs")+"/v1/traces", bytes.NewReader(encoded))
+	req.Header.Set("Content-Type", "application/json")
+	response, err := client().Do(req)
+	if err == nil {
+		response.Body.Close()
+	}
+}
+
+func emitMetric(component, name, result string, count uint64) {
+	endpoint := os.Getenv("OTEL_HTTP_ENDPOINT")
+	if endpoint == "" {
+		return
+	}
+	now := fmt.Sprintf("%d", time.Now().UnixNano())
+	payload := map[string]any{"resourceMetrics": []any{map[string]any{
+		"resource": map[string]any{"attributes": []any{attribute("service.name", component)}},
+		"scopeMetrics": []any{map[string]any{"scope": map[string]any{"name": "zero-trust-definitive-lab"}, "metrics": []any{map[string]any{
+			"name": name, "unit": "1", "sum": map[string]any{"aggregationTemporality": 2, "isMonotonic": true, "dataPoints": []any{map[string]any{
+				"timeUnixNano": now, "asInt": fmt.Sprintf("%d", count), "attributes": []any{attribute("zero_trust.result", result)},
+			}}},
+		}}}},
+	}}}
+	encoded, _ := json.Marshal(payload)
+	req, _ := http.NewRequest(http.MethodPost, strings.TrimSuffix(endpoint, "/v1/logs")+"/v1/metrics", bytes.NewReader(encoded))
 	req.Header.Set("Content-Type", "application/json")
 	response, err := client().Do(req)
 	if err == nil {

@@ -8,7 +8,7 @@ reference:
 status: incomplete
 completion_rule: 全Axisがverified、gapが空、Inventory open_required=0、Core v2 definitive audit成功でなければならない。
 axes:
-  - {id: authority-body-lock, state: partial, evidence_paths: [sources.lock.yaml], gap: Authority本文の固定Surface Artifactと全抽出対応が未完}
+  - {id: authority-body-lock, state: partial, evidence_paths: [sources.lock.yaml, authority/extraction.snapshot.json], gap: 本文非保存の候補Locator台帳はあるが本文全体Surface抽出・offset評価・人手Reviewが未完}
   - {id: control-behavior-granularity, state: partial, evidence_paths: [inventory/definitive-v2.yaml], gap: 91項目をCore v2専用Target・Claim・Proofへ一対一展開していない}
   - {id: implementation-variants, state: planned, evidence_paths: [], gap: IdP・PDP・Workload・Telemetryの代替実装Variantがない}
   - {id: integrated-reference-system, state: partial, evidence_paths: [integration/compose.yaml, evidence/definitive/integration-scenarios.json], gap: 第二実装LaneとCloud/Hybrid Laneが未実装}
@@ -25,7 +25,7 @@ axes:
   - {id: decision-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
   - {id: log-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
   - {id: trace-artifact, state: partial, evidence_paths: [evidence/definitive/distributed-traces.json], gap: Authz→Resourceのparent/child Spanは実証したがEnvoy・IdP・Posture・PDP Spanと拒否系Traceがない}
-  - {id: metric-artifact, state: partial, evidence_paths: [evidence/definitive/performance.json], gap: 実測BenchmarkはあるがOTLP Metric・error budget・costがない}
+  - {id: metric-artifact, state: partial, evidence_paths: [evidence/definitive/performance.json, evidence/definitive/runtime-metrics.json], gap: OTLP monotonic Sumはあるがcounter restart continuity・error budget・SLO・costがない}
   - {id: threat-refusal-bypass, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: DPoP replay・header/decision spoof・control-plane abuseが未実装}
   - {id: failure-recovery, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: partition・offline/degraded・backup restoreが未実装}
   - {id: operations-exercise, state: partial, evidence_paths: [evidence/definitive/operations-exercise.json], gap: 自動Decision再構成はあるが時間制限付き人手handoffと欠落Signal演習がない}

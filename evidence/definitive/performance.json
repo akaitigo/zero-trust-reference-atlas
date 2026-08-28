@@ -1,13 +1,13 @@
 {
   "atlas_id": "zero-trust-reference-atlas",
-  "cold_request_ms": 25.642,
+  "cold_request_ms": 44.153,
   "components": {
     "envoy": "1.39.0",
     "keycloak": "26.7.2",
     "opa": "1.16.2",
     "otel": "0.159.0"
   },
-  "generated_at": "2026-08-28T11:32:09Z",
+  "generated_at": "2026-08-28T11:37:13Z",
   "isolation": {
     "external_targets": false,
     "host_bind": "127.0.0.1",
@@ -26,11 +26,11 @@
       "expected_status": 200,
       "passed": 100,
       "errors": 0,
-      "p50_ms": 7.936,
-      "p95_ms": 11.508,
-      "p99_ms": 19.663,
-      "max_ms": 36.889,
-      "throughput_rps": 115.57022236188087
+      "p50_ms": 8.909,
+      "p95_ms": 12.099,
+      "p99_ms": 13.666,
+      "max_ms": 15.208,
+      "throughput_rps": 107.68904242800092
     },
     {
       "id": "deny-warm-sequential",
@@ -39,11 +39,11 @@
       "expected_status": 403,
       "passed": 50,
       "errors": 0,
-      "p50_ms": 5.597,
-      "p95_ms": 8.492,
-      "p99_ms": 8.882,
-      "max_ms": 11.383,
-      "throughput_rps": 165.54683393765984
+      "p50_ms": 5.683,
+      "p95_ms": 8.041,
+      "p99_ms": 9.568,
+      "max_ms": 29.107,
+      "throughput_rps": 156.80365164343948
     },
     {
       "id": "permit-concurrent-8",
@@ -52,11 +52,11 @@
       "expected_status": 200,
       "passed": 160,
       "errors": 0,
-      "p50_ms": 12.142,
-      "p95_ms": 20.668,
-      "p99_ms": 23.463,
-      "max_ms": 23.994,
-      "throughput_rps": 615.0613155009836
+      "p50_ms": 12.001,
+      "p95_ms": 22.538,
+      "p99_ms": 24.349,
+      "max_ms": 25.478,
+      "throughput_rps": 612.0820209035575
     }
   ],
   "profile": "container",

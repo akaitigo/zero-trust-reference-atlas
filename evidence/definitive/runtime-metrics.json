@@ -1,0 +1,27 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "checks": {
+    "zero_trust.authz.decisions:deny": true,
+    "zero_trust.authz.decisions:permit": true,
+    "zero_trust.resource.requests:served": true
+  },
+  "generated_at": "2026-08-28T11:37:21Z",
+  "limitations": [
+    "process-local counters reset on component restart",
+    "single-host profile; no SLO, error budget, cost or backend query proof"
+  ],
+  "observations": {
+    "export_records": 17,
+    "latest_monotonic_sums": {
+      "zero_trust.authz.decisions:deny": 57,
+      "zero_trust.authz.decisions:permit": 266,
+      "zero_trust.resource.requests:served": 265
+    }
+  },
+  "profile": "container",
+  "schema_version": 1,
+  "source_metrics": "integration/runtime/telemetry/otlp-metrics.json",
+  "summary": {
+    "passed": true
+  }
+}

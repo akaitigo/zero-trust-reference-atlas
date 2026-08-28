@@ -157,6 +157,7 @@ func run(compose, output string) error {
 		"resource_identity": "integration/runtime/pki/resource.crt",
 		"otel_log":          "integration/runtime/telemetry/otlp.json",
 		"otel_trace":        "integration/runtime/telemetry/otlp-traces.json",
+		"otel_metric":       "integration/runtime/telemetry/otlp-metrics.json",
 	})
 	if err != nil {
 		return err
@@ -385,7 +386,7 @@ func runtimeArtifactMetadata(paths map[string]string) (map[string]runtimeArtifac
 		}
 		sum := sha256.Sum256(data)
 		item := runtimeArtifact{Digest: "sha256:" + hex.EncodeToString(sum[:]), SizeBytes: len(data)}
-		if id == "otel_log" || id == "otel_trace" {
+		if id == "otel_log" || id == "otel_trace" || id == "otel_metric" {
 			item.RecordCount = bytes.Count(data, []byte{'\n'})
 			if item.RecordCount == 0 {
 				return nil, fmt.Errorf("OTLP ArtifactにRecordがありません")

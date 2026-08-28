@@ -22,6 +22,12 @@ exporters:
       max_megabytes: 10
       max_days: 1
       max_backups: 2
+  file/metrics:
+    path: /runtime/telemetry/otlp-metrics.json
+    rotation:
+      max_megabytes: 10
+      max_days: 1
+      max_backups: 2
 service:
   pipelines:
     logs:
@@ -32,3 +38,7 @@ service:
       receivers: [otlp]
       processors: [batch]
       exporters: [file/traces]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file/metrics]

@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison integration-trace operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
+.PHONY: fmt-check vet test evidence evidence-check authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -23,6 +23,9 @@ evidence-check:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --check --profile local --output evidence/generated
 	python3 scripts/generate_skill_evidence.py --check
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets --check
+
+authority-extraction:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritycheck --check
 
 release-assets:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
@@ -61,6 +64,9 @@ integration-comparison:
 integration-trace:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/zttrace --output evidence/definitive/distributed-traces.json
 
+integration-metric:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztmetric --output evidence/definitive/runtime-metrics.json
+
 operations-exercise:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztops --output evidence/definitive/operations-exercise.json
 
@@ -91,6 +97,6 @@ certificate-verify:
 dco:
 	git log --format='%H%x00%B%x00' | python3 scripts/check_dco.py
 
-check: fmt-check vet test manifest-validate audit evidence-check closure non-regression container-config skill-eval skill-validate neutral-language legal dco
+check: fmt-check vet test manifest-validate audit evidence-check authority-extraction closure non-regression container-config skill-eval skill-validate neutral-language legal dco
 
 release-check: check definitive-release-gate certificate-verify
