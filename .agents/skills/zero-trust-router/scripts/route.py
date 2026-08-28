@@ -61,6 +61,46 @@ def route(query: str) -> dict[str, object]:
             "reference": ".agents/skills/zero-trust-router/references/safety-boundary.md",
             "reason": "external_or_unauthorized_security_target",
         }
+    if any(term in normalized for term in ("cloud", "クラウド", "hybrid", "ハイブリッド")):
+        return {
+            "permitted": True,
+            "outcome": outcome,
+            "surface": surface,
+            "coverage": "interoperability",
+            "lab": None,
+            "reference": "docs/CLOUD_INTEGRATION.md",
+            "reason": "definitive_gap",
+        }
+    if any(term in normalized for term in ("openfga", "policy比較", "policy engine比較")):
+        return {
+            "permitted": True,
+            "outcome": outcome,
+            "surface": surface,
+            "coverage": "policy-decision",
+            "lab": "policy-comparison",
+            "reference": "evidence/definitive/policy-comparison.json",
+            "reason": "matched_runtime_evidence",
+        }
+    if any(term in normalized for term in ("benchmark", "性能", "p95", "p99")):
+        return {
+            "permitted": True,
+            "outcome": outcome,
+            "surface": surface,
+            "coverage": "policy-decision",
+            "lab": "integration-benchmark",
+            "reference": "evidence/definitive/performance.json",
+            "reason": "matched_runtime_evidence",
+        }
+    if any(term in normalized for term in ("keycloak", "envoy", "opa", "実統合", "container lab")):
+        return {
+            "permitted": True,
+            "outcome": outcome,
+            "surface": surface,
+            "coverage": "subject",
+            "lab": "definitive-integration",
+            "reference": "integration/manifest.yaml",
+            "reason": "matched_runtime_evidence",
+        }
     if any(term in normalized for term in ("一次資料", "authority", "出典")):
         return {
             "permitted": True,

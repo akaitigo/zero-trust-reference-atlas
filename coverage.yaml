@@ -174,7 +174,7 @@ targets:
     state: covered
     rationale: ID、Device、Resource、Actionを分離せず同じDecisionへ束縛する必要がある。
     claim_ids: [claim.policy-decision.context-composition]
-    evidence_ids: [evidence.normal, evidence.deny, evidence.definitive-integration]
+    evidence_ids: [evidence.normal, evidence.deny, evidence.definitive-integration, evidence.definitive-policy-comparison]
   - id: policy-decision.fail-closed
     title: 判断障害時のFail Closed
     target_set: policy-decision
@@ -345,7 +345,7 @@ targets:
     state: covered
     rationale: 運用者が許可と拒否の双方を同じ証跡形式で診断できる必要がある。
     claim_ids: [claim.operations.reconstruction]
-    evidence_ids: [evidence.operations-reconstruction]
+    evidence_ids: [evidence.operations-reconstruction, evidence.definitive-operations]
   - id: threat-abuse.decision-subversion
     title: Decision Process改ざん
     target_set: threat-abuse
@@ -408,7 +408,7 @@ targets:
     state: covered
     rationale: Wall clock測定の揺らぎと分離してDecision欠落とPEP未強制の容量上限を検証する必要がある。
     claim_ids: [claim.performance.deterministic-capacity]
-    evidence_ids: [evidence.deterministic-capacity]
+    evidence_ids: [evidence.deterministic-capacity, evidence.definitive-performance]
   - id: skill.routing
     title: Coverage Router
     target_set: skill

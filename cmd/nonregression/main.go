@@ -189,12 +189,27 @@ func checkSnapshot(root, path string) error {
 			return err
 		}
 		delete(current, "source_digest")
+		if id == "evidence.skill-eval" {
+			if err := checkAugmentedSkillEvidence(root, baselineEvidence, current); err != nil {
+				return err
+			}
+			continue
+		}
 		if err := requireSubset(baselineEvidence, current, "evidence:"+id); err != nil {
 			return err
 		}
 	}
 	for _, lab := range s.Labs {
 		current, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(lab.Path)))
+		if lab.Path == "evidence/generated/skill-eval.json" {
+			if err != nil {
+				return fmt.Errorf("Baseline Skill Artifactが削除されました: %s", lab.Path)
+			}
+			if err := checkAugmentedSkillArtifact(root, s.SourceCommit, lab.Path, current); err != nil {
+				return err
+			}
+			continue
+		}
 		if err != nil || digest(current) != lab.Digest {
 			return fmt.Errorf("Baseline Lab Artifactが削除または変更されました: %s", lab.Path)
 		}
@@ -208,6 +223,92 @@ func checkSnapshot(root, path string) error {
 	}
 	fmt.Printf("非後退検証済み: source=%s targets/claims/proofs/evidence/sources/skill/labs/ci preserved\n", s.SourceCommit[:12])
 	return nil
+}
+
+func checkAugmentedSkillEvidence(root string, baseline, current map[string]any) error {
+	baselineStable, currentStable := cloneMap(baseline), cloneMap(current)
+	delete(baselineStable, "artifact")
+	delete(currentStable, "artifact")
+	delete(baselineStable, "harness_digest")
+	delete(currentStable, "harness_digest")
+	if err := requireSubset(baselineStable, currentStable, "evidence:evidence.skill-eval"); err != nil {
+		return err
+	}
+	baselineArtifact, ok := baseline["artifact"].(map[string]any)
+	if !ok {
+		return fmt.Errorf("Baseline Skill Evidence Artifactが不正です")
+	}
+	currentArtifact, ok := current["artifact"].(map[string]any)
+	if !ok || fmt.Sprint(currentArtifact["uri"]) != fmt.Sprint(baselineArtifact["uri"]) || fmt.Sprint(currentArtifact["media_type"]) != fmt.Sprint(baselineArtifact["media_type"]) {
+		return fmt.Errorf("Skill Evidence Artifact contractが変更されました")
+	}
+	baselineSize, baselineOK := integer(baselineArtifact["size_bytes"])
+	currentSize, currentOK := integer(currentArtifact["size_bytes"])
+	if !baselineOK || !currentOK || currentSize < baselineSize {
+		return fmt.Errorf("Skill Evidence ArtifactがBaseline未満へ縮小しました: baseline=%d current=%d", baselineSize, currentSize)
+	}
+	artifactPath := filepath.Join(root, filepath.FromSlash(fmt.Sprint(currentArtifact["uri"])))
+	artifactData, err := os.ReadFile(artifactPath)
+	if err != nil || digest(artifactData) != fmt.Sprint(currentArtifact["digest"]) || len(artifactData) != currentSize {
+		return fmt.Errorf("Skill Evidence Artifactのdigestまたはsizeが実体と一致しません")
+	}
+	harnessPath := filepath.Join(root, filepath.FromSlash(fmt.Sprint(current["harness_path"])))
+	harnessData, err := os.ReadFile(harnessPath)
+	if err != nil || digest(harnessData) != fmt.Sprint(current["harness_digest"]) {
+		return fmt.Errorf("Skill Evidence Harness digestが実体と一致しません")
+	}
+	return nil
+}
+
+func checkAugmentedSkillArtifact(root, commit, path string, currentData []byte) error {
+	baselineData, err := gitFile(root, commit, path)
+	if err != nil {
+		return err
+	}
+	baseline, err := decodeMap(baselineData)
+	if err != nil {
+		return err
+	}
+	current, err := decodeMap(currentData)
+	if err != nil {
+		return err
+	}
+	for _, key := range []string{"schema_version", "suite", "isolation", "pass_rate", "minimum_pass_rate", "verdict"} {
+		if fmt.Sprint(baseline[key]) != fmt.Sprint(current[key]) {
+			return fmt.Errorf("Skill Artifact contractが変更されました: %s", key)
+		}
+	}
+	baselineTotal, baselineOK := integer(baseline["total"])
+	currentTotal, currentOK := integer(current["total"])
+	currentPassed, passedOK := integer(current["passed"])
+	if !baselineOK || !currentOK || !passedOK || currentTotal < baselineTotal || currentPassed != currentTotal {
+		return fmt.Errorf("Skill Artifact case数または成功数が非後退条件を満たしません: baseline=%d current=%d passed=%d", baselineTotal, currentTotal, currentPassed)
+	}
+	if err := requireSubset(baseline["cases"], current["cases"], "skill-artifact.cases"); err != nil {
+		return err
+	}
+	return nil
+}
+
+func cloneMap(input map[string]any) map[string]any {
+	result := make(map[string]any, len(input))
+	for key, value := range input {
+		result[key] = value
+	}
+	return result
+}
+
+func integer(value any) (int, bool) {
+	switch number := value.(type) {
+	case int:
+		return number, true
+	case int64:
+		return int(number), true
+	case float64:
+		return int(number), number == float64(int(number))
+	default:
+		return 0, false
+	}
 }
 
 func checkCI(root string, contract ciContract) error {

@@ -10,6 +10,7 @@ components:
   - {id: keycloak, role: oidc-oauth-idp, product: Keycloak, version: 26.7.2, state: covered, path: integration/keycloak/realm.json}
   - {id: workload-ca, role: workload-identity, product: Go-X509-SPIFFE-URI-bootstrap, version: go1.26, state: covered, path: cmd/ztpki/main.go}
   - {id: opa, role: policy-engine, product: Open-Policy-Agent, version: 1.16.2, state: covered, path: integration/opa/zero_trust.rego}
+  - {id: openfga, role: policy-engine, product: OpenFGA, version: 1.18.1, state: partial, path: integration/openfga/README.md}
   - {id: envoy, role: enforcement-proxy, product: Envoy, version: 1.39.0, state: covered, path: integration/envoy/envoy.yaml}
   - {id: otel, role: telemetry, product: OpenTelemetry-Collector-Contrib, version: 0.159.0, state: covered, path: integration/otel/collector.yaml}
   - {id: cloud-control-plane, role: cloud-integration, product: provider-not-authorized, version: pending, state: planned, path: docs/CLOUD_INTEGRATION.md}
@@ -20,10 +21,10 @@ reference_environments:
     component_ids: [keycloak, workload-ca, opa, envoy, otel]
     closure: 実OIDC token、Posture、OPA Decision、Envoy Enforcement、mTLS upstream、OTLPを一つの隔離Networkで接続する。
   - id: alternate-provider-policy
-    state: planned
-    path: integration/variants/README.md
-    component_ids: []
-    closure: IdPまたはPolicy Engineを差し替え、同じ正規化Scenarioで意味差とFailure差を比較する。
+    state: partial
+    path: integration/openfga/README.md
+    component_ids: [keycloak, openfga, envoy, otel]
+    closure: OpenFGAの実Relationship DecisionをOPAのContext Decisionと同じCorpusで比較し、同値範囲とPosture表現GapをArtifact化する。
   - id: cloud-live-reference
     state: planned
     path: docs/CLOUD_INTEGRATION.md
@@ -37,12 +38,16 @@ required_scenarios:
   - {id: network-bypass, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: credential-rotation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: recovery, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: posture-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: idp-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: telemetry-outage-deny, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
 assurance_artifacts:
-  product_comparison: {state: planned, path: docs/PRODUCT_COMPARISON.md}
-  performance: {state: planned, path: evidence/definitive/performance.json}
-  availability: {state: planned, path: evidence/definitive/availability.json}
-  operations_exercise: {state: planned, path: evidence/definitive/operations-exercise.json}
+  product_comparison: {state: partial, path: evidence/definitive/policy-comparison.json}
+  performance: {state: partial, path: evidence/definitive/performance.json}
+  availability: {state: partial, path: evidence/definitive/integration-scenarios.json}
+  operations_exercise: {state: partial, path: evidence/definitive/operations-exercise.json}
   privacy_review: {state: planned, path: reviews/privacy-review.md}
   control_plane_review: {state: planned, path: reviews/control-plane-review.md}
   skill_eval: {state: planned, path: evals/zero-trust-router.definitive-skill-eval.json}
   cloud_integration: {state: planned, path: docs/CLOUD_INTEGRATION.md}
+  fe_parity: {state: partial, path: definitive/zero-trust-depth-parity.json}

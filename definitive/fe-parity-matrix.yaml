@@ -1,0 +1,40 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+reference:
+  atlas_id: frontend-behavior-atlas
+  commit: 4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45
+  depth_reference: definitive/zero-trust-depth-parity.json
+  parity_basis: Authority本文から細粒度Target/Pattern/Variantを導出し、実Runtime、複数状態、失敗・回復、性能、互換性、Evidence、Skill、非後退Gateまで接続する。
+status: incomplete
+completion_rule: 全Axisがverified、gapが空、Inventory open_required=0、Core v2 definitive audit成功でなければならない。
+axes:
+  - {id: authority-body-lock, state: partial, evidence_paths: [sources.lock.yaml], gap: Authority本文の固定Surface Artifactと全抽出対応が未完}
+  - {id: control-behavior-granularity, state: partial, evidence_paths: [inventory/definitive-v2.yaml], gap: 91項目をCore v2専用Target・Claim・Proofへ一対一展開していない}
+  - {id: implementation-variants, state: planned, evidence_paths: [], gap: IdP・PDP・Workload・Telemetryの代替実装Variantがない}
+  - {id: integrated-reference-system, state: partial, evidence_paths: [integration/compose.yaml, evidence/definitive/integration-scenarios.json], gap: 第二実装LaneとCloud/Hybrid Laneが未実装}
+  - {id: identity-lifecycle, state: partial, evidence_paths: [integration/keycloak/realm.json, evidence/definitive/integration-scenarios.json], gap: Identity Proofing・WebAuthn・Authenticator recoveryが未実装}
+  - {id: device-posture, state: partial, evidence_paths: [cmd/ztcomponent/main.go, evidence/definitive/integration-scenarios.json], gap: 実MDM/EDR attestationと署名済みPostureがない}
+  - {id: workload-identity, state: partial, evidence_paths: [cmd/ztpki/main.go, evidence/definitive/integration-scenarios.json], gap: SPIFFE Workload API・attestation・federationが未実装}
+  - {id: policy-decision, state: verified, evidence_paths: [integration/opa/zero_trust.rego, evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: policy-enforcement, state: verified, evidence_paths: [integration/envoy/envoy.yaml, evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: network-segmentation, state: verified, evidence_paths: [integration/compose.yaml, evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: data-protection, state: partial, evidence_paths: [evidence/generated/data-protection.json], gap: 実Resourceでのfield masking・DLP・key lifecycleがない}
+  - {id: continuous-evaluation, state: partial, evidence_paths: [evidence/generated/continuous-evaluation.json, evidence/definitive/integration-scenarios.json], gap: 長期Channel再評価と分散Event orderingがない}
+  - {id: revocation, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: RFC 7009 refresh revocation・back-channel logout・SVID失効がない}
+  - {id: token-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: decision-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: log-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: trace-artifact, state: planned, evidence_paths: [], gap: 分散TraceとSpan linkを出力していない}
+  - {id: metric-artifact, state: partial, evidence_paths: [evidence/definitive/performance.json], gap: 実測BenchmarkはあるがOTLP Metric・error budget・costがない}
+  - {id: threat-refusal-bypass, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: DPoP replay・header/decision spoof・control-plane abuseが未実装}
+  - {id: failure-recovery, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: partition・offline/degraded・backup restoreが未実装}
+  - {id: operations-exercise, state: partial, evidence_paths: [evidence/definitive/operations-exercise.json], gap: 自動Decision再構成はあるが時間制限付き人手handoffと欠落Signal演習がない}
+  - {id: performance-capacity, state: partial, evidence_paths: [evidence/definitive/performance.json], gap: cache比較・saturation・soak・可用性SLOがない}
+  - {id: migration-evolution, state: partial, evidence_paths: [evidence/generated/migration-shadow-cutover.json], gap: 実Proxy/IdP/Policy Engine間のshadow cutoverとupgrade rollbackがない}
+  - {id: product-comparison, state: partial, evidence_paths: [evidence/definitive/policy-comparison.json], gap: OPA/OpenFGA比較はあるがIdP・Workload・Telemetryの第二実装比較がない}
+  - {id: cloud-live, state: planned, evidence_paths: [docs/CLOUD_INTEGRATION.md], gap: 認可済みCloud accountとcloud-live Evidenceがない}
+  - {id: hybrid-compatibility, state: planned, evidence_paths: [], gap: Local/Cloud間Federation・Network・Policy・Telemetry互換性Evidenceがない}
+  - {id: privacy-safety-review, state: planned, evidence_paths: [], gap: field inventory・retention・deletion・redress演習がない}
+  - {id: skill-eval, state: partial, evidence_paths: [evals/zero-trust-router.definitive-skill-eval.json], gap: 実Artifact診断・構築・運用Caseの専用評価が不足}
+  - {id: non-regression, state: verified, evidence_paths: [baseline/published-main-v1.json, migrations/non-regression-v1.yaml], gap: ""}
+  - {id: core-v2-definitive-gate, state: planned, evidence_paths: [definitive.yaml], gap: Surface Inventory・Verification Matrix・専用Evidence・Certificateが未完でaudit未通過}

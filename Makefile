@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config skill-eval skill-validate legal certificate certificate-verify dco check release-check
+.PHONY: fmt-check vet test evidence evidence-check release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -52,11 +52,23 @@ definitive-release-gate:
 container-config:
 	docker compose -f integration/compose.yaml config --quiet
 
+integration-benchmark:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztbenchmark --output evidence/definitive/performance.json
+
+integration-comparison:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztcomparison --output evidence/definitive/policy-comparison.json
+
+operations-exercise:
+	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztops --output evidence/definitive/operations-exercise.json
+
 skill-eval:
 	python3 .agents/skills/zero-trust-router/scripts/eval_skill.py
 
 skill-validate:
 	python3 scripts/validate_skill.py
+
+neutral-language:
+	! rg -n --hidden --glob '!.git/**' --glob '!.cache/**' --glob '!integration/runtime/**' --glob '!Makefile' '(世界一|唯一無二|決定版|作者称賛|akaitigo氏|おすすめしたく|勧めたく)' .
 
 legal:
 	test -s LICENSE
@@ -76,6 +88,6 @@ certificate-verify:
 dco:
 	git log --format='%H%x00%B%x00' | python3 scripts/check_dco.py
 
-check: fmt-check vet test manifest-validate audit evidence-check closure non-regression container-config skill-eval skill-validate legal dco
+check: fmt-check vet test manifest-validate audit evidence-check closure non-regression container-config skill-eval skill-validate neutral-language legal dco
 
 release-check: check definitive-release-gate certificate-verify

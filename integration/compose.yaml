@@ -25,7 +25,20 @@ services:
     command: ["run", "--server", "--addr=0.0.0.0:8181", "--log-format=json", "/policy/zero_trust.rego"]
     volumes:
       - ./opa:/policy:ro
-    networks: [control]
+    ports:
+      - "127.0.0.1:18094:8181"
+    networks: [control, host-access]
+
+  openfga:
+    image: openfga/openfga:v1.18.1
+    command: ["run"]
+    environment:
+      OPENFGA_DATASTORE_ENGINE: memory
+      OPENFGA_LOG_FORMAT: json
+      OPENFGA_PLAYGROUND_ENABLED: "false"
+    ports:
+      - "127.0.0.1:18093:8080"
+    networks: [control, host-access]
 
   posture:
     build:
@@ -66,7 +79,7 @@ services:
       OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
     volumes:
       - ./runtime/pki:/runtime/pki:ro
-    networks: [protected]
+    networks: [protected, control]
 
   envoy:
     image: envoyproxy/envoy:v1.39.0

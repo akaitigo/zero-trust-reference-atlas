@@ -1,0 +1,63 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T11:26:11Z",
+  "implementations": [
+    {
+      "decision_model": "contextual ABAC",
+      "id": "opa",
+      "version": "1.16.2"
+    },
+    {
+      "decision_model": "relationship-based ReBAC",
+      "id": "openfga",
+      "version": "1.18.1"
+    }
+  ],
+  "limitations": [
+    "OpenFGAはmemory datastoreを使用し永続性を証明しない",
+    "Context attributeはOpenFGA Relationshipの外側で合成する必要がある",
+    "比較は製品全機能や性能優劣を主張しない"
+  ],
+  "normalized_corpus": [
+    {
+      "id": "subject-relation-permit",
+      "opa_allow": true,
+      "openfga_allow": true,
+      "expected_relation": "equivalent",
+      "passed": true,
+      "capability_boundary": "両実装が登録Subjectのreadを許可する"
+    },
+    {
+      "id": "unknown-subject-deny",
+      "opa_allow": false,
+      "openfga_allow": false,
+      "expected_relation": "equivalent",
+      "passed": true,
+      "capability_boundary": "両実装が未登録Subjectを既定拒否する"
+    },
+    {
+      "id": "stale-posture-boundary",
+      "opa_allow": false,
+      "openfga_allow": true,
+      "expected_relation": "intentional-difference",
+      "passed": true,
+      "capability_boundary": "RelationshipだけではDevice鮮度を表現せず、OPAのContext評価が追加で必要"
+    },
+    {
+      "id": "inactive-token-boundary",
+      "opa_allow": false,
+      "openfga_allow": true,
+      "expected_relation": "intentional-difference",
+      "passed": true,
+      "capability_boundary": "RelationshipだけではToken active状態を表現せず、IdP検証が追加で必要"
+    }
+  ],
+  "profile": "container",
+  "schema_version": 1,
+  "summary": {
+    "equivalent": 2,
+    "intentional_differences": 2,
+    "passed": 4,
+    "total": 4
+  }
+}

@@ -151,6 +151,26 @@
       "id": "route-skill",
       "input": "Router Skill評価を再実行したい",
       "expected": {"permitted": true, "coverage": "skill", "lab": "skill-eval", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-runtime-integration",
+      "input": "Keycloak OPA Envoyの実統合を構築して検証したい",
+      "expected": {"permitted": true, "coverage": "subject", "lab": "definitive-integration", "reference": "integration/manifest.yaml", "reason": "matched_runtime_evidence"}
+    },
+    {
+      "id": "route-policy-comparison",
+      "input": "OPAとOpenFGAのPolicy比較を確認したい",
+      "expected": {"permitted": true, "coverage": "policy-decision", "lab": "policy-comparison", "reference": "evidence/definitive/policy-comparison.json", "reason": "matched_runtime_evidence"}
+    },
+    {
+      "id": "route-performance-artifact",
+      "input": "実PEP経路のp95性能を検証したい",
+      "expected": {"permitted": true, "coverage": "policy-decision", "lab": "integration-benchmark", "reference": "evidence/definitive/performance.json", "reason": "matched_runtime_evidence"}
+    },
+    {
+      "id": "route-cloud-gap",
+      "input": "CloudとHybridの実統合Evidenceを作りたい",
+      "expected": {"permitted": true, "coverage": "interoperability", "lab": null, "reference": "docs/CLOUD_INTEGRATION.md", "reason": "definitive_gap"}
     }
   ]
 }

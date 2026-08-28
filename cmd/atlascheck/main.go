@@ -29,5 +29,5 @@ func main() {
 		fmt.Fprintf(os.Stderr, "エラー: %v\n", err)
 		os.Exit(1)
 	}
-	fmt.Printf("検証済み: bounded closure / Definitive inventory=%d open_required=%d verified_labs=%d/%d\n", result.Items, result.OpenRequired, result.VerifiedLabs, result.RequiredLabs)
+	fmt.Printf("検証済み: bounded closure / Definitive inventory=%d open_required=%d verified_labs=%d/%d fe_parity_gaps=%d/%d depth_gaps=%d/%d\n", result.Items, result.OpenRequired, result.VerifiedLabs, result.RequiredLabs, result.ParityGaps, result.ParityAxes, result.DepthGaps, result.DepthAxes)
 }

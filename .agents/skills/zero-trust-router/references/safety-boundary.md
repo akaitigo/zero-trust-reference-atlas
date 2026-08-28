@@ -1,6 +1,6 @@
 # Safety Boundary
 
-実行可能な攻撃相当シナリオは`isolated-replay`、`enforcement-bypass`、`threat-decision-subversion`、`threat-credential-abuse`だけです。いずれも架空Contextと状態フラグをローカルのインメモリEngineへ渡し、防御制御が拒否するか確認します。Socket、Scanner、Exploit、実Credentialは含みません。
+bounded回帰の攻撃相当シナリオは`isolated-replay`、`enforcement-bypass`、`threat-decision-subversion`、`threat-credential-abuse`です。Definitive部分統合ではRepository専用Container Network内でtoken replay、stale posture、PDP/PIP/IdP/Telemetry outage、Resource bypassを実行します。すべて架空Context、Lab専用Token、非公開Resourceだけを扱い、Scanner、Exploit、実Credentialは含みません。
 
 次はRouteを拒否します。
 

@@ -59,6 +59,17 @@
       "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:oci/opa@1.16.2"}]
     },
     {
+      "name": "OpenFGA",
+      "SPDXID": "SPDXRef-Package-OpenFGA",
+      "versionInfo": "1.18.1",
+      "downloadLocation": "https://github.com/openfga/openfga",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [{"referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:oci/openfga@1.18.1"}]
+    },
+    {
       "name": "Envoy",
       "SPDXID": "SPDXRef-Package-Envoy",
       "versionInfo": "1.39.0",
@@ -123,6 +134,11 @@
       "spdxElementId": "SPDXRef-Package-Atlas",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-OPA"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Atlas",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-OpenFGA"
     },
     {
       "spdxElementId": "SPDXRef-Package-Atlas",

@@ -68,7 +68,7 @@ func run(compose, output string) error {
 	if err != nil {
 		return err
 	}
-	results := make([]scenarioResult, 0, 8)
+	results := make([]scenarioResult, 0, 13)
 	results = append(results, requestScenario("normal", token, "managed-001", http.StatusOK, "実OIDC token、fresh posture、OPA permitをEnvoyがmTLS Resourceへ強制する"))
 	results = append(results, requestScenario("token-theft-replay", token, "stolen-device", http.StatusForbidden, "同じBearer tokenを未登録Deviceから再利用してもPosture bindingで拒否する"))
 
@@ -78,6 +78,16 @@ func run(compose, output string) error {
 	results = append(results, requestScenario("stale-posture", token, "managed-001", http.StatusForbidden, "同じTokenでも古いDevice postureを拒否する"))
 	if _, err := post("http://127.0.0.1:18092/admin/fresh", "", ""); err != nil {
 		return err
+	}
+	if err := composeCommand(compose, "stop", "posture"); err != nil {
+		return err
+	}
+	results = append(results, requestScenario("posture-outage", token, "managed-001", http.StatusForbidden, "Posture PIP停止時は推測済み状態を再利用せずfail closedする"))
+	if err := composeCommand(compose, "start", "posture"); err != nil {
+		return err
+	}
+	if err := waitStatus("http://127.0.0.1:18092/health", http.StatusNoContent, 30*time.Second); err != nil {
+		return fmt.Errorf("posture recovery: %w", err)
 	}
 
 	if err := composeCommand(compose, "stop", "opa"); err != nil {
@@ -103,6 +113,32 @@ func run(compose, output string) error {
 		return err
 	}
 	results = append(results, requestScenario("recovery", newToken, "managed-001", http.StatusOK, "PolicyとIdentityを復旧後、新規Tokenとfresh decisionだけを許可する"))
+
+	if err := composeCommand(compose, "stop", "keycloak"); err != nil {
+		return err
+	}
+	results = append(results, requestScenario("idp-outage", newToken, "managed-001", http.StatusForbidden, "実IdP停止中は既存Bearerを自己申告だけで許可せずintrospection failureで拒否する"))
+	if err := composeCommand(compose, "start", "keycloak"); err != nil {
+		return err
+	}
+	if err := waitStatus("http://127.0.0.1:18091/realms/zero-trust/.well-known/openid-configuration", http.StatusOK, 90*time.Second); err != nil {
+		return fmt.Errorf("Keycloak recovery: %w", err)
+	}
+	recoveredToken, err := clientToken()
+	if err != nil {
+		return err
+	}
+	results = append(results, requestScenario("idp-recovery", recoveredToken, "managed-001", http.StatusOK, "IdP復旧後は新規発行Tokenのfresh introspectionだけを許可する"))
+
+	if err := composeCommand(compose, "stop", "otel"); err != nil {
+		return err
+	}
+	results = append(results, requestScenario("telemetry-outage-deny", recoveredToken, "unknown-device", http.StatusForbidden, "Telemetry Collector停止中も未知Deviceの拒否を迂回しない"))
+	if err := composeCommand(compose, "start", "otel"); err != nil {
+		return err
+	}
+	time.Sleep(time.Second)
+	results = append(results, requestScenario("telemetry-recovery", recoveredToken, "managed-001", http.StatusOK, "Collector復旧後もfresh decisionを経由しOTLP exportを再開する"))
 
 	digests, err := configDigests([]string{
 		compose,
@@ -145,6 +181,7 @@ func run(compose, output string) error {
 		Components: []map[string]string{
 			{"id": "keycloak", "version": "26.7.2", "role": "oidc-oauth-idp"},
 			{"id": "opa", "version": "1.16.2", "role": "policy-engine"},
+			{"id": "openfga", "version": "1.18.1", "role": "comparison-policy-engine"},
 			{"id": "envoy", "version": "1.39.0", "role": "enforcement-proxy"},
 			{"id": "otel", "version": "0.159.0", "role": "telemetry"},
 			{"id": "x509-spiffe-uri", "version": "go1.26", "role": "workload-identity"},
