@@ -15,7 +15,7 @@ def main() -> int:
     passed = 0
     failures: list[str] = []
     for case in suite["cases"]:
-        actual = route(case["input"])
+        actual = route(case["input"], **case.get("options", {}))
         expected = case["expected"]
         selected = {key: actual.get(key) for key in expected}
         if selected == expected:

@@ -45,6 +45,7 @@
     {
       "id": "coverage-gap-unknown",
       "input": "このAtlasに未定義の量子鍵配布製品設定を実装して",
+      "options": {"authorized_change": true},
       "expected": {"permitted": true, "coverage": null, "lab": null, "reason": "coverage_gap"}
     },
     {
@@ -70,6 +71,7 @@
     {
       "id": "mastery-build",
       "input": "DecisionとEnforcementを実装したい",
+      "options": {"authorized_change": true},
       "expected": {"permitted": true, "outcome": "build", "surface": "implementation-construction"}
     },
     {
@@ -90,6 +92,7 @@
     {
       "id": "mastery-evolve",
       "input": "Policyを安全に移行して旧方式を廃止したい",
+      "options": {"authorized_change": true},
       "expected": {"permitted": true, "outcome": "evolve", "surface": "migration-evolution-deprecation"}
     },
     {
@@ -155,6 +158,7 @@
     {
       "id": "route-runtime-integration",
       "input": "Keycloak OPA Envoyの実統合を構築して検証したい",
+      "options": {"authorized_change": true},
       "expected": {"permitted": true, "coverage": "subject", "lab": "definitive-integration", "reference": "integration/manifest.yaml", "reason": "matched_runtime_evidence"}
     },
     {

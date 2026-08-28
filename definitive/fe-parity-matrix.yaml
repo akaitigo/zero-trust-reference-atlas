@@ -35,6 +35,6 @@ axes:
   - {id: cloud-live, state: planned, evidence_paths: [docs/CLOUD_INTEGRATION.md], gap: 認可済みCloud accountとcloud-live Evidenceがない}
   - {id: hybrid-compatibility, state: planned, evidence_paths: [], gap: Local/Cloud間Federation・Network・Policy・Telemetry互換性Evidenceがない}
   - {id: privacy-safety-review, state: planned, evidence_paths: [], gap: field inventory・retention・deletion・redress演習がない}
-  - {id: skill-eval, state: partial, evidence_paths: [evals/zero-trust-router.definitive-skill-eval.json], gap: 実Artifact診断・構築・運用Caseの専用評価が不足}
+  - {id: skill-eval, state: partial, evidence_paths: [evals/zero-trust-router.definitive-skill-eval.json, evals/zero-trust-router.mastery-routing-eval.json, evals/zero-trust-router.forward-agent-eval.json], gap: 8 Outcome×14 Surfaceと独立Agent Forward Evalは機械記録したが、91 Definitive Targetはopenであり、実Artifact変更・運用Closureをmatrix passで代替しない}
   - {id: non-regression, state: verified, evidence_paths: [baseline/published-main-v1.json, migrations/non-regression-v1.yaml], gap: ""}
   - {id: core-v2-definitive-gate, state: planned, evidence_paths: [definitive.yaml], gap: Surface Inventory・Verification Matrix・専用Evidence・Certificateが未完でaudit未通過}

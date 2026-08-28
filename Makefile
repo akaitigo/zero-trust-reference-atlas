@@ -74,6 +74,7 @@ operations-exercise:
 
 skill-eval:
 	python3 .agents/skills/zero-trust-router/scripts/eval_skill.py
+	python3 .agents/skills/zero-trust-router/scripts/eval_definitive.py --check
 
 skill-validate:
 	python3 scripts/validate_skill.py
