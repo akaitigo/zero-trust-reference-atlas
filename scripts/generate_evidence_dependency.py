@@ -210,6 +210,11 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "members": ["integration/scripts/tranche-047.sh"],
     },
     {
+        "id": "harness.dedicated-runtime-authentication-recovery",
+        "kind": "harness",
+        "members": ["integration/scripts/tranche-070.sh"],
+    },
+    {
         "id": "harness.skill-eval",
         "kind": "harness",
         "members": [
@@ -270,7 +275,7 @@ RUNS = {
     },
     "run.dedicated-tranches": {
         "execution_kind": "runtime",
-        "command": "make dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047",
+        "command": "make dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070",
         "started_at": "2026-08-30T00:00:00Z",
         "completed_at": "2026-08-30T00:01:00Z",
         "runtime_identity": {
@@ -741,6 +746,7 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
             "harness.dedicated-runtime-authentication",
             "harness.dedicated-runtime-authentication-security",
             "harness.dedicated-runtime-authentication-refusal",
+            "harness.dedicated-runtime-authentication-recovery",
         ], "run.dedicated-tranches"
     if path.startswith("evals/") or path.endswith("generated/skill-eval.json"):
         return "skill-eval", skill, "run.skill-eval"

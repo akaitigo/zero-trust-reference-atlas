@@ -4,7 +4,7 @@
 
 - Repository: `zero-trust-reference-atlas`
 - Archetype: `field`
-- Starting checkpoint: `d0b127b`
+- Starting checkpoint: `eece426`
 - Status: `incomplete`
 - Core official main commit: `072d7ca77981f51754e824d70c6d4ecd55ea67e5`
 - Environment: `local` / `darwin-arm64` / Go 1.26
@@ -15,17 +15,18 @@
 - Keycloak、OPA、Envoy、OpenFGA、OpenTelemetry Collector、mTLS Resourceを接続し、Token取得・失効、Policy decision、Enforcement、Posture、Telemetry、障害と回復を実行した。
 - 既存Scenarioを維持し、Keycloak/Posture/OpenFGA/専用Envoy/OTLPのend-to-end permitとOpenFGA停止時fail-closedを加法追加した。
 - `zt-tranche-014`で`pep.bypass-resistance`、`pep.fail-safe`、`pep.identity-context-forwarding`、`pep.proxy-mediation`のfailureをOPA/OpenFGAの2 profileで実行し、8/8 cellをretry 0で原子的bundleへ公開した。
-- `zt-tranche-001`を現在Harness digestで再実行し、4 authentication Surfaceのfailureを8/8 cellで再固定した。`zt-tranche-024`では同じ4 Surfaceのsecurity、`zt-tranche-047`ではrefusalを、Scenarioを含む一意な専用Oracleと別Artifactで各8/8 cellとして原子的bundleへ公開した。
+- `zt-tranche-001`を現在Harness digestで再実行し、4 authentication Surfaceのfailureを8/8 cellで再固定した。`zt-tranche-024`では同じ4 Surfaceのsecurity、`zt-tranche-047`ではrefusal、`zt-tranche-070`ではrecoveryを、Scenario固有の専用Oracleと別Artifactで各8/8 cellとして原子的bundleへ公開した。
+- `zt-tranche-070`はAuthenticator復旧、Client secret復元、IdP停止後のfresh token取得、失敗したPKCE transaction後のfresh code交換を実Identity/Policy/Enforcement/Telemetry Runtimeで駆動した。既存trancheのmetadataや統合Traceは流用していない。
 - decision-bound Scenarioではrun固有Decision IDをLogとTraceへ結合した。Telemetry outageはCollector不達を期待値とし、Log/Trace欠落を成功Telemetryとして扱っていない。
-- Performance 310/310、Policy比較4/4、分散Trace、Runtime Metric、Operations再構成を最新Scenario Artifactから再生成した。
-- Evidence Dependency Graphへauthentication security/refusal Harness input group、Closure進捗非後退group、`zt-tranche-024`/`zt-tranche-047`の全Artifactを加法固定した。Graphは23 input、1,277 output、9 runで`stale=0`であり、run ledgerは現在のancestor/output digest、runtime identity、first attemptを照合する。
+- Performance 310/310、Policy比較4/4、分散Trace3,112件、Runtime Metric 672件、Operations decision 4,352件・correlated 2,834件を最新Scenario Artifactから再生成した。
+- Evidence Dependency Graphへauthentication security/refusal/recovery Harness input group、Closure進捗非後退group、`zt-tranche-024`/`zt-tranche-047`/`zt-tranche-070`の全Artifactを加法固定した。Graphは24 input、1,351 output、9 runで`stale=0`であり、run ledgerは現在のancestor/output digest、runtime identity、first attemptを照合する。
 - Evidence Dependency Graphのnegative fixtureは7件で、変更、漏れ、退避、構造縮小、rerun output digest不一致を拒否する。
 - 失敗runは`evidence/history/failed-runs/`へ分離保存し、直前成功Evidenceを部分上書きしない。
 
 ## 非後退と未完条件
 
 - 公開済みbaselineのTarget、Claim、Proof、Evidence、Source、Skill、Lab、CI denominatorを削除・格下げしていない。
-- 10 Scenario×91 Behavior×2 Variantの専用Runtime closureは32/1,820 cell、16/910 rowである。上記22統合Scenarioを各Behavior固有Proofへ流用せず、未実行1,788 cellと894 rowをGapとして保持する。
+- 10 Scenario×91 Behavior×2 Variantの専用Runtime closureは40/1,820 cell、20/910 rowである。上記22統合Scenarioを各Behavior固有Proofへ流用せず、未実行1,780 cellと890 rowをGapとして保持する。
 - Authorityは16 document、2786 raw anchorで、全件`pending-human`、promotion 0、Depth contribution 0である。
 - 外部Cloud、実Account、phishing-resistant identity proofing、全Control Plane role separation、署名Policy bundle、backup/restore等は未実証である。
 - このため`atlas.yaml`は`status: incomplete`を維持し、Definitive certificateを発行しない。

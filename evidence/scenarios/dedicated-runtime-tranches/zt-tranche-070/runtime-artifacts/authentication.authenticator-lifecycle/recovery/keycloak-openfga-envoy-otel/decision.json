@@ -1,0 +1,28 @@
+{
+  "assertions": [
+    "stale-authenticator-rejected",
+    "recovery-authenticator-accepted",
+    "recovery-token-policy-enforced",
+    "canonical-authenticator-restored",
+    "restored-token-policy-enforced"
+  ],
+  "decision_id": "runtime-decision-1ec54a6d5151-000021",
+  "expected": {
+    "original_login": true,
+    "recovery_authenticator_login": true,
+    "recovery_pep_status": 200,
+    "restored_login": true,
+    "restored_pep_status": 200,
+    "stale_authenticator_rejected": true
+  },
+  "observed": {
+    "original_login": true,
+    "recovery_authenticator_login": true,
+    "recovery_pep_status": 200,
+    "restored_login": true,
+    "restored_pep_status": 200,
+    "stale_authenticator_rejected": true
+  },
+  "passed": true,
+  "reason": "relationship_satisfied"
+}

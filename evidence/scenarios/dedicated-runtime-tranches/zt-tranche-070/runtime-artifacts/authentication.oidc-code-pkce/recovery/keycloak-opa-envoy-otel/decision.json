@@ -1,0 +1,29 @@
+{
+  "assertions": [
+    "failed-pkce-transaction-rejected",
+    "fresh-authorization-code-required",
+    "fresh-pkce-s256-exchange",
+    "fresh-token-signature-audience-nonce-validated",
+    "recovery-token-policy-enforced"
+  ],
+  "decision_id": "runtime-decision-bc446f947668-000366",
+  "expected": {
+    "failed_transaction_rejected": true,
+    "fresh_access_token_valid": true,
+    "fresh_code_distinct": true,
+    "fresh_exchange_status": 200,
+    "fresh_id_token_nonce_valid": true,
+    "recovery_pep_status": 200
+  },
+  "observed": {
+    "failed_transaction_rejected": true,
+    "failed_transaction_status": 400,
+    "fresh_access_token_valid": true,
+    "fresh_code_distinct": true,
+    "fresh_exchange_status": 200,
+    "fresh_id_token_nonce_valid": true,
+    "recovery_pep_status": 200
+  },
+  "passed": true,
+  "reason": "policy_satisfied"
+}

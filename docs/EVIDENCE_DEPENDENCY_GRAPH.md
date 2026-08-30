@@ -10,7 +10,7 @@ Frontendの入力数やEvidence件数は閾値として用いない。入力は�
 - Identity、Device、Workload: Keycloak realm、Posture/Authz component、Workload PKI
 - Control plane config: Docker Compose、Envoy、OPA、OTel、Reference System manifest
 - Authority inventory: Source Lock、91 Surface Inventory、Authority review decision、Parity契約
-- Harness: local Lab、container統合、Authority監査、Reference Proof、Skill Eval、Evidence Dependency生成器とnegative test
+- Harness: local Lab、container統合、Authority監査、Reference Proof、Skill Eval、Evidence Dependency生成器とnegative test、failure/security/refusal/recoveryの専用Runtime tranche
 - Runtime: Go toolchain、Container build、固定component version
 - Profile: `local`、`container`、OPA/OpenFGAを含むimplementation variant
 

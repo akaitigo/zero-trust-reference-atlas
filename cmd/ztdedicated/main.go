@@ -79,6 +79,8 @@ func main() {
 		scenarioID = "security"
 	case "zt-tranche-047":
 		scenarioID = "refusal"
+	case "zt-tranche-070":
+		scenarioID = "recovery"
 	default:
 		fmt.Fprintln(os.Stderr, "エラー: unsupported tranche:", trancheID)
 		os.Exit(2)
@@ -115,7 +117,11 @@ func run(output string) error {
 	if err != nil {
 		return err
 	}
-	harnessBindings, err := bindings([]string{"cmd/ztdedicated/main.go", "scripts/report_dedicated_tranche.py"})
+	harnessBindings, err := bindings([]string{
+		"cmd/ztdedicated/main.go",
+		"scripts/report_dedicated_tranche.py",
+		"integration/scripts/" + strings.TrimPrefix(trancheID, "zt-") + ".sh",
+	})
 	if err != nil {
 		return err
 	}
@@ -155,7 +161,7 @@ func run(output string) error {
 }
 
 func authenticationTranche() bool {
-	return trancheID == "zt-tranche-001" || trancheID == "zt-tranche-024" || trancheID == "zt-tranche-047"
+	return trancheID == "zt-tranche-001" || trancheID == "zt-tranche-024" || trancheID == "zt-tranche-047" || trancheID == "zt-tranche-070"
 }
 
 func runCell(output, surface string, item variant, sourceBindings, harnessBindings []map[string]string) (map[string]any, error) {
@@ -313,6 +319,9 @@ type oidcTokens struct {
 }
 
 func runAuthenticationCell(output, surface string, item variant, sourceBindings, harnessBindings []map[string]string) (map[string]any, error) {
+	if scenarioID == "recovery" {
+		return runAuthenticationRecoveryCell(output, surface, item, sourceBindings, harnessBindings)
+	}
 	var token string
 	var result responseResult
 	assertions := []string{}
@@ -493,6 +502,213 @@ func runAuthenticationCell(output, surface string, item variant, sourceBindings,
 	}
 	artifacts := map[string]artifactBinding{}
 	tokenArtifact := map[string]any{"fingerprint": tokenFingerprint(token), "claims": map[string]any{"behavior_id": surface, "synthetic": true}, "bearer_stored": false, "validation": "actual-keycloak-and-pep-runtime"}
+	decisionArtifact := map[string]any{"decision_id": result.DecisionID, "reason": result.Reason, "expected": expected, "observed": observed, "assertions": assertions, "passed": true}
+	for name, value := range map[string]any{"token": tokenArtifact, "decision": decisionArtifact, "log": json.RawMessage(logLine), "trace": json.RawMessage(traceLine)} {
+		path := filepath.Join(artifactDir, name+".json")
+		data, marshalErr := marshal(value)
+		if marshalErr != nil {
+			return nil, marshalErr
+		}
+		if err := os.WriteFile(path, data, 0o644); err != nil {
+			return nil, err
+		}
+		artifacts[name] = artifactBinding{Path: canonicalRoot + "/" + surface + "/" + scenarioID + "/" + item.ID + "/" + name + ".json", Digest: digest(data), Bytes: len(data)}
+	}
+	metricData, err := marshal(json.RawMessage(metricLine))
+	if err != nil {
+		return nil, err
+	}
+	metricFile := filepath.Join(artifactDir, "metric.json")
+	if err := os.WriteFile(metricFile, metricData, 0o644); err != nil {
+		return nil, err
+	}
+	metricArtifact := artifactBinding{Path: canonicalRoot + "/" + surface + "/" + scenarioID + "/" + item.ID + "/metric.json", Digest: digest(metricData), Bytes: len(metricData)}
+	components, err := componentIdentities(output, relativeRoot, canonicalRoot, surface, item)
+	if err != nil {
+		return nil, err
+	}
+	return map[string]any{
+		"surface_id": surface, "scenario": scenarioID, "variant_profile_id": item.ID, "artifact_root": canonicalRoot,
+		"outcome": "expected", "attempts": 1, "retries": 0, "final_status": "passed", "error": nil,
+		"source_bindings": sourceBindings, "source_digest": combinedDigest(sourceBindings), "harness_bindings": harnessBindings, "harness_digest": combinedDigest(harnessBindings),
+		"runtime_identity": map[string]any{
+			"run_id": "run-" + trancheID + "-" + item.ID + "-" + strings.ReplaceAll(surface, ".", "-"), "profile": item.ID,
+			"generated_at": time.Now().UTC().Format(time.RFC3339), "isolation": map[string]any{"compose_project": "zero-trust-definitive-lab", "external_targets": false, "synthetic_data_only": true}, "components": components,
+		},
+		"oracle":    map[string]any{"id": "oracle." + surface + "." + scenarioID + "." + item.ID, "expected": expected, "observed": observed, "assertions": assertions, "passed": true},
+		"artifacts": artifacts, "metric_artifact": metricArtifact,
+	}, nil
+}
+
+func runAuthenticationRecoveryCell(output, surface string, item variant, sourceBindings, harnessBindings []map[string]string) (map[string]any, error) {
+	var token string
+	var result responseResult
+	assertions := []string{}
+	expected, observed := map[string]any{}, map[string]any{}
+	switch surface {
+	case "authentication.authenticator-lifecycle":
+		_, originalOK, err := oidcLogin("lab-user-only")
+		if err != nil || !originalOK {
+			return nil, fmt.Errorf("recovery precondition login: %w", err)
+		}
+		recoveryPassword := "lab-user-recovery-" + item.PolicyID
+		restored := false
+		if err := resetUserPassword(recoveryPassword); err != nil {
+			return nil, err
+		}
+		defer func() {
+			if !restored {
+				_ = resetUserPassword("lab-user-only")
+			}
+		}()
+		_, staleAccepted, staleErr := oidcLogin("lab-user-only")
+		recoveryTokens, recoveryOK, recoveryErr := oidcLogin(recoveryPassword)
+		if recoveryErr != nil || !recoveryOK {
+			return nil, fmt.Errorf("recovery authenticator login: %w", recoveryErr)
+		}
+		recoveryPEP := request(item.Endpoint, recoveryTokens.AccessToken, map[string]string{"x-device-id": "managed-001"})
+		if err := resetUserPassword("lab-user-only"); err != nil {
+			return nil, err
+		}
+		restoredTokens, restoredOK, restoredErr := oidcLogin("lab-user-only")
+		if restoredErr != nil || !restoredOK {
+			return nil, fmt.Errorf("restored authenticator login: %w", restoredErr)
+		}
+		restored = true
+		token = restoredTokens.AccessToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"original_login": true, "stale_authenticator_rejected": true, "recovery_authenticator_login": true, "recovery_pep_status": 200, "restored_login": true, "restored_pep_status": 200}
+		observed = map[string]any{"original_login": originalOK, "stale_authenticator_rejected": !staleAccepted && staleErr == nil, "recovery_authenticator_login": recoveryOK, "recovery_pep_status": recoveryPEP.Status, "restored_login": restoredOK, "restored_pep_status": result.Status}
+		assertions = []string{"stale-authenticator-rejected", "recovery-authenticator-accepted", "recovery-token-policy-enforced", "canonical-authenticator-restored", "restored-token-policy-enforced"}
+		if staleAccepted || staleErr != nil || recoveryPEP.Err != nil || recoveryPEP.Status != http.StatusOK || result.Err != nil || result.Status != http.StatusOK || !restored {
+			return nil, fmt.Errorf("authenticator recovery oracle failed: %+v", observed)
+		}
+	case "authentication.client-credentials":
+		originalStatus, _, err := clientTokenForStatus("zt-client", "lab-client-only")
+		if err != nil || originalStatus != http.StatusOK {
+			return nil, fmt.Errorf("client recovery precondition status=%d: %w", originalStatus, err)
+		}
+		clientID, representation, err := keycloakClient("zt-client")
+		if err != nil {
+			return nil, err
+		}
+		rotatedSecret, err := regenerateClientSecret(clientID)
+		if err != nil {
+			return nil, err
+		}
+		restored := false
+		defer func() {
+			if !restored {
+				_ = restoreClientSecret(clientID, representation, "lab-client-only")
+			}
+		}()
+		staleStatus, _, err := clientTokenForStatus("zt-client", "lab-client-only")
+		if err != nil {
+			return nil, err
+		}
+		rotatedStatus, _, err := clientTokenForStatus("zt-client", rotatedSecret)
+		if err != nil {
+			return nil, err
+		}
+		if err := restoreClientSecret(clientID, representation, "lab-client-only"); err != nil {
+			return nil, err
+		}
+		retiredStatus, _, err := clientTokenForStatus("zt-client", rotatedSecret)
+		if err != nil {
+			return nil, err
+		}
+		restoredStatus, restoredToken, err := clientTokenForStatus("zt-client", "lab-client-only")
+		if err != nil {
+			return nil, err
+		}
+		restored = true
+		token = restoredToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"original_status": 200, "stale_secret_status": 401, "rotated_status": 200, "retired_rotated_status": 401, "restored_status": 200, "restored_pep_status": 200}
+		observed = map[string]any{"original_status": originalStatus, "stale_secret_status": staleStatus, "rotated_status": rotatedStatus, "retired_rotated_status": retiredStatus, "restored_status": restoredStatus, "restored_pep_status": result.Status}
+		assertions = []string{"client-secret-rotation-boundary", "stale-secret-rejected", "rotated-secret-accepted", "rotated-secret-retired-after-restore", "restored-secret-token-policy-enforced"}
+		if staleStatus != http.StatusUnauthorized || rotatedStatus != http.StatusOK || retiredStatus != http.StatusUnauthorized || restoredStatus != http.StatusOK || result.Err != nil || result.Status != http.StatusOK {
+			return nil, fmt.Errorf("client credentials recovery oracle failed: %+v", observed)
+		}
+	case "authentication.jwt-validation":
+		preOutageToken, err := clientToken()
+		if err != nil {
+			return nil, err
+		}
+		keycloakRestored := false
+		if err := compose("stop", "keycloak"); err != nil {
+			return nil, err
+		}
+		defer func() {
+			if !keycloakRestored {
+				_ = compose("start", "keycloak")
+			}
+		}()
+		outage := request(item.Endpoint, preOutageToken, map[string]string{"x-device-id": "managed-001"})
+		if err := compose("start", "keycloak"); err != nil {
+			return nil, err
+		}
+		if err := waitHTTP("http://127.0.0.1:18091/realms/zero-trust/.well-known/openid-configuration", http.StatusOK, 90*time.Second); err != nil {
+			return nil, err
+		}
+		keycloakRestored = true
+		freshToken, err := clientToken()
+		if err != nil {
+			return nil, err
+		}
+		token = freshToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"idp_outage_status": 403, "idp_outage_reason": "inactive_or_unverifiable_token", "fresh_token_acquired": true, "recovery_status": 200}
+		observed = map[string]any{"idp_outage_status": outage.Status, "idp_outage_reason": outage.Reason, "fresh_token_acquired": freshToken != "" && freshToken != preOutageToken, "recovery_status": result.Status}
+		assertions = []string{"idp-outage-fail-closed", "pre-outage-token-not-accepted-without-validation", "idp-readiness-restored", "fresh-token-required-after-recovery", "fresh-token-policy-enforced"}
+		if outage.Err != nil || outage.Status != http.StatusForbidden || outage.Reason != "inactive_or_unverifiable_token" || freshToken == "" || freshToken == preOutageToken || result.Err != nil || result.Status != http.StatusOK {
+			return nil, fmt.Errorf("JWT validation recovery oracle failed: %+v", observed)
+		}
+	case "authentication.oidc-code-pkce":
+		failedAuthorization, ok, err := authorizeCode("lab-user-only")
+		if err != nil || !ok {
+			return nil, fmt.Errorf("PKCE recovery precondition: %w", err)
+		}
+		_, failedStatus, err := exchangeAuthorizationCode(failedAuthorization.Code, failedAuthorization.Verifier+"invalid")
+		if err != nil {
+			return nil, err
+		}
+		freshAuthorization, freshOK, err := authorizeCode("lab-user-only")
+		if err != nil || !freshOK {
+			return nil, fmt.Errorf("fresh PKCE authorization: %w", err)
+		}
+		freshTokens, freshStatus, err := exchangeAuthorizationCode(freshAuthorization.Code, freshAuthorization.Verifier)
+		if err != nil {
+			return nil, err
+		}
+		accessValid := validateJWT(freshTokens.AccessToken, "zt-resource", "") == nil
+		idValid := validateJWT(freshTokens.IDToken, "zt-browser", freshAuthorization.Nonce) == nil
+		token = freshTokens.AccessToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"failed_transaction_rejected": true, "fresh_code_distinct": true, "fresh_exchange_status": 200, "fresh_access_token_valid": true, "fresh_id_token_nonce_valid": true, "recovery_pep_status": 200}
+		observed = map[string]any{"failed_transaction_status": failedStatus, "failed_transaction_rejected": failedStatus >= 400, "fresh_code_distinct": freshAuthorization.Code != failedAuthorization.Code, "fresh_exchange_status": freshStatus, "fresh_access_token_valid": accessValid, "fresh_id_token_nonce_valid": idValid, "recovery_pep_status": result.Status}
+		assertions = []string{"failed-pkce-transaction-rejected", "fresh-authorization-code-required", "fresh-pkce-s256-exchange", "fresh-token-signature-audience-nonce-validated", "recovery-token-policy-enforced"}
+		if failedStatus < 400 || freshAuthorization.Code == failedAuthorization.Code || freshStatus != http.StatusOK || !accessValid || !idValid || result.Err != nil || result.Status != http.StatusOK {
+			return nil, fmt.Errorf("OIDC PKCE recovery oracle failed: %+v", observed)
+		}
+	default:
+		return nil, fmt.Errorf("unknown authentication recovery surface: %s", surface)
+	}
+	if result.DecisionID == "" {
+		return nil, fmt.Errorf("recovery decision id missing")
+	}
+	logLine, traceLine, metricLine, err := decisionTelemetry(result.DecisionID)
+	if err != nil {
+		return nil, err
+	}
+	canonicalRoot := fmt.Sprintf("evidence/scenarios/dedicated-runtime-tranches/%s/runtime-artifacts", trancheID)
+	relativeRoot := filepath.Join("runtime-artifacts", surface, scenarioID, item.ID)
+	artifactDir := filepath.Join(output, relativeRoot)
+	if err := os.MkdirAll(artifactDir, 0o755); err != nil {
+		return nil, err
+	}
+	artifacts := map[string]artifactBinding{}
+	tokenArtifact := map[string]any{"fingerprint": tokenFingerprint(token), "claims": map[string]any{"behavior_id": surface, "scenario": scenarioID, "synthetic": true}, "bearer_stored": false, "validation": "actual-keycloak-recovery-and-pep-runtime"}
 	decisionArtifact := map[string]any{"decision_id": result.DecisionID, "reason": result.Reason, "expected": expected, "observed": observed, "assertions": assertions, "passed": true}
 	for name, value := range map[string]any{"token": tokenArtifact, "decision": decisionArtifact, "log": json.RawMessage(logLine), "trace": json.RawMessage(traceLine)} {
 		path := filepath.Join(artifactDir, name+".json")
