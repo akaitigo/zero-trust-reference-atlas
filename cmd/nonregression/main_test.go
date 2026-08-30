@@ -64,12 +64,16 @@ func TestRequireBaselineCommitAcceptsReachableExactCommit(t *testing.T) {
 }
 
 func TestRequireSubjectFullHistory(t *testing.T) {
-	full := "steps:\n      - name: Subject\n        uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - name: Verify\n"
+	full := "DCO_EVENT_NAME: ${{ github.event_name }}\nDCO_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}\nDCO_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\nsteps:\n      - name: Subject\n        uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n      - name: Identity\n        run: test \"$(git rev-parse HEAD)\" = \"${{ github.event.pull_request.head.sha || github.sha }}\"\n      - name: Verify\n"
 	if err := requireSubjectFullHistory(full); err != nil {
 		t.Fatalf("full-history Subject checkoutを拒否しました: %v", err)
 	}
 	shallow := "steps:\n      - name: Subject\n        uses: actions/checkout@v4\n      - name: Verify\n"
 	if err := requireSubjectFullHistory(shallow); err == nil || !strings.Contains(err.Error(), "shallow") {
 		t.Fatalf("shallow Subject checkoutを明確に拒否しませんでした: %v", err)
+	}
+	mergeRef := "steps:\n      - name: Subject\n        uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - name: Verify\n"
+	if err := requireSubjectFullHistory(mergeRef); err == nil || !strings.Contains(err.Error(), "feature head SHA") {
+		t.Fatalf("pull_request merge commit checkoutを明確に拒否しませんでした: %v", err)
 	}
 }

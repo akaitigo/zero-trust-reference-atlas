@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-014 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
+.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-014 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test neutral-language legal certificate certificate-verify dco dco-test check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -125,8 +125,13 @@ skill-eval:
 skill-validate:
 	python3 scripts/validate_skill.py
 
+scanner-test:
+	test -s scripts/scan_repository.py
+	python3 scripts/scan_repository.py --version
+	python3 scripts/test_scan_repository.py
+
 neutral-language:
-	! rg -n --hidden --glob '!.git/**' --glob '!.cache/**' --glob '!integration/runtime/**' --glob '!Makefile' '(世界一|唯一無二|決定版|作者称賛|akaitigo氏|おすすめしたく|勧めたく)' .
+	python3 scripts/scan_repository.py --root . --profile neutral-language
 
 legal:
 	test -s LICENSE
@@ -134,7 +139,7 @@ legal:
 	test -s third_party/manifest.yaml
 	test -s sbom.spdx.json
 	test -s third_party/sbom.cdx.json
-	! rg -n --hidden --glob '!.git/**' --glob '!.cache/**' '(BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|AKIA[0-9A-Z]{16})' .
+	python3 scripts/scan_repository.py --root . --profile secrets
 
 certificate:
 	test -n "$(SOURCE_COMMIT)"
@@ -144,8 +149,11 @@ certificate-verify:
 	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas certificate verify "$(CURDIR)"
 
 dco:
-	git log --format='%H%x00%B%x00' | python3 scripts/check_dco.py
+	python3 scripts/check_dco.py --repository .
 
-check: fmt-check vet test manifest-validate audit evidence-check evidence-dependency-check evidence-dependency-negative-test authority-extraction closure non-regression container-config skill-eval skill-validate neutral-language legal dco
+dco-test:
+	python3 scripts/test_dco.py
+
+check: fmt-check vet test manifest-validate audit evidence-check evidence-dependency-check evidence-dependency-negative-test authority-extraction closure non-regression container-config skill-eval skill-validate scanner-test neutral-language legal dco-test dco
 
 release-check: check definitive-release-gate certificate-verify

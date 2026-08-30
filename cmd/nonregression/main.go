@@ -445,6 +445,7 @@ func checkCI(root string, contract ciContract) error {
 
 func requireSubjectFullHistory(workflow string) error {
 	const checkout = "uses: actions/checkout@v4"
+	const headRef = "ref: ${{ github.event.pull_request.head.sha || github.sha }}"
 	start := strings.Index(workflow, checkout)
 	if start < 0 {
 		return fmt.Errorf("Subject checkoutがありません")
@@ -455,6 +456,21 @@ func requireSubjectFullHistory(workflow string) error {
 	}
 	if !strings.Contains(step, "fetch-depth: 0") {
 		return fmt.Errorf("Subject checkoutがshallowです: 非後退Baseline commit取得のためfetch-depth: 0が必要です")
+	}
+	if !strings.Contains(step, headRef) {
+		return fmt.Errorf("Subject checkoutがfeature head SHAへ固定されていません: pull_request merge commitをDCO対象に含めないでください")
+	}
+	if !strings.Contains(workflow, `test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"`) {
+		return fmt.Errorf("Subject head commit identity検証がありません")
+	}
+	for _, binding := range []string{
+		"DCO_EVENT_NAME: ${{ github.event_name }}",
+		"DCO_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}",
+		"DCO_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}",
+	} {
+		if !strings.Contains(workflow, binding) {
+			return fmt.Errorf("DCO event range bindingがありません: %s", binding)
+		}
 	}
 	return nil
 }
