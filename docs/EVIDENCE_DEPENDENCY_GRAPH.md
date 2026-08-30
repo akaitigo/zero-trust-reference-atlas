@@ -18,7 +18,7 @@ Frontendの入力数やEvidence件数は閾値として用いない。入力は�
 
 ## Evidenceと再実行
 
-Graphは認証・認可・端末状態・Workload Identity・segmentation・revocation・failure/recovery・audit・performance・compatibility・telemetryの既存Evidence、Evidence Record、Authority snapshot、Skill Eval、910 Scenario Proof、Closure Plan、原子的な専用Runtime trancheを列挙する。現行denominatorは91 Surface×10 Scenario×2宣言Variant、1,820 execution cellである。`zt-tranche-014`の8 cellを閉じても残り1,812 cellと全Scenario rowはGapとして維持する。
+Graphは認証・認可・端末状態・Workload Identity・segmentation・revocation・failure/recovery・audit・performance・compatibility・telemetryの既存Evidence、Evidence Record、Authority snapshot、Skill Eval、910 Scenario Proof、Closure Plan、原子的な専用Runtime trancheを列挙する。現行denominatorは91 Surface×10 Scenario×2宣言Variant、1,820 execution cellである。各trancheで実行したcellとruntime-closed rowだけを減算し、未実行cell、製品横断Variant Inventory、Authority atomic binding、completion eligibleのGapは独立して維持する。
 
 入力の`current_digest`がbaselineと異なる場合、到達可能なoutputは`stale`となる。影響outputを閉じるには次がすべて必要である。
 

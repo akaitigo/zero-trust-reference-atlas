@@ -1,0 +1,33 @@
+{
+  "assertions": [
+    "wrong-client-secret-rejected",
+    "public-client-client-credentials-rejected",
+    "client-secret-rotated",
+    "old-secret-rejected",
+    "least-privilege-audience",
+    "rotated-token-policy-enforced",
+    "client-secret-restored"
+  ],
+  "decision_id": "runtime-decision-668077c93350-000003",
+  "expected": {
+    "least_privilege_scope": true,
+    "new_secret_status": 200,
+    "old_secret_status": 401,
+    "pep_status": 200,
+    "public_client_rejected": true,
+    "restored": true,
+    "wrong_secret_status": 401
+  },
+  "observed": {
+    "least_privilege_scope": true,
+    "new_secret_status": 200,
+    "old_secret_status": 401,
+    "pep_status": 200,
+    "public_client_rejected": true,
+    "public_client_status": 401,
+    "restored": true,
+    "wrong_secret_status": 401
+  },
+  "passed": true,
+  "reason": "policy_satisfied"
+}

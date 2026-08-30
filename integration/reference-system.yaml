@@ -42,7 +42,9 @@ scenario_gap_closure:
     retries: 0
     final_status: passed
     error: null
-  variant_inventory_status: partial
+  variant_inventory_status: complete
+  variant_inventory_scope: declared-runtime-profiles
+  cross_product_variant_inventory_status: partial
   variant_profiles:
     - id: keycloak-opa-envoy-otel
       components: {identity: keycloak, policy: opa, enforcement: envoy, telemetry: otel}

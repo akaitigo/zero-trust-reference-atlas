@@ -12,8 +12,8 @@
   },
   "manifest_binding": {
     "path": "integration/reference-system.yaml",
-    "digest": "sha256:3700486834ab37d2061d36b08484b05ad5d70f95e6430b064a62e602ebac86db",
-    "bytes": 9041
+    "digest": "sha256:5ad74a03a34bd9f8daac6e464deddf91165818d903aa63a0789f64d22428604e",
+    "bytes": 9145
   },
   "summary": {
     "scenarios": 10,
@@ -27,8 +27,8 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/integration-scenarios.json",
-        "digest": "sha256:e103590af06b098c13d7f6acd027a4dd8dfc16b88131f78595228dbbdc858933",
-        "bytes": 16283
+        "digest": "sha256:7a505ef56fb57b122d78504059c11b928f717894fbefb50609f62c629807fc47",
+        "bytes": 16280
       },
       "selected_results": [
         {
@@ -37,11 +37,11 @@
           "expected_status": 200,
           "actual_status": 200,
           "oracle": "実OIDC token、fresh posture、OPA permitをEnvoyがmTLS Resourceへ強制する",
-          "duration_ms": 52,
+          "duration_ms": 51,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000002",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000002",
           "decision_reason": "policy_satisfied",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -147,14 +147,14 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:36:21Z",
+        "generated_at": "2026-08-30T16:34:46Z",
         "scenario": "normal",
         "isolation": {
           "compose_project": "zero-trust-definitive-lab",
           "external_targets": false,
           "protected_resource_published": false,
-          "run_completed_at": "2026-08-30T15:36:21Z",
-          "run_started_at": "2026-08-30T15:35:23Z",
+          "run_completed_at": "2026-08-30T16:34:46Z",
+          "run_started_at": "2026-08-30T16:34:04Z",
           "synthetic_data_only": true
         },
         "runtime_identity_complete": true
@@ -176,8 +176,8 @@
           "status": "artifact-bound-limited",
           "artifact": {
             "path": "evidence/definitive/distributed-traces.json",
-            "digest": "sha256:584064545b2e7415ee1aeb4533cfdb893e55b33318702c6daa48591b8c729ae9",
-            "bytes": 1808
+            "digest": "sha256:b02e9dd34f834ecbe8909cca7043a77ab376bf50dfc190c2ea6498791049a639",
+            "bytes": 1834
           },
           "scope": "permit path sample。normal row専用Traceではない",
           "completion_effect": "none"
@@ -197,8 +197,8 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/integration-scenarios.json",
-        "digest": "sha256:e103590af06b098c13d7f6acd027a4dd8dfc16b88131f78595228dbbdc858933",
-        "bytes": 16283
+        "digest": "sha256:7a505ef56fb57b122d78504059c11b928f717894fbefb50609f62c629807fc47",
+        "bytes": 16280
       },
       "selected_results": [
         {
@@ -207,11 +207,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "同じTokenでも古いDevice postureを拒否する",
-          "duration_ms": 8,
+          "duration_ms": 7,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000007",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000007",
           "decision_reason": "stale_device_posture",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -270,14 +270,14 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:36:21Z",
+        "generated_at": "2026-08-30T16:34:46Z",
         "scenario": "boundary",
         "isolation": {
           "compose_project": "zero-trust-definitive-lab",
           "external_targets": false,
           "protected_resource_published": false,
-          "run_completed_at": "2026-08-30T15:36:21Z",
-          "run_started_at": "2026-08-30T15:35:23Z",
+          "run_completed_at": "2026-08-30T16:34:46Z",
+          "run_started_at": "2026-08-30T16:34:04Z",
           "synthetic_data_only": true
         },
         "runtime_identity_complete": true
@@ -314,8 +314,8 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/integration-scenarios.json",
-        "digest": "sha256:e103590af06b098c13d7f6acd027a4dd8dfc16b88131f78595228dbbdc858933",
-        "bytes": 16283
+        "digest": "sha256:7a505ef56fb57b122d78504059c11b928f717894fbefb50609f62c629807fc47",
+        "bytes": 16280
       },
       "selected_results": [
         {
@@ -324,11 +324,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "activeでも許可対象Client identityに結合されないCredentialはPolicyで拒否する",
-          "duration_ms": 12,
+          "duration_ms": 7,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:6b99e031dd66624236d2240284dcaf73e38ab413f31b0b79ed845fdb52a2af84",
-          "decision_id": "runtime-decision-1bcae2055867-000003",
+          "token_fingerprint": "sha256:fac09456944ce3ebd23f62c3ee8e07847141118062accb0f38c1e01bef873512",
+          "decision_id": "runtime-decision-746aa673194f-000003",
           "decision_reason": "inactive_or_unverifiable_token",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -343,8 +343,8 @@
           "duration_ms": 8,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000004",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000004",
           "decision_reason": "posture_unavailable",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -356,11 +356,11 @@
           "expected_status": 200,
           "actual_status": 200,
           "oracle": "Clientが偽造したIdentity/Decision/Trace headerをEnvoy ext_authz結果で置換しResourceへ流用しない",
-          "duration_ms": 9,
+          "duration_ms": 13,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000005",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000005",
           "decision_reason": "policy_satisfied",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -375,8 +375,8 @@
           "duration_ms": 9,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000006",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000006",
           "decision_reason": "default_deny",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -399,7 +399,7 @@
           "id": "network-bypass",
           "passed": true,
           "oracle": "edge/control Networkのrunnerからprotected Network限定Resourceを名前解決・接続できない",
-          "duration_ms": 188,
+          "duration_ms": 114,
           "attempts": 1,
           "retries": 0,
           "telemetry_expectation": "network-isolation",
@@ -496,14 +496,14 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:36:21Z",
+        "generated_at": "2026-08-30T16:34:46Z",
         "scenario": "refusal",
         "isolation": {
           "compose_project": "zero-trust-definitive-lab",
           "external_targets": false,
           "protected_resource_published": false,
-          "run_completed_at": "2026-08-30T15:36:21Z",
-          "run_started_at": "2026-08-30T15:35:23Z",
+          "run_completed_at": "2026-08-30T16:34:46Z",
+          "run_started_at": "2026-08-30T16:34:04Z",
           "synthetic_data_only": true
         },
         "runtime_identity_complete": true
@@ -540,8 +540,8 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/integration-scenarios.json",
-        "digest": "sha256:e103590af06b098c13d7f6acd027a4dd8dfc16b88131f78595228dbbdc858933",
-        "bytes": 16283
+        "digest": "sha256:7a505ef56fb57b122d78504059c11b928f717894fbefb50609f62c629807fc47",
+        "bytes": 16280
       },
       "selected_results": [
         {
@@ -550,11 +550,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "Posture PIP停止時は推測済み状態を再利用せずfail closedする",
-          "duration_ms": 37,
+          "duration_ms": 14,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000008",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000008",
           "decision_reason": "posture_unavailable",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -566,11 +566,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "OPA停止時にEnvoy ext_authz chainがfail closedする",
-          "duration_ms": 34,
+          "duration_ms": 22,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000009",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000009",
           "decision_reason": "policy_unavailable",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -582,11 +582,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "実IdP停止中は既存Bearerを自己申告だけで許可せずintrospection failureで拒否する",
-          "duration_ms": 71,
+          "duration_ms": 6,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:63464dbc0749918cb64b2f990983bab9ac74aa58536bda49238049985897e882",
-          "decision_id": "runtime-decision-1bcae2055867-000015",
+          "token_fingerprint": "sha256:b984b0c4e6297a02fd54eb7926c648819cab6411968ecd6643dc53b4745aa556",
+          "decision_id": "runtime-decision-746aa673194f-000015",
           "decision_reason": "inactive_or_unverifiable_token",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -598,11 +598,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "Telemetry Collector停止中も未知Deviceの拒否を迂回しない",
-          "duration_ms": 17,
+          "duration_ms": 18,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:5164376fe63f590736fab630d7ac5315eda36b4c41d44065d9a308a402f1baa5",
-          "decision_id": "runtime-decision-1bcae2055867-000017",
+          "token_fingerprint": "sha256:45cbbcb74116fced53e45dadc184e7563dcba340cab85efe9bde606050011c2a",
+          "decision_id": "runtime-decision-746aa673194f-000017",
           "decision_reason": "posture_unavailable",
           "telemetry_expectation": "collector-unavailable",
           "decision_log_observed": false,
@@ -614,11 +614,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "IdentityとPolicy control planeの同時停止時に既存Credentialを推測で許可せずdefault denyする",
-          "duration_ms": 23,
+          "duration_ms": 4,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:5164376fe63f590736fab630d7ac5315eda36b4c41d44065d9a308a402f1baa5",
-          "decision_id": "runtime-decision-1bcae2055867-000019",
+          "token_fingerprint": "sha256:45cbbcb74116fced53e45dadc184e7563dcba340cab85efe9bde606050011c2a",
+          "decision_id": "runtime-decision-746aa673194f-000019",
           "decision_reason": "inactive_or_unverifiable_token",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -702,14 +702,14 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:36:21Z",
+        "generated_at": "2026-08-30T16:34:46Z",
         "scenario": "failure",
         "isolation": {
           "compose_project": "zero-trust-definitive-lab",
           "external_targets": false,
           "protected_resource_published": false,
-          "run_completed_at": "2026-08-30T15:36:21Z",
-          "run_started_at": "2026-08-30T15:35:23Z",
+          "run_completed_at": "2026-08-30T16:34:46Z",
+          "run_started_at": "2026-08-30T16:34:04Z",
           "synthetic_data_only": true
         },
         "runtime_identity_complete": true
@@ -746,8 +746,8 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/integration-scenarios.json",
-        "digest": "sha256:e103590af06b098c13d7f6acd027a4dd8dfc16b88131f78595228dbbdc858933",
-        "bytes": 16283
+        "digest": "sha256:7a505ef56fb57b122d78504059c11b928f717894fbefb50609f62c629807fc47",
+        "bytes": 16280
       },
       "selected_results": [
         {
@@ -756,11 +756,11 @@
           "expected_status": 200,
           "actual_status": 200,
           "oracle": "PolicyとIdentityを復旧後、新規Tokenとfresh decisionだけを許可する",
-          "duration_ms": 38,
+          "duration_ms": 12,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:63464dbc0749918cb64b2f990983bab9ac74aa58536bda49238049985897e882",
-          "decision_id": "runtime-decision-1bcae2055867-000014",
+          "token_fingerprint": "sha256:b984b0c4e6297a02fd54eb7926c648819cab6411968ecd6643dc53b4745aa556",
+          "decision_id": "runtime-decision-746aa673194f-000014",
           "decision_reason": "policy_satisfied",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -772,11 +772,11 @@
           "expected_status": 200,
           "actual_status": 200,
           "oracle": "IdP復旧後は新規発行Tokenのfresh introspectionだけを許可する",
-          "duration_ms": 82,
+          "duration_ms": 38,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:5164376fe63f590736fab630d7ac5315eda36b4c41d44065d9a308a402f1baa5",
-          "decision_id": "runtime-decision-1bcae2055867-000016",
+          "token_fingerprint": "sha256:45cbbcb74116fced53e45dadc184e7563dcba340cab85efe9bde606050011c2a",
+          "decision_id": "runtime-decision-746aa673194f-000016",
           "decision_reason": "policy_satisfied",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -788,11 +788,11 @@
           "expected_status": 200,
           "actual_status": 200,
           "oracle": "Collector復旧後もfresh decisionを経由しOTLP exportを再開する",
-          "duration_ms": 36,
+          "duration_ms": 24,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:5164376fe63f590736fab630d7ac5315eda36b4c41d44065d9a308a402f1baa5",
-          "decision_id": "runtime-decision-1bcae2055867-000018",
+          "token_fingerprint": "sha256:45cbbcb74116fced53e45dadc184e7563dcba340cab85efe9bde606050011c2a",
+          "decision_id": "runtime-decision-746aa673194f-000018",
           "decision_reason": "policy_satisfied",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -804,11 +804,11 @@
           "expected_status": 200,
           "actual_status": 200,
           "oracle": "IdentityとPolicy control plane復旧後は新規Tokenとfresh decisionでのみ再開する",
-          "duration_ms": 62,
+          "duration_ms": 35,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:91ce088035feeb8e0218448ae0891807df34e8adc9858b269da62ea7279b1595",
-          "decision_id": "runtime-decision-1bcae2055867-000020",
+          "token_fingerprint": "sha256:dce0515ac2646399281837f127684e1e635eea5792ef22e08d20bd2d1b5cbbb6",
+          "decision_id": "runtime-decision-746aa673194f-000020",
           "decision_reason": "policy_satisfied",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -891,14 +891,14 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:36:21Z",
+        "generated_at": "2026-08-30T16:34:46Z",
         "scenario": "recovery",
         "isolation": {
           "compose_project": "zero-trust-definitive-lab",
           "external_targets": false,
           "protected_resource_published": false,
-          "run_completed_at": "2026-08-30T15:36:21Z",
-          "run_started_at": "2026-08-30T15:35:23Z",
+          "run_completed_at": "2026-08-30T16:34:46Z",
+          "run_started_at": "2026-08-30T16:34:04Z",
           "synthetic_data_only": true
         },
         "runtime_identity_complete": true
@@ -935,8 +935,8 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/integration-scenarios.json",
-        "digest": "sha256:e103590af06b098c13d7f6acd027a4dd8dfc16b88131f78595228dbbdc858933",
-        "bytes": 16283
+        "digest": "sha256:7a505ef56fb57b122d78504059c11b928f717894fbefb50609f62c629807fc47",
+        "bytes": 16280
       },
       "selected_results": [
         {
@@ -945,11 +945,11 @@
           "expected_status": 200,
           "actual_status": 200,
           "oracle": "SPIFFE URI付きX.509 credentialを再発行しResource/Envoy再読込後もmTLS identityを検証する",
-          "duration_ms": 2659,
+          "duration_ms": 2097,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000011",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000011",
           "decision_reason": "policy_satisfied",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -998,14 +998,14 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:36:21Z",
+        "generated_at": "2026-08-30T16:34:46Z",
         "scenario": "migration",
         "isolation": {
           "compose_project": "zero-trust-definitive-lab",
           "external_targets": false,
           "protected_resource_published": false,
-          "run_completed_at": "2026-08-30T15:36:21Z",
-          "run_started_at": "2026-08-30T15:35:23Z",
+          "run_completed_at": "2026-08-30T16:34:46Z",
+          "run_started_at": "2026-08-30T16:34:04Z",
           "synthetic_data_only": true
         },
         "runtime_identity_complete": true
@@ -1042,7 +1042,7 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/operations-exercise.json",
-        "digest": "sha256:21885163026e9ffc050eff5436058e6f5bd0bfd8812f0abdd21212db553729da",
+        "digest": "sha256:05b06f31daeae61de3a98e19ce31e5ef6d901808bcaeeef62387eae70f08b84f",
         "bytes": 1079
       },
       "selected_results": [],
@@ -1099,7 +1099,7 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:37:28Z",
+        "generated_at": "2026-08-30T16:36:40Z",
         "scenario": "operations",
         "isolation": {
           "scope": "repository-local-artifact"
@@ -1115,7 +1115,7 @@
           "status": "artifact-bound-limited",
           "artifact": {
             "path": "evidence/definitive/operations-exercise.json",
-            "digest": "sha256:21885163026e9ffc050eff5436058e6f5bd0bfd8812f0abdd21212db553729da",
+            "digest": "sha256:05b06f31daeae61de3a98e19ce31e5ef6d901808bcaeeef62387eae70f08b84f",
             "bytes": 1079
           },
           "scope": "aggregate Decision ID reconstruction",
@@ -1125,7 +1125,7 @@
           "status": "artifact-bound-limited",
           "artifact": {
             "path": "evidence/definitive/operations-exercise.json",
-            "digest": "sha256:21885163026e9ffc050eff5436058e6f5bd0bfd8812f0abdd21212db553729da",
+            "digest": "sha256:05b06f31daeae61de3a98e19ce31e5ef6d901808bcaeeef62387eae70f08b84f",
             "bytes": 1079
           },
           "scope": "aggregate OTLP log reconstruction",
@@ -1150,8 +1150,8 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/integration-scenarios.json",
-        "digest": "sha256:e103590af06b098c13d7f6acd027a4dd8dfc16b88131f78595228dbbdc858933",
-        "bytes": 16283
+        "digest": "sha256:7a505ef56fb57b122d78504059c11b928f717894fbefb50609f62c629807fc47",
+        "bytes": 16280
       },
       "selected_results": [
         {
@@ -1163,8 +1163,8 @@
           "duration_ms": 8,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000004",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000004",
           "decision_reason": "posture_unavailable",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -1176,11 +1176,11 @@
           "expected_status": 200,
           "actual_status": 200,
           "oracle": "Clientが偽造したIdentity/Decision/Trace headerをEnvoy ext_authz結果で置換しResourceへ流用しない",
-          "duration_ms": 9,
+          "duration_ms": 13,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000005",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000005",
           "decision_reason": "policy_satisfied",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -1203,7 +1203,7 @@
           "id": "network-bypass",
           "passed": true,
           "oracle": "edge/control Networkのrunnerからprotected Network限定Resourceを名前解決・接続できない",
-          "duration_ms": 188,
+          "duration_ms": 114,
           "attempts": 1,
           "retries": 0,
           "telemetry_expectation": "network-isolation",
@@ -1216,11 +1216,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "実IdPのRFC 7009 revocation endpointでaccess tokenを失効しintrospection inactiveをPEPへ伝播する",
-          "duration_ms": 33,
+          "duration_ms": 8,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:0e6c73f1c4d0eafe1b1003ac981cb5db97f05308009deeb69042d6cc74dc1788",
-          "decision_id": "runtime-decision-1bcae2055867-000012",
+          "token_fingerprint": "sha256:42c76219d38d2ea3face654c74eb450f8f693a3795ea55d544bcba6e6b2fad4e",
+          "decision_id": "runtime-decision-746aa673194f-000012",
           "decision_reason": "inactive_or_unverifiable_token",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -1232,11 +1232,11 @@
           "expected_status": 403,
           "actual_status": 403,
           "oracle": "IdPでClientを失効するとintrospection経由で既存Tokenを拒否する",
-          "duration_ms": 21,
+          "duration_ms": 25,
           "attempts": 1,
           "retries": 0,
-          "token_fingerprint": "sha256:d92fa79482dec6617445d93a206e16c7e38ce250611adeca055b3cb9589e46fd",
-          "decision_id": "runtime-decision-1bcae2055867-000013",
+          "token_fingerprint": "sha256:b7e097c8869e82afc9df2874cfe1aaa718ac62050e9b7cc64594a636375a2473",
+          "decision_id": "runtime-decision-746aa673194f-000013",
           "decision_reason": "inactive_or_unverifiable_token",
           "telemetry_expectation": "decision-bound",
           "decision_log_observed": true,
@@ -1343,14 +1343,14 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:36:21Z",
+        "generated_at": "2026-08-30T16:34:46Z",
         "scenario": "security",
         "isolation": {
           "compose_project": "zero-trust-definitive-lab",
           "external_targets": false,
           "protected_resource_published": false,
-          "run_completed_at": "2026-08-30T15:36:21Z",
-          "run_started_at": "2026-08-30T15:35:23Z",
+          "run_completed_at": "2026-08-30T16:34:46Z",
+          "run_started_at": "2026-08-30T16:34:04Z",
           "synthetic_data_only": true
         },
         "runtime_identity_complete": true
@@ -1387,8 +1387,8 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/performance.json",
-        "digest": "sha256:7ac918ae4ccf35cad13b389eb67aedd614c0679831efecf9ae1f38ec2c3e9b4c",
-        "bytes": 1677
+        "digest": "sha256:faa8a26b1f303c3d5a8622eec308dc2e823f52a850fd1ee020360288e51f204a",
+        "bytes": 1676
       },
       "selected_results": [],
       "assertions": [
@@ -1477,7 +1477,7 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:37:28Z",
+        "generated_at": "2026-08-30T16:36:38Z",
         "scenario": "performance",
         "isolation": {
           "external_targets": false,
@@ -1507,7 +1507,7 @@
           "status": "artifact-bound-limited",
           "artifact": {
             "path": "evidence/definitive/runtime-metrics.json",
-            "digest": "sha256:8d6165b9aa3067fe0821876b962dfe39572bed93d9d2f1315cfc81905314827d",
+            "digest": "sha256:4c8d94de3f9c1abaa460f01928badb27e8cf27432a06595c8e43c35ed129fbae",
             "bytes": 797
           },
           "scope": "aggregate monotonic counters。performance workload専用Metricではない",
@@ -1524,7 +1524,7 @@
       "status": "bounded-integration-proof-with-gaps",
       "source_binding": {
         "path": "evidence/definitive/policy-comparison.json",
-        "digest": "sha256:d5144529eea11d5d08037fbaf85cee6590b7e3d401fd69421fec860fdae870e8",
+        "digest": "sha256:8e1a0059788315d268a19977432e0a1126d7c453c6e66c8e203108320f2c3dfe",
         "bytes": 1866
       },
       "selected_results": [],
@@ -1558,7 +1558,7 @@
       ],
       "runtime_identity": {
         "profile": "container",
-        "generated_at": "2026-08-30T15:37:28Z",
+        "generated_at": "2026-08-30T16:36:39Z",
         "scenario": "compatibility",
         "isolation": {
           "scope": "repository-local-artifact"
@@ -1574,7 +1574,7 @@
           "status": "artifact-bound-limited",
           "artifact": {
             "path": "evidence/definitive/policy-comparison.json",
-            "digest": "sha256:d5144529eea11d5d08037fbaf85cee6590b7e3d401fd69421fec860fdae870e8",
+            "digest": "sha256:8e1a0059788315d268a19977432e0a1126d7c453c6e66c8e203108320f2c3dfe",
             "bytes": 1866
           },
           "scope": "normalized decision corpus。end-to-end PEP resultではない",

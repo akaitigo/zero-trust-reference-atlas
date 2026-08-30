@@ -606,6 +606,9 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
             ]
             all_declared_variants_closed = all(entry["status"] == "closed-by-dedicated-runtime" for entry in variant_runtime)
             variant_inventory_complete = manifest["scenario_gap_closure"]["variant_inventory_status"] == "complete"
+            cross_product_variant_inventory_complete = (
+                manifest["scenario_gap_closure"]["cross_product_variant_inventory_status"] == "complete"
+            )
             scenario_gap_closed = all_declared_variants_closed and variant_inventory_complete
             proof = {
                 "schema_version": 1,
@@ -642,6 +645,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
                     "dedicated_artifact": True,
                     "atomic_evidence_bundle_verified": dedicated_bundle is not None or bool(dedicated_tranches),
                     "variant_inventory_complete": variant_inventory_complete,
+                    "cross_product_variant_inventory_complete": cross_product_variant_inventory_complete,
                     "all_declared_variants_closed": all_declared_variants_closed,
                     "all_variants_retry_zero": all(
                         entry["closure_requirements"]["retry_zero_first_attempt_pass"] for entry in variant_runtime
@@ -670,6 +674,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
                     *([] if all_declared_variants_closed else ["全Variant profileの専用Runtime Closure条件が揃っていない。"]),
                     *([] if dedicated_bundle is not None or dedicated_tranches else ["原子的に公開・検証された専用Runtime bundleがない。"]),
                     *([] if variant_inventory_complete else ["Variant Inventoryがpartialで全Variant denominatorが閉じていない。"]),
+                    *([] if cross_product_variant_inventory_complete else ["第二IdP、第二PEP、第二Telemetryを含む製品横断Variant Inventoryはpartial。"]),
                     "既存Evidenceは全verification requirementの閉鎖を証明しない。",
                     "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。",
                 ],
@@ -775,7 +780,8 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
             "全Artifactはstagingで検証し、full-run pass後だけdirectory renameで公開する。失敗runは直前成功bundleを保持し、swap失敗はrollbackする。",
             f"{dedicated_bundle_path}のfile set、digest、sizeが公開bundleと完全一致しない場合はClosure入力にしない。",
             "Artifact path/digestはSurface×Scenario×Variant cell間で一意でなければならない。",
-            "Variant Inventoryがpartialの間は全Variant denominatorをClosureしない。",
+            "宣言済みRuntime Variant denominatorがpartialの間はScenario gapをClosureしない。",
+            "第二IdP、第二PEP、第二Telemetryを含む製品横断Variant Inventoryはsubject completionのGapとして別管理する。",
             "既存Inventory authority_ids/locatorsはHuman review済みAtomic bindingではない。",
             "Authority Human review decisionとの一意Mappingがない間はCompletion eligible rowを0にする。",
         ],

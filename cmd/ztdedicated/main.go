@@ -29,7 +29,6 @@ import (
 )
 
 const (
-	scenarioID  = "failure"
 	composePath = "integration/compose.yaml"
 	logPath     = "integration/runtime/telemetry/otlp.json"
 	tracePath   = "integration/runtime/telemetry/otlp-traces.json"
@@ -37,6 +36,7 @@ const (
 )
 
 var trancheID = "zt-tranche-014"
+var scenarioID = "failure"
 
 var retentionContract = map[string]string{
 	"publish_on": "complete-tranche-passed",
@@ -72,9 +72,12 @@ func main() {
 		os.Exit(2)
 	}
 	trancheID = *requestedTranche
-	if trancheID != "zt-tranche-001" && trancheID != "zt-tranche-014" {
+	if trancheID != "zt-tranche-001" && trancheID != "zt-tranche-014" && trancheID != "zt-tranche-024" {
 		fmt.Fprintln(os.Stderr, "エラー: unsupported tranche:", trancheID)
 		os.Exit(2)
+	}
+	if trancheID == "zt-tranche-024" {
+		scenarioID = "security"
 	}
 	if err := run(*output); err != nil {
 		fmt.Fprintln(os.Stderr, "エラー:", err)
@@ -86,7 +89,7 @@ func run(output string) error {
 	if err := waitHTTP("http://127.0.0.1:18091/realms/zero-trust/.well-known/openid-configuration", http.StatusOK, 90*time.Second); err != nil {
 		return err
 	}
-	if trancheID == "zt-tranche-001" {
+	if trancheID == "zt-tranche-001" || trancheID == "zt-tranche-024" {
 		if err := waitHTTP("http://127.0.0.1:18096/health", http.StatusNoContent, 30*time.Second); err != nil {
 			return err
 		}
@@ -116,7 +119,7 @@ func run(output string) error {
 		return err
 	}
 	surfaces := []string{"pep.bypass-resistance", "pep.fail-safe", "pep.identity-context-forwarding", "pep.proxy-mediation"}
-	if trancheID == "zt-tranche-001" {
+	if trancheID == "zt-tranche-001" || trancheID == "zt-tranche-024" {
 		surfaces = []string{"authentication.authenticator-lifecycle", "authentication.client-credentials", "authentication.jwt-validation", "authentication.oidc-code-pkce"}
 	}
 	tests := make([]map[string]any, 0, len(variants)*len(surfaces))

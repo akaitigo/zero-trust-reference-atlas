@@ -191,6 +191,11 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "members": ["integration/scripts/tranche-001.sh"],
     },
     {
+        "id": "harness.dedicated-runtime-authentication-security",
+        "kind": "harness",
+        "members": ["integration/scripts/tranche-024.sh"],
+    },
+    {
         "id": "harness.skill-eval",
         "kind": "harness",
         "members": [
@@ -251,7 +256,7 @@ RUNS = {
     },
     "run.dedicated-tranches": {
         "execution_kind": "runtime",
-        "command": "make dedicated-tranche-001 dedicated-tranche-014",
+        "command": "make dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024",
         "started_at": "2026-08-30T00:00:00Z",
         "completed_at": "2026-08-30T00:01:00Z",
         "runtime_identity": {
@@ -412,7 +417,8 @@ def build_closure_plan(index: dict[str, Any]) -> dict[str, Any]:
                 "proof_path": item["path"],
                 "risk_rank": SCENARIO_RISK[item["scenario"]],
                 "variant_profile_ids": variants,
-                "status": "planned",
+                "status": "runtime-closed" if proof["closure"]["scenario_gap_closed"] else "planned",
+                "completion_eligible": proof["closure"]["completion_eligible"],
             }
         )
     rows.sort(key=lambda row: (row["risk_rank"], row["scenario"], row["behavior_id"], row["id"]))
@@ -432,8 +438,14 @@ def build_closure_plan(index: dict[str, Any]) -> dict[str, Any]:
                     "pattern_rows": len(batch),
                     "variant_runs": len(batch) * profiles,
                     "commit_policy": "all-variant-first-attempt-runtime-proof-and-non-regression",
+                    "runtime_status": "runtime-closed"
+                    if all(row["status"] == "runtime-closed" for row in batch)
+                    else "planned",
                 }
             )
+    completed_rows = sum(row["status"] == "runtime-closed" for row in rows)
+    if completed_rows != index["summary"]["scenario_gap_closed_rows"]:
+        raise RuntimeError("Closure Plan runtime完了行とReference Proof Closureが一致しません")
     return {
         "schema_version": 1,
         "id": "zero-trust-scenario-closure-plan-v1",
@@ -457,12 +469,13 @@ def build_closure_plan(index: dict[str, Any]) -> dict[str, Any]:
         },
         "summary": {
             "rows": len(rows),
-            "planned_rows": len(rows),
-            "completed_rows": 0,
+            "planned_rows": len(rows) - completed_rows,
+            "completed_rows": completed_rows,
             "tranches": len(tranches),
             "variant_runs": len(rows) * profiles,
         },
         "completed_tranches": [],
+        "runtime_closed_tranches": [item["id"] for item in tranches if item["runtime_status"] == "runtime-closed"],
         "tranches": tranches,
         "rows": rows,
         "completion_limits": [
@@ -648,7 +661,11 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
     if path == "evidence/scenarios/closure-plan.json":
         return "closure-plan", proof + ["harness.evidence-dependency-generator", path_to_id["evidence/scenarios/index.json"]], "run.closure-plan"
     if path.startswith("evidence/scenarios/dedicated-runtime-tranches/"):
-        return "runtime-evidence", container + ["harness.dedicated-runtime", "harness.dedicated-runtime-authentication"], "run.dedicated-tranches"
+        return "runtime-evidence", container + [
+            "harness.dedicated-runtime",
+            "harness.dedicated-runtime-authentication",
+            "harness.dedicated-runtime-authentication-security",
+        ], "run.dedicated-tranches"
     if path.startswith("evals/") or path.endswith("generated/skill-eval.json"):
         return "skill-eval", skill, "run.skill-eval"
     if path.startswith("evidence/records/"):

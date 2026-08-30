@@ -16,7 +16,7 @@
 - Artifact pathを別Surface、Scenario、Variant profileが共有しない
 - 全Artifactが同一staging directoryで検証され、full-run pass後のdirectory renameによって一世代として公開される
 - `bundle-manifest.json`のfile set、digest、sizeが公開bundleと完全一致する
-- Variant Inventory自体が`complete`である
+- Closure対象として宣言・固定したRuntime Variant denominatorが`complete`である
 
 Runtime harnessは完成したrunを一時input directoryへ出力し、次のReporterで公開する。
 
@@ -28,7 +28,7 @@ Reporterは全入力を`evidence/scenarios/.dedicated-runtime-next-<transaction>
 
 公開後の入力reportは`evidence/scenarios/dedicated-runtime/results.json`となる。IDは`zero-trust-dedicated-surface-scenario-runtime-v1`とし、各実行を`tests`へ記録する。検証器はbundleが存在しない場合をgapとして扱い、manifest不一致、未知・重複rowを拒否する。この保存契約はfrontend-behavior-atlas commit `7175de4305afb308722d5b83475e91c18da64957`の原子的Evidence方式をZero Trust Runtime bundleへ写像したものである。
 
-Closure Planのbounded trancheは`make dedicated-tranche-014`のように専用Harnessで実行する。tranche内の全row×全宣言Variantがfirst-attempt passした場合だけ、`evidence/scenarios/dedicated-runtime-tranches/<tranche-id>`へ別の原子的bundleとして公開する。部分成功、未知・重複key、Artifact共有、component contract不一致では公開せず、直前成功bundleを保持する。公開済みtranche recordは対応するVariant cellだけを`closed-by-dedicated-runtime`にできるが、未実行cell、Variant Inventory、Authority atomic bindingを代替しない。full-run bundleの全1,820 cell要件も緩和しない。
+Closure Planのbounded trancheは`make dedicated-tranche-014`や`make dedicated-tranche-024`のように専用Harnessで実行する。tranche内の全row×全宣言Variantがfirst-attempt passした場合だけ、`evidence/scenarios/dedicated-runtime-tranches/<tranche-id>`へ別の原子的bundleとして公開する。部分成功、未知・重複key、Artifact共有、component contract不一致では公開せず、直前成功bundleを保持する。公開済みtranche recordは対応するVariant cellだけを`closed-by-dedicated-runtime`にできるが、未実行cell、製品横断Variant Inventory、Authority atomic bindingを代替しない。full-run bundleの全1,820 cell要件も緩和しない。
 
 ## 非Closure Evidence
 
@@ -39,4 +39,4 @@ Closure Planのbounded trancheは`make dedicated-tranche-014`のように専用H
 - 別Surface、Scenario、Variant profileで生成したtoken、decision、log、trace
 - Source treeのcomponent versionだけから推測したruntime identity
 
-`make reference-proofs-check`は910 Proof、1,820 Variant cell、入力digest、Closure predicateの正例とfail-closed変異を検証する。現時点は`zt-tranche-014`の8 cellだけが専用Runtime条件を満たす。Variant Inventoryはpartial、Authority atomic bindingは0であるため、Scenario gap Closureは0/910、completion eligibleは0/910のままである。
+`make reference-proofs-check`は910 Proof、1,820 Variant cell、入力digest、Closure predicateの正例とfail-closed変異を検証する。宣言済みRuntime profile denominatorは2 profileで固定し、両profileの専用Runtime条件を満たすrowだけをruntime-closedへ移す。第二IdP、第二PEP、第二Telemetryを含む製品横断Variant Inventoryはpartialのまま別Gapとして保持し、Authority atomic bindingとcompletion eligibleは人手reviewなしでは0/910を維持する。
