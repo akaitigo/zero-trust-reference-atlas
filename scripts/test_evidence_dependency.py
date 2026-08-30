@@ -163,6 +163,67 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
             env=environment,
         )
 
+    def generate_subject(self, root: Path) -> subprocess.CompletedProcess[str]:
+        environment = dict(os.environ)
+        environment["ZERO_TRUST_ATLAS_ROOT"] = str(root)
+        return subprocess.run(
+            [sys.executable, str(ROOT / "scripts/generate_evidence_dependency.py")],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            check=False,
+            env=environment,
+        )
+
+    def set_input_mtime(self, root: Path, timestamp: int) -> None:
+        graph = load(root / "evidence/dependency-graph.json")
+        members = {member for item in graph["inputs"] for member in item["members"]}
+        for relative in members:
+            os.utime(root / relative, (timestamp, timestamp))
+
+    def test_graph_render_is_independent_of_checkout_mtime(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            first = Path(temporary) / "first-clone"
+            second = Path(temporary) / "second-clone"
+            self.copy_repository(first)
+            self.copy_repository(second)
+            self.set_input_mtime(first, 1_700_000_000)
+            self.set_input_mtime(second, 1_900_000_000)
+            first_result = self.generate_subject(first)
+            second_result = self.generate_subject(second)
+            self.assertEqual(0, first_result.returncode, first_result.stdout)
+            self.assertEqual(0, second_result.returncode, second_result.stdout)
+            self.assertEqual(
+                (first / "evidence/dependency-graph.json").read_bytes(),
+                (second / "evidence/dependency-graph.json").read_bytes(),
+            )
+
+    def test_source_and_harness_digest_changes_make_outputs_stale(self) -> None:
+        cases = [
+            ("source.policy-model", "source"),
+            ("harness.dedicated-runtime", "harness"),
+        ]
+        for input_id, label in cases:
+            with self.subTest(kind=label), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "repository"
+                self.copy_repository(root)
+                graph = load(root / "evidence/dependency-graph.json")
+                input_node = next(item for item in graph["inputs"] if item["id"] == input_id)
+                member = root / input_node["members"][0]
+                member.write_bytes(member.read_bytes() + f"\n# {label} digest change\n".encode())
+                result = self.generate_subject(root)
+                self.assertEqual(0, result.returncode, result.stdout)
+                regenerated = load(root / "evidence/dependency-graph.json")
+                changed = next(item for item in regenerated["inputs"] if item["id"] == input_id)
+                self.assertNotEqual(changed["baseline_digest"], changed["current_digest"])
+                affected = [
+                    item
+                    for item in regenerated["outputs"]
+                    if input_id in item["depends_on"] and item["status"] == "stale"
+                ]
+                self.assertTrue(affected, f"{input_id}の影響outputがstaleになっていません")
+                self.assertEqual("stale", regenerated["status"])
+
     def test_negative_fixtures(self) -> None:
         fixtures = [load(path) for path in sorted(FIXTURE_ROOT.glob("*.fixture.json"))]
         self.assertEqual(7, len(fixtures))

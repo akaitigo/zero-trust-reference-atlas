@@ -356,9 +356,44 @@ def aggregate_members(members: list[str]) -> str:
     return canonical_digest(items)
 
 
-def changed_observed_at(members: list[str]) -> str:
-    latest = max((ROOT / relative).stat().st_mtime for relative in members)
-    return datetime.fromtimestamp(latest, timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+def canonical_timestamp(value: str) -> str:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("timezoneがありません")
+    return parsed.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def changed_observed_at(
+    input_id: str,
+    current_digest: str,
+    ledger_entries: dict[str, dict[str, Any]],
+    valid_runs: dict[str, bool],
+    authoritative_fallback: str,
+) -> str:
+    """変更入力の観測時刻をfilesystem metadataではなく最初の有効rerun開始へ束縛する。"""
+    candidates: list[tuple[datetime, str]] = []
+    for run_id, valid in valid_runs.items():
+        if not valid:
+            continue
+        entry = ledger_entries.get(run_id)
+        if not isinstance(entry, dict):
+            continue
+        bindings = {
+            item.get("input_id"): item.get("digest")
+            for item in entry.get("input_bindings", [])
+            if isinstance(item, dict)
+        }
+        if bindings.get(input_id) != current_digest:
+            continue
+        try:
+            normalized = canonical_timestamp(entry["started_at"])
+            parsed = datetime.fromisoformat(normalized.replace("Z", "+00:00"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        candidates.append((parsed, normalized))
+    if candidates:
+        return min(candidates, key=lambda item: item[0])[1]
+    return canonical_timestamp(authoritative_fallback)
 
 
 def build_closure_plan(index: dict[str, Any]) -> dict[str, Any]:
@@ -858,7 +893,7 @@ def build_graph(baseline: dict[str, Any], output_paths: list[str]) -> dict[str, 
                 "members": group["members"],
                 "baseline_digest": base["baseline_digest"],
                 "current_digest": current,
-                "observed_at": changed_observed_at(group["members"]) if changed else baseline["captured_at"],
+                "observed_at": canonical_timestamp(baseline["captured_at"]),
             }
         )
     input_digests = {item["id"]: item["current_digest"] for item in inputs}
@@ -881,6 +916,15 @@ def build_graph(baseline: dict[str, Any], output_paths: list[str]) -> dict[str, 
             input_digests,
             outputs_by_id,
         ) if run_outputs[run_id] else False
+    for item in inputs:
+        if item["id"] in changed_ids:
+            item["observed_at"] = changed_observed_at(
+                item["id"],
+                item["current_digest"],
+                ledger_entries,
+                valid_runs,
+                baseline["captured_at"],
+            )
     affected = False
     for output in outputs_by_id.values():
         ancestors = ancestor_inputs(output["id"], outputs_by_id, input_ids)
