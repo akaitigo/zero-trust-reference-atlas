@@ -67,6 +67,22 @@ services:
     depends_on: [keycloak, opa, posture, otel]
     networks: [control, edge]
 
+  authz-openfga:
+    build:
+      context: ..
+      dockerfile: integration/Dockerfile
+    command: ["authz"]
+    environment:
+      KEYCLOAK_ISSUER: http://keycloak:8080/realms/zero-trust
+      KEYCLOAK_INTROSPECTION_CLIENT_ID: zt-introspector
+      KEYCLOAK_INTROSPECTION_CLIENT_SECRET: lab-introspector-only
+      POSTURE_URL: http://posture:8080
+      POLICY_BACKEND: openfga
+      OPENFGA_URL: http://openfga:8080
+      OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+    depends_on: [keycloak, openfga, posture, otel]
+    networks: [control, edge]
+
   resource:
     build:
       context: ..
@@ -91,6 +107,17 @@ services:
     ports:
       - "127.0.0.1:18090:10000"
     depends_on: [authz, resource]
+    networks: [edge, protected, host-access]
+
+  envoy-openfga:
+    image: envoyproxy/envoy:v1.39.0
+    command: ["envoy", "-c", "/etc/envoy/envoy.yaml", "--log-level", "info"]
+    volumes:
+      - ./envoy/envoy-openfga.yaml:/etc/envoy/envoy.yaml:ro
+      - ./runtime/pki:/runtime/pki:ro
+    ports:
+      - "127.0.0.1:18095:10000"
+    depends_on: [authz-openfga, resource]
     networks: [edge, protected, host-access]
 
   otel:

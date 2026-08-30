@@ -74,12 +74,19 @@ func run(compose, output string) error {
 	if err := waitStatus("http://127.0.0.1:18092/health", http.StatusNoContent, 30*time.Second); err != nil {
 		return fmt.Errorf("posture readiness: %w", err)
 	}
+	if err := waitStatus("http://127.0.0.1:18090/protected", http.StatusForbidden, 60*time.Second); err != nil {
+		return fmt.Errorf("OPA Envoy lane readiness: %w", err)
+	}
+	if err := waitStatus("http://127.0.0.1:18095/protected", http.StatusForbidden, 60*time.Second); err != nil {
+		return fmt.Errorf("OpenFGA Envoy lane readiness: %w", err)
+	}
 	token, err := clientToken()
 	if err != nil {
 		return err
 	}
-	results := make([]scenarioResult, 0, 21)
+	results := make([]scenarioResult, 0, 22)
 	results = append(results, requestScenario("normal", token, "managed-001", http.StatusOK, "実OIDC token、fresh posture、OPA permitをEnvoyがmTLS Resourceへ強制する"))
+	results = append(results, requestScenarioAt("openfga-reference-path", "http://127.0.0.1:18095", token, "managed-001", http.StatusOK, "実OIDC tokenとPostureをOpenFGA relationship decisionへ合成し第二Envoy laneで強制する"))
 	wrongClientToken, err := clientTokenFor("zt-introspector", "lab-introspector-only")
 	if err != nil {
 		return err
@@ -116,6 +123,22 @@ func run(compose, output string) error {
 		return err
 	}
 	time.Sleep(time.Second)
+	if err := composeCommand(compose, "stop", "openfga"); err != nil {
+		return err
+	}
+	results = append(results, requestScenarioAt("openfga-policy-outage", "http://127.0.0.1:18095", token, "managed-001", http.StatusForbidden, "OpenFGA停止時に第二Envoy ext_authz laneがfail closedする"))
+	if err := composeCommand(compose, "start", "openfga"); err != nil {
+		return err
+	}
+	if err := waitStatus("http://127.0.0.1:18093/stores", http.StatusOK, 30*time.Second); err != nil {
+		return fmt.Errorf("OpenFGA recovery: %w", err)
+	}
+	if err := composeCommand(compose, "restart", "authz-openfga"); err != nil {
+		return err
+	}
+	if err := waitStatus("http://127.0.0.1:18095/protected", http.StatusForbidden, 30*time.Second); err != nil {
+		return fmt.Errorf("OpenFGA Envoy lane recovery: %w", err)
+	}
 
 	results = append(results, networkBypass(compose))
 	results = append(results, credentialRotation(compose, token))
@@ -190,6 +213,7 @@ func run(compose, output string) error {
 		"integration/keycloak/realm.json",
 		"integration/opa/zero_trust.rego",
 		"integration/envoy/envoy.yaml",
+		"integration/envoy/envoy-openfga.yaml",
 		"integration/otel/collector.yaml",
 	})
 	if err != nil {
@@ -306,12 +330,20 @@ func fileTimestamp(value time.Time) string {
 }
 
 func requestScenario(id, token, device string, expected int, oracle string) scenarioResult {
-	return requestScenarioMethod(id, token, device, http.MethodGet, "/protected", nil, expected, oracle)
+	return requestScenarioAt(id, "http://127.0.0.1:18090", token, device, expected, oracle)
+}
+
+func requestScenarioAt(id, endpoint, token, device string, expected int, oracle string) scenarioResult {
+	return requestScenarioMethodAt(id, endpoint, token, device, http.MethodGet, "/protected", nil, expected, oracle)
 }
 
 func requestScenarioMethod(id, token, device, method, path string, headers map[string]string, expected int, oracle string) scenarioResult {
+	return requestScenarioMethodAt(id, "http://127.0.0.1:18090", token, device, method, path, headers, expected, oracle)
+}
+
+func requestScenarioMethodAt(id, endpoint, token, device, method, path string, headers map[string]string, expected int, oracle string) scenarioResult {
 	started := time.Now()
-	req, _ := http.NewRequest(method, "http://127.0.0.1:18090"+path, nil)
+	req, _ := http.NewRequest(method, endpoint+path, nil)
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("x-device-id", device)
 	for key, value := range headers {
@@ -395,10 +427,15 @@ func credentialRotation(compose, token string) scenarioResult {
 	if err := command.Run(); err != nil {
 		return scenarioResult{ID: "credential-rotation", Passed: false, Oracle: "短命Workload credentialを再発行し旧Processを再読込する", DurationMS: time.Since(started).Milliseconds(), Attempts: 1, Retries: 0, TelemetryExpectation: "decision-bound"}
 	}
-	if err := composeCommand(compose, "restart", "resource", "envoy"); err != nil {
+	if err := composeCommand(compose, "restart", "resource", "envoy", "envoy-openfga"); err != nil {
 		return scenarioResult{ID: "credential-rotation", Passed: false, Oracle: "短命Workload credentialを再発行し旧Processを再読込する", DurationMS: time.Since(started).Milliseconds(), Attempts: 1, Retries: 0, TelemetryExpectation: "decision-bound"}
 	}
-	time.Sleep(time.Second)
+	if err := waitStatus("http://127.0.0.1:18090/protected", http.StatusForbidden, 30*time.Second); err != nil {
+		return scenarioResult{ID: "credential-rotation", Passed: false, Oracle: "短命Workload credentialを再発行し旧Processを再読込する", DurationMS: time.Since(started).Milliseconds(), Attempts: 1, Retries: 0, TelemetryExpectation: "decision-bound"}
+	}
+	if err := waitStatus("http://127.0.0.1:18095/protected", http.StatusForbidden, 30*time.Second); err != nil {
+		return scenarioResult{ID: "credential-rotation", Passed: false, Oracle: "短命Workload credentialを再発行し旧Processを再読込する", DurationMS: time.Since(started).Milliseconds(), Attempts: 1, Retries: 0, TelemetryExpectation: "decision-bound"}
+	}
 	result := requestScenario("credential-rotation", token, "managed-001", http.StatusOK, "SPIFFE URI付きX.509 credentialを再発行しResource/Envoy再読込後もmTLS identityを検証する")
 	result.DurationMS = time.Since(started).Milliseconds()
 	return result

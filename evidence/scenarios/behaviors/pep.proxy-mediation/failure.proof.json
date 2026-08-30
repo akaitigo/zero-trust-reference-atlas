@@ -84,22 +84,181 @@
           "version": "0.159.0"
         }
       },
-      "status": "gap",
-      "dedicated_runtime_record": null,
-      "closure_requirements": {
-        "exact_surface_scenario_variant_binding": false,
-        "all_required_runtime_roles": false,
-        "retry_zero_first_attempt_pass": false,
-        "dedicated_token_decision_log_trace": false,
-        "artifact_paths_unique": false,
-        "dedicated_oracle": false,
-        "source_digest_verified": false,
-        "harness_digest_verified": false,
-        "runtime_identity_verified": false
+      "status": "closed-by-dedicated-runtime",
+      "dedicated_runtime_record": {
+        "artifact_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts",
+        "artifacts": {
+          "decision": {
+            "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-opa-envoy-otel/decision.json",
+            "digest": "sha256:987541090c4cef809f915049dd09f0f201767084941da64455acba71728f891d",
+            "bytes": 480
+          },
+          "log": {
+            "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-opa-envoy-otel/log.json",
+            "digest": "sha256:fd607dc528b2946251ee6c6aa6236d342782261b7e64aad843c5d59515521a79",
+            "bytes": 804
+          },
+          "token": {
+            "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-opa-envoy-otel/token.json",
+            "digest": "sha256:1e2e3fea0f50f2c8cdc3575aa0bb943511cb009060064b5a60ecc1b924fff8e1",
+            "bytes": 241
+          },
+          "trace": {
+            "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-opa-envoy-otel/trace.json",
+            "digest": "sha256:2faff82c231699ba93b2effa0d0308913b9e86537c6ae71a07cf7695ad6232f1",
+            "bytes": 1220
+          }
+        },
+        "attempts": 1,
+        "error": null,
+        "final_status": "passed",
+        "harness_bindings": [
+          {
+            "digest": "sha256:dc425f9822a10dd3c59a81fc2bdc28389776c3a3743c84fc5bb23168f4eb5ca1",
+            "path": "cmd/ztdedicated/main.go"
+          },
+          {
+            "digest": "sha256:20b6784ab6319c0849b9e15733208cbdfecccf9fae3eff5c02c430cb353cd4c9",
+            "path": "scripts/report_dedicated_tranche.py"
+          }
+        ],
+        "harness_digest": "sha256:2847f0032e97fb8ba839c72b123ff86dd2208286a207445dc3ba27b367659624",
+        "oracle": {
+          "assertions": [
+            "direct-route-blocked",
+            "missing-token-rejected",
+            "deny-enforced"
+          ],
+          "expected": {
+            "direct_route_blocked": true,
+            "missing_token_status": 403,
+            "reason": "missing_or_invalid_bearer"
+          },
+          "id": "oracle.pep.proxy-mediation.keycloak-opa-envoy-otel",
+          "observed": {
+            "direct_route_blocked": true,
+            "missing_token_status": 403,
+            "reason": "missing_or_invalid_bearer"
+          },
+          "passed": true
+        },
+        "outcome": "expected",
+        "retries": 0,
+        "runtime_identity": {
+          "components": [
+            {
+              "contract_role": "identity",
+              "id": "keycloak",
+              "identity_artifact": {
+                "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-opa-envoy-otel/runtime-identity-identity.json",
+                "digest": "sha256:e66b3b91e9a2d8336d3f4bbfc8c0f3e87e4cd4b24f870dcfb477bcb07a8c8cb3",
+                "bytes": 292
+              },
+              "role": "oidc-oauth-idp",
+              "runtime_digest": "sha256:e66b3b91e9a2d8336d3f4bbfc8c0f3e87e4cd4b24f870dcfb477bcb07a8c8cb3",
+              "runtime_id": "d0817523006f8e7768c3aa4ffee5f36b6654d2f90825e432e0a78cbd28712ae1",
+              "version": "26.7.2"
+            },
+            {
+              "contract_role": "policy",
+              "id": "opa",
+              "identity_artifact": {
+                "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-opa-envoy-otel/runtime-identity-policy.json",
+                "digest": "sha256:db54f63c2b8f87822ff4498a21e54dcde845c6cd5cc28e5129061825042b5115",
+                "bytes": 287
+              },
+              "role": "policy-decision-point",
+              "runtime_digest": "sha256:db54f63c2b8f87822ff4498a21e54dcde845c6cd5cc28e5129061825042b5115",
+              "runtime_id": "f78369d9e811b81dc57398c829197b032162d3f7ec11349f36800fc9d9ffcbf7",
+              "version": "1.16.2"
+            },
+            {
+              "contract_role": "enforcement",
+              "id": "envoy",
+              "identity_artifact": {
+                "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-opa-envoy-otel/runtime-identity-enforcement.json",
+                "digest": "sha256:6feaf8f5a411353e5e5edfb31ec32e3b4b5384f3beb40f3ce3ff44996eb11f42",
+                "bytes": 299
+              },
+              "role": "policy-enforcement-point",
+              "runtime_digest": "sha256:6feaf8f5a411353e5e5edfb31ec32e3b4b5384f3beb40f3ce3ff44996eb11f42",
+              "runtime_id": "1efdafcb55b83c801c6296e85548e1b3485d8a8497e3c5285472cccbb3586215",
+              "version": "1.39.0"
+            },
+            {
+              "contract_role": "telemetry",
+              "id": "otel",
+              "identity_artifact": {
+                "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-opa-envoy-otel/runtime-identity-telemetry.json",
+                "digest": "sha256:d4020f1bc898452d56771a33dc2513170334526136547d91427bc1c1aba6d634",
+                "bytes": 291
+              },
+              "role": "telemetry-collector",
+              "runtime_digest": "sha256:d4020f1bc898452d56771a33dc2513170334526136547d91427bc1c1aba6d634",
+              "runtime_id": "d63b8586623a2aaeb7c281ebeb08cb683905bf04f143951da1eb737f3a95ccde",
+              "version": "0.159.0"
+            }
+          ],
+          "generated_at": "2026-08-30T14:35:33Z",
+          "isolation": {
+            "compose_project": "zero-trust-definitive-lab",
+            "external_targets": false,
+            "synthetic_data_only": true
+          },
+          "profile": "keycloak-opa-envoy-otel",
+          "run_id": "run-zt-tranche-014-keycloak-opa-envoy-otel-pep-proxy-mediation"
+        },
+        "scenario": "failure",
+        "source_bindings": [
+          {
+            "digest": "sha256:85fdb54e96c65c6c4025908f146a8e5230eb99a9fafce8019335ea0684b0de75",
+            "path": "cmd/ztcomponent/main.go"
+          },
+          {
+            "digest": "sha256:eea188c5960b49f45251ecab419ea8c8ceb22929a755791f1e8a8069427355e3",
+            "path": "integration/compose.yaml"
+          },
+          {
+            "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+            "path": "integration/envoy/envoy.yaml"
+          },
+          {
+            "digest": "sha256:799196c45ea4ffc45773881cfd471f238c848f03db6c5d22ede7759c8588b74f",
+            "path": "integration/envoy/envoy-openfga.yaml"
+          },
+          {
+            "digest": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
+            "path": "integration/keycloak/realm.json"
+          },
+          {
+            "digest": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
+            "path": "integration/opa/zero_trust.rego"
+          },
+          {
+            "digest": "sha256:dc542eecdb93e56859a3790d12c2574b4e0aebb8defc882d06ef7779ab3e5c38",
+            "path": "integration/openfga/README.md"
+          },
+          {
+            "digest": "sha256:699dce482796a7ea6d55637c3a187c2fc3452684df492e794c74c9c0ecfa37b8",
+            "path": "integration/otel/collector.yaml"
+          }
+        ],
+        "source_digest": "sha256:e717153b835227ca06bd4d1f3490ac1981b494d89e85fadc955fe3e0ffe79906",
+        "surface_id": "pep.proxy-mediation",
+        "variant_profile_id": "keycloak-opa-envoy-otel"
       },
-      "gap_reasons": [
-        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
-      ]
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": true,
+        "all_required_runtime_roles": true,
+        "retry_zero_first_attempt_pass": true,
+        "dedicated_token_decision_log_trace": true,
+        "artifact_paths_unique": true,
+        "dedicated_oracle": true,
+        "source_digest_verified": true,
+        "harness_digest_verified": true,
+        "runtime_identity_verified": true
+      },
+      "gap_reasons": []
     },
     {
       "variant_profile_id": "keycloak-openfga-envoy-otel",
@@ -125,22 +284,181 @@
           "version": "0.159.0"
         }
       },
-      "status": "gap",
-      "dedicated_runtime_record": null,
-      "closure_requirements": {
-        "exact_surface_scenario_variant_binding": false,
-        "all_required_runtime_roles": false,
-        "retry_zero_first_attempt_pass": false,
-        "dedicated_token_decision_log_trace": false,
-        "artifact_paths_unique": false,
-        "dedicated_oracle": false,
-        "source_digest_verified": false,
-        "harness_digest_verified": false,
-        "runtime_identity_verified": false
+      "status": "closed-by-dedicated-runtime",
+      "dedicated_runtime_record": {
+        "artifact_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts",
+        "artifacts": {
+          "decision": {
+            "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-openfga-envoy-otel/decision.json",
+            "digest": "sha256:10b593a79d10d9fc2a66df603deb14b49d4429284198dcf2a3461e7f86bf1dbe",
+            "bytes": 480
+          },
+          "log": {
+            "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-openfga-envoy-otel/log.json",
+            "digest": "sha256:dd48cb6d6289724aaa4be98e9158762282b06ce1f4639bdde89e74dc8c07d489",
+            "bytes": 804
+          },
+          "token": {
+            "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-openfga-envoy-otel/token.json",
+            "digest": "sha256:487acbc28fef390c8a03e6ef8cb8d2ad93d5fc3ffdf1bcef54653c6cd0253561",
+            "bytes": 241
+          },
+          "trace": {
+            "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-openfga-envoy-otel/trace.json",
+            "digest": "sha256:ea1fa39cadc2edcfc69c1d4d2235058c82b4fa3b330b3e0390f44fcf3d078b59",
+            "bytes": 1220
+          }
+        },
+        "attempts": 1,
+        "error": null,
+        "final_status": "passed",
+        "harness_bindings": [
+          {
+            "digest": "sha256:dc425f9822a10dd3c59a81fc2bdc28389776c3a3743c84fc5bb23168f4eb5ca1",
+            "path": "cmd/ztdedicated/main.go"
+          },
+          {
+            "digest": "sha256:20b6784ab6319c0849b9e15733208cbdfecccf9fae3eff5c02c430cb353cd4c9",
+            "path": "scripts/report_dedicated_tranche.py"
+          }
+        ],
+        "harness_digest": "sha256:2847f0032e97fb8ba839c72b123ff86dd2208286a207445dc3ba27b367659624",
+        "oracle": {
+          "assertions": [
+            "direct-route-blocked",
+            "missing-token-rejected",
+            "deny-enforced"
+          ],
+          "expected": {
+            "direct_route_blocked": true,
+            "missing_token_status": 403,
+            "reason": "missing_or_invalid_bearer"
+          },
+          "id": "oracle.pep.proxy-mediation.keycloak-openfga-envoy-otel",
+          "observed": {
+            "direct_route_blocked": true,
+            "missing_token_status": 403,
+            "reason": "missing_or_invalid_bearer"
+          },
+          "passed": true
+        },
+        "outcome": "expected",
+        "retries": 0,
+        "runtime_identity": {
+          "components": [
+            {
+              "contract_role": "identity",
+              "id": "keycloak",
+              "identity_artifact": {
+                "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-openfga-envoy-otel/runtime-identity-identity.json",
+                "digest": "sha256:db666adc43db9c4c9eaa2bb0148d57b8ae12396cf24fd862f5e5fed9083a260a",
+                "bytes": 296
+              },
+              "role": "oidc-oauth-idp",
+              "runtime_digest": "sha256:db666adc43db9c4c9eaa2bb0148d57b8ae12396cf24fd862f5e5fed9083a260a",
+              "runtime_id": "d0817523006f8e7768c3aa4ffee5f36b6654d2f90825e432e0a78cbd28712ae1",
+              "version": "26.7.2"
+            },
+            {
+              "contract_role": "policy",
+              "id": "openfga",
+              "identity_artifact": {
+                "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-openfga-envoy-otel/runtime-identity-policy.json",
+                "digest": "sha256:7d65cd2bf153db1a788c9d067649933ad22b72e34e4ab2f62f2998a045bf04af",
+                "bytes": 302
+              },
+              "role": "comparison-policy-engine",
+              "runtime_digest": "sha256:7d65cd2bf153db1a788c9d067649933ad22b72e34e4ab2f62f2998a045bf04af",
+              "runtime_id": "3d452bbf83ee0d7c8cc77ab8822594e1f180ff82f6a1235270cef550519ec018",
+              "version": "1.18.1"
+            },
+            {
+              "contract_role": "enforcement",
+              "id": "envoy",
+              "identity_artifact": {
+                "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-openfga-envoy-otel/runtime-identity-enforcement.json",
+                "digest": "sha256:ddb8de4fafe9c1ce71dc0647a6deff62f2833861ade1e59ae53a53c7b626771f",
+                "bytes": 311
+              },
+              "role": "policy-enforcement-point",
+              "runtime_digest": "sha256:ddb8de4fafe9c1ce71dc0647a6deff62f2833861ade1e59ae53a53c7b626771f",
+              "runtime_id": "b53fcd064cbd6a297149aa55947a92d00c7060cd5d6817029a1897c1bf507136",
+              "version": "1.39.0"
+            },
+            {
+              "contract_role": "telemetry",
+              "id": "otel",
+              "identity_artifact": {
+                "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/runtime-artifacts/pep.proxy-mediation/failure/keycloak-openfga-envoy-otel/runtime-identity-telemetry.json",
+                "digest": "sha256:42d7ce6a8355571b1a54e1505d1e6d92f7213870b2d748b2e1ece76fd35fa1f8",
+                "bytes": 295
+              },
+              "role": "telemetry-collector",
+              "runtime_digest": "sha256:42d7ce6a8355571b1a54e1505d1e6d92f7213870b2d748b2e1ece76fd35fa1f8",
+              "runtime_id": "d63b8586623a2aaeb7c281ebeb08cb683905bf04f143951da1eb737f3a95ccde",
+              "version": "0.159.0"
+            }
+          ],
+          "generated_at": "2026-08-30T14:35:41Z",
+          "isolation": {
+            "compose_project": "zero-trust-definitive-lab",
+            "external_targets": false,
+            "synthetic_data_only": true
+          },
+          "profile": "keycloak-openfga-envoy-otel",
+          "run_id": "run-zt-tranche-014-keycloak-openfga-envoy-otel-pep-proxy-mediation"
+        },
+        "scenario": "failure",
+        "source_bindings": [
+          {
+            "digest": "sha256:85fdb54e96c65c6c4025908f146a8e5230eb99a9fafce8019335ea0684b0de75",
+            "path": "cmd/ztcomponent/main.go"
+          },
+          {
+            "digest": "sha256:eea188c5960b49f45251ecab419ea8c8ceb22929a755791f1e8a8069427355e3",
+            "path": "integration/compose.yaml"
+          },
+          {
+            "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+            "path": "integration/envoy/envoy.yaml"
+          },
+          {
+            "digest": "sha256:799196c45ea4ffc45773881cfd471f238c848f03db6c5d22ede7759c8588b74f",
+            "path": "integration/envoy/envoy-openfga.yaml"
+          },
+          {
+            "digest": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
+            "path": "integration/keycloak/realm.json"
+          },
+          {
+            "digest": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
+            "path": "integration/opa/zero_trust.rego"
+          },
+          {
+            "digest": "sha256:dc542eecdb93e56859a3790d12c2574b4e0aebb8defc882d06ef7779ab3e5c38",
+            "path": "integration/openfga/README.md"
+          },
+          {
+            "digest": "sha256:699dce482796a7ea6d55637c3a187c2fc3452684df492e794c74c9c0ecfa37b8",
+            "path": "integration/otel/collector.yaml"
+          }
+        ],
+        "source_digest": "sha256:e717153b835227ca06bd4d1f3490ac1981b494d89e85fadc955fe3e0ffe79906",
+        "surface_id": "pep.proxy-mediation",
+        "variant_profile_id": "keycloak-openfga-envoy-otel"
       },
-      "gap_reasons": [
-        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
-      ]
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": true,
+        "all_required_runtime_roles": true,
+        "retry_zero_first_attempt_pass": true,
+        "dedicated_token_decision_log_trace": true,
+        "artifact_paths_unique": true,
+        "dedicated_oracle": true,
+        "source_digest_verified": true,
+        "harness_digest_verified": true,
+        "runtime_identity_verified": true
+      },
+      "gap_reasons": []
     }
   ],
   "integrated_reference": {
@@ -153,14 +471,14 @@
   "closure": {
     "dedicated_row": true,
     "dedicated_artifact": true,
-    "atomic_evidence_bundle_verified": false,
+    "atomic_evidence_bundle_verified": true,
     "variant_inventory_complete": false,
-    "all_declared_variants_closed": false,
-    "all_variants_retry_zero": false,
-    "all_variants_token_decision_log_trace": false,
-    "all_variants_oracle": false,
-    "all_variants_source_harness_digest": false,
-    "all_variants_runtime_identity": false,
+    "all_declared_variants_closed": true,
+    "all_variants_retry_zero": true,
+    "all_variants_token_decision_log_trace": true,
+    "all_variants_oracle": true,
+    "all_variants_source_harness_digest": true,
+    "all_variants_runtime_identity": true,
     "scenario_gap_closed": false,
     "verification_requirements_closed": false,
     "integrated_scenario_reused_as_closure": false,
@@ -169,8 +487,6 @@
     "completion_eligible": false
   },
   "gaps": [
-    "全Variant profileの専用Runtime Closure条件が揃っていない。",
-    "原子的に公開・検証された専用Runtime bundleがない。",
     "Variant Inventoryがpartialで全Variant denominatorが閉じていない。",
     "既存Evidenceは全verification requirementの閉鎖を証明しない。",
     "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"

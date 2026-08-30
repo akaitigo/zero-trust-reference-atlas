@@ -1,0 +1,23 @@
+{
+  "assertions": [
+    "header-spoof-replaced",
+    "introspected-subject-forwarded",
+    "claim-minimization",
+    "decision-id-propagated"
+  ],
+  "decision_id": "runtime-decision-6c9dad1df564-000003",
+  "expected": {
+    "credential_minimized": true,
+    "forged_decision_replaced": true,
+    "status": 200,
+    "subject": "b16ea6e0-22bf-44f8-b8c7-927e59a508f5"
+  },
+  "observed": {
+    "credential_minimized": true,
+    "forged_decision_replaced": true,
+    "status": 200,
+    "subject": "b16ea6e0-22bf-44f8-b8c7-927e59a508f5"
+  },
+  "passed": true,
+  "reason": "relationship_satisfied"
+}

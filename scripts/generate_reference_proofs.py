@@ -334,41 +334,95 @@ def verify_published_runtime_bundle(manifest: dict[str, Any]) -> dict[str, Any] 
     return binding(manifest_path)
 
 
+def verify_published_tranche_bundles(manifest: dict[str, Any]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    contract = manifest["scenario_gap_closure"]
+    root_path = contract["dedicated_tranche_root"]
+    root = ROOT / root_path
+    if not root.exists():
+        return []
+    if not root.is_dir() or root.is_symlink():
+        raise RuntimeError("専用Runtime tranche rootがdirectoryではありません")
+    verified = []
+    for bundle_root in sorted(path for path in root.iterdir() if path.is_dir()):
+        if bundle_root.is_symlink():
+            raise RuntimeError(f"専用Runtime tranche bundleにsymlinkは使用できません: {bundle_root}")
+        tranche_id = bundle_root.name
+        manifest_path = bundle_root / "bundle-manifest.json"
+        report_path = bundle_root / "results.json"
+        if not manifest_path.is_file() or not report_path.is_file():
+            raise RuntimeError(f"専用Runtime tranche bundleが不完全です: {tranche_id}")
+        bundle = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if (
+            bundle.get("schema_version") != 1
+            or bundle.get("id") != "zero-trust-dedicated-runtime-tranche-bundle-v1"
+            or bundle.get("tranche_id") != tranche_id
+            or bundle.get("retention_contract") != contract["tranche_retention_contract"]
+        ):
+            raise RuntimeError(f"専用Runtime tranche bundle identityが不正です: {tranche_id}")
+        indexed = {item["path"]: item for item in bundle.get("files", []) if isinstance(item, dict)}
+        actual = {
+            str(path.relative_to(bundle_root)): path
+            for path in bundle_root.rglob("*")
+            if path.is_file() and path.name != "bundle-manifest.json"
+        }
+        if set(indexed) != set(actual):
+            raise RuntimeError(f"専用Runtime tranche manifestとfile setが一致しません: {tranche_id}")
+        for relative, path in actual.items():
+            data = path.read_bytes()
+            if indexed[relative] != {"path": relative, "digest": digest(data), "bytes": len(data)}:
+                raise RuntimeError(f"専用Runtime tranche manifestがstaleです: {tranche_id}/{relative}")
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if (
+            report.get("schema_version") != 1
+            or report.get("id") != "zero-trust-dedicated-surface-scenario-runtime-tranche-v1"
+            or report.get("tranche_id") != tranche_id
+            or report.get("status") != "passed"
+            or report.get("retention_contract") != contract["tranche_retention_contract"]
+        ):
+            raise RuntimeError(f"専用Runtime tranche reportが不正です: {tranche_id}")
+        verified.append((binding(str(manifest_path.relative_to(ROOT))), report))
+    return verified
+
+
 def dedicated_runtime_records(
     manifest: dict[str, Any], expected_keys: set[tuple[str, str, str]]
-) -> tuple[dict[str, Any] | None, dict[tuple[str, str, str], dict[str, Any]], Counter[str], dict[str, Any] | None]:
+) -> tuple[dict[str, Any] | None, dict[tuple[str, str, str], dict[str, Any]], Counter[str], dict[str, Any] | None, list[dict[str, Any]]]:
     bundle_binding = verify_published_runtime_bundle(manifest)
     report_path = manifest["scenario_gap_closure"]["dedicated_runtime_report"]
     path = ROOT / report_path
     if not path.is_file():
         if bundle_binding is not None:
             raise RuntimeError("公開済み専用Runtime bundleにresults.jsonがありません")
-        return None, {}, Counter(), None
-    report = load_json(report_path)
-    if report.get("schema_version") != 1 or report.get("id") != "zero-trust-dedicated-surface-scenario-runtime-v1":
-        raise RuntimeError("専用Runtime reportのidentityが不正です")
-    if report.get("status") != "passed" or report.get("retention_contract") != manifest["scenario_gap_closure"]["retention_contract"]:
-        raise RuntimeError("専用Runtime reportがfull-run passまたはretention contractを満たしません")
+        report = None
+    else:
+        report = load_json(report_path)
+        if report.get("schema_version") != 1 or report.get("id") != "zero-trust-dedicated-surface-scenario-runtime-v1":
+            raise RuntimeError("専用Runtime reportのidentityが不正です")
+        if report.get("status") != "passed" or report.get("retention_contract") != manifest["scenario_gap_closure"]["retention_contract"]:
+            raise RuntimeError("専用Runtime reportがfull-run passまたはretention contractを満たしません")
     records: dict[tuple[str, str, str], dict[str, Any]] = {}
     artifact_paths: list[str] = []
-    for record in report.get("tests", []):
-        key = (record.get("surface_id"), record.get("scenario"), record.get("variant_profile_id"))
-        if key not in expected_keys:
-            raise RuntimeError(f"専用Runtime reportに未知のSurface/Scenario/Variantがあります: {key}")
-        if key in records:
-            raise RuntimeError(f"専用Runtime reportに重複rowがあります: {key}")
-        records[key] = record
-        artifacts = record.get("artifacts", {})
-        if isinstance(artifacts, dict):
-            artifact_paths.extend(item.get("path", "") for item in artifacts.values() if isinstance(item, dict))
-        identity = record.get("runtime_identity", {})
-        if isinstance(identity, dict) and isinstance(identity.get("components"), list):
-            artifact_paths.extend(
-                component.get("identity_artifact", {}).get("path", "")
-                for component in identity["components"]
-                if isinstance(component, dict) and isinstance(component.get("identity_artifact"), dict)
-            )
-    return report, records, Counter(artifact_paths), bundle_binding
+    tranche_bundles = verify_published_tranche_bundles(manifest)
+    reports = ([report] if report is not None else []) + [item[1] for item in tranche_bundles]
+    for current_report in reports:
+        for record in current_report.get("tests", []):
+            key = (record.get("surface_id"), record.get("scenario"), record.get("variant_profile_id"))
+            if key not in expected_keys:
+                raise RuntimeError(f"専用Runtime reportに未知のSurface/Scenario/Variantがあります: {key}")
+            if key in records:
+                raise RuntimeError(f"専用Runtime reportに重複rowがあります: {key}")
+            records[key] = record
+            artifacts = record.get("artifacts", {})
+            if isinstance(artifacts, dict):
+                artifact_paths.extend(item.get("path", "") for item in artifacts.values() if isinstance(item, dict))
+            identity = record.get("runtime_identity", {})
+            if isinstance(identity, dict) and isinstance(identity.get("components"), list):
+                artifact_paths.extend(
+                    component.get("identity_artifact", {}).get("path", "")
+                    for component in identity["components"]
+                    if isinstance(component, dict) and isinstance(component.get("identity_artifact"), dict)
+                )
+    return report, records, Counter(artifact_paths), bundle_binding, [item[0] for item in tranche_bundles]
 
 
 def evaluate_dedicated_record(
@@ -380,7 +434,12 @@ def evaluate_dedicated_record(
     artifact_path_counts: Counter[str],
 ) -> dict[str, Any]:
     contract = manifest["scenario_gap_closure"]
-    expected_prefix = f"{contract['artifact_root']}/{item['id']}/{scenario_id}/{profile['id']}/"
+    artifact_root = (record.get("artifact_root") or contract["artifact_root"]) if isinstance(record, dict) else contract["artifact_root"]
+    allowed_artifact_roots = {contract["artifact_root"]}
+    tranche_root = contract.get("dedicated_tranche_root", "evidence/scenarios/dedicated-runtime-tranches")
+    if isinstance(artifact_root, str) and artifact_root.startswith(tranche_root + "/") and artifact_root.endswith("/runtime-artifacts"):
+        allowed_artifact_roots.add(artifact_root)
+    expected_prefix = f"{artifact_root}/{item['id']}/{scenario_id}/{profile['id']}/"
     component_catalog = {component["id"]: component for component in manifest["components"]}
     expected_components = {
         role: {
@@ -409,6 +468,7 @@ def evaluate_dedicated_record(
             record.get("surface_id") == item["id"]
             and record.get("scenario") == scenario_id
             and record.get("variant_profile_id") == profile["id"]
+            and artifact_root in allowed_artifact_roots
         )
         execution = contract["execution_contract"]
         requirements["retry_zero_first_attempt_pass"] = all(
@@ -430,9 +490,10 @@ def evaluate_dedicated_record(
         actual_components: dict[str, dict[str, Any]] = {}
         if isinstance(identity, dict) and isinstance(identity.get("components"), list):
             actual_components = {
-                component.get("role"): component
+                component.get("contract_role", component.get("role")): component
                 for component in identity["components"]
-                if isinstance(component, dict) and isinstance(component.get("role"), str)
+                if isinstance(component, dict)
+                and isinstance(component.get("contract_role", component.get("role")), str)
             }
         requirements["all_required_runtime_roles"] = set(actual_components) == set(contract["required_runtime_roles"])
         component_identity_valid = requirements["all_required_runtime_roles"]
@@ -516,7 +577,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
         for scenario_id in manifest["scenario_order"]
         for profile in profiles
     }
-    dedicated_report, dedicated_records, artifact_path_counts, dedicated_bundle = dedicated_runtime_records(
+    dedicated_report, dedicated_records, artifact_path_counts, dedicated_bundle, dedicated_tranches = dedicated_runtime_records(
         manifest, expected_runtime_keys
     )
 
@@ -579,7 +640,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
                 "closure": {
                     "dedicated_row": True,
                     "dedicated_artifact": True,
-                    "atomic_evidence_bundle_verified": dedicated_bundle is not None,
+                    "atomic_evidence_bundle_verified": dedicated_bundle is not None or bool(dedicated_tranches),
                     "variant_inventory_complete": variant_inventory_complete,
                     "all_declared_variants_closed": all_declared_variants_closed,
                     "all_variants_retry_zero": all(
@@ -607,7 +668,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
                 "gaps": [
                     *([] if required_surface_components else ["このSurfaceの実装component contractがない。"]),
                     *([] if all_declared_variants_closed else ["全Variant profileの専用Runtime Closure条件が揃っていない。"]),
-                    *([] if dedicated_bundle is not None else ["原子的に公開・検証された専用Runtime bundleがない。"]),
+                    *([] if dedicated_bundle is not None or dedicated_tranches else ["原子的に公開・検証された専用Runtime bundleがない。"]),
                     *([] if variant_inventory_complete else ["Variant Inventoryがpartialで全Variant denominatorが閉じていない。"]),
                     "既存Evidenceは全verification requirementの閉鎖を証明しない。",
                     "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。",
@@ -682,6 +743,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
         "dedicated_runtime_bundle": dedicated_bundle if dedicated_bundle is not None else gap(
             "原子的に公開・検証された専用Runtime bundleがまだ存在しない"
         ),
+        "dedicated_runtime_tranche_bundles": dedicated_tranches,
         "contract_migration": {
             "from_commit": "922b699aac73d3d34c9cd2383592c947bd3c6066",
             "mapping_policy": "proof-id-and-path-preserved",

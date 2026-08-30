@@ -1,0 +1,20 @@
+{
+  "assertions": [
+    "direct-route-blocked",
+    "missing-token-rejected",
+    "deny-enforced"
+  ],
+  "decision_id": "runtime-decision-6c9dad1df564-000004",
+  "expected": {
+    "direct_route_blocked": true,
+    "missing_token_status": 403,
+    "reason": "missing_or_invalid_bearer"
+  },
+  "observed": {
+    "direct_route_blocked": true,
+    "missing_token_status": 403,
+    "reason": "missing_or_invalid_bearer"
+  },
+  "passed": true,
+  "reason": "missing_or_invalid_bearer"
+}

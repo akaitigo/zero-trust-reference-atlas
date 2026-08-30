@@ -25,6 +25,11 @@ scenario_gap_closure:
   dedicated_runtime_report: evidence/scenarios/dedicated-runtime/results.json
   bundle_manifest: evidence/scenarios/dedicated-runtime/bundle-manifest.json
   artifact_root: evidence/scenarios/dedicated-runtime/runtime-artifacts
+  dedicated_tranche_root: evidence/scenarios/dedicated-runtime-tranches
+  tranche_retention_contract:
+    publish_on: complete-tranche-passed
+    failed_run: retain-prior-success
+    swap: staged-directory-rename-with-rollback
   retention_contract:
     publish_on: full-run-passed
     failed_run: retain-prior-success
@@ -54,7 +59,7 @@ scenario_gap_closure:
     - Artifact pathとdigestを別Surface、Scenario、Variantへ流用しないこと。
     - 統合Reference System、既存Evidence record、別ArtifactのmetadataはClosure入力にしないこと。
   gaps:
-    - OpenFGAは現時点でend-to-end PEP経路へ未接続。
+    - OpenFGAのend-to-end PEP経路は隔離local laneに限定され、永続Store・認証・HAを証明しない。
     - 第二IdP、第二PEP、第二Telemetry実装を含むVariant Inventoryが未完成。
 scenarios:
   - id: normal
@@ -106,7 +111,7 @@ scenarios:
     component_ids: [opa, openfga]
     source: {path: evidence/definitive/policy-comparison.json, selectors: []}
     assertions: [normalized-corpus-compared, intentional-differences-recorded]
-    gaps: [OpenFGAはend-to-end PEP経路へ未接続でIdP、Workload、Telemetry比較も未実行]
+    gaps: [OpenFGAのend-to-end PEP経路は隔離local memory laneに限られ、第二IdP、第二PEP、第二Telemetry、永続Store、認証、HAの比較は未実行]
 completion_limits:
   - 10 Scenarioの統合結果を91 Surface固有のRuntime Proofとして流用しない。
   - 原子的Reporterを経ず、bundle manifestが不一致またはretention contractが欠ける専用Runtime結果はClosure入力にしない。

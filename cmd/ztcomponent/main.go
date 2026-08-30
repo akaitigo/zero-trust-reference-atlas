@@ -29,6 +29,10 @@ var (
 	authzDenyCounter     atomic.Uint64
 	resourceServeCounter atomic.Uint64
 	runtimeInstanceID    = mustRandomHex(6)
+	openFGAOnce          sync.Once
+	openFGAStoreID       string
+	openFGAModelID       string
+	openFGAInitErr       error
 )
 
 func main() {
@@ -123,6 +127,11 @@ type opaResponse struct {
 		Allow  bool   `json:"allow"`
 		Reason string `json:"reason"`
 	} `json:"result"`
+}
+
+type policyDecision struct {
+	Allow  bool
+	Reason string
 }
 
 func runAuthz() error {
@@ -230,10 +239,10 @@ func fetchPosture(deviceID string) (posture, error) {
 	return result, json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result)
 }
 
-func evaluate(identity introspection, device posture, method, path string) (struct {
-	Allow  bool
-	Reason string
-}, error) {
+func evaluate(identity introspection, device posture, method, path string) (policyDecision, error) {
+	if os.Getenv("POLICY_BACKEND") == "openfga" {
+		return evaluateOpenFGA(identity, device, method, path)
+	}
 	payload := map[string]any{"input": map[string]any{
 		"token":   map[string]any{"active": identity.Active, "client_id": identity.ClientID, "subject": identity.Subject},
 		"device":  device,
@@ -242,17 +251,11 @@ func evaluate(identity introspection, device posture, method, path string) (stru
 	data, _ := json.Marshal(payload)
 	response, err := client().Post(requiredEnv("OPA_URL"), "application/json", bytes.NewReader(data))
 	if err != nil {
-		return struct {
-			Allow  bool
-			Reason string
-		}{}, err
+		return policyDecision{}, err
 	}
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
-		return struct {
-			Allow  bool
-			Reason string
-		}{}, fmt.Errorf("opa status=%d", response.StatusCode)
+		return policyDecision{}, fmt.Errorf("opa status=%d", response.StatusCode)
 	}
 	var result opaResponse
 	if err := json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result); err != nil {
@@ -261,10 +264,91 @@ func evaluate(identity introspection, device posture, method, path string) (stru
 			Reason string
 		}{}, err
 	}
-	return struct {
-		Allow  bool
-		Reason string
-	}{result.Result.Allow, result.Result.Reason}, nil
+	return policyDecision{Allow: result.Result.Allow, Reason: result.Result.Reason}, nil
+}
+
+func evaluateOpenFGA(identity introspection, device posture, method, path string) (policyDecision, error) {
+	if !identity.Active || identity.ClientID != "zt-client" {
+		return policyDecision{Reason: "identity_default_deny"}, nil
+	}
+	if !device.Compliant || !device.Fresh {
+		return policyDecision{Reason: "posture_default_deny"}, nil
+	}
+	if method != http.MethodGet || path != "/protected" {
+		return policyDecision{Reason: "request_default_deny"}, nil
+	}
+	openFGAOnce.Do(initializeOpenFGA)
+	if openFGAInitErr != nil {
+		return policyDecision{}, openFGAInitErr
+	}
+	body := map[string]any{
+		"tuple_key":              map[string]any{"user": "user:" + identity.ClientID, "relation": "viewer", "object": "document:protected"},
+		"authorization_model_id": openFGAModelID,
+	}
+	var result struct {
+		Allowed bool `json:"allowed"`
+	}
+	if err := postJSON(requiredEnv("OPENFGA_URL")+"/stores/"+openFGAStoreID+"/check", body, &result); err != nil {
+		return policyDecision{}, err
+	}
+	if !result.Allowed {
+		return policyDecision{Reason: "relationship_default_deny"}, nil
+	}
+	return policyDecision{Allow: true, Reason: "relationship_satisfied"}, nil
+}
+
+func initializeOpenFGA() {
+	var store struct {
+		ID string `json:"id"`
+	}
+	endpoint := requiredEnv("OPENFGA_URL")
+	if err := postJSON(endpoint+"/stores", map[string]any{"name": "zero-trust-authz-" + runtimeInstanceID}, &store); err != nil {
+		openFGAInitErr = err
+		return
+	}
+	model := map[string]any{"schema_version": "1.1", "type_definitions": []any{
+		map[string]any{"type": "user"},
+		map[string]any{"type": "document", "relations": map[string]any{"viewer": map[string]any{"this": map[string]any{}}}, "metadata": map[string]any{"relations": map[string]any{"viewer": map[string]any{"directly_related_user_types": []any{map[string]any{"type": "user"}}}}}},
+	}}
+	var created struct {
+		AuthorizationModelID string `json:"authorization_model_id"`
+	}
+	if err := postJSON(endpoint+"/stores/"+store.ID+"/authorization-models", model, &created); err != nil {
+		openFGAInitErr = err
+		return
+	}
+	write := map[string]any{
+		"writes":                 map[string]any{"tuple_keys": []any{map[string]any{"user": "user:zt-client", "relation": "viewer", "object": "document:protected"}}},
+		"authorization_model_id": created.AuthorizationModelID,
+	}
+	if err := postJSON(endpoint+"/stores/"+store.ID+"/write", write, nil); err != nil {
+		openFGAInitErr = err
+		return
+	}
+	openFGAStoreID, openFGAModelID = store.ID, created.AuthorizationModelID
+}
+
+func postJSON(endpoint string, requestBody, responseBody any) error {
+	data, err := json.Marshal(requestBody)
+	if err != nil {
+		return err
+	}
+	response, err := client().Post(endpoint, "application/json", bytes.NewReader(data))
+	if err != nil {
+		return err
+	}
+	defer response.Body.Close()
+	body, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+	if err != nil {
+		return err
+	}
+	if response.StatusCode < 200 || response.StatusCode >= 300 {
+		return fmt.Errorf("policy API status=%d", response.StatusCode)
+	}
+	if responseBody != nil && len(body) > 0 {
+		return json.Unmarshal(body, responseBody)
+	}
+	return nil
 }
 
 func deny(w http.ResponseWriter, decisionID, reason string, cause error, traceID, spanID string, started time.Time) {

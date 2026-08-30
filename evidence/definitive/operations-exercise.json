@@ -9,16 +9,16 @@
     "reason-posture_unavailable": true
   },
   "exercise": "OTLP Decision ID reconstruction",
-  "generated_at": "2026-08-30T10:50:24Z",
+  "generated_at": "2026-08-30T14:36:14Z",
   "limitations": [
     "automated reconstruction; timed human handoff not yet executed",
     "retention and access-control exercise not yet executed"
   ],
   "observations": {
-    "authz_denies": 557,
-    "authz_permits": 2422,
-    "correlated_permit_resource": 809,
-    "decision_ids": 1658,
+    "authz_denies": 764,
+    "authz_permits": 3010,
+    "correlated_permit_resource": 1395,
+    "decision_ids": 2453,
     "deny_reasons": [
       "default_deny",
       "inactive_or_unverifiable_token",
@@ -27,13 +27,13 @@
       "posture_unavailable",
       "stale_device_posture"
     ],
-    "events": 4332
+    "events": 5713
   },
   "profile": "container",
   "schema_version": 1,
   "source_log": "integration/runtime/telemetry/otlp.json",
   "summary": {
-    "elapsed_ms": 17,
+    "elapsed_ms": 53,
     "passed": true
   }
 }

@@ -72,6 +72,14 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "source.openfga-enforcement-lane",
+        "kind": "source",
+        "members": [
+            "integration/envoy/envoy-openfga.yaml",
+            "integration/openfga/README.md",
+        ],
+    },
+    {
         "id": "source.authority-inventory",
         "kind": "source",
         "members": [
@@ -167,6 +175,17 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "harness.dedicated-runtime",
+        "kind": "harness",
+        "members": [
+            "cmd/ztdedicated/main.go",
+            "integration/scripts/tranche-014.sh",
+            "scripts/report_dedicated_tranche.py",
+            "scripts/test_dedicated_tranche_reporter.py",
+            "scripts/atomic_evidence_reporter.py",
+        ],
+    },
+    {
         "id": "harness.skill-eval",
         "kind": "harness",
         "members": [
@@ -224,6 +243,17 @@ RUNS = {
         "started_at": "2026-08-28T11:35:01Z",
         "completed_at": "2026-08-28T11:36:00Z",
         "runtime_identity": {"runtime": "go1.26", "profile": "container-evidence", "source": "integration-scenarios"},
+    },
+    "run.dedicated-tranches": {
+        "execution_kind": "runtime",
+        "command": "make dedicated-tranche-014",
+        "started_at": "2026-08-30T00:00:00Z",
+        "completed_at": "2026-08-30T00:01:00Z",
+        "runtime_identity": {
+            "profile": "container-dedicated-tranche",
+            "components": ["keycloak-26.7.2", "opa-1.16.2", "openfga-1.18.1", "envoy-1.39.0", "otel-0.159.0"],
+            "isolation": "zero-trust-definitive-lab",
+        },
     },
     "run.authority-audit": {
         "execution_kind": "derived",
@@ -521,6 +551,7 @@ def discover_output_paths() -> list[str]:
         "evidence/records/*.evidence.json",
         "evidence/definitive/*.json",
         "evidence/scenarios/behaviors/*/*.proof.json",
+        "evidence/scenarios/dedicated-runtime-tranches/**/*.json",
         "evals/*.json",
     ]
     for pattern in patterns:
@@ -533,7 +564,7 @@ def discover_output_paths() -> list[str]:
 
 def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str]) -> tuple[str, list[str], str]:
     local = ["source.policy-model", "source.identity-device-workload", "harness.local-labs", "harness.control-plane-security", "runtime.go-container-toolchain", "profile.local"]
-    container = ["source.policy-model", "source.identity-device-workload", "source.control-plane-config", "harness.integration", "harness.control-plane-security", "runtime.go-container-toolchain", "profile.container"]
+    container = ["source.policy-model", "source.identity-device-workload", "source.control-plane-config", "source.openfga-enforcement-lane", "harness.integration", "harness.control-plane-security", "runtime.go-container-toolchain", "profile.container"]
     authority = ["source.authority-inventory", "harness.authority-audit", "runtime.go-container-toolchain", "profile.local"]
     authority_outputs = [
         path_to_id[candidate]
@@ -543,7 +574,8 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
             "authority/review-queue.snapshot.json",
         ]
     ]
-    proof = ["source.authority-inventory", "source.control-plane-config", "harness.reference-proof", "runtime.go-container-toolchain", "profile.implementation-variants", *authority_outputs]
+    dedicated_outputs = [output_id(candidate) for candidate in path_to_id if candidate.startswith("evidence/scenarios/dedicated-runtime-tranches/")]
+    proof = ["source.authority-inventory", "source.control-plane-config", "harness.reference-proof", "runtime.go-container-toolchain", "profile.implementation-variants", *authority_outputs, *dedicated_outputs]
     skill = ["source.skill-router", "harness.skill-eval", "runtime.go-container-toolchain", "profile.local"]
     if path.startswith("authority/") or path.endswith("authority-body-non-regression.json"):
         return "derived-evidence", authority, "run.authority-audit"
@@ -575,6 +607,8 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
         return "scenario-proof", proof + proof_ids, "run.reference-proofs"
     if path == "evidence/scenarios/closure-plan.json":
         return "closure-plan", proof + ["harness.evidence-dependency-generator", path_to_id["evidence/scenarios/index.json"]], "run.closure-plan"
+    if path.startswith("evidence/scenarios/dedicated-runtime-tranches/"):
+        return "runtime-evidence", container + ["harness.dedicated-runtime"], "run.dedicated-tranches"
     if path.startswith("evals/") or path.endswith("generated/skill-eval.json"):
         return "skill-eval", skill, "run.skill-eval"
     if path.startswith("evidence/records/"):
@@ -659,6 +693,13 @@ def record_reruns(run_ids: list[str], output_paths: list[str]) -> None:
             }
             entry["started_at"] = report["isolation"]["run_started_at"]
             entry["completed_at"] = report["isolation"]["run_completed_at"]
+        previous = entries.get(run_id)
+        if isinstance(previous, dict):
+            stable_entry = {key: value for key, value in entry.items() if key not in {"started_at", "completed_at"}}
+            stable_previous = {key: value for key, value in previous.items() if key not in {"started_at", "completed_at"}}
+            if stable_entry == stable_previous:
+                entry["started_at"] = previous["started_at"]
+                entry["completed_at"] = previous["completed_at"]
         entries[run_id] = entry
     ledger["runs"] = [entries[key] for key in sorted(entries)]
     RERUN_LEDGER_PATH.write_bytes(render(ledger))
@@ -931,9 +972,12 @@ def main() -> int:
             for group in INPUT_GROUPS
             if group["id"] not in known
         ]
-        if not additions:
+        output_additions = sorted(set(output_paths) - set(baseline["required_output_paths"]))
+        if not additions and not output_additions:
             raise RuntimeError("Evidence dependency baselineに追加対象がありません")
         baseline["inputs"].extend(additions)
+        baseline["required_output_paths"].extend(output_additions)
+        baseline["required_output_paths"] = sorted(baseline["required_output_paths"])
         write_or_check(BASELINE_PATH, render(baseline), False)
     elif not BASELINE_PATH.is_file():
         raise RuntimeError("baseline/evidence-dependency-v1.jsonがありません。初回だけ--initialize-baselineを使用してください")

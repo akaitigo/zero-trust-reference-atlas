@@ -1,0 +1,22 @@
+{
+  "assertions": [
+    "network-bypass-lab",
+    "alternate-port-probe",
+    "host-exposure-check"
+  ],
+  "decision_id": "runtime-decision-8d9296032dad-000002",
+  "expected": {
+    "alternate_port_blocked": true,
+    "host_port_blocked": true,
+    "proxy_status": 200,
+    "runner_direct_blocked": true
+  },
+  "observed": {
+    "alternate_port_blocked": true,
+    "host_port_blocked": true,
+    "proxy_status": 200,
+    "runner_direct_blocked": true
+  },
+  "passed": true,
+  "reason": "relationship_satisfied"
+}

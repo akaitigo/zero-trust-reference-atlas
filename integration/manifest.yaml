@@ -24,7 +24,7 @@ reference_environments:
     state: partial
     path: integration/openfga/README.md
     component_ids: [keycloak, openfga, envoy, otel]
-    closure: OpenFGAの実Relationship DecisionをOPAのContext Decisionと同じCorpusで比較し、同値範囲とPosture表現GapをArtifact化する。
+    closure: Keycloak introspection、Posture、OpenFGA Relationship Decision、専用Envoy PEP、OTLPを接続し、OPA laneとの同値範囲と表現GapをArtifact化する。memory datastore・認証・HAは対象外ではなく未実証Gapとして残す。
   - id: cloud-live-reference
     state: planned
     path: docs/CLOUD_INTEGRATION.md
@@ -38,6 +38,8 @@ required_scenarios:
   - {id: control-plane-low-privilege, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: stale-posture, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: policy-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: openfga-reference-path, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: openfga-policy-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: revocation-propagation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: rfc7009-token-revocation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: network-bypass, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
@@ -48,6 +50,7 @@ required_scenarios:
   - {id: telemetry-outage-deny, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: offline-default-deny, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: offline-recovery, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: pep-failure-dedicated-runtime-tranche-014, state: verified, harness: integration/scripts/tranche-014.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/bundle-manifest.json}
 assurance_artifacts:
   product_comparison: {state: partial, path: evidence/definitive/policy-comparison.json}
   performance: {state: partial, path: evidence/definitive/performance.json}

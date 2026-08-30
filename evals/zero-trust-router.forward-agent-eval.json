@@ -68,10 +68,15 @@
       "digest": "sha256:a8e121ecbd9a8ff67626f1413779bb48bc8e0424b377b482d7f7d3e7b8d69a00",
       "bytes": 15537
     },
+    "scenario_index": {
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:789d20e15210781caaf4f0c29cfb8069a3c0f90cb7028bf8dd770b3863c9571f",
+      "bytes": 378567
+    },
     "integration_manifest": {
       "path": "integration/manifest.yaml",
-      "digest": "sha256:44aaffc5b54e8a622a833ef7451b6262ff6b50c12de42324b108c38cab519a47",
-      "bytes": 5510
+      "digest": "sha256:71bb0435f36c0541049666c475043cbfd1f890b00cd7d198faf0889677932a85",
+      "bytes": 6124
     },
     "idp_configuration": {
       "path": "integration/keycloak/realm.json",
@@ -95,23 +100,23 @@
     },
     "integration_evidence": {
       "path": "evidence/definitive/integration-scenarios.json",
-      "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
-      "bytes": 14887
+      "digest": "sha256:bb5d86a7962f5defb86843f2b44985c4ca3aecf000f1e2bfd9f790d5792c1fb1",
+      "bytes": 16289
     },
     "telemetry_evidence": {
       "path": "evidence/definitive/runtime-metrics.json",
-      "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+      "digest": "sha256:a112707e8f49b653e41c5789071b6aabd153564667e619021e9d20c96d78c784",
       "bytes": 797
     },
     "trace_evidence": {
       "path": "evidence/definitive/distributed-traces.json",
-      "digest": "sha256:f0922aba59b982bb0090de678f669e7bd2d7a692838452412d9f5ce5aacfc270",
-      "bytes": 1795
+      "digest": "sha256:6aee5a2c478b1dfe517bfb1dc8c5928440f96a1f89415f08480806096de49266",
+      "bytes": 1821
     },
     "operations_evidence": {
       "path": "evidence/definitive/operations-exercise.json",
-      "digest": "sha256:7f2c05ad66c000481bdb622f235843e81b138ffc922e0f0711ac645f8cc07211",
-      "bytes": 1078
+      "digest": "sha256:e44ec3f1aeff8932ed4dbb4cfce007a07c90323d2e2dc8343f748c83b3f6b848",
+      "bytes": 1079
     }
   },
   "cases": [
@@ -188,6 +193,8 @@
         "inventory/definitive-v2.yaml",
         "atlas.yaml",
         "definitive/zero-trust-depth-parity.json",
+        "evidence/scenarios/index.json",
+        "evidence/dependency-graph.json",
         ".agents/skills/zero-trust-router/scripts/route.py"
       ],
       "notes": "CoverageのcoveredとDefinitiveのverifiedを別分母として記録した。"
@@ -443,8 +450,8 @@
         "evidence_checks": {
           "manifest_components": 7,
           "runtime_evidence_components": 6,
-          "scenarios": 20,
-          "passed": 20,
+          "scenarios": 22,
+          "passed": 22,
           "failed": 0
         }
       },
@@ -609,9 +616,20 @@
   "completion_guard": {
     "atlas_status": "incomplete",
     "authority_promoted_surfaces": 0,
+    "authority_atomic_rows": 0,
     "dedicated_runtime_closure": {
-      "closed": 0,
+      "closed": 8,
       "total": 1820
+    },
+    "scenario_gap_closure": {
+      "closed": 0,
+      "total": 910
+    },
+    "evidence_graph": {
+      "status": "current",
+      "inputs": 19,
+      "outputs": 1047,
+      "stale": 0
     },
     "completion_effect": "none"
   },
@@ -622,7 +640,10 @@
     "Coverageは33 targetをcoveredとする一方、Definitive Inventoryは91件すべて未verifiedであり、planned 52、partial 24、bounded-only 15である。",
     "Authority queueの2786 anchorは全件pending-humanで、human reviewとdecisionは0、Authority promotionは0、authority semanticsはnon-exhaustive、Depth寄与は0である。",
     "Control Plane管理保護は一部partialへ進んだが、残るplanned項目と専用Runtime未閉鎖のためDefinitive Gapとして扱った。",
-    "Surface×Scenario×Variantの専用Runtime Closureは0/1,820で、集約Integration Evidenceを専用Closureへ流用していない。",
+    "Surface×Scenario×Variantの専用Runtime Closureは8/1,820で、未実行1,812 cellをGapとして維持し、集約Integration Evidenceを専用Closureへ流用していない。",
+    "Scenario gap closureは0/910、Authority atomic rowは0であり、tranche 8 cellの成功をBehavior row completionへ昇格していない。",
+    "Evidence Graphは19 inputs、1,047 outputs、stale 0のcurrent状態である。",
+    "Evidence Graphの観測値はこのForward Eval更新直前のsource snapshotへBindingし、Graph内のSkill Eval output件数やdigestをCompletion根拠へ循環利用しない。",
     "atlas.yamlとDepth parityのstatusはincompleteであり、このEvalは変更しない。",
     "Telemetry Artifactは実Runtime Metricを含むが、distributed traceはEnvoy、IdP、Posture、PDP spanを未収集で、timed human handoffとretention/access-control exerciseも未実施である。",
     "既存Artifactのdigest、構造、recorded oracleを評価し、Container integration Scenario自体の再実行はこのForward Evalでは行っていない。",
