@@ -77,14 +77,14 @@
       "denominator": "91 required Zero Trust items × applicable component/control-plane failure modes",
       "proof_granularity": "one atomic item × injected failure × fail-closed/degraded oracle × artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/failure.json"],
-      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、partition、offline、backup lossも未完了である。"]
+      "gaps": ["IdP+PDP同時offlineのdefault denyは実Containerで追加したが91専用rowと182 Variant cellの全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、Network partition、明示的emergency degraded allow、backup lossも未完了である。"]
     },
     {
       "id": "scenario-recovery", "status": "partial",
       "denominator": "91 required Zero Trust items × applicable recovery modes",
       "proof_granularity": "one failure proof × fresh credential/decision/state recovery × bounded recovery artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/recovery.json"],
-      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、backup restore、partition heal、SVID recoveryも未完了である。"]
+      "gaps": ["IdP+PDP復旧後のfresh token/fresh decisionは実Containerで追加したが91専用rowと182 Variant cellの全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、backup restore、partition heal、SVID recoveryも未完了である。"]
     },
     {
       "id": "scenario-migration", "status": "partial",
@@ -105,7 +105,7 @@
       "denominator": "required item × authority-derived threat/abuse/control-plane case",
       "proof_granularity": "isolated abuse case × observable attack precondition × refusal/containment oracle × artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/threat-credential-abuse.json"],
-      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、DPoP、header/decision spoof、control-plane権限濫用も未完了である。"]
+      "gaps": ["header/decision spoofとPosture管理API低権限拒否は実Containerで追加したが91専用rowと182 Variant cellの全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、DPoP、Policy bundle改ざん、全Control Plane role separationは未完了である。"]
     },
     {
       "id": "scenario-performance", "status": "partial",

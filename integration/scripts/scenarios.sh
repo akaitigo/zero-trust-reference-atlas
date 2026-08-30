@@ -7,3 +7,7 @@ cd "$repo_root"
 go run ./cmd/ztintegration \
   --compose integration/compose.yaml \
   --output evidence/definitive/integration-scenarios.json
+
+python3 scripts/generate_evidence_dependency.py \
+  --record-rerun run.container-integration \
+  --record-rerun run.closure-plan

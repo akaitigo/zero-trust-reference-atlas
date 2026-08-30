@@ -47,6 +47,7 @@ services:
     command: ["posture"]
     environment:
       OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+      POSTURE_ADMIN_TOKEN: lab-posture-admin-only
     ports:
       - "127.0.0.1:18092:8080"
     networks: [control, host-access]

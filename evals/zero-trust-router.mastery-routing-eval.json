@@ -37,8 +37,8 @@
     },
     "definitive_inventory": {
       "path": "inventory/definitive-v2.yaml",
-      "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-      "bytes": 39609
+      "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+      "bytes": 39851
     },
     "authority_queue": {
       "path": "authority/review-queue.snapshot.json",
@@ -241,13 +241,13 @@
     ],
     "definitive_source": {
       "path": "inventory/definitive-v2.yaml",
-      "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-      "bytes": 39609
+      "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+      "bytes": 39851
     },
     "definitive_state_counts": {
-      "bounded-only": 17,
-      "partial": 16,
-      "planned": 58
+      "bounded-only": 15,
+      "partial": 24,
+      "planned": 52
     },
     "definitive_targets": [
       {
@@ -288,7 +288,7 @@
       {
         "id": "authentication.client-credentials",
         "domain": "authentication",
-        "state": "planned"
+        "state": "partial"
       },
       {
         "id": "authentication.jwt-validation",
@@ -373,7 +373,7 @@
       {
         "id": "pdp.context-policy",
         "domain": "policy-decision",
-        "state": "bounded-only"
+        "state": "partial"
       },
       {
         "id": "pdp.policy-distribution-integrity",
@@ -398,7 +398,7 @@
       {
         "id": "pep.identity-context-forwarding",
         "domain": "policy-enforcement",
-        "state": "planned"
+        "state": "partial"
       },
       {
         "id": "pep.fail-safe",
@@ -488,7 +488,7 @@
       {
         "id": "revocation.token-endpoint",
         "domain": "revocation",
-        "state": "planned"
+        "state": "partial"
       },
       {
         "id": "revocation.session-logout",
@@ -548,7 +548,7 @@
       {
         "id": "threat.authorization-subversion",
         "domain": "threat-abuse",
-        "state": "bounded-only"
+        "state": "partial"
       },
       {
         "id": "threat.network-bypass",
@@ -558,12 +558,12 @@
       {
         "id": "threat.control-plane-abuse",
         "domain": "threat-abuse",
-        "state": "planned"
+        "state": "partial"
       },
       {
         "id": "control.admin-authz",
         "domain": "control-plane-protection",
-        "state": "planned"
+        "state": "partial"
       },
       {
         "id": "control.secret-key-management",
@@ -598,7 +598,7 @@
       {
         "id": "failure.offline-degraded",
         "domain": "failure-recovery",
-        "state": "planned"
+        "state": "partial"
       },
       {
         "id": "failure.backup-restore",
@@ -709,8 +709,8 @@
   },
   "forward_agent_eval": {
     "path": "evals/zero-trust-router.forward-agent-eval.json",
-    "digest": "sha256:3e6f1a468a0e8cc83c2c26e17bf94d83ad7cc66d02427e3c4fbae992fd144daa",
-    "bytes": 20658,
+    "digest": "sha256:6689b3eba6755e3855e32d8b21f592b4f8fc8f2b4051e5c3caea7a06aebdaa23",
+    "bytes": 22110,
     "status": "independent-agent-evaluated-not-completion-certificate",
     "independent": true,
     "valid": true,
@@ -789,8 +789,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -813,20 +813,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -937,8 +937,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -961,20 +961,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -1092,8 +1092,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -1116,20 +1116,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -1220,8 +1220,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -1244,20 +1244,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -1376,8 +1376,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -1400,20 +1400,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -1523,8 +1523,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -1547,20 +1547,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -1648,8 +1648,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -1672,20 +1672,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -1778,8 +1778,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -1802,20 +1802,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -1947,8 +1947,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -1971,20 +1971,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -2099,8 +2099,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -2123,20 +2123,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -2251,8 +2251,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -2275,20 +2275,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -2374,8 +2374,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -2398,20 +2398,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -2516,8 +2516,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -2540,20 +2540,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -2636,8 +2636,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -2660,20 +2660,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -2771,8 +2771,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -2795,20 +2795,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -2916,8 +2916,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -2940,20 +2940,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -3067,8 +3067,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -3091,20 +3091,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -3191,8 +3191,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -3215,20 +3215,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -3341,8 +3341,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -3365,20 +3365,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -3485,8 +3485,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -3509,20 +3509,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -3627,8 +3627,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -3651,20 +3651,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -3773,8 +3773,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -3797,20 +3797,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -3939,8 +3939,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -3963,20 +3963,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -4087,8 +4087,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -4111,20 +4111,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -4234,8 +4234,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -4258,20 +4258,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -4375,8 +4375,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -4399,20 +4399,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -4515,8 +4515,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -4539,20 +4539,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -4632,8 +4632,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -4656,20 +4656,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -4785,8 +4785,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -4809,20 +4809,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -4933,8 +4933,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -4957,20 +4957,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -5086,8 +5086,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -5110,20 +5110,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -5213,8 +5213,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -5237,20 +5237,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -5365,8 +5365,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -5389,20 +5389,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -5511,8 +5511,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -5535,20 +5535,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -5635,8 +5635,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -5659,20 +5659,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -5783,8 +5783,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -5807,20 +5807,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -5922,8 +5922,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -5946,20 +5946,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -6073,8 +6073,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -6097,20 +6097,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -6223,8 +6223,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -6247,20 +6247,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -6366,8 +6366,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -6390,20 +6390,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -6507,8 +6507,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -6531,20 +6531,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -6624,8 +6624,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -6648,20 +6648,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -6781,8 +6781,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -6805,20 +6805,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -6929,8 +6929,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -6953,20 +6953,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -7084,8 +7084,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -7108,20 +7108,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -7212,8 +7212,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -7236,20 +7236,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -7368,8 +7368,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -7392,20 +7392,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -7515,8 +7515,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -7539,20 +7539,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -7640,8 +7640,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -7664,20 +7664,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -7770,8 +7770,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -7794,20 +7794,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -7939,8 +7939,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -7963,20 +7963,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -8091,8 +8091,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -8115,20 +8115,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -8243,8 +8243,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -8267,20 +8267,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -8366,8 +8366,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -8390,20 +8390,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -8508,8 +8508,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -8532,20 +8532,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -8628,8 +8628,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -8652,20 +8652,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -8764,8 +8764,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -8788,20 +8788,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -8910,8 +8910,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -8934,20 +8934,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -9062,8 +9062,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -9086,20 +9086,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -9209,8 +9209,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -9233,20 +9233,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -9360,8 +9360,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -9384,20 +9384,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -9506,8 +9506,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -9530,20 +9530,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -9631,8 +9631,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -9655,20 +9655,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -9758,8 +9758,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -9782,20 +9782,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -9898,8 +9898,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -9922,20 +9922,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -10049,8 +10049,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -10073,20 +10073,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -10199,8 +10199,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -10223,20 +10223,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -10342,8 +10342,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -10366,20 +10366,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -10484,8 +10484,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -10508,20 +10508,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -10601,8 +10601,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -10625,20 +10625,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -10753,8 +10753,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -10777,20 +10777,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -10877,8 +10877,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -10901,20 +10901,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -11029,8 +11029,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -11053,20 +11053,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -11154,8 +11154,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -11178,20 +11178,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -11305,8 +11305,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -11329,20 +11329,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -11450,8 +11450,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -11474,20 +11474,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -11573,8 +11573,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -11597,20 +11597,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -11700,8 +11700,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -11724,20 +11724,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -11869,8 +11869,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -11893,20 +11893,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -12019,8 +12019,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -12043,20 +12043,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -12168,8 +12168,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -12192,20 +12192,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -12291,8 +12291,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -12315,20 +12315,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -12433,8 +12433,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -12457,20 +12457,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -12552,8 +12552,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -12576,20 +12576,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -12705,8 +12705,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -12729,20 +12729,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -12851,8 +12851,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -12875,20 +12875,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -13003,8 +13003,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -13027,20 +13027,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -13150,8 +13150,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -13174,20 +13174,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -13302,8 +13302,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -13326,20 +13326,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -13448,8 +13448,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -13472,20 +13472,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -13572,8 +13572,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -13596,20 +13596,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -13699,8 +13699,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -13723,20 +13723,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -13838,8 +13838,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -13862,20 +13862,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -13990,8 +13990,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -14014,20 +14014,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -14142,8 +14142,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -14166,20 +14166,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -14264,8 +14264,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -14288,20 +14288,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -14406,8 +14406,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -14430,20 +14430,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -14524,8 +14524,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -14548,20 +14548,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -14670,8 +14670,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -14694,20 +14694,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -14813,8 +14813,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -14837,20 +14837,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -14958,8 +14958,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -14982,20 +14982,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -15102,8 +15102,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -15126,20 +15126,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -15247,8 +15247,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -15271,20 +15271,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -15385,8 +15385,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -15409,20 +15409,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -15528,8 +15528,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -15552,20 +15552,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -15648,8 +15648,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -15672,20 +15672,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -15815,8 +15815,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -15839,20 +15839,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -15959,8 +15959,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -15983,20 +15983,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -16102,8 +16102,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -16126,20 +16126,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -16246,8 +16246,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -16270,20 +16270,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -16387,8 +16387,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -16411,20 +16411,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],
@@ -16527,8 +16527,8 @@
       "implementation_evidence_bindings": [
         {
           "path": "inventory/definitive-v2.yaml",
-          "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-          "bytes": 39609,
+          "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+          "bytes": 39851,
           "role": "control"
         },
         {
@@ -16551,20 +16551,20 @@
         },
         {
           "path": "integration/envoy/envoy.yaml",
-          "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-          "bytes": 3421,
+          "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+          "bytes": 3616,
           "role": "pep"
         },
         {
           "path": "evidence/definitive/runtime-metrics.json",
-          "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-          "bytes": 795,
+          "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+          "bytes": 797,
           "role": "telemetry"
         },
         {
           "path": "evidence/definitive/integration-scenarios.json",
-          "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-          "bytes": 5714,
+          "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+          "bytes": 14887,
           "role": "integration"
         }
       ],

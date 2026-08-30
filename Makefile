@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test atomic-evidence-test dedicated-runtime-report evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
+.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test atomic-evidence-test dedicated-runtime-report evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate neutral-language legal certificate certificate-verify dco check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -19,7 +19,7 @@ evidence:
 	python3 scripts/generate_skill_evidence.py
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
 	python3 scripts/generate_reference_proofs.py
-	python3 scripts/generate_evidence_dependency.py
+	python3 scripts/generate_evidence_dependency.py --record-rerun run.local-labs --record-rerun run.reference-proofs --record-rerun run.release-assets --record-rerun run.skill-eval --record-rerun run.closure-plan
 
 evidence-check:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --check --profile local --output evidence/generated
@@ -62,6 +62,7 @@ authority-extraction:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritycheck --check
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritybody
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authorityqueue
+	python3 scripts/generate_evidence_dependency.py --record-rerun run.authority-audit --record-rerun run.closure-plan
 
 release-assets:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
@@ -90,6 +91,9 @@ definitive-release-gate:
 
 container-config:
 	docker compose -f integration/compose.yaml config --quiet
+
+integration-derived: integration-benchmark integration-comparison integration-trace integration-metric operations-exercise
+	python3 scripts/generate_evidence_dependency.py --record-rerun run.integration-derived --record-rerun run.closure-plan
 
 integration-benchmark:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztbenchmark --output evidence/definitive/performance.json

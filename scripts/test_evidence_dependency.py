@@ -132,6 +132,12 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
             atlas_path = root / "atlas.yaml"
             text = atlas_path.read_text(encoding="utf-8")
             atlas_path.write_text(text.replace("required_profiles: [local, container]", "required_profiles: [local]"), encoding="utf-8")
+        elif mutation == "rerun-ledger-digest-mismatch":
+            ledger_path = root / "evidence/rerun-ledger.json"
+            ledger = load(ledger_path)
+            run = next(item for item in ledger["runs"] if item["id"] == "run.container-integration")
+            run["output_bindings"][0]["digest"] = "sha256:" + "0" * 64
+            write(ledger_path, ledger)
         else:
             self.fail(f"未知のmutationです: {mutation}")
         write(graph_path, graph)
@@ -159,7 +165,7 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
 
     def test_negative_fixtures(self) -> None:
         fixtures = [load(path) for path in sorted(FIXTURE_ROOT.glob("*.fixture.json"))]
-        self.assertEqual(6, len(fixtures))
+        self.assertEqual(7, len(fixtures))
         for fixture in fixtures:
             with self.subTest(fixture["id"]), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary) / "repository"

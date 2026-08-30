@@ -10,7 +10,7 @@ Frontendの入力数やEvidence件数は閾値として用いない。入力は�
 - Identity、Device、Workload: Keycloak realm、Posture/Authz component、Workload PKI
 - Control plane config: Docker Compose、Envoy、OPA、OTel、Reference System manifest
 - Authority inventory: Source Lock、91 Surface Inventory、Authority review decision、Parity契約
-- Harness: local Lab、container統合、Authority監査、Reference Proof、Skill Eval
+- Harness: local Lab、container統合、Authority監査、Reference Proof、Skill Eval、Evidence Dependency生成器とnegative test
 - Runtime: Go toolchain、Container build、固定component version
 - Profile: `local`、`container`、OPA/OpenFGAを含むimplementation variant
 
@@ -28,7 +28,7 @@ Graphは認証・認可・端末状態・Workload Identity・segmentation・revo
 - Runtime/Platform実行ではcomponent、version、profile、isolationを含むruntime identityを記録する
 - runの`output_ids`へ影響outputを漏れなく列挙し、実Fileの現在digestを固定する
 
-入力、output、Graphのdigestだけを書き換えても、変更観測後のrunがない限りCore Gateは拒否する。`make evidence-dependency-check`は生成物の再現性とCore Gateを検証する。
+入力、output、Graphのdigestだけを書き換えても、変更観測後のrunがない限りCore Gateは拒否する。`evidence/rerun-ledger.json`は再実行後の全ancestor input digest、全担当output path/digest、first-attempt、実行時刻、Runtime identityを固定する。現在のfile setと一致しないledger entryは無効であり、Graphは影響outputを`stale`のままにする。`make evidence-dependency-check`は生成物の再現性とCore Gateを検証する。
 
 ## 構造と非後退
 
@@ -42,5 +42,6 @@ Graphは認証・認可・端末状態・Workload Identity・segmentation・revo
 - Proof row、Target相当Behavior、Variant、Source/Authority topologyの縮小
 - Closure Plan row、risk順、tranche membershipの縮小
 - `local`/`container` profileまたはSkill Eval閾値の格下げ
+- rerun ledgerのinput/output digestまたは担当output集合の不一致
 
 Graph policy、入力集合、全output path、Proof/Plan構造、profile、閾値は`migrations/non-regression-v1.yaml`へ加法接続する。`definitive.yaml`はGraphを必須参照し、Subject Definitive CertificateはCore Schemaの`evidence_dependency_digest`がない限り発行できない。現Repositoryは他のDefinitive Gapが残るため、Certificateは生成せず`status: incomplete`を維持する。

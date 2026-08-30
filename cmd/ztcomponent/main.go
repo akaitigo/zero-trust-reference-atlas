@@ -5,6 +5,7 @@ package main
 import (
 	"bytes"
 	"crypto/rand"
+	"crypto/subtle"
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/hex"
@@ -27,6 +28,7 @@ var (
 	authzPermitCounter   atomic.Uint64
 	authzDenyCounter     atomic.Uint64
 	resourceServeCounter atomic.Uint64
+	runtimeInstanceID    = mustRandomHex(6)
 )
 
 func main() {
@@ -72,6 +74,12 @@ func runPosture() error {
 		writeJSON(w, value)
 	})
 	mux.HandleFunc("POST /admin/{state}", func(w http.ResponseWriter, r *http.Request) {
+		if !postureAdminAuthorized(r) {
+			w.Header().Set("WWW-Authenticate", `Bearer realm="posture-control-plane"`)
+			http.Error(w, "control-plane authorization required", http.StatusUnauthorized)
+			emit("posture", "admin_change_denied", map[string]any{"state": r.PathValue("state"), "reason": "invalid_admin_credential"})
+			return
+		}
 		mu.Lock()
 		switch r.PathValue("state") {
 		case "fresh":
@@ -91,6 +99,15 @@ func runPosture() error {
 		writeJSON(w, value)
 	})
 	return http.ListenAndServe(":8080", mux)
+}
+
+func postureAdminAuthorized(r *http.Request) bool {
+	expected := os.Getenv("POSTURE_ADMIN_TOKEN")
+	actual, err := bearer(r.Header.Get("Authorization"))
+	if err != nil || expected == "" || len(actual) != len(expected) {
+		return false
+	}
+	return subtle.ConstantTimeCompare([]byte(actual), []byte(expected)) == 1
 }
 
 type introspection struct {
@@ -119,7 +136,7 @@ func runAuthz() error {
 func authorize(w http.ResponseWriter, r *http.Request) {
 	started := time.Now()
 	traceID, authzSpanID := traceIdentifiers()
-	decisionID := fmt.Sprintf("runtime-decision-%06d", decisionCounter.Add(1))
+	decisionID := fmt.Sprintf("runtime-decision-%s-%06d", runtimeInstanceID, decisionCounter.Add(1))
 	path := strings.TrimPrefix(r.URL.Path, "/check")
 	if path == "" {
 		path = r.Header.Get("x-envoy-original-path")
@@ -129,26 +146,26 @@ func authorize(w http.ResponseWriter, r *http.Request) {
 	}
 	token, err := bearer(r.Header.Get("Authorization"))
 	if err != nil {
-		deny(w, decisionID, "missing_or_invalid_bearer", err)
+		deny(w, decisionID, "missing_or_invalid_bearer", err, traceID, authzSpanID, started)
 		return
 	}
 	identity, err := introspect(token)
 	if err != nil || !identity.Active {
-		deny(w, decisionID, "inactive_or_unverifiable_token", err)
+		deny(w, decisionID, "inactive_or_unverifiable_token", err, traceID, authzSpanID, started)
 		return
 	}
 	device, err := fetchPosture(r.Header.Get("x-device-id"))
 	if err != nil {
-		deny(w, decisionID, "posture_unavailable", err)
+		deny(w, decisionID, "posture_unavailable", err, traceID, authzSpanID, started)
 		return
 	}
 	decision, err := evaluate(identity, device, r.Method, path)
 	if err != nil {
-		deny(w, decisionID, "policy_unavailable", err)
+		deny(w, decisionID, "policy_unavailable", err, traceID, authzSpanID, started)
 		return
 	}
 	if !decision.Allow {
-		deny(w, decisionID, decision.Reason, nil)
+		deny(w, decisionID, decision.Reason, nil, traceID, authzSpanID, started)
 		return
 	}
 	w.Header().Set("x-zt-subject", first(identity.Subject, identity.ClientID))
@@ -250,7 +267,7 @@ func evaluate(identity introspection, device posture, method, path string) (stru
 	}{result.Result.Allow, result.Result.Reason}, nil
 }
 
-func deny(w http.ResponseWriter, decisionID, reason string, cause error) {
+func deny(w http.ResponseWriter, decisionID, reason string, cause error, traceID, spanID string, started time.Time) {
 	w.Header().Set("x-zt-decision-id", decisionID)
 	w.Header().Set("x-zt-reason", reason)
 	http.Error(w, reason, http.StatusForbidden)
@@ -260,6 +277,7 @@ func deny(w http.ResponseWriter, decisionID, reason string, cause error) {
 	}
 	emit("authz", "decision", fields)
 	emitMetric("authz", "zero_trust.authz.decisions", "deny", authzDenyCounter.Add(1))
+	emitSpan("authz", "zero-trust.authz.deny", traceID, spanID, "", decisionID, "deny", started)
 }
 
 func runResource() error {
@@ -297,13 +315,14 @@ func runResource() error {
 	mux.HandleFunc("GET /protected", func(w http.ResponseWriter, r *http.Request) {
 		started := time.Now()
 		decisionID := r.Header.Get("x-zt-decision-id")
+		decisionReason := r.Header.Get("x-zt-reason")
 		traceID := r.Header.Get("x-zt-trace-id")
 		parentSpanID := r.Header.Get("x-zt-authz-span-id")
-		if decisionID == "" || r.Header.Get("x-zt-subject") == "" || len(traceID) != 32 || len(parentSpanID) != 16 {
+		if decisionID == "" || decisionReason == "" || r.Header.Get("x-zt-subject") == "" || len(traceID) != 32 || len(parentSpanID) != 16 {
 			http.Error(w, "verified context missing", http.StatusForbidden)
 			return
 		}
-		writeJSON(w, map[string]any{"resource": "synthetic-record", "classification": "restricted", "decision_id": decisionID, "subject": r.Header.Get("x-zt-subject")})
+		writeJSON(w, map[string]any{"resource": "synthetic-record", "classification": "restricted", "decision_id": decisionID, "decision_reason": decisionReason, "subject": r.Header.Get("x-zt-subject")})
 		emit("resource", "access", map[string]any{"decision_id": decisionID, "result": "served"})
 		emitMetric("resource", "zero_trust.resource.requests", "served", resourceServeCounter.Add(1))
 		_, resourceSpanID := traceIdentifiers()
@@ -350,6 +369,14 @@ func traceIdentifiers() (string, string) {
 		panic(err)
 	}
 	return hex.EncodeToString(traceID), hex.EncodeToString(spanID)
+}
+
+func mustRandomHex(size int) string {
+	value := make([]byte, size)
+	if _, err := rand.Read(value); err != nil {
+		panic(err)
+	}
+	return hex.EncodeToString(value)
 }
 
 func emitSpan(component, name, traceID, spanID, parentSpanID, decisionID, result string, started time.Time) {

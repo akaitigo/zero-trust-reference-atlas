@@ -1,34 +1,36 @@
-# Local Validation Report — 2026-08-28
+# Local Validation Report — 2026-08-30
 
 ## 対象
 
 - Repository: `zero-trust-reference-atlas`
 - Archetype: `field`
-- Coverage Epoch: `2026-08-28`
-- Release: `v1.0.0`
-- Status: `complete`
-- Core canonical commit: `cf9e6e2d981305c83f970c1f21a1ddc9c1109263`
+- Starting checkpoint: `7a060aeaa808485b4d7816569fd05daded7163b5`
+- Status: `incomplete`
+- Core official main commit: `072d7ca77981f51754e824d70c6d4ecd55ea67e5`
 - Environment: `local` / `darwin-arm64` / Go 1.26
 
-## 通過したローカルGate
+## 今回再実行した局所Evidence
 
-- 共通5 Manifestと23 Evidence Recordの`atlas validate`
-- 8 Outcome、14 Surface、18 Target Set、33 Targetの`atlas audit`（`open_required=0`）
-- Go Unit TestとEvidence改ざん検出Test
-- 基本、Identity、Device、Workload、Network、Data、PIP、継続評価、失効、Enforcement、障害、回復、移行、運用、Threat、容量の22隔離Lab再実行
-- Authority Lock、Harness、Environment、ArtifactのDigest一致
-- 33 Coverage Target、33 Claim、33 Proof Obligation、23 Evidenceの孤立Nodeなし
-- NIST有限能力Model 11能力からEvidenceへの閉包
-- Router Skill Eval 30/30、8必須Category、pass rate 1.0、Skill Evidence生成・照合
-- 33個のaccepted Claim Entity、実Harness Manifest、全Artifact Provenance
-- Payload SHA-256付きCompletion Certificateの生成・再検証
-- LICENSE、NOTICE、第三者Manifest、SPDX/CycloneDX SBOM、簡易Secret Pattern Gate
+- Repository専用Compose project `zero-trust-definitive-lab`で20 Scenarioを20/20 passとして再実行した。
+- Keycloak、OPA、Envoy、OpenFGA、OpenTelemetry Collector、mTLS Resourceを接続し、Token取得・失効、Policy decision、Enforcement、Posture、Telemetry、障害と回復を実行した。
+- wrong client、client header spoof、未許可Method、低権限Control Plane変更、RFC 7009失効、IdP/PDP同時停止、復旧を既存Scenarioへ加法追加した。
+- decision-bound Scenarioではrun固有Decision IDをLogとTraceへ結合した。Telemetry outageはCollector不達を期待値とし、Log/Trace欠落を成功Telemetryとして扱っていない。
+- Performance 310/310、Policy比較4/4、分散Trace、Runtime Metric、Operations再構成を最新Scenario Artifactから再生成した。
+- Evidence Dependency Graphは17 input、981 output、8 runで`stale=0`。Graph生成器自身を含め、run ledgerは現在のancestor/output digest、runtime identity、first attemptを照合する。
+- Evidence Dependency Graphのnegative fixtureは7件で、変更、漏れ、退避、構造縮小、rerun output digest不一致を拒否する。
+- 失敗runは`evidence/history/failed-runs/`へ分離保存し、直前成功Evidenceを部分上書きしない。
 
-実行Commandは`make release-check`です。
+## 非後退と未完条件
 
-## 公開状態
+- 公開済みbaselineのTarget、Claim、Proof、Evidence、Source、Skill、Lab、CI denominatorを削除・格下げしていない。
+- 10 Scenario×91 Behavior×2 Variantの専用Runtime closureは0/1820である。上記20統合Scenarioを各Behavior固有Proofへ流用していない。
+- Authorityは16 document、2786 raw anchorで、全件`pending-human`、promotion 0、Depth contribution 0である。
+- 外部Cloud、実Account、phishing-resistant identity proofing、全Control Plane role separation、署名Policy bundle、backup/restore等は未実証である。
+- このため`atlas.yaml`は`status: incomplete`を維持し、Definitive certificateを発行しない。
+- `make check`は全成功した。`make definitive-release-gate`はFE parity gap 23、Core `--gate definitive`は未作成の`surface.inventory.yaml`で意図どおり拒否した。
 
-- 親オーケストレーター再監査と本Taskの現行Core再監査は通過した。
-- GitHub認証状態は公開直前に検査し、無効ならPush/Releaseだけを公開阻害として分離する。
+## 共有環境と公開
 
-ローカルRelease契約に未達はなく、`atlas.yaml`は`status: complete`です。
+- localhost portは`18090`から`18094`、Compose project/networkはZero Trust固有名を使う。
+- 共有Frontend Evidence container、network、volume、dataは停止・削除・pruneしていない。
+- GitHub公開や外部実環境への変更は行っていない。

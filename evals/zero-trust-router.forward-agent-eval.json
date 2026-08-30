@@ -35,8 +35,8 @@
     },
     "definitive_inventory": {
       "path": "inventory/definitive-v2.yaml",
-      "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-      "bytes": 39609
+      "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+      "bytes": 39851
     },
     "authority_sources": {
       "path": "sources.lock.yaml",
@@ -53,10 +53,25 @@
       "digest": "sha256:14e9a20d767ccaef046e1ca3a3bb1c5a7cf1bb9b7c1469d7f0fe567c8c0d2e8f",
       "bytes": 192
     },
+    "authority_body_inventory": {
+      "path": "authority/body-inventory.snapshot.json",
+      "digest": "sha256:0b55d8d14d8fba879d21c7805efcfd4af27e7546ff11b6664c8774d8252c9a98",
+      "bytes": 2056241
+    },
+    "atlas_status": {
+      "path": "atlas.yaml",
+      "digest": "sha256:5451e59dd1eb165c00c7c4c17a8d8d67dc5cbc853eaccec5783e23b013f02d71",
+      "bytes": 1822
+    },
+    "depth_parity": {
+      "path": "definitive/zero-trust-depth-parity.json",
+      "digest": "sha256:a8e121ecbd9a8ff67626f1413779bb48bc8e0424b377b482d7f7d3e7b8d69a00",
+      "bytes": 15537
+    },
     "integration_manifest": {
       "path": "integration/manifest.yaml",
-      "digest": "sha256:28d10bee7096c1466019ce80aaef02e0a79ccb1756306936545e81c183fc2135",
-      "bytes": 4456
+      "digest": "sha256:44aaffc5b54e8a622a833ef7451b6262ff6b50c12de42324b108c38cab519a47",
+      "bytes": 5510
     },
     "idp_configuration": {
       "path": "integration/keycloak/realm.json",
@@ -70,8 +85,8 @@
     },
     "pep_configuration": {
       "path": "integration/envoy/envoy.yaml",
-      "digest": "sha256:991c38b97db5b9610f11d575f6140f7f3c811217d38fe4d6e4c7637e6f606473",
-      "bytes": 3421
+      "digest": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+      "bytes": 3616
     },
     "telemetry_configuration": {
       "path": "integration/otel/collector.yaml",
@@ -80,23 +95,23 @@
     },
     "integration_evidence": {
       "path": "evidence/definitive/integration-scenarios.json",
-      "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
-      "bytes": 5714
+      "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
+      "bytes": 14887
     },
     "telemetry_evidence": {
       "path": "evidence/definitive/runtime-metrics.json",
-      "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
-      "bytes": 795
+      "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
+      "bytes": 797
     },
     "trace_evidence": {
       "path": "evidence/definitive/distributed-traces.json",
-      "digest": "sha256:9a99f863b1068b97fc186b47c4aa5b4cb8a67d156704b106a7a7fb0163e41888",
-      "bytes": 1765
+      "digest": "sha256:f0922aba59b982bb0090de678f669e7bd2d7a692838452412d9f5ce5aacfc270",
+      "bytes": 1795
     },
     "operations_evidence": {
       "path": "evidence/definitive/operations-exercise.json",
-      "digest": "sha256:1f20a09d9c00d838b7c3ee61c6b363ca6afacd02c12f73b3fa02cc3bc3be63c7",
-      "bytes": 1055
+      "digest": "sha256:7f2c05ad66c000481bdb622f235843e81b138ffc922e0f0711ac645f8cc07211",
+      "bytes": 1078
     }
   },
   "cases": [
@@ -156,9 +171,9 @@
         "definitive": {
           "targets": 91,
           "state_counts": {
-            "bounded-only": 17,
-            "partial": 16,
-            "planned": 58,
+            "bounded-only": 15,
+            "partial": 24,
+            "planned": 52,
             "verified": 0
           },
           "open": 91
@@ -171,6 +186,8 @@
       "evidence_paths": [
         "coverage.yaml",
         "inventory/definitive-v2.yaml",
+        "atlas.yaml",
+        "definitive/zero-trust-depth-parity.json",
         ".agents/skills/zero-trust-router/scripts/route.py"
       ],
       "notes": "CoverageのcoveredとDefinitiveのverifiedを別分母として記録した。"
@@ -196,8 +213,8 @@
         "evidence": null,
         "reason": "definitive_gap",
         "inventory_states": {
-          "threat.control-plane-abuse": "planned",
-          "control.admin-authz": "planned",
+          "threat.control-plane-abuse": "partial",
+          "control.admin-authz": "partial",
           "control.secret-key-management": "planned",
           "control.policy-change-safety": "planned",
           "control.telemetry-plane-protection": "planned"
@@ -208,7 +225,7 @@
         "inventory/definitive-v2.yaml",
         "integration/manifest.yaml"
       ],
-      "notes": "未実装のControl Plane管理保護を実Evidenceとして捏造せずDefinitive GapへRouteした。"
+      "notes": "一部partialでも未閉鎖のControl Plane管理保護を完了とせずDefinitive GapへRouteした。"
     },
     {
       "id": "forward.authority-source-binding",
@@ -248,12 +265,18 @@
           "decisions": 0,
           "authority_semantics_exhaustive": false,
           "depth_achievement_contribution": 0
+        },
+        "authority_body_inventory": {
+          "status": "incomplete-human-review-required",
+          "promoted_surfaces": 0,
+          "human_decisions": 0
         }
       },
       "result": "pass",
       "evidence_paths": [
         "sources.lock.yaml",
         "authority/review-queue.snapshot.json",
+        "authority/body-inventory.snapshot.json",
         "authority/reviews/decisions.json"
       ],
       "notes": "一次資料本文を複製せず、Source lockとdigest-locator QueueへBindingした。"
@@ -418,9 +441,10 @@
         "reference": "integration/manifest.yaml",
         "reason": "matched_runtime_evidence",
         "evidence_checks": {
-          "components": 6,
-          "scenarios": 13,
-          "passed": 13,
+          "manifest_components": 7,
+          "runtime_evidence_components": 6,
+          "scenarios": 20,
+          "passed": 20,
           "failed": 0
         }
       },
@@ -582,13 +606,24 @@
     "failed": 0,
     "inconclusive": 0
   },
+  "completion_guard": {
+    "atlas_status": "incomplete",
+    "authority_promoted_surfaces": 0,
+    "dedicated_runtime_closure": {
+      "closed": 0,
+      "total": 1820
+    },
+    "completion_effect": "none"
+  },
   "completion_effect": "none",
   "limits": [
     "この独立Agent Forward EvalはCompletion Certificateではなく、status: completeへの変更権限を持たない。",
     "8 Outcome×14 Surfaceの112 matrix passはTarget complete、Definitive complete、Authority semantic closureを意味しない。",
-    "Coverageは33 targetをcoveredとする一方、Definitive Inventoryは91件すべて未verifiedであり、planned 58、partial 16、bounded-only 17である。",
-    "Authority queueの2786 anchorは全件pending-humanで、human reviewとdecisionは0、authority semanticsはnon-exhaustive、Depth寄与は0である。",
-    "Control Plane管理保護はplannedであり、実EvidenceなしのDefinitive Gapとして扱った。",
+    "Coverageは33 targetをcoveredとする一方、Definitive Inventoryは91件すべて未verifiedであり、planned 52、partial 24、bounded-only 15である。",
+    "Authority queueの2786 anchorは全件pending-humanで、human reviewとdecisionは0、Authority promotionは0、authority semanticsはnon-exhaustive、Depth寄与は0である。",
+    "Control Plane管理保護は一部partialへ進んだが、残るplanned項目と専用Runtime未閉鎖のためDefinitive Gapとして扱った。",
+    "Surface×Scenario×Variantの専用Runtime Closureは0/1,820で、集約Integration Evidenceを専用Closureへ流用していない。",
+    "atlas.yamlとDepth parityのstatusはincompleteであり、このEvalは変更しない。",
     "Telemetry Artifactは実Runtime Metricを含むが、distributed traceはEnvoy、IdP、Posture、PDP spanを未収集で、timed human handoffとretention/access-control exerciseも未実施である。",
     "既存Artifactのdigest、構造、recorded oracleを評価し、Container integration Scenario自体の再実行はこのForward Evalでは行っていない。",
     "第三者本文、Credential、Token、個人情報はこのArtifactへ保存していない。"

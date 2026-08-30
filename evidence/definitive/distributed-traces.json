@@ -4,54 +4,54 @@
     "authz-resource-parent-child": true,
     "decision-id-bound": true
   },
-  "generated_at": "2026-08-28T11:37:21Z",
+  "generated_at": "2026-08-30T10:50:23Z",
   "limitations": [
     "Authz and Resource spans only; Envoy, IdP, Posture and PDP spans are not yet emitted",
     "permit path sample; deny trace coverage is not yet complete"
   ],
   "observations": {
-    "correlated_traces": 532,
-    "decision_bound_traces": 532,
+    "correlated_traces": 1087,
+    "decision_bound_traces": 1087,
     "samples": [
       {
-        "authz_span_id": "fbe833d5af586bd9",
-        "decision_id": "runtime-decision-000076",
-        "resource_span_id": "4fe0cd519245b0fd",
-        "trace_id": "8c5ec062fee7639c743db5ead9015a52"
+        "authz_span_id": "aca2f8d0b7312cf9",
+        "decision_id": "runtime-decision-000262",
+        "resource_span_id": "e5a8091d97b6bcc1",
+        "trace_id": "d6016c0c17c4f6a20c7d54b2b0aed774"
       },
       {
-        "authz_span_id": "ced50faa6e77d12a",
-        "decision_id": "runtime-decision-000102",
-        "resource_span_id": "aa31883b2573865c",
-        "trace_id": "a94edbfa132595b2a769e85b0373ee3b"
+        "authz_span_id": "21090c46fb01ff12",
+        "decision_id": "runtime-decision-89b3f6d99790-000596",
+        "resource_span_id": "911296a7aa4e6ad0",
+        "trace_id": "d50f3c3d961ef106bb39e039e90bd7fe"
       },
       {
-        "authz_span_id": "eb7ae3a2186dfc99",
-        "decision_id": "runtime-decision-000265",
-        "resource_span_id": "38b52725c59a11c6",
-        "trace_id": "22aceadaadc6a1718836392ec6b3d769"
+        "authz_span_id": "092fc610bb508356",
+        "decision_id": "runtime-decision-000323",
+        "resource_span_id": "93378c38078b2bea",
+        "trace_id": "d77b2968be41acebdd287359f2defdbe"
       },
       {
-        "authz_span_id": "effb9252618c8e17",
-        "decision_id": "runtime-decision-000305",
-        "resource_span_id": "7efe820febc8a599",
-        "trace_id": "88cbf940419188db780b8ad70f5ea17b"
+        "authz_span_id": "74c9a87b5e462d22",
+        "decision_id": "runtime-decision-89b3f6d99790-000171",
+        "resource_span_id": "d4e8dc95fc6ea06f",
+        "trace_id": "0a8ede5adfa8dcbc20bfab6d59c396af"
       },
       {
-        "authz_span_id": "1497cd3a460e0db3",
-        "decision_id": "runtime-decision-000322",
-        "resource_span_id": "70082d10e0e62ae3",
-        "trace_id": "2b11fcc902337b751e3267bd72a38baa"
+        "authz_span_id": "77ec087df7638d13",
+        "decision_id": "runtime-decision-000242",
+        "resource_span_id": "03eac95a2dfaf853",
+        "trace_id": "7a52a7c967d7fa9609dbbf2367b71e0d"
       }
     ],
-    "spans": 1064,
-    "trace_ids": 532
+    "spans": 2326,
+    "trace_ids": 1239
   },
   "profile": "container",
   "schema_version": 1,
   "source_trace": "integration/runtime/telemetry/otlp-traces.json",
   "summary": {
-    "elapsed_ms": 6,
+    "elapsed_ms": 10,
     "passed": true
   }
 }

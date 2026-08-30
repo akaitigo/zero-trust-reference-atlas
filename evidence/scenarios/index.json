@@ -19,13 +19,13 @@
     },
     "integration/reference-system.yaml": {
       "path": "integration/reference-system.yaml",
-      "digest": "sha256:8c349f0dcd2efd4ed93e4187baeeeb3e8bb55a60629d2c5d912bc92b72877bda",
-      "bytes": 8130
+      "digest": "sha256:52c0c4357e0a3c21063d2d05c80879810d9b7f14948462fc336c5be47cb1dbc0",
+      "bytes": 8688
     },
     "inventory/definitive-v2.yaml": {
       "path": "inventory/definitive-v2.yaml",
-      "digest": "sha256:550cf561faa280c804cbc82613f957afb4bd4e10a30cb2e76a502cc1cf303d67",
-      "bytes": 39609
+      "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+      "bytes": 39851
     },
     "sources.lock.yaml": {
       "path": "sources.lock.yaml",
@@ -39,8 +39,8 @@
     },
     "evidence/definitive/reference-system-scenarios.json": {
       "path": "evidence/definitive/reference-system-scenarios.json",
-      "digest": "sha256:6977a4efbd456094cfbad10d7a94ed986d09399eff211a22cd6139912969aab9",
-      "bytes": 45203
+      "digest": "sha256:12c5cb3c1f546b1a2563f57bde1a0cec3c1ae1b230e27bcb2e736cbe3753a564",
+      "bytes": 58138
     }
   },
   "dedicated_runtime_report": {
@@ -533,9 +533,9 @@
     "authority_atomic_rows": 0,
     "completion_eligible_rows": 0,
     "inventory_state_counts": {
-      "bounded-only": 17,
-      "partial": 16,
-      "planned": 58
+      "bounded-only": 15,
+      "partial": 24,
+      "planned": 52
     }
   },
   "by_scenario": {
@@ -1196,7 +1196,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "normal",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/normal.proof.json",
-      "digest": "sha256:965e467c15c1b79d4b71e2dd7c77d25fe4351da99a65cfd5c424ab13e1753acc",
+      "digest": "sha256:b668b08eb27e8a9021e18964fd59d09337c104f7e042bd3168f5f48bac690275",
       "status": "behavior-specific-gap"
     },
     {
@@ -1204,7 +1204,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "boundary",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/boundary.proof.json",
-      "digest": "sha256:5db0c56a725541b62097caada3e6e5630becfdfafd6b0ef5d3c4565617db0800",
+      "digest": "sha256:ec77a4d2024a06f6b668c02e2a6e92f9aed9dcf3092f9d7c72b82c40bea5b25d",
       "status": "behavior-specific-gap"
     },
     {
@@ -1212,7 +1212,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/refusal.proof.json",
-      "digest": "sha256:a89207d4340bf437627622a729741d6762521ce8cd3c267d0df6f925b5df3fe4",
+      "digest": "sha256:19066f2998a3ba42071c8d332aa6056304e8d2c5a59f5808442b6d7d78b283d1",
       "status": "behavior-specific-gap"
     },
     {
@@ -1220,7 +1220,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/failure.proof.json",
-      "digest": "sha256:c5f2b461c5cb42fae6e4cd9bf2f2006fc3fb9002df9a184ed61f2b8e6ab24516",
+      "digest": "sha256:d86399ee1a9c8db6381ac460fffe1a8486dee77551ef44db343a605611ba929b",
       "status": "behavior-specific-gap"
     },
     {
@@ -1228,7 +1228,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/recovery.proof.json",
-      "digest": "sha256:8cb80c3cc6824ee6ffd2b53a107a1d8bb8e9c4097a23e3775030bac5a107f590",
+      "digest": "sha256:8cdfe3e493b5da06202b376ead43237c155d532d80aedc35af9a41bde24eb4ff",
       "status": "behavior-specific-gap"
     },
     {
@@ -1236,7 +1236,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "migration",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/migration.proof.json",
-      "digest": "sha256:befa94171272e46f3493529b68fcdaea42c636f82c10149dbbade3e9e843a177",
+      "digest": "sha256:be71bd0ba4ce82bd62ae128ef577a0db4b7a4f9754f6d4c5688e4ea9322b3991",
       "status": "behavior-specific-gap"
     },
     {
@@ -1244,7 +1244,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "operations",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/operations.proof.json",
-      "digest": "sha256:cd799f4ce611cc6fae547efd2936bb71fef9f02fef4fd2a59dd918afe1744d66",
+      "digest": "sha256:a698c662bfb8371a4354ec454dec8e44f53d461f95b8a8b3bc1580433453adc1",
       "status": "behavior-specific-gap"
     },
     {
@@ -1252,7 +1252,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/security.proof.json",
-      "digest": "sha256:bd14c0da7d6b79fc439e55f7a4a123f7dc068daaf1aaa5bce41de0dd569744b3",
+      "digest": "sha256:6dacaa204d9c04366b53f4aa9f4ec103a75013a304c6d693257459019febaccc",
       "status": "behavior-specific-gap"
     },
     {
@@ -1260,7 +1260,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "performance",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/performance.proof.json",
-      "digest": "sha256:d2ec96474b4d029a25ba32b63dd355afe0a07de831577d7cfd777ec8e4bc7551",
+      "digest": "sha256:9bef31a60e878121a445214dd7fc3163d62ca481b5a535bc67f3ae4d176451a8",
       "status": "behavior-specific-gap"
     },
     {
@@ -1268,7 +1268,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "compatibility",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/compatibility.proof.json",
-      "digest": "sha256:4ddb18af03728e22d564bda3fc3e72fe4ab884f6dad5f992cb385415828c8fbc",
+      "digest": "sha256:edd93ddbbddf245034be5a8a54d291b96b4fe36eac18e56f4726f8a036fb7da0",
       "status": "behavior-specific-gap"
     },
     {
@@ -2556,7 +2556,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "normal",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/normal.proof.json",
-      "digest": "sha256:cf85f743e0b821c6b974a45d389d191ebfb33efd5bdafb1a27f4a38c0e1e10de",
+      "digest": "sha256:8822c381ed1c971c69844e1771885bb7aa15007e953ea85140fb939b4379e493",
       "status": "behavior-specific-gap"
     },
     {
@@ -2564,7 +2564,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "boundary",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/boundary.proof.json",
-      "digest": "sha256:955e24dba66b24df3ca20afd6102214fc3a346ed3dfda6415b85869db774ddb9",
+      "digest": "sha256:cee6794c976fd88d24280034d7c3c64f2aaddbadbb1eb7e65e6a2a4dde34aca8",
       "status": "behavior-specific-gap"
     },
     {
@@ -2572,7 +2572,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/refusal.proof.json",
-      "digest": "sha256:17989fcdbae2bda02324809031c7b48d34606c9d8124e0ee3acf4b26610ab7e7",
+      "digest": "sha256:66262c4072a30c9116dfb86b363a7b0784d0bed6bd563bddcc0b447cc6ef9c01",
       "status": "behavior-specific-gap"
     },
     {
@@ -2580,7 +2580,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/failure.proof.json",
-      "digest": "sha256:aefd7160b289683d6f963419684f77974856e4db96c66eed4ac7e1216e16ecc8",
+      "digest": "sha256:a64f41b5b28327978adb22f4f9231950a6b45719086faf2ffb3f84c0b73cc017",
       "status": "behavior-specific-gap"
     },
     {
@@ -2588,7 +2588,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/recovery.proof.json",
-      "digest": "sha256:352ca6fa9f0c7c7b199d55b3dabf71a5447b6e96d5a2a7487267e40f03d1b911",
+      "digest": "sha256:bcd66d9a09bb5d262d21f354b7431ee466579f0b940ac6398153cfb83018a7be",
       "status": "behavior-specific-gap"
     },
     {
@@ -2596,7 +2596,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "migration",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/migration.proof.json",
-      "digest": "sha256:26116d2389a9b672f0648ee81c3c173549307957b78283a7d37021c598dd65ad",
+      "digest": "sha256:18be8088c6a2902fd41d0cba1c15ce4ecc2362fbdad0c6a4441e1731819a0014",
       "status": "behavior-specific-gap"
     },
     {
@@ -2604,7 +2604,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "operations",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/operations.proof.json",
-      "digest": "sha256:32081a8440a5994e2cbc45d2eadb4d37740f525478ce6334c9cb9a47e21fe996",
+      "digest": "sha256:304c36e2cf880e503d88732f2b141646d3fabac9d5229f8447e846eb88fe5679",
       "status": "behavior-specific-gap"
     },
     {
@@ -2612,7 +2612,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/security.proof.json",
-      "digest": "sha256:9d7359ec2df0444886945392cbcf7cfb82ddfc27307cf52956a0030c6d57072a",
+      "digest": "sha256:63674c3e573fb8956c2427fa7ef199a5d9d9fd6b367869efc63c438f066013f0",
       "status": "behavior-specific-gap"
     },
     {
@@ -2620,7 +2620,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "performance",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/performance.proof.json",
-      "digest": "sha256:9b79955eaf63a0205de95522ece4e048679a863a1b2af928f3b65d6f6bfa8f7a",
+      "digest": "sha256:52268e73a390a5e3f84882aa933ad5805e8e523129727da1a72b420267407c44",
       "status": "behavior-specific-gap"
     },
     {
@@ -2628,7 +2628,7 @@
       "behavior_id": "pdp.context-policy",
       "scenario": "compatibility",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/compatibility.proof.json",
-      "digest": "sha256:7779cef1d087aee5b1bd5c3d1150670b40530cf3c7c97e124ce24de58e341d92",
+      "digest": "sha256:acaaa4513d4d586f61e5c0efa39e91e395987392360de01cbbff19250b2591b1",
       "status": "behavior-specific-gap"
     },
     {
@@ -2956,7 +2956,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "normal",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/normal.proof.json",
-      "digest": "sha256:db550844d3ae4f683897358635ead19cd057b22af8aa697fdb19268dcd9fd551",
+      "digest": "sha256:c170bbc32654c98d51fb48282c3e6fae017a55b7fb0414f57dbc7ca7eb1fceb0",
       "status": "behavior-specific-gap"
     },
     {
@@ -2964,7 +2964,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "boundary",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/boundary.proof.json",
-      "digest": "sha256:c46ee94b5d3f69b7a4c8a500867bb1ac2e6bb255f307e7f19c143d2534ff452a",
+      "digest": "sha256:048b70f725d498ec294556d32808d1ee56a8c8b1c61ba88272587220ce873852",
       "status": "behavior-specific-gap"
     },
     {
@@ -2972,7 +2972,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/refusal.proof.json",
-      "digest": "sha256:4100ef21cb60822b14ff157e08903001f0d8e7ee53762af5a7391bfd01418f29",
+      "digest": "sha256:dc26b9d1bfec06a28ebb5a3e4ac77eb9e22b00fe38f6efd6e81f9cf031a36a1d",
       "status": "behavior-specific-gap"
     },
     {
@@ -2980,7 +2980,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/failure.proof.json",
-      "digest": "sha256:da5feffaf2c784c1bea1d76b805d40150415a383ee45dd687a5dcb8ab3fa0f07",
+      "digest": "sha256:9b359e4934e38d2f55b54643495df412f4060acffc23ab9ae72af7802b6cdb1c",
       "status": "behavior-specific-gap"
     },
     {
@@ -2988,7 +2988,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/recovery.proof.json",
-      "digest": "sha256:a160aa72fd4dc6ff99e3593db8a947d343927caa6d6664f1c362d184a489b31e",
+      "digest": "sha256:03a01cefdafe0eca6f98e3df94fec7c9fde1947261baac8132cd40a0a09b4b5a",
       "status": "behavior-specific-gap"
     },
     {
@@ -2996,7 +2996,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "migration",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/migration.proof.json",
-      "digest": "sha256:acaad076e979226e3ec960cacfb759dc0663d0e35070bdae4ea910fcf05c7ec2",
+      "digest": "sha256:f28571eec9f03d292848feeb6dcd8474ea6621dd63f1ed2cd7186a1a86fbad4c",
       "status": "behavior-specific-gap"
     },
     {
@@ -3004,7 +3004,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "operations",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/operations.proof.json",
-      "digest": "sha256:b2bae3125a8e82e8c43f44dddbfb8a23d874ba1a20ab2524a628716328e27179",
+      "digest": "sha256:0fe2f845b05fbd7a76a7143f89bf70b30552847de03839e993b6854db75086f8",
       "status": "behavior-specific-gap"
     },
     {
@@ -3012,7 +3012,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/security.proof.json",
-      "digest": "sha256:ca0864f1311ac06afcd0c3cfeb546ab09fd3f496fdfda591adf08285cd5cc87d",
+      "digest": "sha256:241ef72676c0e9e1fe036e8d8d114e9b9e51a280b65ca20c5503589ea2f01078",
       "status": "behavior-specific-gap"
     },
     {
@@ -3020,7 +3020,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "performance",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/performance.proof.json",
-      "digest": "sha256:d3ed2b3a7086fbb284b85b31d58fde350942ad7fba2913d46048c1743674351a",
+      "digest": "sha256:0b2d27a8fea56ad107ef33196c443f71cf666c2de553860718f7f1eebd5ee654",
       "status": "behavior-specific-gap"
     },
     {
@@ -3028,7 +3028,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "compatibility",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/compatibility.proof.json",
-      "digest": "sha256:d1cd088e3992ec62467d4aad077238fddc506f9b9a81d03c7be17ebc413e4cae",
+      "digest": "sha256:50dcae3b2cc4032d4c906f155d08029f07aeaf808276be819255399ec12ddd62",
       "status": "behavior-specific-gap"
     },
     {
@@ -4396,7 +4396,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "normal",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/normal.proof.json",
-      "digest": "sha256:c4d199c3639418d1ffadd1b8c224cdbd7536d46e7f6d2dc1fda5171fb8b8a54e",
+      "digest": "sha256:d3f08ce1dc9da76ce6c8bfe9fa3e33c88904d9ccc5db0065c753495722eaf8de",
       "status": "behavior-specific-gap"
     },
     {
@@ -4404,7 +4404,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "boundary",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/boundary.proof.json",
-      "digest": "sha256:7b7c29795ae8f7be9f23cca0f83542d6ac045a813c79ddd27c8ce60225e2a594",
+      "digest": "sha256:7e3486d80fde6abc0884e20468937972b5f13c952221f9ff0670334443321508",
       "status": "behavior-specific-gap"
     },
     {
@@ -4412,7 +4412,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/refusal.proof.json",
-      "digest": "sha256:11bb9484a2ea186b5e4a9adcfe4eba9494b5e5ede9270f2478667b2e49b8e351",
+      "digest": "sha256:deec09563b58fec9ad93a20e951ab44ae5f5f4aa721ab5054b5b51c7bdbf1965",
       "status": "behavior-specific-gap"
     },
     {
@@ -4420,7 +4420,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/failure.proof.json",
-      "digest": "sha256:9892aa38024b3a8d98c6f040691ca5591e37d9872637d77108a56353bd9c9c8d",
+      "digest": "sha256:6ddc715e47f88584bb467b45e44c0cde5aba32d9c75854b7894bc74bdc6e5f82",
       "status": "behavior-specific-gap"
     },
     {
@@ -4428,7 +4428,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/recovery.proof.json",
-      "digest": "sha256:615fd481961403db995e629b7cc0c41434f3e4620d6deef65018c5b32a71e481",
+      "digest": "sha256:57877bdbfeb9f05dae52814f0b7885d70b50d4e0cd538a4f08651879656a49f5",
       "status": "behavior-specific-gap"
     },
     {
@@ -4436,7 +4436,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "migration",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/migration.proof.json",
-      "digest": "sha256:7a66f27114e9de7a685ecaeb8b880f62ef2a48122d5946893b5b41155e004efb",
+      "digest": "sha256:4342b8d7402312cb83355b7fe7426ca596ce090d8e91296339ff74a625e15a0c",
       "status": "behavior-specific-gap"
     },
     {
@@ -4444,7 +4444,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "operations",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/operations.proof.json",
-      "digest": "sha256:1f437b1ca9e169a763c511dec025d7478b3254141330c0adcc4840215289fd28",
+      "digest": "sha256:26980243df40a8e51ac1a4ce369421224b8b63db9b74ef59e2cdb6c679f4b9c2",
       "status": "behavior-specific-gap"
     },
     {
@@ -4452,7 +4452,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/security.proof.json",
-      "digest": "sha256:cbe944116a0df69f59641ccf806107059182125ffd10a31a08332ace6fd10034",
+      "digest": "sha256:2657091e3df751e68d40e1e947535e96d49583c82dd1783a95c97bcbab0f0a7e",
       "status": "behavior-specific-gap"
     },
     {
@@ -4460,7 +4460,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "performance",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/performance.proof.json",
-      "digest": "sha256:bf98af14420a177575fab7a975d49c1ff13156d29ea64f2fbc6821418207f617",
+      "digest": "sha256:f410164d37cb8016e68ef2e47dfec5311a3ecadf90021c4b8c4c5e823f64a577",
       "status": "behavior-specific-gap"
     },
     {
@@ -4468,7 +4468,7 @@
       "behavior_id": "revocation.token-endpoint",
       "scenario": "compatibility",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/compatibility.proof.json",
-      "digest": "sha256:85682e3071c8da3c520a354b62a05d6e75dd24d6c56bd794af3a7fdbd9fde910",
+      "digest": "sha256:2ed469bebb1bbb41d26f5c293a7d1e5d26936f669462dc6d9e0fe66effe4e4fd",
       "status": "behavior-specific-gap"
     },
     {
@@ -5356,7 +5356,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "normal",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/normal.proof.json",
-      "digest": "sha256:77fa8d117c2ba5615c3b8979498616e6e126cd1947673d6fb573964efedc4f3e",
+      "digest": "sha256:b204af02d7807600fc099fa31769ff680947693f61ff04ff75a86b46536e1a51",
       "status": "behavior-specific-gap"
     },
     {
@@ -5364,7 +5364,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "boundary",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/boundary.proof.json",
-      "digest": "sha256:3519a46a26bf686e604a7ce29d530cab44213da576aa782e358e1f2904803505",
+      "digest": "sha256:97f159379cc2dc5c8f80e924b72527226174999c4520947111251d885bd270be",
       "status": "behavior-specific-gap"
     },
     {
@@ -5372,7 +5372,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/refusal.proof.json",
-      "digest": "sha256:842fc23351ed0925a7d9dd3b67cd6c725a279a7146ca34a5cb473714bf30b7e1",
+      "digest": "sha256:1431be744e10fc30930d9fc092d58fe9821df225a8342cdb171878a5e78b70d8",
       "status": "behavior-specific-gap"
     },
     {
@@ -5380,7 +5380,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/failure.proof.json",
-      "digest": "sha256:f146ab8bb000200b6c5bccff77e6c88952790c896f9e69fb7c1d41813ea1d42a",
+      "digest": "sha256:a358eed0ed660e95429d6b11b86dbb59e8951037935a9f577e28b7ee8cfaef92",
       "status": "behavior-specific-gap"
     },
     {
@@ -5388,7 +5388,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/recovery.proof.json",
-      "digest": "sha256:800ea3fdfe989b953c6ac1630d8eea328a2a1c44ca9ae199b556a16082bb0548",
+      "digest": "sha256:0e5cb78969501daceec80a6452c10cb7d855cfe00208e2696d2c3e3189e9383b",
       "status": "behavior-specific-gap"
     },
     {
@@ -5396,7 +5396,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "migration",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/migration.proof.json",
-      "digest": "sha256:a0306533183a1e957f5f5152f5b8e35e65a29f2fd902bd53f8e3924bce6a63cf",
+      "digest": "sha256:c178a321ea7ebc0c7e7ea5122b6c371930fd426b1820ee9be42cc6a9ce392cca",
       "status": "behavior-specific-gap"
     },
     {
@@ -5404,7 +5404,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "operations",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/operations.proof.json",
-      "digest": "sha256:7b4152d49142023814f4adbcf945cb0ad112387d15883ba8a62dd43c29239e29",
+      "digest": "sha256:23df922a6f3e2929776538c597394e3a73b613cd44b164c2e7fcd2f566432891",
       "status": "behavior-specific-gap"
     },
     {
@@ -5412,7 +5412,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/security.proof.json",
-      "digest": "sha256:f77ccbea7c0527231f257dd0f52bc7cea41e372b99a54d3d5402566a10e0ae0e",
+      "digest": "sha256:169bc8ed4cf0518316c8d31ffcb15b1b012ca98a9bc09c84b10a759cef291cae",
       "status": "behavior-specific-gap"
     },
     {
@@ -5420,7 +5420,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "performance",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/performance.proof.json",
-      "digest": "sha256:b2e5e1051d9be9d7a684aecf3300ce0242ee7a0f97986954dd4f4cb4884aa0d0",
+      "digest": "sha256:c240112092f43079bfb55dcdf566f97d53a67c1d3fbe6fd04c316ff2c1e7a15e",
       "status": "behavior-specific-gap"
     },
     {
@@ -5428,7 +5428,7 @@
       "behavior_id": "threat.authorization-subversion",
       "scenario": "compatibility",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/compatibility.proof.json",
-      "digest": "sha256:09daff986cfc774560d6f59254b69fbb75f9986257b0ee20b360b2d6f90b95ce",
+      "digest": "sha256:63584f14b8ae31bfb9281b2c3b4f274c5651b6fef15b62201208551c2358f5f4",
       "status": "behavior-specific-gap"
     },
     {
@@ -5516,7 +5516,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "normal",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/normal.proof.json",
-      "digest": "sha256:d0df7575811988c96f8ce59d6d4f1550b3525e1dc852c5fd693c6af3f59be210",
+      "digest": "sha256:0714ff78a1fc59156e3e22b1f7dc22187a35c0b08dd4b08a6ffa8aabc93e4cae",
       "status": "behavior-specific-gap"
     },
     {
@@ -5524,7 +5524,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "boundary",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/boundary.proof.json",
-      "digest": "sha256:cbad7edad9bc31160f9fd3814b254a57d5bb0f8db86650b567e4bd22083af1d2",
+      "digest": "sha256:f451e08ef458c953713a99ae033e3f3fd015ad0c4d3041b62251f705029c79c9",
       "status": "behavior-specific-gap"
     },
     {
@@ -5532,7 +5532,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/refusal.proof.json",
-      "digest": "sha256:8c1631083f86902e466daf949a727deef74d502ec8a23f92353cb5c7c05dd3ea",
+      "digest": "sha256:8d50a01963b8dc6ab18e0db0530120b426abedacd40b9a8ae0cebb1234c2e9d0",
       "status": "behavior-specific-gap"
     },
     {
@@ -5540,7 +5540,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/failure.proof.json",
-      "digest": "sha256:29ccc58e6c8b227d29a50d45a9d9b5076f1dca2dcc4d6172f34ac4c07b3203b8",
+      "digest": "sha256:54c5c413894b779ade2dc7510736bf135df5f86cda3ead7a78195831d6df6c41",
       "status": "behavior-specific-gap"
     },
     {
@@ -5548,7 +5548,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/recovery.proof.json",
-      "digest": "sha256:bc332cb475bfb65ea85feb4a80f775dadab027d979df800b25599a292d30f52a",
+      "digest": "sha256:612c1184c10ebcd59ad297494a4951a567ab31d1fb0c0dd4be8adf03604b1d46",
       "status": "behavior-specific-gap"
     },
     {
@@ -5556,7 +5556,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "migration",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/migration.proof.json",
-      "digest": "sha256:7a8148fbb7239e451cef807367c4c165a8a022cb77adf54aa30d0e57a068258c",
+      "digest": "sha256:48bd96f1f0c78658abc9889dc628416e8016b8814d93ba23b3d6a4a6f6e22742",
       "status": "behavior-specific-gap"
     },
     {
@@ -5564,7 +5564,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "operations",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/operations.proof.json",
-      "digest": "sha256:a3b8c417ab0ad26c4a7d2097f33416388fbe8ba8e54fa6eb491fdde0b3fa0ad2",
+      "digest": "sha256:0fceb569ad8937839eb15ba923752389d08d2ca536ac5677733c5d1ce4c47955",
       "status": "behavior-specific-gap"
     },
     {
@@ -5572,7 +5572,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/security.proof.json",
-      "digest": "sha256:fa5dbc762c214de2686d1b4dc4e32e1fb8d2f31a03f5f10553e7982987166846",
+      "digest": "sha256:534726d06d07b27e1ae9115d8992332ef3bc2fa16af0d625b6a79a4ea56a8739",
       "status": "behavior-specific-gap"
     },
     {
@@ -5580,7 +5580,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "performance",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/performance.proof.json",
-      "digest": "sha256:c7be125beacd82a39c8d169d04c817f2240cace4461347791ebeb37e400c9f05",
+      "digest": "sha256:13209494e1a3453901623726c0ed1b3af8dcde04cf427cbdb444a764a9def191",
       "status": "behavior-specific-gap"
     },
     {
@@ -5588,7 +5588,7 @@
       "behavior_id": "threat.control-plane-abuse",
       "scenario": "compatibility",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/compatibility.proof.json",
-      "digest": "sha256:aa1ae53331bd4e0ab4e4ecb361191e743fb25d33aab9c01887427b10599df8e6",
+      "digest": "sha256:f1f14f99d457359b3132af1090689616f94cfbfa36a5503d797a46db6bfb82c1",
       "status": "behavior-specific-gap"
     },
     {
@@ -5596,7 +5596,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "normal",
       "path": "evidence/scenarios/behaviors/control.admin-authz/normal.proof.json",
-      "digest": "sha256:e91ddbf109ad797c8912dbc05e63d0d2b714cdec8f2ff01d8432ae5f393dca0e",
+      "digest": "sha256:77e58dbe8e68cde809dd400c65f91d5193f3d8b47a6ba46354a8f19106362f4b",
       "status": "behavior-specific-gap"
     },
     {
@@ -5604,7 +5604,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "boundary",
       "path": "evidence/scenarios/behaviors/control.admin-authz/boundary.proof.json",
-      "digest": "sha256:289d59f3c629caa58f7a8a477bdebd639b3921ed678974550f3f09c18ea51c53",
+      "digest": "sha256:348b05bafe354726eb03d6cac048c191c79a0fa6bba3adcd4517beccd1720ebf",
       "status": "behavior-specific-gap"
     },
     {
@@ -5612,7 +5612,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/control.admin-authz/refusal.proof.json",
-      "digest": "sha256:bfd22f231478ad37df88364709930d511ea21a55bf180758565de3cdd76bb185",
+      "digest": "sha256:0fbdcd28080ed07f3752d463b22ed6b46346aec3cd10870bccf3833a1d159e18",
       "status": "behavior-specific-gap"
     },
     {
@@ -5620,7 +5620,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/control.admin-authz/failure.proof.json",
-      "digest": "sha256:db1f23e1c134ba4d2c1de7d6941e3a81aebd5acf20569a9921b98bfcad67bdaa",
+      "digest": "sha256:4754343833946d8ce1dd390ac0e25b4a0b6328929b66bd750f6d0a70100cbbbd",
       "status": "behavior-specific-gap"
     },
     {
@@ -5628,7 +5628,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/control.admin-authz/recovery.proof.json",
-      "digest": "sha256:0f8d652c4e8cb31e2aa796c6bac1200ed5b11d9780e95b4a3f477fadc47108ff",
+      "digest": "sha256:fda7a206360c557c4a41e296ddfb98897c73fa9f52ca0f706012c61ac3cbe8c5",
       "status": "behavior-specific-gap"
     },
     {
@@ -5636,7 +5636,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "migration",
       "path": "evidence/scenarios/behaviors/control.admin-authz/migration.proof.json",
-      "digest": "sha256:df41292fc11c1d80d8819a6c82209dc0360224b32792129e98b6b857b2b6c7ab",
+      "digest": "sha256:3054ca46a88028c0b553d3192ee8b63403d2422aa4583215387f49ddb62a5f87",
       "status": "behavior-specific-gap"
     },
     {
@@ -5644,7 +5644,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "operations",
       "path": "evidence/scenarios/behaviors/control.admin-authz/operations.proof.json",
-      "digest": "sha256:788735c93022c156da7e116a940b95549e9406d7ca1eecd740335864902ca88e",
+      "digest": "sha256:9b5d05a1794f417f2018719df79a92fb1b86a96e52d2ac5c461926b763c43b46",
       "status": "behavior-specific-gap"
     },
     {
@@ -5652,7 +5652,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/control.admin-authz/security.proof.json",
-      "digest": "sha256:da3cc2f1675278ccf342c8475fa077408a43b9fdbef5f6ab3bf04ebe374a82ea",
+      "digest": "sha256:39a44a09f342a61f53c70493e1e1e798008aef45b29c8830c5664e00dc583c1a",
       "status": "behavior-specific-gap"
     },
     {
@@ -5660,7 +5660,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "performance",
       "path": "evidence/scenarios/behaviors/control.admin-authz/performance.proof.json",
-      "digest": "sha256:5dd7a46ad657ade2aa712b473a2db8867268db64b1061bf9584da996bab53bf0",
+      "digest": "sha256:5641fb91e78bd9d28411e8e818f31f1efb4918d4a3c7b56d73b075354305b6e5",
       "status": "behavior-specific-gap"
     },
     {
@@ -5668,7 +5668,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "compatibility",
       "path": "evidence/scenarios/behaviors/control.admin-authz/compatibility.proof.json",
-      "digest": "sha256:cf51dfcbef713a435a83a8e525fa2b0ce3933b05cc9aec324634bee5a984a9b2",
+      "digest": "sha256:1557996bc1c652876f74c74a74d5959aaef9e2e041e5eeb90a3deee433fce825",
       "status": "behavior-specific-gap"
     },
     {
@@ -6156,7 +6156,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "normal",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/normal.proof.json",
-      "digest": "sha256:9306e811b3ae298179cac3323808330ec7151016e66107abc2762f4a7fe1327e",
+      "digest": "sha256:b01535225354e86127bdfab5d68cf543466ae5cbe03755c9bb469587ea7c09e2",
       "status": "behavior-specific-gap"
     },
     {
@@ -6164,7 +6164,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "boundary",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/boundary.proof.json",
-      "digest": "sha256:72ac9762d6fdab9ffdc7df12b966ee3854323c5ce20de327d1f36d32c53d9b57",
+      "digest": "sha256:47c255cd9b44d80dba57c9068314945d386f3e4e6b0117a29c57a41bc076a0e2",
       "status": "behavior-specific-gap"
     },
     {
@@ -6172,7 +6172,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/refusal.proof.json",
-      "digest": "sha256:007d7243941f7df34d3857a30ff86109bbf1c8f79f856b464c4e5307c80ea80d",
+      "digest": "sha256:3d36a684fbdc35bcd553593076f130a9cfb080faa0e3a8bcaba53523af720d78",
       "status": "behavior-specific-gap"
     },
     {
@@ -6180,7 +6180,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/failure.proof.json",
-      "digest": "sha256:ad6a7f37e1191f30906bc5a506c3c0c515a409614515e1535d9977c0e052822f",
+      "digest": "sha256:501c17ddab03e24a50f462b19b018b0fd67180483b9484d15664a6846e594c34",
       "status": "behavior-specific-gap"
     },
     {
@@ -6188,7 +6188,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/recovery.proof.json",
-      "digest": "sha256:14ab67417c8b28ff3c6a37b5c404827195fcc2fa690592eb3b30cdd5080e52b1",
+      "digest": "sha256:40a3af41cc6ff241177052c68c90bf080b3190f96fa2881f9528d3bdfd5d5b32",
       "status": "behavior-specific-gap"
     },
     {
@@ -6196,7 +6196,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "migration",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/migration.proof.json",
-      "digest": "sha256:ed81549b4638751b5e446eeb451d3db4466df206901f4b9e32c8e6ff8bb146ba",
+      "digest": "sha256:31452ede36704bac4ff912216fb0a17b60affbbe3d590dbd2e77a7c5e8a31063",
       "status": "behavior-specific-gap"
     },
     {
@@ -6204,7 +6204,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "operations",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/operations.proof.json",
-      "digest": "sha256:6a67430207e6dc53d881e06ed2c40e2fb7fefe5faee6a2411cce68352a0a937b",
+      "digest": "sha256:5eddd3905e3ba48f08cf2ab835b080030617b7e4b278ce8cddf633ca4fc4bd67",
       "status": "behavior-specific-gap"
     },
     {
@@ -6212,7 +6212,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/security.proof.json",
-      "digest": "sha256:98877ebe484d7eaa657caea4bbd97b04dbe6e2d2f3d8e943554489643b38b2a2",
+      "digest": "sha256:7544138f870e0d92bc16111037d7bef157bb27dc71388d3173008b6d7656849d",
       "status": "behavior-specific-gap"
     },
     {
@@ -6220,7 +6220,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "performance",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/performance.proof.json",
-      "digest": "sha256:81fb794a83cb6e9587613ef0a7100a7bd34f07a0dfdbdd65d4a65e046cea41e4",
+      "digest": "sha256:e53accf637977d6e932275196e9290424cfc6e208900f2845ea73525f73f4444",
       "status": "behavior-specific-gap"
     },
     {
@@ -6228,7 +6228,7 @@
       "behavior_id": "failure.offline-degraded",
       "scenario": "compatibility",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/compatibility.proof.json",
-      "digest": "sha256:7d6861655309bc81a38a8e6650c7f9962602442692fea0f07e2be30bf49ff03f",
+      "digest": "sha256:72f3a7c451df6b9912f60ff500ab9c0659d834b4b00f6f549fa15834a70973cd",
       "status": "behavior-specific-gap"
     },
     {

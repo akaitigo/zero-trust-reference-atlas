@@ -36,8 +36,8 @@
         "integration/keycloak/realm.json"
       ],
       "baseline_digest": "sha256:52f37dee10f57936aad19a9259de373d29d7c9f72de7ac0c05871720133ceee5",
-      "current_digest": "sha256:52f37dee10f57936aad19a9259de373d29d7c9f72de7ac0c05871720133ceee5",
-      "observed_at": "2026-08-29T01:00:00+09:00"
+      "current_digest": "sha256:5e253e6b1f358c2c5428d985c0edcdb0a90f5b1abd021a84a37ed11a00babda7",
+      "observed_at": "2026-08-30T10:39:56Z"
     },
     {
       "id": "source.control-plane-config",
@@ -52,8 +52,8 @@
         "integration/reference-system.yaml"
       ],
       "baseline_digest": "sha256:cda7ba0e9f31707c398102780a9f27f5c8dc9fec5e2a8a650f54858ee6d6752f",
-      "current_digest": "sha256:cda7ba0e9f31707c398102780a9f27f5c8dc9fec5e2a8a650f54858ee6d6752f",
-      "observed_at": "2026-08-29T01:00:00+09:00"
+      "current_digest": "sha256:8b736ef8965f85ae70be5b186f06f0095837ba94a9c43b5ce181d4a5c693a08a",
+      "observed_at": "2026-08-30T10:48:59Z"
     },
     {
       "id": "source.authority-inventory",
@@ -67,8 +67,8 @@
         "sources.lock.yaml"
       ],
       "baseline_digest": "sha256:45e4184d7400269f281d965ceb74a1fff1388c0161ba030e2467ea4dd1b83928",
-      "current_digest": "sha256:45e4184d7400269f281d965ceb74a1fff1388c0161ba030e2467ea4dd1b83928",
-      "observed_at": "2026-08-29T01:00:00+09:00"
+      "current_digest": "sha256:2df6670b6dcdb4862e4015f83849d8930eff289a4fcb0e6f6042367fdd49a4d7",
+      "observed_at": "2026-08-30T10:33:04Z"
     },
     {
       "id": "source.skill-router",
@@ -112,7 +112,45 @@
         "integration/scripts/up.sh"
       ],
       "baseline_digest": "sha256:963e19d834c1f7e40f27e198d9efbb39509ee9d8f34b90b7b71316f04bf454ac",
-      "current_digest": "sha256:963e19d834c1f7e40f27e198d9efbb39509ee9d8f34b90b7b71316f04bf454ac",
+      "current_digest": "sha256:1c28611a8377f88f5c2ad769f0934c9e77e5fccd0f5713771acdfc50137eb262",
+      "observed_at": "2026-08-30T10:41:46Z"
+    },
+    {
+      "id": "harness.control-plane-security",
+      "kind": "harness",
+      "members": [
+        "cmd/ztcomponent/main_test.go",
+        "reviews/control-plane-review.md"
+      ],
+      "baseline_digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24",
+      "current_digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24",
+      "observed_at": "2026-08-29T01:00:00+09:00"
+    },
+    {
+      "id": "harness.evidence-dependency-tests",
+      "kind": "harness",
+      "members": [
+        "scripts/test_evidence_dependency.py",
+        "fixtures/evidence-dependency/closure-plan-shrink.fixture.json",
+        "fixtures/evidence-dependency/input-change-digest-only.fixture.json",
+        "fixtures/evidence-dependency/output-omission.fixture.json",
+        "fixtures/evidence-dependency/output-relocation.fixture.json",
+        "fixtures/evidence-dependency/profile-threshold-shrink.fixture.json",
+        "fixtures/evidence-dependency/proof-structure-shrink.fixture.json",
+        "fixtures/evidence-dependency/rerun-ledger-digest-mismatch.fixture.json"
+      ],
+      "baseline_digest": "sha256:4d51cf4e5b00790d43f09de95d6bcdc6cb4b330c63c1e1b9f3760d6a36f1d807",
+      "current_digest": "sha256:4d51cf4e5b00790d43f09de95d6bcdc6cb4b330c63c1e1b9f3760d6a36f1d807",
+      "observed_at": "2026-08-29T01:00:00+09:00"
+    },
+    {
+      "id": "harness.evidence-dependency-generator",
+      "kind": "harness",
+      "members": [
+        "scripts/generate_evidence_dependency.py"
+      ],
+      "baseline_digest": "sha256:eddb54ed1473b6178baedf1a3788f564048f943b1c1cfa9b58972d4a67aeb9c7",
+      "current_digest": "sha256:eddb54ed1473b6178baedf1a3788f564048f943b1c1cfa9b58972d4a67aeb9c7",
       "observed_at": "2026-08-29T01:00:00+09:00"
     },
     {
@@ -165,8 +203,8 @@
         "integration/compose.yaml"
       ],
       "baseline_digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31",
-      "current_digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31",
-      "observed_at": "2026-08-29T01:00:00+09:00"
+      "current_digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca",
+      "observed_at": "2026-08-30T10:23:26Z"
     },
     {
       "id": "profile.local",
@@ -190,8 +228,8 @@
         "integration/reference-system.yaml"
       ],
       "baseline_digest": "sha256:cb402817a2d45cc6ee5be741fcb18f14b7ddada45cb7ed69c05841ec06e2bea0",
-      "current_digest": "sha256:cb402817a2d45cc6ee5be741fcb18f14b7ddada45cb7ed69c05841ec06e2bea0",
-      "observed_at": "2026-08-29T01:00:00+09:00"
+      "current_digest": "sha256:82f42b90e9015b3b8b92d7117e50bc8c15b40d3a1d7aa1c343c848a12ae74dab",
+      "observed_at": "2026-08-30T10:48:59Z"
     },
     {
       "id": "profile.implementation-variants",
@@ -201,8 +239,8 @@
         "inventory/definitive-v2.yaml"
       ],
       "baseline_digest": "sha256:82c22310d25da715aa6b01533d895466843ab7694943f7971889b6d12ea710e2",
-      "current_digest": "sha256:82c22310d25da715aa6b01533d895466843ab7694943f7971889b6d12ea710e2",
-      "observed_at": "2026-08-29T01:00:00+09:00"
+      "current_digest": "sha256:d8f2ec60fb5f3a501b46254c95e271bb353bc9e9f727896266f48dfbb2a7714e",
+      "observed_at": "2026-08-30T10:48:59Z"
     }
   ],
   "outputs": [
@@ -280,7 +318,7 @@
       "id": "output.8169d9b9d60e6df67e3f",
       "kind": "skill-eval",
       "path": "evals/zero-trust-router.forward-agent-eval.json",
-      "digest": "sha256:3e6f1a468a0e8cc83c2c26e17bf94d83ad7cc66d02427e3c4fbae992fd144daa",
+      "digest": "sha256:6689b3eba6755e3855e32d8b21f592b4f8fc8f2b4051e5c3caea7a06aebdaa23",
       "depends_on": [
         "source.skill-router",
         "harness.skill-eval",
@@ -294,7 +332,7 @@
       "id": "output.7e52e5dde919c3a5b80f",
       "kind": "skill-eval",
       "path": "evals/zero-trust-router.mastery-routing-eval.json",
-      "digest": "sha256:c32f10f84c9ce87ea7b77eeecd71c6aa8741276897a7926bc3ce164a0d1f8162",
+      "digest": "sha256:fffe2631a5a96bdcce7775f3f9e46b4721b9225b923cfb6fffbc52a5876190d5",
       "depends_on": [
         "source.skill-router",
         "harness.skill-eval",
@@ -336,12 +374,13 @@
       "id": "output.e82a5fe90bb1f1acd061",
       "kind": "runtime-evidence",
       "path": "evidence/definitive/distributed-traces.json",
-      "digest": "sha256:9a99f863b1068b97fc186b47c4aa5b4cb8a67d156704b106a7a7fb0163e41888",
+      "digest": "sha256:f0922aba59b982bb0090de678f669e7bd2d7a692838452412d9f5ce5aacfc270",
       "depends_on": [
         "source.policy-model",
         "source.identity-device-workload",
         "source.control-plane-config",
         "harness.integration",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.container",
         "output.94e707b3a2bf84157c80"
@@ -353,12 +392,13 @@
       "id": "output.94e707b3a2bf84157c80",
       "kind": "runtime-evidence",
       "path": "evidence/definitive/integration-scenarios.json",
-      "digest": "sha256:e6c5f83657d3d1733c1a441c10a04d07cc111c0b79b67a39edee1c2d67170bb4",
+      "digest": "sha256:d95b75af9a66fbd7278c22a0d0949d7b3f207c629160e58379d00878070841b9",
       "depends_on": [
         "source.policy-model",
         "source.identity-device-workload",
         "source.control-plane-config",
         "harness.integration",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.container"
       ],
@@ -369,12 +409,13 @@
       "id": "output.f0e9f91c893225e0416c",
       "kind": "runtime-evidence",
       "path": "evidence/definitive/operations-exercise.json",
-      "digest": "sha256:1f20a09d9c00d838b7c3ee61c6b363ca6afacd02c12f73b3fa02cc3bc3be63c7",
+      "digest": "sha256:7f2c05ad66c000481bdb622f235843e81b138ffc922e0f0711ac645f8cc07211",
       "depends_on": [
         "source.policy-model",
         "source.identity-device-workload",
         "source.control-plane-config",
         "harness.integration",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.container",
         "output.94e707b3a2bf84157c80"
@@ -386,12 +427,13 @@
       "id": "output.a75578cadffce112040e",
       "kind": "benchmark",
       "path": "evidence/definitive/performance.json",
-      "digest": "sha256:66e34ffe0ab3d610952d1fe23cde24549df3f8f064c4f0f09e6f51076ef26023",
+      "digest": "sha256:392bdf3f2b17f6d0cc48db9e5ba60cc79d20db6a78a894da6bb8fbbb9f2506b0",
       "depends_on": [
         "source.policy-model",
         "source.identity-device-workload",
         "source.control-plane-config",
         "harness.integration",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.container",
         "output.94e707b3a2bf84157c80"
@@ -403,12 +445,13 @@
       "id": "output.98b6999c16b9e5aa60fc",
       "kind": "compatibility",
       "path": "evidence/definitive/policy-comparison.json",
-      "digest": "sha256:c9192b5317a5e386e0cf24fbccdfe1b180b2d025d3d4f6b8e3bdee69dafa8324",
+      "digest": "sha256:3bed1d0f8571b52c519d917dce531de31c1a5a22a3c6f33b9f739827163f5206",
       "depends_on": [
         "source.policy-model",
         "source.identity-device-workload",
         "source.control-plane-config",
         "harness.integration",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.container",
         "output.94e707b3a2bf84157c80"
@@ -420,7 +463,7 @@
       "id": "output.4b0b7248c275698623eb",
       "kind": "reference-system",
       "path": "evidence/definitive/reference-system-scenarios.json",
-      "digest": "sha256:6977a4efbd456094cfbad10d7a94ed986d09399eff211a22cd6139912969aab9",
+      "digest": "sha256:12c5cb3c1f546b1a2563f57bde1a0cec3c1ae1b230e27bcb2e736cbe3753a564",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -445,12 +488,13 @@
       "id": "output.d538fde04f63aea53c6f",
       "kind": "runtime-evidence",
       "path": "evidence/definitive/runtime-metrics.json",
-      "digest": "sha256:9b0f22afa144127117c9845b153fa5976cf9bea098e293426344eba7a120dcac",
+      "digest": "sha256:5ff41a5dcf4433a0942bca13ef0c728cbe1c88d52a76fa5166880153c95a1624",
       "depends_on": [
         "source.policy-model",
         "source.identity-device-workload",
         "source.control-plane-config",
         "harness.integration",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.container",
         "output.94e707b3a2bf84157c80"
@@ -467,6 +511,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -482,6 +527,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -497,6 +543,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -512,6 +559,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -527,6 +575,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -542,6 +591,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -557,6 +607,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -572,6 +623,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -587,6 +639,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -602,6 +655,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -617,6 +671,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -632,6 +687,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -647,6 +703,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -662,6 +719,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -677,6 +735,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -692,6 +751,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -707,6 +767,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -722,6 +783,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -737,6 +799,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -766,6 +829,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -781,6 +845,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -796,6 +861,7 @@
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local"
       ],
@@ -808,11 +874,10 @@
       "path": "evidence/records/architecture-flow.evidence.json",
       "digest": "sha256:a30f5fd0ab7d7ef10e7d6bc30ee131a1ed4593fff67de0c6ea8bf1a2ac5e52ef",
       "depends_on": [
-        "output.34cd3dd40d954365f90e",
-        "harness.reference-proof"
+        "output.34cd3dd40d954365f90e"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.69963bc7c3e934dc40b7",
@@ -820,11 +885,10 @@
       "path": "evidence/records/continuous-evaluation.evidence.json",
       "digest": "sha256:51007288af2336aa06fdbaba69892ddd3be8fcbc94a88fd9fff1a28977b84eba",
       "depends_on": [
-        "output.0a3659bded6b3470c8f3",
-        "harness.reference-proof"
+        "output.0a3659bded6b3470c8f3"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.ee4a7f363abf0cbffaf5",
@@ -832,11 +896,10 @@
       "path": "evidence/records/control-plane-failure.evidence.json",
       "digest": "sha256:330c0b3f8b9d59cd420c7a8a2615d10284a3bdb7ba725c732676d6995a27e120",
       "depends_on": [
-        "output.1dfd0477c6caa74988c7",
-        "harness.reference-proof"
+        "output.1dfd0477c6caa74988c7"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.d95c8df02ebd52ba44ac",
@@ -844,83 +907,76 @@
       "path": "evidence/records/data-protection.evidence.json",
       "digest": "sha256:a67e2fcb5c142dd0be520e773ab26e2eb0e2dbf10f601d74a5c7b0cd5e859708",
       "depends_on": [
-        "output.afb1b9930d7facc3b8ca",
-        "harness.reference-proof"
+        "output.afb1b9930d7facc3b8ca"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.6855c64e076c89065b7b",
       "kind": "derived-evidence",
       "path": "evidence/records/definitive-integration.evidence.json",
-      "digest": "sha256:b901718c73778ed4fe1011e2402d49603054a01bef92c840bc00a503b0a52c52",
+      "digest": "sha256:f8c702be9e8e5adf5e0822002ff8befaabbefdbb1c2681e3e62929aa6a64cb9d",
       "depends_on": [
-        "output.94e707b3a2bf84157c80",
-        "harness.reference-proof"
+        "output.94e707b3a2bf84157c80"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.container-integration"
     },
     {
       "id": "output.09be51a01845cbad0fdd",
       "kind": "derived-evidence",
       "path": "evidence/records/definitive-metric.evidence.json",
-      "digest": "sha256:fb1136453371daf2e7066fc4fd697ad33ac74c123485f81ee08314522477a31f",
+      "digest": "sha256:df62c0af9a71089501ebdeb6d0b69f4588b9cd2ec3c15ce4c4f7990b45da532c",
       "depends_on": [
-        "output.d538fde04f63aea53c6f",
-        "harness.reference-proof"
+        "output.d538fde04f63aea53c6f"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.integration-derived"
     },
     {
       "id": "output.e64de97dfc35dab1f0fd",
       "kind": "derived-evidence",
       "path": "evidence/records/definitive-operations.evidence.json",
-      "digest": "sha256:788d380cdc98b6c5b1a492cce20d955969f4012179a055151d707bbbd00fd512",
+      "digest": "sha256:4399080bf1fe91acb9fce6a67a30ed3ce4a5bd29515b82eed3fa4874763c7ea8",
       "depends_on": [
-        "output.f0e9f91c893225e0416c",
-        "harness.reference-proof"
+        "output.f0e9f91c893225e0416c"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.integration-derived"
     },
     {
       "id": "output.17093b49484da44b9a8a",
       "kind": "derived-evidence",
       "path": "evidence/records/definitive-performance.evidence.json",
-      "digest": "sha256:e4f8b61ec739ce611133160505aede5253bcc37ef74b8db29bf24da74a98a85d",
+      "digest": "sha256:a650c2951a1d283a9bdd9fd8765d167e6ea403283b9b25edc373a57326efe827",
       "depends_on": [
-        "output.a75578cadffce112040e",
-        "harness.reference-proof"
+        "output.a75578cadffce112040e"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.integration-derived"
     },
     {
       "id": "output.aa0af5a464a882751a38",
       "kind": "derived-evidence",
       "path": "evidence/records/definitive-policy-comparison.evidence.json",
-      "digest": "sha256:09062699f0d94b22664b997071aadee098e469b8dd199279702ea4547d03bfab",
+      "digest": "sha256:271340aa7ca1d8a19385a043e7a1772e4eda9e1c70ad718e8f31efeca567395c",
       "depends_on": [
-        "output.98b6999c16b9e5aa60fc",
-        "harness.reference-proof"
+        "output.98b6999c16b9e5aa60fc"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.integration-derived"
     },
     {
       "id": "output.1dddefe046a32d87ac84",
       "kind": "derived-evidence",
       "path": "evidence/records/definitive-trace.evidence.json",
-      "digest": "sha256:38d45a62eef18b259c71c2da668e53b152aadc6796062bf47a56ad488f79c13c",
+      "digest": "sha256:486c2076e8ee4c1612d3a41ee64219ac7d965540c1e70652322367e98b21c034",
       "depends_on": [
-        "output.e82a5fe90bb1f1acd061",
-        "harness.reference-proof"
+        "output.e82a5fe90bb1f1acd061"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.integration-derived"
     },
     {
       "id": "output.08399d8406f67fb4ac41",
@@ -928,11 +984,10 @@
       "path": "evidence/records/deny.evidence.json",
       "digest": "sha256:5e7ce6253911753c420cadcb71de20a1dbe7e92ba818286dda5ce5cb1c8c05bd",
       "depends_on": [
-        "output.c4abae09ee514887c074",
-        "harness.reference-proof"
+        "output.c4abae09ee514887c074"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.c9ac38365963d4196581",
@@ -940,11 +995,10 @@
       "path": "evidence/records/deterministic-capacity.evidence.json",
       "digest": "sha256:4dce297b19700024b892852e583b61f10633e4e8f253e034aa1a2bffc69342a0",
       "depends_on": [
-        "output.0243d8e6e66c5d4bf0e2",
-        "harness.reference-proof"
+        "output.0243d8e6e66c5d4bf0e2"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.e5af95a0bd70cac5d974",
@@ -952,11 +1006,10 @@
       "path": "evidence/records/device-posture.evidence.json",
       "digest": "sha256:5d8981f934119c7062ad9760c97363fc57da228390e60df62cebab9bb0e37473",
       "depends_on": [
-        "output.1b817f7ef1645d50905c",
-        "harness.reference-proof"
+        "output.1b817f7ef1645d50905c"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.098b8f614fe3afdbb3e3",
@@ -964,11 +1017,10 @@
       "path": "evidence/records/enforcement-bypass.evidence.json",
       "digest": "sha256:4b248adc13ab35ff799db8f1aee277b1f7f3386a2d96f96b3987467cb3f040ab",
       "depends_on": [
-        "output.3a448b11bf3854245512",
-        "harness.reference-proof"
+        "output.3a448b11bf3854245512"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.834f80fc71134867af7c",
@@ -976,11 +1028,10 @@
       "path": "evidence/records/failure.evidence.json",
       "digest": "sha256:372f8613f39a9bc436d8d132ece2c8ba9e9777241618bb7eaffe9ee21722bcee",
       "depends_on": [
-        "output.bec1a3c44a6beed09e04",
-        "harness.reference-proof"
+        "output.bec1a3c44a6beed09e04"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.74069dcd64f213fb4c19",
@@ -988,11 +1039,10 @@
       "path": "evidence/records/identity-lifecycle.evidence.json",
       "digest": "sha256:9e8b28424dbfdae2ab39e96f8588574a6d04be18f8701bcddc3bbf8139627031",
       "depends_on": [
-        "output.0fb3b876f2a6a1ca978f",
-        "harness.reference-proof"
+        "output.0fb3b876f2a6a1ca978f"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.af7837340e1beeaceb7e",
@@ -1000,11 +1050,10 @@
       "path": "evidence/records/isolated-replay.evidence.json",
       "digest": "sha256:5fcfbf4067ae8cf426f47ca3a7043b9fa6a87b98f4f97e439398c9dca4d4d69b",
       "depends_on": [
-        "output.605461bbcdb0e1752743",
-        "harness.reference-proof"
+        "output.605461bbcdb0e1752743"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.7ee512b6a48a128a25ae",
@@ -1012,11 +1061,10 @@
       "path": "evidence/records/migration-shadow-cutover.evidence.json",
       "digest": "sha256:057734f58256b94b8dc4dec5ae679b291a3e55649c0040c383339b3420be00f6",
       "depends_on": [
-        "output.1cc39303df22d1148379",
-        "harness.reference-proof"
+        "output.1cc39303df22d1148379"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.d8c107e04ba85eefe10c",
@@ -1024,11 +1072,10 @@
       "path": "evidence/records/network-multitier.evidence.json",
       "digest": "sha256:8a424d5d9e83fb7e58bae763e93efb5323499dc597da0fafcc99c09d7bff21c5",
       "depends_on": [
-        "output.85dc287615e2bbfce37e",
-        "harness.reference-proof"
+        "output.85dc287615e2bbfce37e"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.06c8255bd83bce103a02",
@@ -1036,11 +1083,10 @@
       "path": "evidence/records/normal.evidence.json",
       "digest": "sha256:7e3040711215f31e1d753bf9a3b3847eb7b3271364722b69fb01e8dde6de01e6",
       "depends_on": [
-        "output.6bbe51e04c5d31e511a3",
-        "harness.reference-proof"
+        "output.6bbe51e04c5d31e511a3"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.1a8a0701badcfb18a4ff",
@@ -1048,11 +1094,10 @@
       "path": "evidence/records/operations-reconstruction.evidence.json",
       "digest": "sha256:47d3e51238273e960ef57f49a383633a61d36b005ba72d91e9e7b2d9de1b8e68",
       "depends_on": [
-        "output.9ff47c005450d2d977e0",
-        "harness.reference-proof"
+        "output.9ff47c005450d2d977e0"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.b16188b3b9eed8f79586",
@@ -1060,11 +1105,10 @@
       "path": "evidence/records/policy-information.evidence.json",
       "digest": "sha256:0ba7467cd3a3381d824e2575cc572c45034e0c3c0802bd5d5175a8b06af7f78a",
       "depends_on": [
-        "output.972e32cf0d7f704c4f44",
-        "harness.reference-proof"
+        "output.972e32cf0d7f704c4f44"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.5ad35d8df662e41e90b9",
@@ -1072,11 +1116,10 @@
       "path": "evidence/records/recovery.evidence.json",
       "digest": "sha256:39e0a742e13a17da01e12b0f72356ca8e40c022f2732ed01b207024c47528ca6",
       "depends_on": [
-        "output.1e5122f5d2b887fc29ef",
-        "harness.reference-proof"
+        "output.1e5122f5d2b887fc29ef"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.dff5c75ea8a33ebcf8f0",
@@ -1084,11 +1127,10 @@
       "path": "evidence/records/revocation-propagation.evidence.json",
       "digest": "sha256:c406a69df1152116b5ee0bbc812e1d63dd51f083eb2407d800510a4818ff93db",
       "depends_on": [
-        "output.e2f548b5896bcaf9bc2e",
-        "harness.reference-proof"
+        "output.e2f548b5896bcaf9bc2e"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.445fe59c7c30a9ba7b0e",
@@ -1096,11 +1138,10 @@
       "path": "evidence/records/revocation.evidence.json",
       "digest": "sha256:2fbcd8088a04f1f6b18922c04da7f7ea90edfabd4b5503e65ffca2b049d5c5fc",
       "depends_on": [
-        "output.1daf468abd8e3604a0ff",
-        "harness.reference-proof"
+        "output.1daf468abd8e3604a0ff"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.4bb71b53dba96b31f24e",
@@ -1108,11 +1149,10 @@
       "path": "evidence/records/skill-eval.evidence.json",
       "digest": "sha256:a7cab5f806adb8dec428949e44fb159c6058dd34ed58eb39b9006f6161801dcd",
       "depends_on": [
-        "output.150fd2617043b85b896f",
-        "harness.reference-proof"
+        "output.150fd2617043b85b896f"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.skill-eval"
     },
     {
       "id": "output.a610d1c3ecf2806ca4a6",
@@ -1120,11 +1160,10 @@
       "path": "evidence/records/threat-credential-abuse.evidence.json",
       "digest": "sha256:be43f2a830b981ebdfb6f910c7ef2837666c21cd13a12bead009cf694a2f3d1e",
       "depends_on": [
-        "output.feacf76950ef03b3c310",
-        "harness.reference-proof"
+        "output.feacf76950ef03b3c310"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.70c25fe7cf16e6e87c1a",
@@ -1132,11 +1171,10 @@
       "path": "evidence/records/threat-decision-subversion.evidence.json",
       "digest": "sha256:52c174d13fc0c69dc6fdfa28afb00069bad266853d34415f7f9973777f6a898c",
       "depends_on": [
-        "output.c059d3006270e28976df",
-        "harness.reference-proof"
+        "output.c059d3006270e28976df"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.d0e5ae8ac63cb59e1c2b",
@@ -1144,11 +1182,10 @@
       "path": "evidence/records/workload-identity.evidence.json",
       "digest": "sha256:463104602835c639b1f712767085e5ab557e486f27640175450967eb11e06e8f",
       "depends_on": [
-        "output.4a67a2ba27ee934ed454",
-        "harness.reference-proof"
+        "output.4a67a2ba27ee934ed454"
       ],
       "status": "current",
-      "run_id": "run.release-assets"
+      "run_id": "run.local-labs"
     },
     {
       "id": "output.176b3f85ae6edd2d547c",
@@ -1344,7 +1381,7 @@
       "id": "output.c6c3ecf98065727c7352",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/boundary.proof.json",
-      "digest": "sha256:5db0c56a725541b62097caada3e6e5630becfdfafd6b0ef5d3c4565617db0800",
+      "digest": "sha256:ec77a4d2024a06f6b668c02e2a6e92f9aed9dcf3092f9d7c72b82c40bea5b25d",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1363,7 +1400,7 @@
       "id": "output.16adf81835b0bd3993eb",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/compatibility.proof.json",
-      "digest": "sha256:4ddb18af03728e22d564bda3fc3e72fe4ab884f6dad5f992cb385415828c8fbc",
+      "digest": "sha256:edd93ddbbddf245034be5a8a54d291b96b4fe36eac18e56f4726f8a036fb7da0",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1382,7 +1419,7 @@
       "id": "output.3987fcd09d433e42291f",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/failure.proof.json",
-      "digest": "sha256:c5f2b461c5cb42fae6e4cd9bf2f2006fc3fb9002df9a184ed61f2b8e6ab24516",
+      "digest": "sha256:d86399ee1a9c8db6381ac460fffe1a8486dee77551ef44db343a605611ba929b",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1401,7 +1438,7 @@
       "id": "output.98191c7fddad3a9fae5e",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/migration.proof.json",
-      "digest": "sha256:befa94171272e46f3493529b68fcdaea42c636f82c10149dbbade3e9e843a177",
+      "digest": "sha256:be71bd0ba4ce82bd62ae128ef577a0db4b7a4f9754f6d4c5688e4ea9322b3991",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1420,7 +1457,7 @@
       "id": "output.33bdbcf76060fa181bf1",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/normal.proof.json",
-      "digest": "sha256:965e467c15c1b79d4b71e2dd7c77d25fe4351da99a65cfd5c424ab13e1753acc",
+      "digest": "sha256:b668b08eb27e8a9021e18964fd59d09337c104f7e042bd3168f5f48bac690275",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1439,7 +1476,7 @@
       "id": "output.24fe45b0d521bf12cafb",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/operations.proof.json",
-      "digest": "sha256:cd799f4ce611cc6fae547efd2936bb71fef9f02fef4fd2a59dd918afe1744d66",
+      "digest": "sha256:a698c662bfb8371a4354ec454dec8e44f53d461f95b8a8b3bc1580433453adc1",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1458,7 +1495,7 @@
       "id": "output.edc223832c45992b2db7",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/performance.proof.json",
-      "digest": "sha256:d2ec96474b4d029a25ba32b63dd355afe0a07de831577d7cfd777ec8e4bc7551",
+      "digest": "sha256:9bef31a60e878121a445214dd7fc3163d62ca481b5a535bc67f3ae4d176451a8",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1477,7 +1514,7 @@
       "id": "output.414d45e8d33bc0ca19e6",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/recovery.proof.json",
-      "digest": "sha256:8cb80c3cc6824ee6ffd2b53a107a1d8bb8e9c4097a23e3775030bac5a107f590",
+      "digest": "sha256:8cdfe3e493b5da06202b376ead43237c155d532d80aedc35af9a41bde24eb4ff",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1496,7 +1533,7 @@
       "id": "output.630308f48e7a2b7a1fb0",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/refusal.proof.json",
-      "digest": "sha256:a89207d4340bf437627622a729741d6762521ce8cd3c267d0df6f925b5df3fe4",
+      "digest": "sha256:19066f2998a3ba42071c8d332aa6056304e8d2c5a59f5808442b6d7d78b283d1",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -1515,7 +1552,7 @@
       "id": "output.9ec5ae4ba7a6b8d1a224",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/security.proof.json",
-      "digest": "sha256:bd14c0da7d6b79fc439e55f7a4a123f7dc068daaf1aaa5bce41de0dd569744b3",
+      "digest": "sha256:6dacaa204d9c04366b53f4aa9f4ec103a75013a304c6d693257459019febaccc",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -2864,7 +2901,7 @@
       "id": "output.28771f65142e9207eae1",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/boundary.proof.json",
-      "digest": "sha256:289d59f3c629caa58f7a8a477bdebd639b3921ed678974550f3f09c18ea51c53",
+      "digest": "sha256:348b05bafe354726eb03d6cac048c191c79a0fa6bba3adcd4517beccd1720ebf",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -2883,7 +2920,7 @@
       "id": "output.e65262e1122d3f133884",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/compatibility.proof.json",
-      "digest": "sha256:cf51dfcbef713a435a83a8e525fa2b0ce3933b05cc9aec324634bee5a984a9b2",
+      "digest": "sha256:1557996bc1c652876f74c74a74d5959aaef9e2e041e5eeb90a3deee433fce825",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -2902,7 +2939,7 @@
       "id": "output.e089ebd461955ba41c80",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/failure.proof.json",
-      "digest": "sha256:db1f23e1c134ba4d2c1de7d6941e3a81aebd5acf20569a9921b98bfcad67bdaa",
+      "digest": "sha256:4754343833946d8ce1dd390ac0e25b4a0b6328929b66bd750f6d0a70100cbbbd",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -2921,7 +2958,7 @@
       "id": "output.5918aa14b70b3be2fbea",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/migration.proof.json",
-      "digest": "sha256:df41292fc11c1d80d8819a6c82209dc0360224b32792129e98b6b857b2b6c7ab",
+      "digest": "sha256:3054ca46a88028c0b553d3192ee8b63403d2422aa4583215387f49ddb62a5f87",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -2940,7 +2977,7 @@
       "id": "output.91fd7a240531a30716b3",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/normal.proof.json",
-      "digest": "sha256:e91ddbf109ad797c8912dbc05e63d0d2b714cdec8f2ff01d8432ae5f393dca0e",
+      "digest": "sha256:77e58dbe8e68cde809dd400c65f91d5193f3d8b47a6ba46354a8f19106362f4b",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -2959,7 +2996,7 @@
       "id": "output.c8cf4033318b3949e1b0",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/operations.proof.json",
-      "digest": "sha256:788735c93022c156da7e116a940b95549e9406d7ca1eecd740335864902ca88e",
+      "digest": "sha256:9b5d05a1794f417f2018719df79a92fb1b86a96e52d2ac5c461926b763c43b46",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -2978,7 +3015,7 @@
       "id": "output.382be7c5d4561672005a",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/performance.proof.json",
-      "digest": "sha256:5dd7a46ad657ade2aa712b473a2db8867268db64b1061bf9584da996bab53bf0",
+      "digest": "sha256:5641fb91e78bd9d28411e8e818f31f1efb4918d4a3c7b56d73b075354305b6e5",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -2997,7 +3034,7 @@
       "id": "output.bcf632aa4ed35ef8da25",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/recovery.proof.json",
-      "digest": "sha256:0f8d652c4e8cb31e2aa796c6bac1200ed5b11d9780e95b4a3f477fadc47108ff",
+      "digest": "sha256:fda7a206360c557c4a41e296ddfb98897c73fa9f52ca0f706012c61ac3cbe8c5",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -3016,7 +3053,7 @@
       "id": "output.4dc15e18656a86df3117",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/refusal.proof.json",
-      "digest": "sha256:bfd22f231478ad37df88364709930d511ea21a55bf180758565de3cdd76bb185",
+      "digest": "sha256:0fbdcd28080ed07f3752d463b22ed6b46346aec3cd10870bccf3833a1d159e18",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -3035,7 +3072,7 @@
       "id": "output.2f12d5e7c1fc2a7ba9fe",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/control.admin-authz/security.proof.json",
-      "digest": "sha256:da3cc2f1675278ccf342c8475fa077408a43b9fdbef5f6ab3bf04ebe374a82ea",
+      "digest": "sha256:39a44a09f342a61f53c70493e1e1e798008aef45b29c8830c5664e00dc583c1a",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5524,7 +5561,7 @@
       "id": "output.61d6f5dcddeb2149bf20",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/boundary.proof.json",
-      "digest": "sha256:72ac9762d6fdab9ffdc7df12b966ee3854323c5ce20de327d1f36d32c53d9b57",
+      "digest": "sha256:47c255cd9b44d80dba57c9068314945d386f3e4e6b0117a29c57a41bc076a0e2",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5543,7 +5580,7 @@
       "id": "output.c14d6dce1993217ffb59",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/compatibility.proof.json",
-      "digest": "sha256:7d6861655309bc81a38a8e6650c7f9962602442692fea0f07e2be30bf49ff03f",
+      "digest": "sha256:72f3a7c451df6b9912f60ff500ab9c0659d834b4b00f6f549fa15834a70973cd",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5562,7 +5599,7 @@
       "id": "output.65404c3521882bcc6c33",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/failure.proof.json",
-      "digest": "sha256:ad6a7f37e1191f30906bc5a506c3c0c515a409614515e1535d9977c0e052822f",
+      "digest": "sha256:501c17ddab03e24a50f462b19b018b0fd67180483b9484d15664a6846e594c34",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5581,7 +5618,7 @@
       "id": "output.1317def27331326a4cd6",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/migration.proof.json",
-      "digest": "sha256:ed81549b4638751b5e446eeb451d3db4466df206901f4b9e32c8e6ff8bb146ba",
+      "digest": "sha256:31452ede36704bac4ff912216fb0a17b60affbbe3d590dbd2e77a7c5e8a31063",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5600,7 +5637,7 @@
       "id": "output.99c49316e7b7d5da2652",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/normal.proof.json",
-      "digest": "sha256:9306e811b3ae298179cac3323808330ec7151016e66107abc2762f4a7fe1327e",
+      "digest": "sha256:b01535225354e86127bdfab5d68cf543466ae5cbe03755c9bb469587ea7c09e2",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5619,7 +5656,7 @@
       "id": "output.fcbe0dd78e8f98c98323",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/operations.proof.json",
-      "digest": "sha256:6a67430207e6dc53d881e06ed2c40e2fb7fefe5faee6a2411cce68352a0a937b",
+      "digest": "sha256:5eddd3905e3ba48f08cf2ab835b080030617b7e4b278ce8cddf633ca4fc4bd67",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5638,7 +5675,7 @@
       "id": "output.2014532eaf0800a8a04b",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/performance.proof.json",
-      "digest": "sha256:81fb794a83cb6e9587613ef0a7100a7bd34f07a0dfdbdd65d4a65e046cea41e4",
+      "digest": "sha256:e53accf637977d6e932275196e9290424cfc6e208900f2845ea73525f73f4444",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5657,7 +5694,7 @@
       "id": "output.d6de98b18bbb9080156d",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/recovery.proof.json",
-      "digest": "sha256:14ab67417c8b28ff3c6a37b5c404827195fcc2fa690592eb3b30cdd5080e52b1",
+      "digest": "sha256:40a3af41cc6ff241177052c68c90bf080b3190f96fa2881f9528d3bdfd5d5b32",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5676,7 +5713,7 @@
       "id": "output.d74612b86f087388ad3e",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/refusal.proof.json",
-      "digest": "sha256:007d7243941f7df34d3857a30ff86109bbf1c8f79f856b464c4e5307c80ea80d",
+      "digest": "sha256:3d36a684fbdc35bcd553593076f130a9cfb080faa0e3a8bcaba53523af720d78",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -5695,7 +5732,7 @@
       "id": "output.191f277c5800594e2f27",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/failure.offline-degraded/security.proof.json",
-      "digest": "sha256:98877ebe484d7eaa657caea4bbd97b04dbe6e2d2f3d8e943554489643b38b2a2",
+      "digest": "sha256:7544138f870e0d92bc16111037d7bef157bb27dc71388d3173008b6d7656849d",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10274,7 +10311,7 @@
       "id": "output.068693dec9812114d5b2",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/boundary.proof.json",
-      "digest": "sha256:955e24dba66b24df3ca20afd6102214fc3a346ed3dfda6415b85869db774ddb9",
+      "digest": "sha256:cee6794c976fd88d24280034d7c3c64f2aaddbadbb1eb7e65e6a2a4dde34aca8",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10293,7 +10330,7 @@
       "id": "output.a4cb2bfd047c94074267",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/compatibility.proof.json",
-      "digest": "sha256:7779cef1d087aee5b1bd5c3d1150670b40530cf3c7c97e124ce24de58e341d92",
+      "digest": "sha256:acaaa4513d4d586f61e5c0efa39e91e395987392360de01cbbff19250b2591b1",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10312,7 +10349,7 @@
       "id": "output.1663c1b54a14f0fd5443",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/failure.proof.json",
-      "digest": "sha256:aefd7160b289683d6f963419684f77974856e4db96c66eed4ac7e1216e16ecc8",
+      "digest": "sha256:a64f41b5b28327978adb22f4f9231950a6b45719086faf2ffb3f84c0b73cc017",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10331,7 +10368,7 @@
       "id": "output.782c3acb6da48d0509cf",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/migration.proof.json",
-      "digest": "sha256:26116d2389a9b672f0648ee81c3c173549307957b78283a7d37021c598dd65ad",
+      "digest": "sha256:18be8088c6a2902fd41d0cba1c15ce4ecc2362fbdad0c6a4441e1731819a0014",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10350,7 +10387,7 @@
       "id": "output.1d242354af9a430ce36c",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/normal.proof.json",
-      "digest": "sha256:cf85f743e0b821c6b974a45d389d191ebfb33efd5bdafb1a27f4a38c0e1e10de",
+      "digest": "sha256:8822c381ed1c971c69844e1771885bb7aa15007e953ea85140fb939b4379e493",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10369,7 +10406,7 @@
       "id": "output.bcfce3404f73f523949d",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/operations.proof.json",
-      "digest": "sha256:32081a8440a5994e2cbc45d2eadb4d37740f525478ce6334c9cb9a47e21fe996",
+      "digest": "sha256:304c36e2cf880e503d88732f2b141646d3fabac9d5229f8447e846eb88fe5679",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10388,7 +10425,7 @@
       "id": "output.2964513c81a6a1294943",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/performance.proof.json",
-      "digest": "sha256:9b79955eaf63a0205de95522ece4e048679a863a1b2af928f3b65d6f6bfa8f7a",
+      "digest": "sha256:52268e73a390a5e3f84882aa933ad5805e8e523129727da1a72b420267407c44",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10407,7 +10444,7 @@
       "id": "output.91a9439f9da951df4ee6",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/recovery.proof.json",
-      "digest": "sha256:352ca6fa9f0c7c7b199d55b3dabf71a5447b6e96d5a2a7487267e40f03d1b911",
+      "digest": "sha256:bcd66d9a09bb5d262d21f354b7431ee466579f0b940ac6398153cfb83018a7be",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10426,7 +10463,7 @@
       "id": "output.23ee8f14e2d5c4be8fe0",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/refusal.proof.json",
-      "digest": "sha256:17989fcdbae2bda02324809031c7b48d34606c9d8124e0ee3acf4b26610ab7e7",
+      "digest": "sha256:66262c4072a30c9116dfb86b363a7b0784d0bed6bd563bddcc0b447cc6ef9c01",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -10445,7 +10482,7 @@
       "id": "output.768a7f81991b2fc2511e",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pdp.context-policy/security.proof.json",
-      "digest": "sha256:9d7359ec2df0444886945392cbcf7cfb82ddfc27307cf52956a0030c6d57072a",
+      "digest": "sha256:63674c3e573fb8956c2427fa7ef199a5d9d9fd6b367869efc63c438f066013f0",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11414,7 +11451,7 @@
       "id": "output.c5c9153c80161e0d8698",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/boundary.proof.json",
-      "digest": "sha256:c46ee94b5d3f69b7a4c8a500867bb1ac2e6bb255f307e7f19c143d2534ff452a",
+      "digest": "sha256:048b70f725d498ec294556d32808d1ee56a8c8b1c61ba88272587220ce873852",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11433,7 +11470,7 @@
       "id": "output.b9b7aae00b629dd50474",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/compatibility.proof.json",
-      "digest": "sha256:d1cd088e3992ec62467d4aad077238fddc506f9b9a81d03c7be17ebc413e4cae",
+      "digest": "sha256:50dcae3b2cc4032d4c906f155d08029f07aeaf808276be819255399ec12ddd62",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11452,7 +11489,7 @@
       "id": "output.cf49bdfcf7ef01a94e73",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/failure.proof.json",
-      "digest": "sha256:da5feffaf2c784c1bea1d76b805d40150415a383ee45dd687a5dcb8ab3fa0f07",
+      "digest": "sha256:9b359e4934e38d2f55b54643495df412f4060acffc23ab9ae72af7802b6cdb1c",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11471,7 +11508,7 @@
       "id": "output.8d047ae0a0cf5f39cd58",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/migration.proof.json",
-      "digest": "sha256:acaad076e979226e3ec960cacfb759dc0663d0e35070bdae4ea910fcf05c7ec2",
+      "digest": "sha256:f28571eec9f03d292848feeb6dcd8474ea6621dd63f1ed2cd7186a1a86fbad4c",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11490,7 +11527,7 @@
       "id": "output.9ce356c0306f1d90c00c",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/normal.proof.json",
-      "digest": "sha256:db550844d3ae4f683897358635ead19cd057b22af8aa697fdb19268dcd9fd551",
+      "digest": "sha256:c170bbc32654c98d51fb48282c3e6fae017a55b7fb0414f57dbc7ca7eb1fceb0",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11509,7 +11546,7 @@
       "id": "output.dd0f8bddcdfff73c0fc2",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/operations.proof.json",
-      "digest": "sha256:b2bae3125a8e82e8c43f44dddbfb8a23d874ba1a20ab2524a628716328e27179",
+      "digest": "sha256:0fe2f845b05fbd7a76a7143f89bf70b30552847de03839e993b6854db75086f8",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11528,7 +11565,7 @@
       "id": "output.d43c4c2420a940f70afe",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/performance.proof.json",
-      "digest": "sha256:d3ed2b3a7086fbb284b85b31d58fde350942ad7fba2913d46048c1743674351a",
+      "digest": "sha256:0b2d27a8fea56ad107ef33196c443f71cf666c2de553860718f7f1eebd5ee654",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11547,7 +11584,7 @@
       "id": "output.71ab86ac102333349599",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/recovery.proof.json",
-      "digest": "sha256:a160aa72fd4dc6ff99e3593db8a947d343927caa6d6664f1c362d184a489b31e",
+      "digest": "sha256:03a01cefdafe0eca6f98e3df94fec7c9fde1947261baac8132cd40a0a09b4b5a",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11566,7 +11603,7 @@
       "id": "output.cc0e3e0c238e10d70f3f",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/refusal.proof.json",
-      "digest": "sha256:4100ef21cb60822b14ff157e08903001f0d8e7ee53762af5a7391bfd01418f29",
+      "digest": "sha256:dc26b9d1bfec06a28ebb5a3e4ac77eb9e22b00fe38f6efd6e81f9cf031a36a1d",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -11585,7 +11622,7 @@
       "id": "output.87059830762ceea529ae",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/security.proof.json",
-      "digest": "sha256:ca0864f1311ac06afcd0c3cfeb546ab09fd3f496fdfda591adf08285cd5cc87d",
+      "digest": "sha256:241ef72676c0e9e1fe036e8d8d114e9b9e51a280b65ca20c5503589ea2f01078",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14454,7 +14491,7 @@
       "id": "output.40177e14764322a8322e",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/boundary.proof.json",
-      "digest": "sha256:7b7c29795ae8f7be9f23cca0f83542d6ac045a813c79ddd27c8ce60225e2a594",
+      "digest": "sha256:7e3486d80fde6abc0884e20468937972b5f13c952221f9ff0670334443321508",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14473,7 +14510,7 @@
       "id": "output.b4022ffcb8c2716d6b86",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/compatibility.proof.json",
-      "digest": "sha256:85682e3071c8da3c520a354b62a05d6e75dd24d6c56bd794af3a7fdbd9fde910",
+      "digest": "sha256:2ed469bebb1bbb41d26f5c293a7d1e5d26936f669462dc6d9e0fe66effe4e4fd",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14492,7 +14529,7 @@
       "id": "output.191c5eddf21a4b79df95",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/failure.proof.json",
-      "digest": "sha256:9892aa38024b3a8d98c6f040691ca5591e37d9872637d77108a56353bd9c9c8d",
+      "digest": "sha256:6ddc715e47f88584bb467b45e44c0cde5aba32d9c75854b7894bc74bdc6e5f82",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14511,7 +14548,7 @@
       "id": "output.f91b846a7f1004e606df",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/migration.proof.json",
-      "digest": "sha256:7a66f27114e9de7a685ecaeb8b880f62ef2a48122d5946893b5b41155e004efb",
+      "digest": "sha256:4342b8d7402312cb83355b7fe7426ca596ce090d8e91296339ff74a625e15a0c",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14530,7 +14567,7 @@
       "id": "output.fe7ed3cb0aca7fa75523",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/normal.proof.json",
-      "digest": "sha256:c4d199c3639418d1ffadd1b8c224cdbd7536d46e7f6d2dc1fda5171fb8b8a54e",
+      "digest": "sha256:d3f08ce1dc9da76ce6c8bfe9fa3e33c88904d9ccc5db0065c753495722eaf8de",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14549,7 +14586,7 @@
       "id": "output.a7b3c45b5a951ca00ac9",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/operations.proof.json",
-      "digest": "sha256:1f437b1ca9e169a763c511dec025d7478b3254141330c0adcc4840215289fd28",
+      "digest": "sha256:26980243df40a8e51ac1a4ce369421224b8b63db9b74ef59e2cdb6c679f4b9c2",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14568,7 +14605,7 @@
       "id": "output.1e7ccb4b93ef13c09ba5",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/performance.proof.json",
-      "digest": "sha256:bf98af14420a177575fab7a975d49c1ff13156d29ea64f2fbc6821418207f617",
+      "digest": "sha256:f410164d37cb8016e68ef2e47dfec5311a3ecadf90021c4b8c4c5e823f64a577",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14587,7 +14624,7 @@
       "id": "output.dd74a88378bd7ff986d7",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/recovery.proof.json",
-      "digest": "sha256:615fd481961403db995e629b7cc0c41434f3e4620d6deef65018c5b32a71e481",
+      "digest": "sha256:57877bdbfeb9f05dae52814f0b7885d70b50d4e0cd538a4f08651879656a49f5",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14606,7 +14643,7 @@
       "id": "output.6fae8afaafb35afa3126",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/refusal.proof.json",
-      "digest": "sha256:11bb9484a2ea186b5e4a9adcfe4eba9494b5e5ede9270f2478667b2e49b8e351",
+      "digest": "sha256:deec09563b58fec9ad93a20e951ab44ae5f5f4aa721ab5054b5b51c7bdbf1965",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -14625,7 +14662,7 @@
       "id": "output.52185f1144c0a7111dfe",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/revocation.token-endpoint/security.proof.json",
-      "digest": "sha256:cbe944116a0df69f59641ccf806107059182125ffd10a31a08332ace6fd10034",
+      "digest": "sha256:2657091e3df751e68d40e1e947535e96d49583c82dd1783a95c97bcbab0f0a7e",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -16924,7 +16961,7 @@
       "id": "output.44d1a5b6441c7a26e51c",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/boundary.proof.json",
-      "digest": "sha256:3519a46a26bf686e604a7ce29d530cab44213da576aa782e358e1f2904803505",
+      "digest": "sha256:97f159379cc2dc5c8f80e924b72527226174999c4520947111251d885bd270be",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -16943,7 +16980,7 @@
       "id": "output.9cc2a955c3a5ab78042c",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/compatibility.proof.json",
-      "digest": "sha256:09daff986cfc774560d6f59254b69fbb75f9986257b0ee20b360b2d6f90b95ce",
+      "digest": "sha256:63584f14b8ae31bfb9281b2c3b4f274c5651b6fef15b62201208551c2358f5f4",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -16962,7 +16999,7 @@
       "id": "output.87742184b0a78ada2b68",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/failure.proof.json",
-      "digest": "sha256:f146ab8bb000200b6c5bccff77e6c88952790c896f9e69fb7c1d41813ea1d42a",
+      "digest": "sha256:a358eed0ed660e95429d6b11b86dbb59e8951037935a9f577e28b7ee8cfaef92",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -16981,7 +17018,7 @@
       "id": "output.a6224b9ea568ea851b03",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/migration.proof.json",
-      "digest": "sha256:a0306533183a1e957f5f5152f5b8e35e65a29f2fd902bd53f8e3924bce6a63cf",
+      "digest": "sha256:c178a321ea7ebc0c7e7ea5122b6c371930fd426b1820ee9be42cc6a9ce392cca",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17000,7 +17037,7 @@
       "id": "output.28af69c3edfaaf12ef6d",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/normal.proof.json",
-      "digest": "sha256:77fa8d117c2ba5615c3b8979498616e6e126cd1947673d6fb573964efedc4f3e",
+      "digest": "sha256:b204af02d7807600fc099fa31769ff680947693f61ff04ff75a86b46536e1a51",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17019,7 +17056,7 @@
       "id": "output.1b90abc4a07b600276d5",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/operations.proof.json",
-      "digest": "sha256:7b4152d49142023814f4adbcf945cb0ad112387d15883ba8a62dd43c29239e29",
+      "digest": "sha256:23df922a6f3e2929776538c597394e3a73b613cd44b164c2e7fcd2f566432891",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17038,7 +17075,7 @@
       "id": "output.f3f33b176d3471ec1d36",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/performance.proof.json",
-      "digest": "sha256:b2e5e1051d9be9d7a684aecf3300ce0242ee7a0f97986954dd4f4cb4884aa0d0",
+      "digest": "sha256:c240112092f43079bfb55dcdf566f97d53a67c1d3fbe6fd04c316ff2c1e7a15e",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17057,7 +17094,7 @@
       "id": "output.e10d557015c8f546bcab",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/recovery.proof.json",
-      "digest": "sha256:800ea3fdfe989b953c6ac1630d8eea328a2a1c44ca9ae199b556a16082bb0548",
+      "digest": "sha256:0e5cb78969501daceec80a6452c10cb7d855cfe00208e2696d2c3e3189e9383b",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17076,7 +17113,7 @@
       "id": "output.3775726c5cb30c5c1d8f",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/refusal.proof.json",
-      "digest": "sha256:842fc23351ed0925a7d9dd3b67cd6c725a279a7146ca34a5cb473714bf30b7e1",
+      "digest": "sha256:1431be744e10fc30930d9fc092d58fe9821df225a8342cdb171878a5e78b70d8",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17095,7 +17132,7 @@
       "id": "output.2bca7af0bc9e666c93c0",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.authorization-subversion/security.proof.json",
-      "digest": "sha256:f77ccbea7c0527231f257dd0f52bc7cea41e372b99a54d3d5402566a10e0ae0e",
+      "digest": "sha256:169bc8ed4cf0518316c8d31ffcb15b1b012ca98a9bc09c84b10a759cef291cae",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17114,7 +17151,7 @@
       "id": "output.760880a23f16d3170e80",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/boundary.proof.json",
-      "digest": "sha256:cbad7edad9bc31160f9fd3814b254a57d5bb0f8db86650b567e4bd22083af1d2",
+      "digest": "sha256:f451e08ef458c953713a99ae033e3f3fd015ad0c4d3041b62251f705029c79c9",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17133,7 +17170,7 @@
       "id": "output.989f019b6e1333b7a650",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/compatibility.proof.json",
-      "digest": "sha256:aa1ae53331bd4e0ab4e4ecb361191e743fb25d33aab9c01887427b10599df8e6",
+      "digest": "sha256:f1f14f99d457359b3132af1090689616f94cfbfa36a5503d797a46db6bfb82c1",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17152,7 +17189,7 @@
       "id": "output.70e5dbebabdf52005341",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/failure.proof.json",
-      "digest": "sha256:29ccc58e6c8b227d29a50d45a9d9b5076f1dca2dcc4d6172f34ac4c07b3203b8",
+      "digest": "sha256:54c5c413894b779ade2dc7510736bf135df5f86cda3ead7a78195831d6df6c41",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17171,7 +17208,7 @@
       "id": "output.51d214453d08153798cd",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/migration.proof.json",
-      "digest": "sha256:7a8148fbb7239e451cef807367c4c165a8a022cb77adf54aa30d0e57a068258c",
+      "digest": "sha256:48bd96f1f0c78658abc9889dc628416e8016b8814d93ba23b3d6a4a6f6e22742",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17190,7 +17227,7 @@
       "id": "output.eaa97b8a6d892a9ca8ba",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/normal.proof.json",
-      "digest": "sha256:d0df7575811988c96f8ce59d6d4f1550b3525e1dc852c5fd693c6af3f59be210",
+      "digest": "sha256:0714ff78a1fc59156e3e22b1f7dc22187a35c0b08dd4b08a6ffa8aabc93e4cae",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17209,7 +17246,7 @@
       "id": "output.f301dd955fb3a39787d3",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/operations.proof.json",
-      "digest": "sha256:a3b8c417ab0ad26c4a7d2097f33416388fbe8ba8e54fa6eb491fdde0b3fa0ad2",
+      "digest": "sha256:0fceb569ad8937839eb15ba923752389d08d2ca536ac5677733c5d1ce4c47955",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17228,7 +17265,7 @@
       "id": "output.c7e1e4038a887c656bf1",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/performance.proof.json",
-      "digest": "sha256:c7be125beacd82a39c8d169d04c817f2240cace4461347791ebeb37e400c9f05",
+      "digest": "sha256:13209494e1a3453901623726c0ed1b3af8dcde04cf427cbdb444a764a9def191",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17247,7 +17284,7 @@
       "id": "output.c04e2f84d7aba6601a57",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/recovery.proof.json",
-      "digest": "sha256:bc332cb475bfb65ea85feb4a80f775dadab027d979df800b25599a292d30f52a",
+      "digest": "sha256:612c1184c10ebcd59ad297494a4951a567ab31d1fb0c0dd4be8adf03604b1d46",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17266,7 +17303,7 @@
       "id": "output.b28fa8a4c50dcedaf8ec",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/refusal.proof.json",
-      "digest": "sha256:8c1631083f86902e466daf949a727deef74d502ec8a23f92353cb5c7c05dd3ea",
+      "digest": "sha256:8d50a01963b8dc6ab18e0db0530120b426abedacd40b9a8ae0cebb1234c2e9d0",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -17285,7 +17322,7 @@
       "id": "output.4b3810ccf4dad7ad1086",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/behaviors/threat.control-plane-abuse/security.proof.json",
-      "digest": "sha256:fa5dbc762c214de2686d1b4dc4e32e1fb8d2f31a03f5f10553e7982987166846",
+      "digest": "sha256:534726d06d07b27e1ae9115d8992332ef3bc2fa16af0d625b6a79a4ea56a8739",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -18454,6 +18491,7 @@
         "output.a86c73874d64f3721161",
         "output.b86b401dd96f9949fcf8",
         "output.ff0fe31d14c55fd4a6c7",
+        "harness.evidence-dependency-generator",
         "output.19b0da01d983148f2dbc"
       ],
       "status": "current",
@@ -18463,7 +18501,7 @@
       "id": "output.19b0da01d983148f2dbc",
       "kind": "scenario-proof",
       "path": "evidence/scenarios/index.json",
-      "digest": "sha256:15b2dd193876a123ed24af3dae102e7faa81f5d50785fc04a8db3cdd9cdb6be7",
+      "digest": "sha256:0f6445cb507aae0bb995969eade32b1c4b1768f6c3dcf95b3253c0d5460a6697",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -19391,11 +19429,12 @@
       "id": "output.a859f137cb315aeae3b6",
       "kind": "derived-evidence",
       "path": "provenance.yaml",
-      "digest": "sha256:400b507524b3abf23b3eb8761c4e8abe70980450025395db192545c0d11a2d27",
+      "digest": "sha256:063b270a9b97ebb728adaa12a4438901bfd8649d07dfff63d4beda4a15b8709f",
       "depends_on": [
         "source.policy-model",
         "source.identity-device-workload",
         "harness.local-labs",
+        "harness.control-plane-security",
         "runtime.go-container-toolchain",
         "profile.local",
         "source.control-plane-config",
@@ -19415,8 +19454,8 @@
       "id": "run.authority-audit",
       "execution_kind": "derived",
       "command": "make authority-extraction",
-      "started_at": "2026-08-28T00:00:00+09:00",
-      "completed_at": "2026-08-28T00:01:00+09:00",
+      "started_at": "2026-08-30T10:58:38Z",
+      "completed_at": "2026-08-30T10:58:38Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -19430,11 +19469,11 @@
         },
         {
           "input_id": "runtime.go-container-toolchain",
-          "digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31"
+          "digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca"
         },
         {
           "input_id": "source.authority-inventory",
-          "digest": "sha256:45e4184d7400269f281d965ceb74a1fff1388c0161ba030e2467ea4dd1b83928"
+          "digest": "sha256:2df6670b6dcdb4862e4015f83849d8930eff289a4fcb0e6f6042367fdd49a4d7"
         }
       ],
       "output_ids": [
@@ -19448,8 +19487,8 @@
       "id": "run.closure-plan",
       "execution_kind": "derived",
       "command": "python3 scripts/generate_evidence_dependency.py",
-      "started_at": "2026-08-29T01:00:00+09:00",
-      "completed_at": "2026-08-29T01:01:00+09:00",
+      "started_at": "2026-08-30T10:58:38Z",
+      "completed_at": "2026-08-30T10:58:38Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -19458,8 +19497,16 @@
           "digest": "sha256:c45387d366bfd584095650aa748435a56f12764a70b778bfcc04dce1792d2c78"
         },
         {
+          "input_id": "harness.control-plane-security",
+          "digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24"
+        },
+        {
+          "input_id": "harness.evidence-dependency-generator",
+          "digest": "sha256:eddb54ed1473b6178baedf1a3788f564048f943b1c1cfa9b58972d4a67aeb9c7"
+        },
+        {
           "input_id": "harness.integration",
-          "digest": "sha256:963e19d834c1f7e40f27e198d9efbb39509ee9d8f34b90b7b71316f04bf454ac"
+          "digest": "sha256:1c28611a8377f88f5c2ad769f0934c9e77e5fccd0f5713771acdfc50137eb262"
         },
         {
           "input_id": "harness.reference-proof",
@@ -19467,11 +19514,11 @@
         },
         {
           "input_id": "profile.container",
-          "digest": "sha256:cb402817a2d45cc6ee5be741fcb18f14b7ddada45cb7ed69c05841ec06e2bea0"
+          "digest": "sha256:82f42b90e9015b3b8b92d7117e50bc8c15b40d3a1d7aa1c343c848a12ae74dab"
         },
         {
           "input_id": "profile.implementation-variants",
-          "digest": "sha256:82c22310d25da715aa6b01533d895466843ab7694943f7971889b6d12ea710e2"
+          "digest": "sha256:d8f2ec60fb5f3a501b46254c95e271bb353bc9e9f727896266f48dfbb2a7714e"
         },
         {
           "input_id": "profile.local",
@@ -19479,19 +19526,19 @@
         },
         {
           "input_id": "runtime.go-container-toolchain",
-          "digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31"
+          "digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca"
         },
         {
           "input_id": "source.authority-inventory",
-          "digest": "sha256:45e4184d7400269f281d965ceb74a1fff1388c0161ba030e2467ea4dd1b83928"
+          "digest": "sha256:2df6670b6dcdb4862e4015f83849d8930eff289a4fcb0e6f6042367fdd49a4d7"
         },
         {
           "input_id": "source.control-plane-config",
-          "digest": "sha256:cda7ba0e9f31707c398102780a9f27f5c8dc9fec5e2a8a650f54858ee6d6752f"
+          "digest": "sha256:8b736ef8965f85ae70be5b186f06f0095837ba94a9c43b5ce181d4a5c693a08a"
         },
         {
           "input_id": "source.identity-device-workload",
-          "digest": "sha256:52f37dee10f57936aad19a9259de373d29d7c9f72de7ac0c05871720133ceee5"
+          "digest": "sha256:5e253e6b1f358c2c5428d985c0edcdb0a90f5b1abd021a84a37ed11a00babda7"
         },
         {
           "input_id": "source.policy-model",
@@ -19506,30 +19553,34 @@
       "id": "run.container-integration",
       "execution_kind": "runtime",
       "command": "integration/scripts/scenarios.sh",
-      "started_at": "2026-08-28T11:34:00Z",
-      "completed_at": "2026-08-28T11:35:00Z",
+      "started_at": "2026-08-30T10:49:46Z",
+      "completed_at": "2026-08-30T10:50:12Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
         {
+          "input_id": "harness.control-plane-security",
+          "digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24"
+        },
+        {
           "input_id": "harness.integration",
-          "digest": "sha256:963e19d834c1f7e40f27e198d9efbb39509ee9d8f34b90b7b71316f04bf454ac"
+          "digest": "sha256:1c28611a8377f88f5c2ad769f0934c9e77e5fccd0f5713771acdfc50137eb262"
         },
         {
           "input_id": "profile.container",
-          "digest": "sha256:cb402817a2d45cc6ee5be741fcb18f14b7ddada45cb7ed69c05841ec06e2bea0"
+          "digest": "sha256:82f42b90e9015b3b8b92d7117e50bc8c15b40d3a1d7aa1c343c848a12ae74dab"
         },
         {
           "input_id": "runtime.go-container-toolchain",
-          "digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31"
+          "digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca"
         },
         {
           "input_id": "source.control-plane-config",
-          "digest": "sha256:cda7ba0e9f31707c398102780a9f27f5c8dc9fec5e2a8a650f54858ee6d6752f"
+          "digest": "sha256:8b736ef8965f85ae70be5b186f06f0095837ba94a9c43b5ce181d4a5c693a08a"
         },
         {
           "input_id": "source.identity-device-workload",
-          "digest": "sha256:52f37dee10f57936aad19a9259de373d29d7c9f72de7ac0c05871720133ceee5"
+          "digest": "sha256:5e253e6b1f358c2c5428d985c0edcdb0a90f5b1abd021a84a37ed11a00babda7"
         },
         {
           "input_id": "source.policy-model",
@@ -19537,6 +19588,7 @@
         }
       ],
       "output_ids": [
+        "output.6855c64e076c89065b7b",
         "output.94e707b3a2bf84157c80"
       ],
       "runtime_identity": {
@@ -19544,40 +19596,53 @@
         "components": [
           "keycloak-26.7.2",
           "opa-1.16.2",
+          "openfga-1.18.1",
           "envoy-1.39.0",
-          "otel-0.159.0"
+          "otel-0.159.0",
+          "x509-spiffe-uri-go1.26"
         ],
-        "isolation": "zero-trust-definitive-lab"
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "run_completed_at": "2026-08-30T10:50:12Z",
+          "run_started_at": "2026-08-30T10:49:46Z",
+          "synthetic_data_only": true
+        }
       }
     },
     {
       "id": "run.integration-derived",
       "execution_kind": "runtime",
       "command": "make integration-benchmark integration-comparison integration-trace integration-metric operations-exercise",
-      "started_at": "2026-08-28T11:35:01Z",
-      "completed_at": "2026-08-28T11:36:00Z",
+      "started_at": "2026-08-30T10:50:24Z",
+      "completed_at": "2026-08-30T10:50:24Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
         {
+          "input_id": "harness.control-plane-security",
+          "digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24"
+        },
+        {
           "input_id": "harness.integration",
-          "digest": "sha256:963e19d834c1f7e40f27e198d9efbb39509ee9d8f34b90b7b71316f04bf454ac"
+          "digest": "sha256:1c28611a8377f88f5c2ad769f0934c9e77e5fccd0f5713771acdfc50137eb262"
         },
         {
           "input_id": "profile.container",
-          "digest": "sha256:cb402817a2d45cc6ee5be741fcb18f14b7ddada45cb7ed69c05841ec06e2bea0"
+          "digest": "sha256:82f42b90e9015b3b8b92d7117e50bc8c15b40d3a1d7aa1c343c848a12ae74dab"
         },
         {
           "input_id": "runtime.go-container-toolchain",
-          "digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31"
+          "digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca"
         },
         {
           "input_id": "source.control-plane-config",
-          "digest": "sha256:cda7ba0e9f31707c398102780a9f27f5c8dc9fec5e2a8a650f54858ee6d6752f"
+          "digest": "sha256:8b736ef8965f85ae70be5b186f06f0095837ba94a9c43b5ce181d4a5c693a08a"
         },
         {
           "input_id": "source.identity-device-workload",
-          "digest": "sha256:52f37dee10f57936aad19a9259de373d29d7c9f72de7ac0c05871720133ceee5"
+          "digest": "sha256:5e253e6b1f358c2c5428d985c0edcdb0a90f5b1abd021a84a37ed11a00babda7"
         },
         {
           "input_id": "source.policy-model",
@@ -19585,9 +19650,14 @@
         }
       ],
       "output_ids": [
+        "output.09be51a01845cbad0fdd",
+        "output.17093b49484da44b9a8a",
+        "output.1dddefe046a32d87ac84",
         "output.98b6999c16b9e5aa60fc",
         "output.a75578cadffce112040e",
+        "output.aa0af5a464a882751a38",
         "output.d538fde04f63aea53c6f",
+        "output.e64de97dfc35dab1f0fd",
         "output.e82a5fe90bb1f1acd061",
         "output.f0e9f91c893225e0416c"
       ],
@@ -19601,11 +19671,15 @@
       "id": "run.local-labs",
       "execution_kind": "runtime",
       "command": "make evidence",
-      "started_at": "2026-08-28T00:00:00+09:00",
-      "completed_at": "2026-08-28T00:01:00+09:00",
+      "started_at": "2026-08-30T10:49:06Z",
+      "completed_at": "2026-08-30T10:49:06Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
+        {
+          "input_id": "harness.control-plane-security",
+          "digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24"
+        },
         {
           "input_id": "harness.local-labs",
           "digest": "sha256:1270f5982803d82ae5cbd03494c4a69e41327ce53760429ff3f0dc1ce2c594b3"
@@ -19616,11 +19690,11 @@
         },
         {
           "input_id": "runtime.go-container-toolchain",
-          "digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31"
+          "digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca"
         },
         {
           "input_id": "source.identity-device-workload",
-          "digest": "sha256:52f37dee10f57936aad19a9259de373d29d7c9f72de7ac0c05871720133ceee5"
+          "digest": "sha256:5e253e6b1f358c2c5428d985c0edcdb0a90f5b1abd021a84a37ed11a00babda7"
         },
         {
           "input_id": "source.policy-model",
@@ -19629,8 +19703,12 @@
       ],
       "output_ids": [
         "output.0243d8e6e66c5d4bf0e2",
+        "output.06c8255bd83bce103a02",
+        "output.08399d8406f67fb4ac41",
+        "output.098b8f614fe3afdbb3e3",
         "output.0a3659bded6b3470c8f3",
         "output.0fb3b876f2a6a1ca978f",
+        "output.1a8a0701badcfb18a4ff",
         "output.1b817f7ef1645d50905c",
         "output.1cc39303df22d1148379",
         "output.1daf468abd8e3604a0ff",
@@ -19638,17 +19716,35 @@
         "output.1e5122f5d2b887fc29ef",
         "output.34cd3dd40d954365f90e",
         "output.3a448b11bf3854245512",
+        "output.445fe59c7c30a9ba7b0e",
         "output.4a67a2ba27ee934ed454",
+        "output.5ad35d8df662e41e90b9",
         "output.605461bbcdb0e1752743",
+        "output.69963bc7c3e934dc40b7",
         "output.6bbe51e04c5d31e511a3",
+        "output.70c25fe7cf16e6e87c1a",
+        "output.74069dcd64f213fb4c19",
+        "output.7ee512b6a48a128a25ae",
+        "output.834f80fc71134867af7c",
         "output.85dc287615e2bbfce37e",
         "output.972e32cf0d7f704c4f44",
         "output.9ff47c005450d2d977e0",
+        "output.a610d1c3ecf2806ca4a6",
+        "output.af7837340e1beeaceb7e",
         "output.afb1b9930d7facc3b8ca",
+        "output.b16188b3b9eed8f79586",
         "output.bec1a3c44a6beed09e04",
+        "output.bee1803015656ccf098a",
         "output.c059d3006270e28976df",
         "output.c4abae09ee514887c074",
+        "output.c9ac38365963d4196581",
+        "output.d0e5ae8ac63cb59e1c2b",
+        "output.d8c107e04ba85eefe10c",
+        "output.d95c8df02ebd52ba44ac",
+        "output.dff5c75ea8a33ebcf8f0",
         "output.e2f548b5896bcaf9bc2e",
+        "output.e5af95a0bd70cac5d974",
+        "output.ee4a7f363abf0cbffaf5",
         "output.feacf76950ef03b3c310"
       ],
       "runtime_identity": {
@@ -19661,8 +19757,8 @@
       "id": "run.reference-proofs",
       "execution_kind": "derived",
       "command": "python3 scripts/generate_reference_proofs.py",
-      "started_at": "2026-08-29T00:10:00+09:00",
-      "completed_at": "2026-08-29T00:11:00+09:00",
+      "started_at": "2026-08-30T10:52:26Z",
+      "completed_at": "2026-08-30T10:52:26Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -19671,8 +19767,12 @@
           "digest": "sha256:c45387d366bfd584095650aa748435a56f12764a70b778bfcc04dce1792d2c78"
         },
         {
+          "input_id": "harness.control-plane-security",
+          "digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24"
+        },
+        {
           "input_id": "harness.integration",
-          "digest": "sha256:963e19d834c1f7e40f27e198d9efbb39509ee9d8f34b90b7b71316f04bf454ac"
+          "digest": "sha256:1c28611a8377f88f5c2ad769f0934c9e77e5fccd0f5713771acdfc50137eb262"
         },
         {
           "input_id": "harness.reference-proof",
@@ -19680,11 +19780,11 @@
         },
         {
           "input_id": "profile.container",
-          "digest": "sha256:cb402817a2d45cc6ee5be741fcb18f14b7ddada45cb7ed69c05841ec06e2bea0"
+          "digest": "sha256:82f42b90e9015b3b8b92d7117e50bc8c15b40d3a1d7aa1c343c848a12ae74dab"
         },
         {
           "input_id": "profile.implementation-variants",
-          "digest": "sha256:82c22310d25da715aa6b01533d895466843ab7694943f7971889b6d12ea710e2"
+          "digest": "sha256:d8f2ec60fb5f3a501b46254c95e271bb353bc9e9f727896266f48dfbb2a7714e"
         },
         {
           "input_id": "profile.local",
@@ -19692,19 +19792,19 @@
         },
         {
           "input_id": "runtime.go-container-toolchain",
-          "digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31"
+          "digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca"
         },
         {
           "input_id": "source.authority-inventory",
-          "digest": "sha256:45e4184d7400269f281d965ceb74a1fff1388c0161ba030e2467ea4dd1b83928"
+          "digest": "sha256:2df6670b6dcdb4862e4015f83849d8930eff289a4fcb0e6f6042367fdd49a4d7"
         },
         {
           "input_id": "source.control-plane-config",
-          "digest": "sha256:cda7ba0e9f31707c398102780a9f27f5c8dc9fec5e2a8a650f54858ee6d6752f"
+          "digest": "sha256:8b736ef8965f85ae70be5b186f06f0095837ba94a9c43b5ce181d4a5c693a08a"
         },
         {
           "input_id": "source.identity-device-workload",
-          "digest": "sha256:52f37dee10f57936aad19a9259de373d29d7c9f72de7ac0c05871720133ceee5"
+          "digest": "sha256:5e253e6b1f358c2c5428d985c0edcdb0a90f5b1abd021a84a37ed11a00babda7"
         },
         {
           "input_id": "source.policy-model",
@@ -20630,8 +20730,8 @@
       "id": "run.release-assets",
       "execution_kind": "derived",
       "command": "go run ./cmd/releaseassets",
-      "started_at": "2026-08-29T00:11:01+09:00",
-      "completed_at": "2026-08-29T00:12:00+09:00",
+      "started_at": "2026-08-30T10:57:55Z",
+      "completed_at": "2026-08-30T10:57:55Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -20640,16 +20740,16 @@
           "digest": "sha256:c45387d366bfd584095650aa748435a56f12764a70b778bfcc04dce1792d2c78"
         },
         {
+          "input_id": "harness.control-plane-security",
+          "digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24"
+        },
+        {
           "input_id": "harness.integration",
-          "digest": "sha256:963e19d834c1f7e40f27e198d9efbb39509ee9d8f34b90b7b71316f04bf454ac"
+          "digest": "sha256:1c28611a8377f88f5c2ad769f0934c9e77e5fccd0f5713771acdfc50137eb262"
         },
         {
           "input_id": "harness.local-labs",
           "digest": "sha256:1270f5982803d82ae5cbd03494c4a69e41327ce53760429ff3f0dc1ce2c594b3"
-        },
-        {
-          "input_id": "harness.reference-proof",
-          "digest": "sha256:307dc6743a5c9700a0ab2193f2d6f1e09304dd6af555a65be084b071dbd62c25"
         },
         {
           "input_id": "harness.skill-eval",
@@ -20657,7 +20757,7 @@
         },
         {
           "input_id": "profile.container",
-          "digest": "sha256:cb402817a2d45cc6ee5be741fcb18f14b7ddada45cb7ed69c05841ec06e2bea0"
+          "digest": "sha256:82f42b90e9015b3b8b92d7117e50bc8c15b40d3a1d7aa1c343c848a12ae74dab"
         },
         {
           "input_id": "profile.local",
@@ -20665,19 +20765,19 @@
         },
         {
           "input_id": "runtime.go-container-toolchain",
-          "digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31"
+          "digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca"
         },
         {
           "input_id": "source.authority-inventory",
-          "digest": "sha256:45e4184d7400269f281d965ceb74a1fff1388c0161ba030e2467ea4dd1b83928"
+          "digest": "sha256:2df6670b6dcdb4862e4015f83849d8930eff289a4fcb0e6f6042367fdd49a4d7"
         },
         {
           "input_id": "source.control-plane-config",
-          "digest": "sha256:cda7ba0e9f31707c398102780a9f27f5c8dc9fec5e2a8a650f54858ee6d6752f"
+          "digest": "sha256:8b736ef8965f85ae70be5b186f06f0095837ba94a9c43b5ce181d4a5c693a08a"
         },
         {
           "input_id": "source.identity-device-workload",
-          "digest": "sha256:52f37dee10f57936aad19a9259de373d29d7c9f72de7ac0c05871720133ceee5"
+          "digest": "sha256:5e253e6b1f358c2c5428d985c0edcdb0a90f5b1abd021a84a37ed11a00babda7"
         },
         {
           "input_id": "source.policy-model",
@@ -20689,44 +20789,15 @@
         }
       ],
       "output_ids": [
-        "output.06c8255bd83bce103a02",
-        "output.08399d8406f67fb4ac41",
-        "output.098b8f614fe3afdbb3e3",
-        "output.09be51a01845cbad0fdd",
-        "output.17093b49484da44b9a8a",
-        "output.1a8a0701badcfb18a4ff",
-        "output.1dddefe046a32d87ac84",
-        "output.445fe59c7c30a9ba7b0e",
-        "output.4bb71b53dba96b31f24e",
-        "output.5ad35d8df662e41e90b9",
-        "output.6855c64e076c89065b7b",
-        "output.69963bc7c3e934dc40b7",
-        "output.70c25fe7cf16e6e87c1a",
-        "output.74069dcd64f213fb4c19",
-        "output.7ee512b6a48a128a25ae",
-        "output.834f80fc71134867af7c",
-        "output.a610d1c3ecf2806ca4a6",
-        "output.a859f137cb315aeae3b6",
-        "output.aa0af5a464a882751a38",
-        "output.af7837340e1beeaceb7e",
-        "output.b16188b3b9eed8f79586",
-        "output.bee1803015656ccf098a",
-        "output.c9ac38365963d4196581",
-        "output.d0e5ae8ac63cb59e1c2b",
-        "output.d8c107e04ba85eefe10c",
-        "output.d95c8df02ebd52ba44ac",
-        "output.dff5c75ea8a33ebcf8f0",
-        "output.e5af95a0bd70cac5d974",
-        "output.e64de97dfc35dab1f0fd",
-        "output.ee4a7f363abf0cbffaf5"
+        "output.a859f137cb315aeae3b6"
       ]
     },
     {
       "id": "run.skill-eval",
       "execution_kind": "runtime",
       "command": "make skill-eval && python3 scripts/generate_skill_evidence.py",
-      "started_at": "2026-08-28T00:00:00+09:00",
-      "completed_at": "2026-08-28T00:01:00+09:00",
+      "started_at": "2026-08-30T10:57:55Z",
+      "completed_at": "2026-08-30T10:57:55Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -20740,7 +20811,7 @@
         },
         {
           "input_id": "runtime.go-container-toolchain",
-          "digest": "sha256:a69a0592dc2fbc6a4e102649d9c6feffd64142f9c70bfe9c0a4bb1a169f81c31"
+          "digest": "sha256:428172bd9c62bf62bf7abcb2a76fbbaa611a99f01ce17fe73f0fff0e7c9960ca"
         },
         {
           "input_id": "source.skill-router",
@@ -20751,6 +20822,7 @@
         "output.150fd2617043b85b896f",
         "output.1cfa90bdbf98ea6fb16b",
         "output.29efd3667eea1f1b0c47",
+        "output.4bb71b53dba96b31f24e",
         "output.7e52e5dde919c3a5b80f",
         "output.8169d9b9d60e6df67e3f",
         "output.f92d105e77b89ea13fe7"

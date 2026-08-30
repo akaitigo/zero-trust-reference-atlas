@@ -69,18 +69,18 @@ scenarios:
     gaps: [clock-skewとsignal-conflictの境界値は未実行]
   - id: refusal
     component_ids: [keycloak, posture, authz, opa, envoy, resource, runner]
-    source: {path: evidence/definitive/integration-scenarios.json, selectors: [token-theft-replay, network-bypass]}
-    assertions: [stolen-token-context-denied, direct-resource-route-denied]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [wrong-client-identity, token-theft-replay, decision-header-spoof, policy-method-boundary, control-plane-low-privilege, network-bypass]}
+    assertions: [wrong-client-denied, stolen-token-context-denied, forged-decision-replaced, method-default-deny, low-privilege-admin-denied, direct-resource-route-denied]
     gaps: [DPoP proof replayとspoofed decision headerは未実行]
   - id: failure
     component_ids: [keycloak, posture, authz, opa, envoy, otel]
-    source: {path: evidence/definitive/integration-scenarios.json, selectors: [posture-outage, policy-outage, idp-outage, telemetry-outage-deny]}
-    assertions: [pip-fail-closed, pdp-fail-closed, idp-fail-closed, telemetry-loss-does-not-bypass]
-    gaps: [partition、offline degraded、backup lossは未実行]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [posture-outage, policy-outage, idp-outage, telemetry-outage-deny, offline-default-deny]}
+    assertions: [pip-fail-closed, pdp-fail-closed, idp-fail-closed, telemetry-loss-does-not-bypass, combined-control-plane-offline-default-deny]
+    gaps: [Network partition、明示的emergency degraded allow、backup lossは未実行]
   - id: recovery
     component_ids: [keycloak, posture, authz, opa, envoy, otel]
-    source: {path: evidence/definitive/integration-scenarios.json, selectors: [recovery, idp-recovery, telemetry-recovery]}
-    assertions: [fresh-token-required, fresh-decision-required, telemetry-export-resumed]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [recovery, idp-recovery, telemetry-recovery, offline-recovery]}
+    assertions: [fresh-token-required, fresh-decision-required, telemetry-export-resumed, combined-control-plane-fresh-recovery]
     gaps: [backup restoreとpartition healは未実行]
   - id: migration
     component_ids: [workload-ca, envoy, resource]
@@ -94,9 +94,9 @@ scenarios:
     gaps: [時間制限付き人手handoffとretention access reviewは未実行]
   - id: security
     component_ids: [keycloak, posture, authz, opa, envoy, resource, runner, otel]
-    source: {path: evidence/definitive/integration-scenarios.json, selectors: [token-theft-replay, network-bypass, revocation-propagation]}
-    assertions: [token-replay-contained, network-bypass-contained, revoked-token-denied]
-    gaps: [Control Plane abuse、DPoP replay、Policy bundle改ざんは未実行]
+    source: {path: evidence/definitive/integration-scenarios.json, selectors: [token-theft-replay, decision-header-spoof, control-plane-low-privilege, network-bypass, rfc7009-token-revocation, revocation-propagation]}
+    assertions: [token-replay-contained, forged-decision-contained, low-privilege-control-plane-change-denied, network-bypass-contained, rfc7009-revoked-token-denied, disabled-client-token-denied]
+    gaps: [DPoP replay、Policy bundle改ざん、IdP/PDP/Telemetry全管理APIのrole separationは未実行]
   - id: performance
     component_ids: [keycloak, posture, authz, opa, envoy, resource, otel]
     source: {path: evidence/definitive/performance.json, selectors: []}

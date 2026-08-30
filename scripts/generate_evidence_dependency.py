@@ -18,6 +18,7 @@ ROOT = Path(os.environ.get("ZERO_TRUST_ATLAS_ROOT", Path(__file__).resolve().par
 CORE_COMMIT = "072d7ca77981f51754e824d70c6d4ecd55ea67e5"
 BASELINE_PATH = ROOT / "baseline/evidence-dependency-v1.json"
 GRAPH_PATH = ROOT / "evidence/dependency-graph.json"
+RERUN_LEDGER_PATH = ROOT / "evidence/rerun-ledger.json"
 PLAN_PATH = ROOT / "evidence/scenarios/closure-plan.json"
 INDEX_PATH = ROOT / "evidence/scenarios/index.json"
 CAPTURED_AT = "2026-08-29T01:00:00+09:00"
@@ -117,6 +118,33 @@ INPUT_GROUPS: list[dict[str, Any]] = [
             "integration/scripts/scenarios.sh",
             "integration/scripts/up.sh",
         ],
+    },
+    {
+        "id": "harness.control-plane-security",
+        "kind": "harness",
+        "members": [
+            "cmd/ztcomponent/main_test.go",
+            "reviews/control-plane-review.md",
+        ],
+    },
+    {
+        "id": "harness.evidence-dependency-tests",
+        "kind": "harness",
+        "members": [
+            "scripts/test_evidence_dependency.py",
+            "fixtures/evidence-dependency/closure-plan-shrink.fixture.json",
+            "fixtures/evidence-dependency/input-change-digest-only.fixture.json",
+            "fixtures/evidence-dependency/output-omission.fixture.json",
+            "fixtures/evidence-dependency/output-relocation.fixture.json",
+            "fixtures/evidence-dependency/profile-threshold-shrink.fixture.json",
+            "fixtures/evidence-dependency/proof-structure-shrink.fixture.json",
+            "fixtures/evidence-dependency/rerun-ledger-digest-mismatch.fixture.json",
+        ],
+    },
+    {
+        "id": "harness.evidence-dependency-generator",
+        "kind": "harness",
+        "members": ["scripts/generate_evidence_dependency.py"],
     },
     {
         "id": "harness.authority-audit",
@@ -258,6 +286,29 @@ def write_or_check(path: Path, data: bytes, check: bool) -> None:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
+
+
+def load_rerun_ledger() -> dict[str, Any]:
+    if not RERUN_LEDGER_PATH.is_file():
+        return {
+            "schema_version": 1,
+            "id": "zero-trust-evidence-rerun-ledger-v1",
+            "atlas_id": "zero-trust-reference-atlas",
+            "runs": [],
+        }
+    ledger = load_json(RERUN_LEDGER_PATH)
+    if (
+        ledger.get("schema_version") != 1
+        or ledger.get("id") != "zero-trust-evidence-rerun-ledger-v1"
+        or ledger.get("atlas_id") != "zero-trust-reference-atlas"
+        or not isinstance(ledger.get("runs"), list)
+    ):
+        raise RuntimeError("Evidence rerun ledger identityが不正です")
+    return ledger
+
+
+def rfc3339_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def aggregate_members(members: list[str]) -> str:
@@ -481,8 +532,8 @@ def discover_output_paths() -> list[str]:
 
 
 def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str]) -> tuple[str, list[str], str]:
-    local = ["source.policy-model", "source.identity-device-workload", "harness.local-labs", "runtime.go-container-toolchain", "profile.local"]
-    container = ["source.policy-model", "source.identity-device-workload", "source.control-plane-config", "harness.integration", "runtime.go-container-toolchain", "profile.container"]
+    local = ["source.policy-model", "source.identity-device-workload", "harness.local-labs", "harness.control-plane-security", "runtime.go-container-toolchain", "profile.local"]
+    container = ["source.policy-model", "source.identity-device-workload", "source.control-plane-config", "harness.integration", "harness.control-plane-security", "runtime.go-container-toolchain", "profile.container"]
     authority = ["source.authority-inventory", "harness.authority-audit", "runtime.go-container-toolchain", "profile.local"]
     authority_outputs = [
         path_to_id[candidate]
@@ -523,18 +574,132 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
     if path == "evidence/scenarios/index.json":
         return "scenario-proof", proof + proof_ids, "run.reference-proofs"
     if path == "evidence/scenarios/closure-plan.json":
-        return "closure-plan", proof + [path_to_id["evidence/scenarios/index.json"]], "run.closure-plan"
+        return "closure-plan", proof + ["harness.evidence-dependency-generator", path_to_id["evidence/scenarios/index.json"]], "run.closure-plan"
     if path.startswith("evals/") or path.endswith("generated/skill-eval.json"):
         return "skill-eval", skill, "run.skill-eval"
     if path.startswith("evidence/records/"):
         record = load_json(ROOT / path)
         artifact = record.get("artifact", {}).get("uri")
         deps = [path_to_id[artifact]] if artifact in path_to_id else local
-        return "derived-evidence", deps + ["harness.reference-proof"], "run.release-assets"
+        if artifact == "evidence/definitive/integration-scenarios.json":
+            run_id = "run.container-integration"
+        elif isinstance(artifact, str) and artifact.startswith("evidence/definitive/"):
+            run_id = "run.integration-derived"
+        elif artifact == "evidence/generated/skill-eval.json":
+            run_id = "run.skill-eval"
+        elif isinstance(artifact, str) and artifact.startswith("evidence/generated/"):
+            run_id = "run.local-labs"
+        else:
+            run_id = "run.release-assets"
+        return "derived-evidence", deps, run_id
     if path == "provenance.yaml":
         deps = local + container + authority + skill
         return "derived-evidence", list(dict.fromkeys(deps)), "run.release-assets"
     return "derived-evidence", proof, "run.release-assets"
+
+
+def graph_nodes(output_paths: list[str]) -> tuple[dict[str, str], dict[str, dict[str, Any]]]:
+    path_to_id = {path: output_id(path) for path in output_paths}
+    proof_ids = [path_to_id[path] for path in output_paths if path.startswith("evidence/scenarios/behaviors/")]
+    outputs_by_id: dict[str, dict[str, Any]] = {}
+    for path in output_paths:
+        kind, depends_on, run_id = output_contract(path, path_to_id, proof_ids)
+        outputs_by_id[path_to_id[path]] = {
+            "id": path_to_id[path],
+            "kind": kind,
+            "path": path,
+            "digest": sha((ROOT / path).read_bytes()),
+            "depends_on": list(dict.fromkeys(depends_on)),
+            "status": "current",
+            "run_id": run_id,
+        }
+    return path_to_id, outputs_by_id
+
+
+def record_reruns(run_ids: list[str], output_paths: list[str]) -> None:
+    unknown = sorted(set(run_ids) - set(RUNS))
+    if unknown:
+        raise RuntimeError(f"未知のEvidence rerun IDです: {unknown[0]}")
+    _, outputs = graph_nodes(output_paths)
+    input_ids = {group["id"] for group in INPUT_GROUPS}
+    input_digests = {group["id"]: aggregate_members(group["members"]) for group in INPUT_GROUPS}
+    ledger = load_rerun_ledger()
+    entries = {entry["id"]: entry for entry in ledger["runs"]}
+    recorded_at = rfc3339_now()
+    for run_id in run_ids:
+        selected = sorted((item for item in outputs.values() if item["run_id"] == run_id), key=lambda item: item["path"])
+        if not selected:
+            raise RuntimeError(f"Evidence rerunに対応するoutputがありません: {run_id}")
+        ancestors: set[str] = set()
+        for output in selected:
+            ancestors.update(ancestor_inputs(output["id"], outputs, input_ids))
+        entry = {
+            "id": run_id,
+            "command": RUNS[run_id]["command"],
+            "started_at": recorded_at,
+            "completed_at": recorded_at,
+            "result": "passed",
+            "attempts": 1,
+            "input_bindings": [
+                {"input_id": input_id, "digest": input_digests[input_id]} for input_id in sorted(ancestors)
+            ],
+            "output_bindings": [
+                {"output_id": output["id"], "path": output["path"], "digest": output["digest"]}
+                for output in selected
+            ],
+        }
+        if "runtime_identity" in RUNS[run_id]:
+            entry["runtime_identity"] = RUNS[run_id]["runtime_identity"]
+        if run_id == "run.container-integration":
+            report = load_json(ROOT / "evidence/definitive/integration-scenarios.json")
+            entry["runtime_identity"] = {
+                "profile": report["profile"],
+                "components": [f"{item['id']}-{item['version']}" for item in report["components"]],
+                "isolation": report["isolation"],
+            }
+            entry["started_at"] = report["isolation"]["run_started_at"]
+            entry["completed_at"] = report["isolation"]["run_completed_at"]
+        entries[run_id] = entry
+    ledger["runs"] = [entries[key] for key in sorted(entries)]
+    RERUN_LEDGER_PATH.write_bytes(render(ledger))
+
+
+def valid_rerun_entry(
+    entry: dict[str, Any] | None,
+    run_id: str,
+    input_ids: set[str],
+    output_ids: list[str],
+    input_digests: dict[str, str],
+    outputs: dict[str, dict[str, Any]],
+) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    if (
+        entry.get("id") != run_id
+        or entry.get("command") != RUNS[run_id]["command"]
+        or entry.get("result") != "passed"
+        or entry.get("attempts") != 1
+    ):
+        return False
+    try:
+        started = datetime.fromisoformat(entry["started_at"].replace("Z", "+00:00"))
+        completed = datetime.fromisoformat(entry["completed_at"].replace("Z", "+00:00"))
+    except (KeyError, TypeError, ValueError):
+        return False
+    if completed < started:
+        return False
+    actual_inputs = {item.get("input_id"): item.get("digest") for item in entry.get("input_bindings", [])}
+    if actual_inputs != {input_id: input_digests[input_id] for input_id in input_ids}:
+        return False
+    actual_outputs = {
+        item.get("output_id"): {"path": item.get("path"), "digest": item.get("digest")}
+        for item in entry.get("output_bindings", [])
+    }
+    expected_outputs = {
+        output_id: {"path": outputs[output_id]["path"], "digest": outputs[output_id]["digest"]}
+        for output_id in output_ids
+    }
+    return actual_outputs == expected_outputs
 
 
 def ancestor_inputs(node_id: str, outputs: dict[str, dict[str, Any]], input_ids: set[str], visiting: set[str] | None = None) -> set[str]:
@@ -651,29 +816,29 @@ def build_graph(baseline: dict[str, Any], output_paths: list[str]) -> dict[str, 
             }
         )
     input_digests = {item["id"]: item["current_digest"] for item in inputs}
-    path_to_id = {path: output_id(path) for path in output_paths}
-    proof_ids = [path_to_id[path] for path in output_paths if path.startswith("evidence/scenarios/behaviors/")]
-    outputs_by_id: dict[str, dict[str, Any]] = {}
-    for path in output_paths:
-        kind, depends_on, run_id = output_contract(path, path_to_id, proof_ids)
-        outputs_by_id[path_to_id[path]] = {
-            "id": path_to_id[path],
-            "kind": kind,
-            "path": path,
-            "digest": sha((ROOT / path).read_bytes()),
-            "depends_on": list(dict.fromkeys(depends_on)),
-            "status": "current",
-            "run_id": run_id,
-        }
+    _, outputs_by_id = graph_nodes(output_paths)
     input_ids = set(input_digests)
     run_outputs: dict[str, list[str]] = {run_id: [] for run_id in RUNS}
     run_inputs: dict[str, set[str]] = {run_id: set() for run_id in RUNS}
-    affected = False
+    ledger_entries = {entry["id"]: entry for entry in load_rerun_ledger()["runs"] if isinstance(entry, dict) and "id" in entry}
+    valid_runs: dict[str, bool] = {}
     for output in outputs_by_id.values():
         ancestors = ancestor_inputs(output["id"], outputs_by_id, input_ids)
         run_outputs[output["run_id"]].append(output["id"])
         run_inputs[output["run_id"]].update(ancestors)
-        if ancestors & changed_ids:
+    for run_id in RUNS:
+        valid_runs[run_id] = valid_rerun_entry(
+            ledger_entries.get(run_id),
+            run_id,
+            run_inputs[run_id],
+            sorted(run_outputs[run_id]),
+            input_digests,
+            outputs_by_id,
+        ) if run_outputs[run_id] else False
+    affected = False
+    for output in outputs_by_id.values():
+        ancestors = ancestor_inputs(output["id"], outputs_by_id, input_ids)
+        if ancestors & changed_ids and not valid_runs[output["run_id"]]:
             output["status"] = "stale"
             affected = True
     runs = []
@@ -681,21 +846,29 @@ def build_graph(baseline: dict[str, Any], output_paths: list[str]) -> dict[str, 
         ids = sorted(run_outputs[run_id])
         if not ids:
             continue
+        entry = ledger_entries.get(run_id) if valid_runs[run_id] else None
         run = {
             "id": run_id,
             "execution_kind": definition["execution_kind"],
             "command": definition["command"],
-            "started_at": definition["started_at"],
-            "completed_at": definition["completed_at"],
+            "started_at": entry["started_at"] if entry else definition["started_at"],
+            "completed_at": entry["completed_at"] if entry else definition["completed_at"],
             "result": "passed",
             "attempts": 1,
             "input_bindings": [
-                {"input_id": input_id, "digest": input_digests[input_id] if input_id not in changed_ids else baseline_inputs[input_id]["baseline_digest"]}
+                {
+                    "input_id": input_id,
+                    "digest": input_digests[input_id]
+                    if valid_runs[run_id] or input_id not in changed_ids
+                    else baseline_inputs[input_id]["baseline_digest"],
+                }
                 for input_id in sorted(run_inputs[run_id])
             ],
             "output_ids": ids,
         }
-        if "runtime_identity" in definition:
+        if entry and "runtime_identity" in entry:
+            run["runtime_identity"] = entry["runtime_identity"]
+        elif "runtime_identity" in definition:
             run["runtime_identity"] = definition["runtime_identity"]
         runs.append(run)
     structures = [
@@ -727,17 +900,40 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--initialize-baseline", action="store_true")
+    parser.add_argument("--extend-baseline", action="store_true")
+    parser.add_argument("--record-rerun", action="append", default=[])
     args = parser.parse_args()
-    if args.check and args.initialize_baseline:
-        raise RuntimeError("--checkと--initialize-baselineは同時指定できません")
+    if args.check and (args.initialize_baseline or args.extend_baseline or args.record_rerun):
+        raise RuntimeError("--checkはbaseline初期化またはrerun記録と同時指定できません")
+    if args.initialize_baseline and args.extend_baseline:
+        raise RuntimeError("baseline初期化と加法拡張は同時指定できません")
     index = load_json(INDEX_PATH)
     plan = build_closure_plan(index)
     write_or_check(PLAN_PATH, render(plan), args.check)
     output_paths = discover_output_paths()
+    if args.record_rerun:
+        record_reruns(args.record_rerun, output_paths)
     if args.initialize_baseline:
         if BASELINE_PATH.exists():
             raise RuntimeError("Evidence dependency baselineは既に存在します")
         baseline = build_baseline(index, plan, output_paths)
+        write_or_check(BASELINE_PATH, render(baseline), False)
+    elif args.extend_baseline:
+        baseline = load_json(BASELINE_PATH)
+        known = {item["id"] for item in baseline["inputs"]}
+        additions = [
+            {
+                "id": group["id"],
+                "kind": group["kind"],
+                "members": group["members"],
+                "baseline_digest": aggregate_members(group["members"]),
+            }
+            for group in INPUT_GROUPS
+            if group["id"] not in known
+        ]
+        if not additions:
+            raise RuntimeError("Evidence dependency baselineに追加対象がありません")
+        baseline["inputs"].extend(additions)
         write_or_check(BASELINE_PATH, render(baseline), False)
     elif not BASELINE_PATH.is_file():
         raise RuntimeError("baseline/evidence-dependency-v1.jsonがありません。初回だけ--initialize-baselineを使用してください")

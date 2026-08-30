@@ -14,7 +14,7 @@ axes:
   - {id: control-behavior-granularity, state: partial, evidence_paths: [inventory/definitive-v2.yaml, evidence/scenarios/index.json], gap: 91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定したが、専用Runtime Closureは0、Scenario gapは910、Authority atomic bindingは0でCore v2専用Target・Claim・Verification closureは未完}
   - {id: implementation-variants, state: planned, evidence_paths: [integration/reference-system.yaml, evidence/scenarios/index.json], gap: OPA/OpenFGAの2 profileを宣言したがOpenFGAはE2E未接続で、第二IdP・PEP・Telemetryを含むVariant Inventoryもpartial}
   - {id: integrated-reference-system, state: partial, evidence_paths: [integration/reference-system.yaml, integration/compose.yaml, evidence/definitive/reference-system-scenarios.json, evidence/scenarios/index.json, scripts/report_dedicated_runtime.py, scripts/test_atomic_evidence_reporter.py], gap: 10 Scenarioの統合実行と原子的Evidence Reporterは固定したがfull dedicated runtime bundleはなく、Surface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 0/910、Variant cell Closure 0/1,820、Authority atomic binding 0、第二実装LaneとCloud/Hybrid Laneも未実装}
-  - {id: identity-lifecycle, state: partial, evidence_paths: [integration/keycloak/realm.json, evidence/definitive/integration-scenarios.json], gap: Identity Proofing・WebAuthn・Authenticator recoveryが未実装}
+  - {id: identity-lifecycle, state: partial, evidence_paths: [integration/keycloak/realm.json, evidence/definitive/integration-scenarios.json], gap: 実Client Credentialsのwrong-client拒否は追加したが、Identity Proofing・WebAuthn・Authenticator recovery・Secret rotationが未実装}
   - {id: device-posture, state: partial, evidence_paths: [cmd/ztcomponent/main.go, evidence/definitive/integration-scenarios.json], gap: 実MDM/EDR attestationと署名済みPostureがない}
   - {id: workload-identity, state: partial, evidence_paths: [cmd/ztpki/main.go, evidence/definitive/integration-scenarios.json], gap: SPIFFE Workload API・attestation・federationが未実装}
   - {id: policy-decision, state: verified, evidence_paths: [integration/opa/zero_trust.rego, evidence/definitive/integration-scenarios.json], gap: ""}
@@ -22,14 +22,14 @@ axes:
   - {id: network-segmentation, state: verified, evidence_paths: [integration/compose.yaml, evidence/definitive/integration-scenarios.json], gap: ""}
   - {id: data-protection, state: partial, evidence_paths: [evidence/generated/data-protection.json], gap: 実Resourceでのfield masking・DLP・key lifecycleがない}
   - {id: continuous-evaluation, state: partial, evidence_paths: [evidence/generated/continuous-evaluation.json, evidence/definitive/integration-scenarios.json], gap: 長期Channel再評価と分散Event orderingがない}
-  - {id: revocation, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: RFC 7009 refresh revocation・back-channel logout・SVID失効がない}
+  - {id: revocation, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: RFC 7009 access token revokeとintrospection inactiveは実行したが、refresh revocation・back-channel logout・SVID失効がない}
   - {id: token-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
   - {id: decision-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
   - {id: log-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
   - {id: trace-artifact, state: partial, evidence_paths: [evidence/definitive/distributed-traces.json], gap: Authz→Resourceのparent/child Spanは実証したがEnvoy・IdP・Posture・PDP Spanと拒否系Traceがない}
   - {id: metric-artifact, state: partial, evidence_paths: [evidence/definitive/performance.json, evidence/definitive/runtime-metrics.json], gap: OTLP monotonic Sumはあるがcounter restart continuity・error budget・SLO・costがない}
-  - {id: threat-refusal-bypass, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: DPoP replay・header/decision spoof・control-plane abuseが未実装}
-  - {id: failure-recovery, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: partition・offline/degraded・backup restoreが未実装}
+  - {id: threat-refusal-bypass, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json, reviews/control-plane-review.md], gap: header/decision spoofとPosture管理APIの低権限拒否は実行したが、DPoP replay・Policy bundle改ざん・全Control Plane role separationが未実装}
+  - {id: failure-recovery, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: IdP+PDP同時offlineのdefault denyとfresh recoveryは実行したが、Network partition・明示的emergency degraded allow・backup restoreが未実装}
   - {id: operations-exercise, state: partial, evidence_paths: [evidence/definitive/operations-exercise.json], gap: 自動Decision再構成はあるが時間制限付き人手handoffと欠落Signal演習がない}
   - {id: performance-capacity, state: partial, evidence_paths: [evidence/definitive/performance.json], gap: cache比較・saturation・soak・可用性SLOがない}
   - {id: migration-evolution, state: partial, evidence_paths: [evidence/generated/migration-shadow-cutover.json], gap: 実Proxy/IdP/Policy Engine間のshadow cutoverとupgrade rollbackがない}

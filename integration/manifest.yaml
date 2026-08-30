@@ -31,16 +31,23 @@ reference_environments:
     component_ids: [cloud-control-plane]
     closure: 認可されたCloud accountでIdP、Workload、Policy、Enforcement、Private Network、Telemetryを接続しcloud-live Evidenceを採取する。
 required_scenarios:
+  - {id: wrong-client-identity, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: token-theft-replay, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: decision-header-spoof, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: policy-method-boundary, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: control-plane-low-privilege, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: stale-posture, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: policy-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: revocation-propagation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: rfc7009-token-revocation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: network-bypass, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: credential-rotation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: recovery, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: posture-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: idp-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: telemetry-outage-deny, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: offline-default-deny, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: offline-recovery, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
 assurance_artifacts:
   product_comparison: {state: partial, path: evidence/definitive/policy-comparison.json}
   performance: {state: partial, path: evidence/definitive/performance.json}
@@ -49,7 +56,7 @@ assurance_artifacts:
   distributed_trace: {state: partial, path: evidence/definitive/distributed-traces.json}
   runtime_metric: {state: partial, path: evidence/definitive/runtime-metrics.json}
   privacy_review: {state: planned, path: reviews/privacy-review.md}
-  control_plane_review: {state: planned, path: reviews/control-plane-review.md}
+  control_plane_review: {state: partial, path: reviews/control-plane-review.md}
   skill_eval: {state: planned, path: evals/zero-trust-router.definitive-skill-eval.json}
   cloud_integration: {state: planned, path: docs/CLOUD_INTEGRATION.md}
   fe_parity: {state: partial, path: definitive/zero-trust-depth-parity.json}

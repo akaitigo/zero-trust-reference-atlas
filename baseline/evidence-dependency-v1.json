@@ -168,6 +168,38 @@
         "inventory/definitive-v2.yaml"
       ],
       "baseline_digest": "sha256:82c22310d25da715aa6b01533d895466843ab7694943f7971889b6d12ea710e2"
+    },
+    {
+      "id": "harness.control-plane-security",
+      "kind": "harness",
+      "members": [
+        "cmd/ztcomponent/main_test.go",
+        "reviews/control-plane-review.md"
+      ],
+      "baseline_digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24"
+    },
+    {
+      "id": "harness.evidence-dependency-tests",
+      "kind": "harness",
+      "members": [
+        "scripts/test_evidence_dependency.py",
+        "fixtures/evidence-dependency/closure-plan-shrink.fixture.json",
+        "fixtures/evidence-dependency/input-change-digest-only.fixture.json",
+        "fixtures/evidence-dependency/output-omission.fixture.json",
+        "fixtures/evidence-dependency/output-relocation.fixture.json",
+        "fixtures/evidence-dependency/profile-threshold-shrink.fixture.json",
+        "fixtures/evidence-dependency/proof-structure-shrink.fixture.json",
+        "fixtures/evidence-dependency/rerun-ledger-digest-mismatch.fixture.json"
+      ],
+      "baseline_digest": "sha256:4d51cf4e5b00790d43f09de95d6bcdc6cb4b330c63c1e1b9f3760d6a36f1d807"
+    },
+    {
+      "id": "harness.evidence-dependency-generator",
+      "kind": "harness",
+      "members": [
+        "scripts/generate_evidence_dependency.py"
+      ],
+      "baseline_digest": "sha256:eddb54ed1473b6178baedf1a3788f564048f943b1c1cfa9b58972d4a67aeb9c7"
     }
   ],
   "required_output_paths": [
