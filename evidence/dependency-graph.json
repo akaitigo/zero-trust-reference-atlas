@@ -172,8 +172,8 @@
         "scripts/generate_evidence_dependency.py"
       ],
       "baseline_digest": "sha256:eddb54ed1473b6178baedf1a3788f564048f943b1c1cfa9b58972d4a67aeb9c7",
-      "current_digest": "sha256:3a62ffcf5b8a2acfb989f83a6a42d021f5232daf224bab10d921e9fa1a06b79e",
-      "observed_at": "2026-08-30T21:55:24Z"
+      "current_digest": "sha256:1ec2966a8765cd58cfe85764c5bfa01800ab974cb8a681652bb655ed26b7cb1b",
+      "observed_at": "2026-08-30T22:40:55Z"
     },
     {
       "id": "harness.gap-staging",
@@ -183,8 +183,8 @@
         "scripts/test_surface_inventory_gap.py"
       ],
       "baseline_digest": "sha256:e5bb3f2dbb99547aaa3a6c4b1eaacc4f59cef809fcabbd72dcf8e5894491c4ad",
-      "current_digest": "sha256:b876828246ffefb43e6235e10ff86758a51bff4a63531ca15c6cee6434e6452b",
-      "observed_at": "2026-08-30T22:06:40Z"
+      "current_digest": "sha256:8b1b5040da23aafd4a5b1feab1ec087028dfde61042c6a61c721fbf716219dc3",
+      "observed_at": "2026-08-30T22:40:55Z"
     },
     {
       "id": "harness.core-v2-root-candidate",
@@ -198,7 +198,7 @@
       ],
       "baseline_digest": "sha256:573b21d202bfb7ec112b0c1ab5fa28a78498262302b19734dc349ad16376d65d",
       "current_digest": "sha256:eafc90e0bf57c6a352dcb55ea9f33c3d3188462a466b60fc6437a621aa746fcb",
-      "observed_at": "2026-08-30T22:06:40Z"
+      "observed_at": "2026-08-30T22:40:55Z"
     },
     {
       "id": "harness.tranche-004-contract",
@@ -210,6 +210,20 @@
       ],
       "baseline_digest": "sha256:5b16ca92ed708c13be78f9be5619575ad929f82fddb0b057dc0c50e7d9bf5bf0",
       "current_digest": "sha256:5b16ca92ed708c13be78f9be5619575ad929f82fddb0b057dc0c50e7d9bf5bf0",
+      "observed_at": "2026-08-28T16:00:00Z"
+    },
+    {
+      "id": "harness.tranche-005-plan",
+      "kind": "harness",
+      "members": [
+        "schemas/tranche-runtime-plan.schema.json",
+        "fixtures/tranche-005/plan-negative.fixture.json",
+        "scripts/generate_tranche_005_plan.py",
+        "scripts/verify_tranche_005_plan.py",
+        "scripts/test_tranche_005_plan.py"
+      ],
+      "baseline_digest": "sha256:a11b85f97228e8ee0a37a43aba2f714fed6f676b59c022e80c642677b9198177",
+      "current_digest": "sha256:a11b85f97228e8ee0a37a43aba2f714fed6f676b59c022e80c642677b9198177",
       "observed_at": "2026-08-28T16:00:00Z"
     },
     {
@@ -575910,7 +575924,7 @@
       "id": "output.fe2e4c99d9465fe99a52",
       "kind": "derived-evidence",
       "path": "inventory/surface-inventory-gap.json",
-      "digest": "sha256:532578f011ee3f8727614f9879aba5b08c6e6b76a12f3ac9b3189d786a529865",
+      "digest": "sha256:681b01ed977cd9f58f1fe324381bdea222bb515f352f7e91d3a2bb64c814fd5d",
       "depends_on": [
         "source.authority-inventory",
         "source.gap-staging-contract",
@@ -575922,12 +575936,34 @@
         "output.b86b401dd96f9949fcf8",
         "output.ff0fe31d14c55fd4a6c7",
         "output.4796db770649d27417c9",
+        "output.40b4dbd9c1dc2d3e22a5",
+        "output.b54fdac17b4cb6ee0ffe",
         "output.19b0da01d983148f2dbc",
         "output.703bfb6faf213aabdc5a",
         "output.96eaacfc379e526afa2c"
       ],
       "status": "current",
       "run_id": "run.gap-staging"
+    },
+    {
+      "id": "output.b54fdac17b4cb6ee0ffe",
+      "kind": "derived-evidence",
+      "path": "inventory/tranche-005-runtime-plan.json",
+      "digest": "sha256:360259fc8f8559274aacdf629ca1c6cfb1c2515130f42695c0f0b7128d463540",
+      "depends_on": [
+        "source.authority-inventory",
+        "source.control-plane-config",
+        "harness.tranche-005-plan",
+        "runtime.go-container-toolchain",
+        "profile.container",
+        "output.19b0da01d983148f2dbc",
+        "output.703bfb6faf213aabdc5a",
+        "output.96eaacfc379e526afa2c",
+        "output.4796db770649d27417c9",
+        "output.40b4dbd9c1dc2d3e22a5"
+      ],
+      "status": "current",
+      "run_id": "run.tranche-005-plan"
     },
     {
       "id": "output.a859f137cb315aeae3b6",
@@ -576605,8 +576641,8 @@
       "id": "run.closure-plan",
       "execution_kind": "derived",
       "command": "python3 scripts/generate_evidence_dependency.py",
-      "started_at": "2026-08-30T21:55:24Z",
-      "completed_at": "2026-08-30T21:55:24Z",
+      "started_at": "2026-08-30T22:40:55Z",
+      "completed_at": "2026-08-30T22:40:55Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -576652,7 +576688,7 @@
         },
         {
           "input_id": "harness.evidence-dependency-generator",
-          "digest": "sha256:3a62ffcf5b8a2acfb989f83a6a42d021f5232daf224bab10d921e9fa1a06b79e"
+          "digest": "sha256:1ec2966a8765cd58cfe85764c5bfa01800ab974cb8a681652bb655ed26b7cb1b"
         },
         {
           "input_id": "harness.integration",
@@ -576773,8 +576809,8 @@
       "id": "run.core-v2-root-candidate",
       "execution_kind": "derived",
       "command": "make core-v2-root-candidate core-v2-root-candidate-check",
-      "started_at": "2026-08-30T22:06:40Z",
-      "completed_at": "2026-08-30T22:06:40Z",
+      "started_at": "2026-08-30T22:40:55Z",
+      "completed_at": "2026-08-30T22:40:55Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -576824,7 +576860,7 @@
         },
         {
           "input_id": "harness.evidence-dependency-generator",
-          "digest": "sha256:3a62ffcf5b8a2acfb989f83a6a42d021f5232daf224bab10d921e9fa1a06b79e"
+          "digest": "sha256:1ec2966a8765cd58cfe85764c5bfa01800ab974cb8a681652bb655ed26b7cb1b"
         },
         {
           "input_id": "harness.integration",
@@ -577563,8 +577599,8 @@
       "id": "run.gap-staging",
       "execution_kind": "derived",
       "command": "make gap-staging gap-staging-check surface-inventory-gap-test",
-      "started_at": "2026-08-30T22:06:40Z",
-      "completed_at": "2026-08-30T22:06:40Z",
+      "started_at": "2026-08-30T22:40:55Z",
+      "completed_at": "2026-08-30T22:40:55Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -577614,11 +577650,11 @@
         },
         {
           "input_id": "harness.evidence-dependency-generator",
-          "digest": "sha256:3a62ffcf5b8a2acfb989f83a6a42d021f5232daf224bab10d921e9fa1a06b79e"
+          "digest": "sha256:1ec2966a8765cd58cfe85764c5bfa01800ab974cb8a681652bb655ed26b7cb1b"
         },
         {
           "input_id": "harness.gap-staging",
-          "digest": "sha256:b876828246ffefb43e6235e10ff86758a51bff4a63531ca15c6cee6434e6452b"
+          "digest": "sha256:8b1b5040da23aafd4a5b1feab1ec087028dfde61042c6a61c721fbf716219dc3"
         },
         {
           "input_id": "harness.integration",
@@ -577627,6 +577663,14 @@
         {
           "input_id": "harness.reference-proof",
           "digest": "sha256:1cd69d9d3341577c371857e63eae39f43515dd34e36281791b7dd1f4ee8c337f"
+        },
+        {
+          "input_id": "harness.tranche-004-contract",
+          "digest": "sha256:5b16ca92ed708c13be78f9be5619575ad929f82fddb0b057dc0c50e7d9bf5bf0"
+        },
+        {
+          "input_id": "harness.tranche-005-plan",
+          "digest": "sha256:a11b85f97228e8ee0a37a43aba2f714fed6f676b59c022e80c642677b9198177"
         },
         {
           "input_id": "harness.verification-matrix",
@@ -578951,8 +578995,8 @@
       "id": "run.tranche-004-contract",
       "execution_kind": "derived",
       "command": "make tranche-004-contract tranche-004-contract-check",
-      "started_at": "2026-08-30T21:55:24Z",
-      "completed_at": "2026-08-30T21:55:24Z",
+      "started_at": "2026-08-30T22:40:55Z",
+      "completed_at": "2026-08-30T22:40:55Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -578998,7 +579042,7 @@
         },
         {
           "input_id": "harness.evidence-dependency-generator",
-          "digest": "sha256:3a62ffcf5b8a2acfb989f83a6a42d021f5232daf224bab10d921e9fa1a06b79e"
+          "digest": "sha256:1ec2966a8765cd58cfe85764c5bfa01800ab974cb8a681652bb655ed26b7cb1b"
         },
         {
           "input_id": "harness.integration",
@@ -579063,11 +579107,135 @@
       }
     },
     {
+      "id": "run.tranche-005-plan",
+      "execution_kind": "derived",
+      "command": "make tranche-005-plan tranche-005-plan-check",
+      "started_at": "2026-08-30T22:40:55Z",
+      "completed_at": "2026-08-30T22:40:55Z",
+      "result": "passed",
+      "attempts": 1,
+      "input_bindings": [
+        {
+          "input_id": "harness.authority-audit",
+          "digest": "sha256:c45387d366bfd584095650aa748435a56f12764a70b778bfcc04dce1792d2c78"
+        },
+        {
+          "input_id": "harness.closure-progress-nonregression",
+          "digest": "sha256:3480b23fbdbd9173a489e07e0f6b660aa997e6a8df08eef40596f961c78872db"
+        },
+        {
+          "input_id": "harness.control-plane-security",
+          "digest": "sha256:494a9d5bdc4e5ea11724458b253131bfc2d9af39f0f3298229a446a3b60d0e24"
+        },
+        {
+          "input_id": "harness.core-v2-root-candidate",
+          "digest": "sha256:eafc90e0bf57c6a352dcb55ea9f33c3d3188462a466b60fc6437a621aa746fcb"
+        },
+        {
+          "input_id": "harness.dedicated-runtime",
+          "digest": "sha256:642ab1fae14845171a2c7c34620752a7502856560017018c3657895ac7fd35db"
+        },
+        {
+          "input_id": "harness.dedicated-runtime-authentication",
+          "digest": "sha256:77267ca9a78a53507e7e8b34cd7653920429f5dbf306655389eedc1b5055f19f"
+        },
+        {
+          "input_id": "harness.dedicated-runtime-authentication-recovery",
+          "digest": "sha256:8c78eb6cbd988db06e35ab9571e9e2b205dfb99836a809b13d1fcd836b4f6d23"
+        },
+        {
+          "input_id": "harness.dedicated-runtime-authentication-refusal",
+          "digest": "sha256:fc1c87d2e2286fbd24675b91babb820dfd9b17c0e51ccb7683d1ebf2034b8385"
+        },
+        {
+          "input_id": "harness.dedicated-runtime-authentication-security",
+          "digest": "sha256:ff3ea94cbdafb5aff7529324f0bb7f459bc792506bdc394d083e1fcf2b1527ca"
+        },
+        {
+          "input_id": "harness.dedicated-runtime-continuous-control-failure",
+          "digest": "sha256:b868656696307556582330dc282e3064760952b6be5c6f298c1ecaac9841521f"
+        },
+        {
+          "input_id": "harness.dedicated-runtime-mixed-failure",
+          "digest": "sha256:d11ba14e4fcbe233d2bc25535917acab08c53a68d4e11451a8d6b31cb4cb3f96"
+        },
+        {
+          "input_id": "harness.evidence-dependency-generator",
+          "digest": "sha256:1ec2966a8765cd58cfe85764c5bfa01800ab974cb8a681652bb655ed26b7cb1b"
+        },
+        {
+          "input_id": "harness.integration",
+          "digest": "sha256:3819c383b577ab2588d590a8ee4f81952b34c8b636976935f251751b03fe6da8"
+        },
+        {
+          "input_id": "harness.reference-proof",
+          "digest": "sha256:1cd69d9d3341577c371857e63eae39f43515dd34e36281791b7dd1f4ee8c337f"
+        },
+        {
+          "input_id": "harness.tranche-004-contract",
+          "digest": "sha256:5b16ca92ed708c13be78f9be5619575ad929f82fddb0b057dc0c50e7d9bf5bf0"
+        },
+        {
+          "input_id": "harness.tranche-005-plan",
+          "digest": "sha256:a11b85f97228e8ee0a37a43aba2f714fed6f676b59c022e80c642677b9198177"
+        },
+        {
+          "input_id": "harness.verification-matrix",
+          "digest": "sha256:4dfabeb30bca1e5e4dcf4c2300565dff6a0ff19b39038eb1cb65ef88acfb7ac0"
+        },
+        {
+          "input_id": "profile.container",
+          "digest": "sha256:3146a93b37108d21c560e7334c7ea251fd24e54db83f0477b5cba72b82e50412"
+        },
+        {
+          "input_id": "profile.implementation-variants",
+          "digest": "sha256:ec77f4d7a9cf962b09b476114d96a0fb8eb29f5819727eb23ff8d2e8d6531520"
+        },
+        {
+          "input_id": "profile.local",
+          "digest": "sha256:dca1fc91620e2a06b757ad1eb7c127f52c002a603537d5cb72a0aa33a317cbfd"
+        },
+        {
+          "input_id": "runtime.go-container-toolchain",
+          "digest": "sha256:d3c200b70dac46ce41b2f6b077d68ac9c756cffc8104fba0bcd8af9c10d4055e"
+        },
+        {
+          "input_id": "source.authority-inventory",
+          "digest": "sha256:33ba9c4e157e3d4e024db29443cd1322302ae6bfe0cbd16cfb56237f9d68536a"
+        },
+        {
+          "input_id": "source.control-plane-config",
+          "digest": "sha256:8f117812d1a0fdfdb4aa88d2b6fd5db03d4329fd6940f9d34c4b10e2ea7a8f5a"
+        },
+        {
+          "input_id": "source.identity-device-workload",
+          "digest": "sha256:36dd5126ed1145f6216fee0940ba85e0d69c9fb38aa0cd64172f7934dea295fb"
+        },
+        {
+          "input_id": "source.openfga-enforcement-lane",
+          "digest": "sha256:bb3a1ea8acce26026a13ae9a92d996a7401069d6b58214a90a7bdc8d395ef32a"
+        },
+        {
+          "input_id": "source.policy-model",
+          "digest": "sha256:80f26fa82f37aae3eb843bff6ee9d496b828f498f96ec5a547d11fcfdab5fcbb"
+        }
+      ],
+      "output_ids": [
+        "output.b54fdac17b4cb6ee0ffe"
+      ],
+      "runtime_identity": {
+        "runtime": "python3",
+        "profile": "local-plan-only-no-runtime",
+        "runtime_execution_performed": false,
+        "compose_started": false
+      }
+    },
+    {
       "id": "run.verification-matrix",
       "execution_kind": "derived",
       "command": "make verification-matrix verification-matrix-check",
-      "started_at": "2026-08-30T21:55:24Z",
-      "completed_at": "2026-08-30T21:55:24Z",
+      "started_at": "2026-08-30T22:40:55Z",
+      "completed_at": "2026-08-30T22:40:55Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -579113,7 +579281,7 @@
         },
         {
           "input_id": "harness.evidence-dependency-generator",
-          "digest": "sha256:3a62ffcf5b8a2acfb989f83a6a42d021f5232daf224bab10d921e9fa1a06b79e"
+          "digest": "sha256:1ec2966a8765cd58cfe85764c5bfa01800ab974cb8a681652bb655ed26b7cb1b"
         },
         {
           "input_id": "harness.integration",
@@ -580745,6 +580913,7 @@
     "evidence/scenarios/index.json",
     "inventory/core-v2-root-candidate.json",
     "inventory/surface-inventory-gap.json",
+    "inventory/tranche-005-runtime-plan.json",
     "provenance.yaml",
     "verification.matrix.yaml"
   ],

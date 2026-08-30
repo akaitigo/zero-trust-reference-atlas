@@ -68,6 +68,8 @@ def render() -> bytes:
         },
         "verification_gap": {
             "root_candidate": binding("inventory/core-v2-root-candidate.json"),
+            "latest_read_only_runtime_contract": binding("evidence/contracts/tranche-004.contract.json"),
+            "next_runtime_plan": binding("inventory/tranche-005-runtime-plan.json"),
             "matrix": binding("verification.matrix.yaml"),
             "scenario_index": binding("evidence/scenarios/index.json"),
             "closure_plan": binding("evidence/scenarios/closure-plan.json"),
@@ -81,6 +83,16 @@ def render() -> bytes:
             "authority_atomic_rows": index_summary["authority_atomic_rows"],
             "completion_eligible_rows": index_summary["completion_eligible_rows"],
             "planned_rows": plan["summary"]["planned_rows"],
+            "completion_effect": "none",
+        },
+        "runtime_progress": {
+            "latest_read_only_contract_id": "zero-trust-tranche-004-contract-v1",
+            "next_tranche_id": "zt-tranche-005",
+            "next_tranche_status": "planned-runtime-required",
+            "next_tranche_required_cells": 8,
+            "runtime_execution_performed": False,
+            "compose_started": False,
+            "semantic_credit": 0,
             "completion_effect": "none",
         },
         "depth_parity_gap": {

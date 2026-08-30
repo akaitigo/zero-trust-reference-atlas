@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+
+from __future__ import annotations
+
+import copy
+import json
+import unittest
+
+import generate_tranche_005_plan as generator
+import verify_tranche_005_plan as verifier
+
+
+def assign(target: dict, field: str, value) -> None:
+    parts = field.split(".")
+    current = target
+    for part in parts[:-1]:
+        current = current[int(part)] if isinstance(current, list) else current[part]
+    final = parts[-1]
+    if isinstance(current, list):
+        current[int(final)] = value
+    else:
+        current[final] = value
+
+
+def lookup(target: dict, field: str):
+    current = target
+    for part in field.split("."):
+        current = current[int(part)] if isinstance(current, list) else current[part]
+    return current
+
+
+class Tranche005PlanTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.document = generator.build_document()
+        cls.fixture = json.loads((generator.ROOT / generator.FIXTURE).read_text(encoding="utf-8"))
+
+    def test_current_plan_remains_open_and_exact(self) -> None:
+        verifier.verify_document(copy.deepcopy(self.document))
+        self.assertEqual(8, self.document["counts"]["runtime_gap_cells"])
+        self.assertEqual(0, self.document["counts"]["runtime_closed_cells"])
+        self.assertEqual("none", self.document["completion_effect"])
+
+    def test_negative_mutations_are_rejected(self) -> None:
+        self.assertEqual(11, len(self.fixture["mutations"]))
+        for mutation in self.fixture["mutations"]:
+            with self.subTest(mutation=mutation["id"]):
+                candidate = copy.deepcopy(self.document)
+                if mutation.get("operation") == "remove-last":
+                    candidate[mutation["field"]].pop()
+                else:
+                    value = lookup(candidate, mutation["value_from"]) if "value_from" in mutation else mutation["value"]
+                    assign(candidate, mutation["field"], value)
+                with self.assertRaisesRegex(RuntimeError, mutation["expected_error"]):
+                    verifier.verify_document(candidate)
+
+    def test_each_cell_has_a_distinct_oracle_and_runtime_artifact_contract(self) -> None:
+        oracles = {cell["oracle"]["id"] for cell in self.document["cells"]}
+        self.assertEqual(8, len(oracles))
+        for cell in self.document["cells"]:
+            self.assertEqual(["token", "decision", "log", "trace", "metric"], cell["required_artifacts"])
+            self.assertFalse(cell["completion_eligible"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -328,6 +328,18 @@
         "scripts/test_core_v2_root_candidate.py"
       ],
       "baseline_digest": "sha256:573b21d202bfb7ec112b0c1ab5fa28a78498262302b19734dc349ad16376d65d"
+    },
+    {
+      "id": "harness.tranche-005-plan",
+      "kind": "harness",
+      "members": [
+        "schemas/tranche-runtime-plan.schema.json",
+        "fixtures/tranche-005/plan-negative.fixture.json",
+        "scripts/generate_tranche_005_plan.py",
+        "scripts/verify_tranche_005_plan.py",
+        "scripts/test_tranche_005_plan.py"
+      ],
+      "baseline_digest": "sha256:a11b85f97228e8ee0a37a43aba2f714fed6f676b59c022e80c642677b9198177"
     }
   ],
   "required_output_paths": [
@@ -1906,6 +1918,7 @@
     "evidence/scenarios/index.json",
     "inventory/core-v2-root-candidate.json",
     "inventory/surface-inventory-gap.json",
+    "inventory/tranche-005-runtime-plan.json",
     "provenance.yaml",
     "verification.matrix.yaml"
   ],

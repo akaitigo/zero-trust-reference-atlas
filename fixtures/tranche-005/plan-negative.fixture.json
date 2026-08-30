@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-tranche-005-plan-negative-v1",
+  "mutations": [
+    {"id": "claim-runtime-execution", "field": "runtime_execution_performed", "value": true, "expected_error": "runtime execution must remain unperformed"},
+    {"id": "claim-compose-start", "field": "compose_started", "value": true, "expected_error": "compose must remain unstarted"},
+    {"id": "claim-completion-effect", "field": "completion_effect", "value": "runtime-closure", "expected_error": "completion effect must remain none"},
+    {"id": "grant-semantic-credit", "field": "semantic_credit", "value": 1, "expected_error": "semantic credit must remain zero"},
+    {"id": "invent-human-review", "field": "human_review_performed", "value": true, "expected_error": "Human Review must remain unperformed"},
+    {"id": "invent-cell-closure", "field": "cells.0.status", "value": "runtime-closed", "expected_error": "planned cell must remain open"},
+    {"id": "allow-retry", "field": "cells.0.execution_contract.retries", "value": 1, "expected_error": "first-attempt contract mismatch"},
+    {"id": "remove-required-artifact", "field": "cells.0.required_artifacts", "value": ["token", "decision", "log", "trace"], "expected_error": "required artifact contract mismatch"},
+    {"id": "collapse-oracle-identity", "field": "cells.1.oracle.id", "value_from": "cells.0.oracle.id", "expected_error": "oracle identity mismatch"},
+    {"id": "shrink-cell-denominator", "field": "cells", "operation": "remove-last", "expected_error": "cell denominator mismatch"},
+    {"id": "invent-authority-binding", "field": "cells.0.authority_atomic_binding", "value": "anchor-invented", "expected_error": "Authority atomic binding must remain absent"}
+  ]
+}

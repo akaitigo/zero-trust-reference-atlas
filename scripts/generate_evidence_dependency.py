@@ -192,6 +192,17 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "harness.tranche-005-plan",
+        "kind": "harness",
+        "members": [
+            "schemas/tranche-runtime-plan.schema.json",
+            "fixtures/tranche-005/plan-negative.fixture.json",
+            "scripts/generate_tranche_005_plan.py",
+            "scripts/verify_tranche_005_plan.py",
+            "scripts/test_tranche_005_plan.py",
+        ],
+    },
+    {
         "id": "harness.closure-progress-nonregression",
         "kind": "harness",
         "members": [
@@ -396,6 +407,18 @@ RUNS = {
         "started_at": "2026-08-31T00:00:00Z",
         "completed_at": "2026-08-31T00:00:00Z",
         "runtime_identity": {"runtime": "python3", "profile": "existing-evidence-read-only", "runtime_rerun": False},
+    },
+    "run.tranche-005-plan": {
+        "execution_kind": "derived",
+        "command": "make tranche-005-plan tranche-005-plan-check",
+        "started_at": "2026-08-31T00:00:00Z",
+        "completed_at": "2026-08-31T00:00:00Z",
+        "runtime_identity": {
+            "runtime": "python3",
+            "profile": "local-plan-only-no-runtime",
+            "runtime_execution_performed": False,
+            "compose_started": False,
+        },
     },
 }
 
@@ -774,7 +797,7 @@ def discover_output_paths() -> list[str]:
         for path in ROOT.glob(pattern):
             if path.is_file() and not path.is_symlink():
                 paths.add(str(path.relative_to(ROOT)))
-    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "inventory/core-v2-root-candidate.json", "inventory/surface-inventory-gap.json", "verification.matrix.yaml", "provenance.yaml"})
+    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "inventory/core-v2-root-candidate.json", "inventory/surface-inventory-gap.json", "inventory/tranche-005-runtime-plan.json", "verification.matrix.yaml", "provenance.yaml"})
     return sorted(paths)
 
 
@@ -816,6 +839,8 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
             "profile.local",
             *authority_outputs,
             path_to_id["inventory/core-v2-root-candidate.json"],
+            path_to_id["evidence/contracts/tranche-004.contract.json"],
+            path_to_id["inventory/tranche-005-runtime-plan.json"],
             path_to_id["evidence/scenarios/index.json"],
             path_to_id["evidence/scenarios/closure-plan.json"],
             path_to_id["verification.matrix.yaml"],
@@ -833,6 +858,19 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
             path_to_id["verification.matrix.yaml"],
             *tranche_outputs,
         ], "run.tranche-004-contract"
+    if path == "inventory/tranche-005-runtime-plan.json":
+        return "derived-evidence", [
+            "source.authority-inventory",
+            "source.control-plane-config",
+            "harness.tranche-005-plan",
+            "runtime.go-container-toolchain",
+            "profile.container",
+            path_to_id["evidence/scenarios/index.json"],
+            path_to_id["evidence/scenarios/closure-plan.json"],
+            path_to_id["verification.matrix.yaml"],
+            path_to_id["inventory/core-v2-root-candidate.json"],
+            path_to_id["evidence/contracts/tranche-004.contract.json"],
+        ], "run.tranche-005-plan"
     if path.startswith("authority/") or path.endswith("authority-body-non-regression.json"):
         return "derived-evidence", authority, "run.authority-audit"
     if path.startswith("evidence/generated/") and not path.endswith("skill-eval.json"):

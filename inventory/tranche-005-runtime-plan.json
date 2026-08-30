@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-tranche-005-runtime-plan-v1",
+  "atlas_id": "zero-trust-reference-atlas",
+  "tranche_id": "zt-tranche-005",
+  "status": "planned-runtime-required",
+  "runtime_execution_performed": false,
+  "compose_started": false,
+  "human_review_performed": false,
+  "semantic_credit": 0,
+  "completion_effect": "none",
+  "bindings": {
+    "schema": {
+      "path": "schemas/tranche-runtime-plan.schema.json",
+      "digest": "sha256:84a6f5145d2343b77036b8cfb79b168c21cfd96dbd3737389cee1fcef218b04c"
+    },
+    "negative_fixture": {
+      "path": "fixtures/tranche-005/plan-negative.fixture.json",
+      "digest": "sha256:ca8547cc07c378026364822bd2dbcb2f5e8c7cd0a9c768b7b5a3afa4f92c0db7"
+    },
+    "closure_plan": {
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:ac3083a6044b1596baca4af8f7608b3b59f13eaae18a7e0e9284437691a2a908"
+    },
+    "scenario_index": {
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:efe29b26e57557fff9ca9539cd1f72c153cbe33164393d3ca553fc9739ec917c"
+    },
+    "verification_matrix": {
+      "path": "verification.matrix.yaml",
+      "digest": "sha256:5c2db72ecc9807ec3f82ec5ff0b6e3d453a485ef441d1d5419a6f6c42bb935e4"
+    },
+    "root_candidate": {
+      "path": "inventory/core-v2-root-candidate.json",
+      "digest": "sha256:c4a17d0d26e30588826e0885e463051c804bdddb264efec10a381adae593ee00"
+    },
+    "prior_tranche_contract": {
+      "path": "evidence/contracts/tranche-004.contract.json",
+      "digest": "sha256:6b50cf7246da8780ef2300ba92be8737bec019caac57241d8bae4d2c88bdfefb"
+    },
+    "reference_system": {
+      "path": "integration/reference-system.yaml",
+      "digest": "sha256:5ad74a03a34bd9f8daac6e464deddf91165818d903aa63a0789f64d22428604e"
+    },
+    "compose_definition": {
+      "path": "integration/compose.yaml",
+      "digest": "sha256:1b935283476a9b99d9bf4f66fa265baef51b159837e832738e939b2fbe7afe7b"
+    }
+  },
+  "counts": {
+    "behavior_rows": 4,
+    "variant_profiles": 2,
+    "required_cells": 8,
+    "runtime_closed_cells": 0,
+    "runtime_gap_cells": 8,
+    "completion_eligible_cells": 0
+  },
+  "cells": [
+    {
+      "id": "cell.data.in-transit.failure.keycloak-opa-envoy-otel",
+      "proof_obligation_id": "proof.behavior.data.in-transit.failure",
+      "behavior_id": "data.in-transit",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.data.in-transit.failure.keycloak-opa-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "plaintext-or-untrusted-transport-rejected",
+          "mtls-peer-identity-validated",
+          "authorized-encrypted-path-remains-available"
+        ],
+        "failure_stimulus": "attempt protected-resource access without a trusted transport identity"
+      }
+    },
+    {
+      "id": "cell.data.in-transit.failure.keycloak-openfga-envoy-otel",
+      "proof_obligation_id": "proof.behavior.data.in-transit.failure",
+      "behavior_id": "data.in-transit",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.data.in-transit.failure.keycloak-openfga-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "plaintext-or-untrusted-transport-rejected",
+          "mtls-peer-identity-validated",
+          "authorized-encrypted-path-remains-available"
+        ],
+        "failure_stimulus": "attempt protected-resource access without a trusted transport identity"
+      }
+    },
+    {
+      "id": "cell.device.inventory-binding.failure.keycloak-opa-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.inventory-binding.failure",
+      "behavior_id": "device.inventory-binding",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.inventory-binding.failure.keycloak-opa-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "request-device-and-inventory-identity-mismatch-rejected",
+          "matching-inventory-bound-path-remains-available",
+          "decision-correlates-device-identity"
+        ],
+        "failure_stimulus": "present a valid subject token with a mismatched device inventory identity"
+      }
+    },
+    {
+      "id": "cell.device.inventory-binding.failure.keycloak-openfga-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.inventory-binding.failure",
+      "behavior_id": "device.inventory-binding",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.inventory-binding.failure.keycloak-openfga-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "request-device-and-inventory-identity-mismatch-rejected",
+          "matching-inventory-bound-path-remains-available",
+          "decision-correlates-device-identity"
+        ],
+        "failure_stimulus": "present a valid subject token with a mismatched device inventory identity"
+      }
+    },
+    {
+      "id": "cell.device.posture-outage.failure.keycloak-opa-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.posture-outage.failure",
+      "behavior_id": "device.posture-outage",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.posture-outage.failure.keycloak-opa-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "unavailable-or-stale-posture-does-not-permit",
+          "failure-mode-is-explicit-and-policy-bound",
+          "posture-recovery-requires-fresh-evaluation"
+        ],
+        "failure_stimulus": "make the posture signal unavailable for a protected request"
+      }
+    },
+    {
+      "id": "cell.device.posture-outage.failure.keycloak-openfga-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.posture-outage.failure",
+      "behavior_id": "device.posture-outage",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.posture-outage.failure.keycloak-openfga-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "unavailable-or-stale-posture-does-not-permit",
+          "failure-mode-is-explicit-and-policy-bound",
+          "posture-recovery-requires-fresh-evaluation"
+        ],
+        "failure_stimulus": "make the posture signal unavailable for a protected request"
+      }
+    },
+    {
+      "id": "cell.device.quarantine-remediation.failure.keycloak-opa-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.quarantine-remediation.failure",
+      "behavior_id": "device.quarantine-remediation",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.quarantine-remediation.failure.keycloak-opa-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "quarantined-device-denied-protected-resource",
+          "remediation-path-remains-available",
+          "quarantine-cannot-bypass-policy-enforcement"
+        ],
+        "failure_stimulus": "request a protected resource from a quarantined device while probing the remediation path"
+      }
+    },
+    {
+      "id": "cell.device.quarantine-remediation.failure.keycloak-openfga-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.quarantine-remediation.failure",
+      "behavior_id": "device.quarantine-remediation",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.quarantine-remediation.failure.keycloak-openfga-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "quarantined-device-denied-protected-resource",
+          "remediation-path-remains-available",
+          "quarantine-cannot-bypass-policy-enforcement"
+        ],
+        "failure_stimulus": "request a protected resource from a quarantined device while probing the remediation path"
+      }
+    }
+  ]
+}

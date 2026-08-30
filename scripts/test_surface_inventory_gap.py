@@ -20,6 +20,8 @@ AUTHORITY_METADATA_PATHS = {
 }
 NON_PROMOTABLE_CANDIDATE_PATHS = AUTHORITY_METADATA_PATHS | {
     "inventory/core-v2-root-candidate.json",
+    "evidence/contracts/tranche-004.contract.json",
+    "inventory/tranche-005-runtime-plan.json",
 }
 
 
@@ -113,6 +115,8 @@ def main() -> int:
     verification_gap = gap["verification_gap"]
     for item in (
         verification_gap["root_candidate"],
+        verification_gap["latest_read_only_runtime_contract"],
+        verification_gap["next_runtime_plan"],
         verification_gap["matrix"],
         verification_gap["scenario_index"],
         verification_gap["closure_plan"],
@@ -120,6 +124,8 @@ def main() -> int:
         assert digest(ROOT / item["path"]) == item["digest"]
     assert verification_gap == {
         "root_candidate": verification_gap["root_candidate"],
+        "latest_read_only_runtime_contract": verification_gap["latest_read_only_runtime_contract"],
+        "next_runtime_plan": verification_gap["next_runtime_plan"],
         "matrix": verification_gap["matrix"],
         "scenario_index": verification_gap["scenario_index"],
         "closure_plan": verification_gap["closure_plan"],
@@ -133,6 +139,17 @@ def main() -> int:
         "authority_atomic_rows": 0,
         "completion_eligible_rows": 0,
         "planned_rows": 878,
+        "completion_effect": "none",
+    }
+    runtime_progress = gap["runtime_progress"]
+    assert runtime_progress == {
+        "latest_read_only_contract_id": "zero-trust-tranche-004-contract-v1",
+        "next_tranche_id": "zt-tranche-005",
+        "next_tranche_status": "planned-runtime-required",
+        "next_tranche_required_cells": 8,
+        "runtime_execution_performed": False,
+        "compose_started": False,
+        "semantic_credit": 0,
         "completion_effect": "none",
     }
     depth_gap = gap["depth_parity_gap"]
