@@ -4,6 +4,15 @@
   "sslRequired": "none",
   "accessTokenLifespan": 120,
   "ssoSessionIdleTimeout": 300,
+  "smtpServer": {
+    "host": "notification",
+    "port": "1025",
+    "from": "zero-trust@example.invalid",
+    "fromDisplayName": "Zero Trust Lab",
+    "auth": "false",
+    "ssl": "false",
+    "starttls": "false"
+  },
   "roles": {"realm": [{"name": "reader"}]},
   "clients": [
     {
@@ -46,19 +55,37 @@
     },
     {
       "clientId": "zt-browser",
-      "name": "PKCE browser lane (not yet automated)",
+      "name": "Synthetic Authorization Code and PKCE caller",
       "enabled": true,
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
       "redirectUris": ["http://127.0.0.1:18093/callback"],
       "attributes": {"pkce.code.challenge.method": "S256"},
-      "protocol": "openid-connect"
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "zt-browser-resource-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {"included.custom.audience": "zt-resource", "access.token.claim": "true"}
+        },
+        {
+          "name": "zt-browser-introspector-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {"included.client.audience": "zt-introspector", "access.token.claim": "true"}
+        }
+      ]
     }
   ],
   "users": [
     {
       "username": "synthetic-user",
+      "firstName": "Synthetic",
+      "lastName": "User",
       "enabled": true,
       "emailVerified": true,
       "email": "synthetic-user@example.invalid",

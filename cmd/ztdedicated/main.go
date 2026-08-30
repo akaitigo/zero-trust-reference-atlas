@@ -4,29 +4,39 @@ package main
 
 import (
 	"bytes"
+	"crypto"
+	"crypto/rand"
+	"crypto/rsa"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
+	"html"
 	"io"
+	"math/big"
 	"net"
 	"net/http"
+	"net/http/cookiejar"
 	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 )
 
 const (
-	trancheID   = "zt-tranche-014"
 	scenarioID  = "failure"
 	composePath = "integration/compose.yaml"
 	logPath     = "integration/runtime/telemetry/otlp.json"
 	tracePath   = "integration/runtime/telemetry/otlp-traces.json"
+	metricPath  = "integration/runtime/telemetry/otlp-metrics.json"
 )
+
+var trancheID = "zt-tranche-014"
 
 var retentionContract = map[string]string{
 	"publish_on": "complete-tranche-passed",
@@ -55,9 +65,15 @@ type artifactBinding struct {
 
 func main() {
 	output := flag.String("output", "", "completed tranche run directory")
+	requestedTranche := flag.String("tranche-id", trancheID, "Closure Plan tranche ID")
 	flag.Parse()
 	if *output == "" {
 		fmt.Fprintln(os.Stderr, "エラー: --output is required")
+		os.Exit(2)
+	}
+	trancheID = *requestedTranche
+	if trancheID != "zt-tranche-001" && trancheID != "zt-tranche-014" {
+		fmt.Fprintln(os.Stderr, "エラー: unsupported tranche:", trancheID)
 		os.Exit(2)
 	}
 	if err := run(*output); err != nil {
@@ -69,6 +85,11 @@ func main() {
 func run(output string) error {
 	if err := waitHTTP("http://127.0.0.1:18091/realms/zero-trust/.well-known/openid-configuration", http.StatusOK, 90*time.Second); err != nil {
 		return err
+	}
+	if trancheID == "zt-tranche-001" {
+		if err := waitHTTP("http://127.0.0.1:18096/health", http.StatusNoContent, 30*time.Second); err != nil {
+			return err
+		}
 	}
 	variants := []variant{
 		{ID: "keycloak-opa-envoy-otel", Endpoint: "http://127.0.0.1:18090", PolicyService: "opa", EnvoyService: "envoy", PolicyID: "opa", PolicyRole: "policy-decision-point", PolicyVersion: "1.16.2"},
@@ -94,9 +115,13 @@ func run(output string) error {
 	if err := os.MkdirAll(output, 0o755); err != nil {
 		return err
 	}
-	tests := make([]map[string]any, 0, 8)
+	surfaces := []string{"pep.bypass-resistance", "pep.fail-safe", "pep.identity-context-forwarding", "pep.proxy-mediation"}
+	if trancheID == "zt-tranche-001" {
+		surfaces = []string{"authentication.authenticator-lifecycle", "authentication.client-credentials", "authentication.jwt-validation", "authentication.oidc-code-pkce"}
+	}
+	tests := make([]map[string]any, 0, len(variants)*len(surfaces))
 	for _, item := range variants {
-		for _, surface := range []string{"pep.bypass-resistance", "pep.fail-safe", "pep.identity-context-forwarding", "pep.proxy-mediation"} {
+		for _, surface := range surfaces {
 			record, err := runCell(output, surface, item, sourceBindings, harnessBindings)
 			if err != nil {
 				return fmt.Errorf("%s/%s: %w", surface, item.ID, err)
@@ -123,6 +148,9 @@ func run(output string) error {
 }
 
 func runCell(output, surface string, item variant, sourceBindings, harnessBindings []map[string]string) (map[string]any, error) {
+	if strings.HasPrefix(surface, "authentication.") {
+		return runAuthenticationCell(output, surface, item, sourceBindings, harnessBindings)
+	}
 	token, err := clientToken()
 	if err != nil {
 		return nil, err
@@ -210,7 +238,7 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 	if result.DecisionID == "" {
 		return nil, fmt.Errorf("decision id missing")
 	}
-	logLine, traceLine, err := decisionTelemetry(result.DecisionID)
+	logLine, traceLine, metricLine, err := decisionTelemetry(result.DecisionID)
 	if err != nil {
 		return nil, err
 	}
@@ -234,6 +262,15 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 		}
 		artifacts[name] = artifactBinding{Path: canonicalRoot + "/" + surface + "/" + scenarioID + "/" + item.ID + "/" + name + ".json", Digest: digest(data), Bytes: len(data)}
 	}
+	metricData, err := marshal(json.RawMessage(metricLine))
+	if err != nil {
+		return nil, err
+	}
+	metricFile := filepath.Join(artifactDir, "metric.json")
+	if err := os.WriteFile(metricFile, metricData, 0o644); err != nil {
+		return nil, err
+	}
+	metricArtifact := artifactBinding{Path: canonicalRoot + "/" + surface + "/" + scenarioID + "/" + item.ID + "/metric.json", Digest: digest(metricData), Bytes: len(metricData)}
 	components, err := componentIdentities(output, relativeRoot, canonicalRoot, surface, item)
 	if err != nil {
 		return nil, err
@@ -251,8 +288,689 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 			"components": components,
 		},
 		"oracle":    map[string]any{"id": "oracle." + surface + "." + item.ID, "expected": expected, "observed": observed, "assertions": assertions, "passed": true},
-		"artifacts": artifacts,
+		"artifacts": artifacts, "metric_artifact": metricArtifact,
 	}, nil
+}
+
+type oidcAuthorization struct {
+	Code, State, Nonce, Verifier string
+}
+
+type oidcTokens struct {
+	AccessToken string `json:"access_token"`
+	IDToken     string `json:"id_token"`
+}
+
+func runAuthenticationCell(output, surface string, item variant, sourceBindings, harnessBindings []map[string]string) (map[string]any, error) {
+	var token string
+	var result responseResult
+	assertions := []string{}
+	expected, observed := map[string]any{}, map[string]any{}
+	switch surface {
+	case "authentication.authenticator-lifecycle":
+		before, err := notificationCount()
+		if err != nil {
+			return nil, err
+		}
+		original, originalOK, err := oidcLogin("lab-user-only")
+		if err != nil || !originalOK {
+			return nil, fmt.Errorf("original authenticator login: %w", err)
+		}
+		anonymousReset, _, err := keycloakAdminRequest(http.MethodPut, "/admin/realms/zero-trust/users/not-authorized/reset-password", map[string]any{"type": "password", "value": "recovery-abuse"}, false)
+		if err != nil {
+			return nil, err
+		}
+		if err := sendPasswordActionEmail(); err != nil {
+			return nil, err
+		}
+		notification, err := waitNotification(before, 10*time.Second)
+		if err != nil {
+			return nil, err
+		}
+		rotated := "lab-user-rotated-" + strings.TrimPrefix(item.PolicyID, "open")
+		restored := false
+		if err := resetUserPassword(rotated); err != nil {
+			return nil, err
+		}
+		defer func() {
+			if !restored {
+				_ = resetUserPassword("lab-user-only")
+			}
+		}()
+		_, oldAccepted, oldErr := oidcLogin("lab-user-only")
+		rotatedTokens, rotatedOK, rotatedErr := oidcLogin(rotated)
+		if rotatedErr != nil || !rotatedOK {
+			return nil, fmt.Errorf("rotated authenticator login: %w", rotatedErr)
+		}
+		token = rotatedTokens.AccessToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		if err := resetUserPassword("lab-user-only"); err != nil {
+			return nil, err
+		}
+		restored = true
+		expected = map[string]any{"original_login": true, "binding_notification": true, "old_authenticator_rejected": true, "rotated_login": true, "recovery_abuse_rejected": true, "pep_status": 200, "restored": true}
+		observed = map[string]any{
+			"original_login": originalOK && original.AccessToken != "", "binding_notification": notification.Digest != "", "notification_digest": notification.Digest,
+			"old_authenticator_rejected": !oldAccepted && oldErr == nil, "rotated_login": rotatedOK, "recovery_abuse_rejected": anonymousReset == http.StatusUnauthorized,
+			"pep_status": result.Status, "restored": restored,
+		}
+		assertions = []string{"keycloak-binding-action-notification", "lost-password-credential-revoked", "rotated-authenticator-accepted", "unauthorized-recovery-rejected", "credential-state-restored"}
+		if result.Err != nil || result.Status != http.StatusOK || !originalOK || oldAccepted || oldErr != nil || !rotatedOK || anonymousReset != http.StatusUnauthorized || notification.Digest == "" || !restored {
+			return nil, fmt.Errorf("authenticator lifecycle oracle failed: %+v", observed)
+		}
+	case "authentication.client-credentials":
+		wrongStatus, _, err := clientTokenForStatus("zt-client", "wrong-lab-secret")
+		if err != nil {
+			return nil, err
+		}
+		publicStatus, _, err := clientTokenForStatus("zt-browser", "")
+		if err != nil {
+			return nil, err
+		}
+		clientID, representation, err := keycloakClient("zt-client")
+		if err != nil {
+			return nil, err
+		}
+		newSecret, err := regenerateClientSecret(clientID)
+		if err != nil {
+			return nil, err
+		}
+		restored := false
+		defer func() {
+			if !restored {
+				_ = restoreClientSecret(clientID, representation, "lab-client-only")
+			}
+		}()
+		oldStatus, _, err := clientTokenForStatus("zt-client", "lab-client-only")
+		if err != nil {
+			return nil, err
+		}
+		newStatus, newToken, err := clientTokenForStatus("zt-client", newSecret)
+		if err != nil {
+			return nil, err
+		}
+		claims, err := jwtPayload(newToken)
+		if err != nil {
+			return nil, err
+		}
+		leastPrivilege := audienceContains(claims["aud"], "zt-resource") && claims["client_id"] == "zt-client" && !strings.Contains(fmt.Sprint(claims["resource_access"]), "realm-management")
+		token = newToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		if err := restoreClientSecret(clientID, representation, "lab-client-only"); err != nil {
+			return nil, err
+		}
+		restored = true
+		expected = map[string]any{"wrong_secret_status": 401, "public_client_rejected": true, "old_secret_status": 401, "new_secret_status": 200, "least_privilege_scope": true, "pep_status": 200, "restored": true}
+		observed = map[string]any{"wrong_secret_status": wrongStatus, "public_client_rejected": publicStatus >= 400, "public_client_status": publicStatus, "old_secret_status": oldStatus, "new_secret_status": newStatus, "least_privilege_scope": leastPrivilege, "pep_status": result.Status, "restored": restored}
+		assertions = []string{"wrong-client-secret-rejected", "public-client-client-credentials-rejected", "client-secret-rotated", "old-secret-rejected", "least-privilege-audience", "rotated-token-policy-enforced", "client-secret-restored"}
+		if wrongStatus != http.StatusUnauthorized || publicStatus < 400 || oldStatus != http.StatusUnauthorized || newStatus != http.StatusOK || !leastPrivilege || result.Err != nil || result.Status != http.StatusOK || !restored {
+			return nil, fmt.Errorf("client credentials oracle failed: %+v", observed)
+		}
+	case "authentication.jwt-validation":
+		realToken, err := clientToken()
+		if err != nil {
+			return nil, err
+		}
+		algNone, err := mutateJWT(realToken, map[string]any{"alg": "none"}, nil, "")
+		if err != nil {
+			return nil, err
+		}
+		wrongIssuer, err := mutateJWT(realToken, nil, map[string]any{"iss": "https://wrong.example.invalid/realms/zero-trust"}, "preserve")
+		if err != nil {
+			return nil, err
+		}
+		staleKey, err := mutateJWT(realToken, map[string]any{"kid": "retired-synthetic-key"}, nil, "preserve")
+		if err != nil {
+			return nil, err
+		}
+		algResult := request(item.Endpoint, algNone, map[string]string{"x-device-id": "managed-001"})
+		issuerResult := request(item.Endpoint, wrongIssuer, map[string]string{"x-device-id": "managed-001"})
+		staleResult := request(item.Endpoint, staleKey, map[string]string{"x-device-id": "managed-001"})
+		token, result = staleKey, staleResult
+		expected = map[string]any{"algorithm_confusion_status": 403, "wrong_issuer_status": 403, "stale_key_status": 403, "reason": "inactive_or_unverifiable_token"}
+		observed = map[string]any{"algorithm_confusion_status": algResult.Status, "algorithm_confusion_reason": algResult.Reason, "wrong_issuer_status": issuerResult.Status, "wrong_issuer_reason": issuerResult.Reason, "stale_key_status": staleResult.Status, "stale_key_reason": staleResult.Reason}
+		assertions = []string{"keycloak-introspection-alg-none-rejected", "wrong-issuer-token-rejected", "retired-kid-token-rejected", "pep-fail-closed"}
+		if algResult.Err != nil || issuerResult.Err != nil || staleResult.Err != nil || algResult.Status != http.StatusForbidden || issuerResult.Status != http.StatusForbidden || staleResult.Status != http.StatusForbidden || algResult.Reason != "inactive_or_unverifiable_token" || issuerResult.Reason != "inactive_or_unverifiable_token" || staleResult.Reason != "inactive_or_unverifiable_token" {
+			return nil, fmt.Errorf("jwt validation oracle failed: %+v", observed)
+		}
+	case "authentication.oidc-code-pkce":
+		authorization, ok, err := authorizeCode("lab-user-only")
+		if err != nil || !ok {
+			return nil, fmt.Errorf("authorization code login: %w", err)
+		}
+		tokens, exchangeStatus, err := exchangeAuthorizationCode(authorization.Code, authorization.Verifier)
+		if err != nil || exchangeStatus != http.StatusOK {
+			return nil, fmt.Errorf("authorization code exchange status=%d: %w", exchangeStatus, err)
+		}
+		accessValid := validateJWT(tokens.AccessToken, "zt-resource", "") == nil
+		idValid := validateJWT(tokens.IDToken, "zt-browser", authorization.Nonce) == nil
+		token = tokens.AccessToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		_, replayStatus, err := exchangeAuthorizationCode(authorization.Code, authorization.Verifier)
+		if err != nil {
+			return nil, err
+		}
+		wrongAuthorization, wrongOK, err := authorizeCode("lab-user-only")
+		if err != nil || !wrongOK {
+			return nil, fmt.Errorf("wrong-verifier authorization: %w", err)
+		}
+		_, wrongVerifierStatus, err := exchangeAuthorizationCode(wrongAuthorization.Code, wrongAuthorization.Verifier+"wrong")
+		if err != nil {
+			return nil, err
+		}
+		expected = map[string]any{"state_valid": true, "access_token_valid": true, "id_token_nonce_valid": true, "code_replay_rejected": true, "wrong_verifier_rejected": true, "pep_status": 200}
+		observed = map[string]any{"state_valid": authorization.State != "", "access_token_valid": accessValid, "id_token_nonce_valid": idValid, "code_replay_status": replayStatus, "wrong_verifier_status": wrongVerifierStatus, "pep_status": result.Status}
+		assertions = []string{"authorization-code-state-bound", "pkce-s256-enforced", "issuer-audience-signature-validated", "id-token-nonce-validated", "code-replay-rejected", "browser-token-policy-enforced"}
+		if !accessValid || !idValid || replayStatus < 400 || wrongVerifierStatus < 400 || result.Err != nil || result.Status != http.StatusOK {
+			return nil, fmt.Errorf("OIDC code PKCE oracle failed: %+v", observed)
+		}
+	default:
+		return nil, fmt.Errorf("unknown authentication surface: %s", surface)
+	}
+	if result.DecisionID == "" {
+		return nil, fmt.Errorf("decision id missing")
+	}
+	logLine, traceLine, metricLine, err := decisionTelemetry(result.DecisionID)
+	if err != nil {
+		return nil, err
+	}
+	canonicalRoot := fmt.Sprintf("evidence/scenarios/dedicated-runtime-tranches/%s/runtime-artifacts", trancheID)
+	relativeRoot := filepath.Join("runtime-artifacts", surface, scenarioID, item.ID)
+	artifactDir := filepath.Join(output, relativeRoot)
+	if err := os.MkdirAll(artifactDir, 0o755); err != nil {
+		return nil, err
+	}
+	artifacts := map[string]artifactBinding{}
+	tokenArtifact := map[string]any{"fingerprint": tokenFingerprint(token), "claims": map[string]any{"behavior_id": surface, "synthetic": true}, "bearer_stored": false, "validation": "actual-keycloak-and-pep-runtime"}
+	decisionArtifact := map[string]any{"decision_id": result.DecisionID, "reason": result.Reason, "expected": expected, "observed": observed, "assertions": assertions, "passed": true}
+	for name, value := range map[string]any{"token": tokenArtifact, "decision": decisionArtifact, "log": json.RawMessage(logLine), "trace": json.RawMessage(traceLine)} {
+		path := filepath.Join(artifactDir, name+".json")
+		data, marshalErr := marshal(value)
+		if marshalErr != nil {
+			return nil, marshalErr
+		}
+		if err := os.WriteFile(path, data, 0o644); err != nil {
+			return nil, err
+		}
+		artifacts[name] = artifactBinding{Path: canonicalRoot + "/" + surface + "/" + scenarioID + "/" + item.ID + "/" + name + ".json", Digest: digest(data), Bytes: len(data)}
+	}
+	metricData, err := marshal(json.RawMessage(metricLine))
+	if err != nil {
+		return nil, err
+	}
+	metricFile := filepath.Join(artifactDir, "metric.json")
+	if err := os.WriteFile(metricFile, metricData, 0o644); err != nil {
+		return nil, err
+	}
+	metricArtifact := artifactBinding{Path: canonicalRoot + "/" + surface + "/" + scenarioID + "/" + item.ID + "/metric.json", Digest: digest(metricData), Bytes: len(metricData)}
+	components, err := componentIdentities(output, relativeRoot, canonicalRoot, surface, item)
+	if err != nil {
+		return nil, err
+	}
+	return map[string]any{
+		"surface_id": surface, "scenario": scenarioID, "variant_profile_id": item.ID, "artifact_root": canonicalRoot,
+		"outcome": "expected", "attempts": 1, "retries": 0, "final_status": "passed", "error": nil,
+		"source_bindings": sourceBindings, "source_digest": combinedDigest(sourceBindings), "harness_bindings": harnessBindings, "harness_digest": combinedDigest(harnessBindings),
+		"runtime_identity": map[string]any{
+			"run_id": "run-" + trancheID + "-" + item.ID + "-" + strings.ReplaceAll(surface, ".", "-"), "profile": item.ID,
+			"generated_at": time.Now().UTC().Format(time.RFC3339), "isolation": map[string]any{"compose_project": "zero-trust-definitive-lab", "external_targets": false, "synthetic_data_only": true}, "components": components,
+		},
+		"oracle":    map[string]any{"id": "oracle." + surface + "." + item.ID, "expected": expected, "observed": observed, "assertions": assertions, "passed": true},
+		"artifacts": artifacts, "metric_artifact": metricArtifact,
+	}, nil
+}
+
+type notificationRecord struct {
+	Sequence   int      `json:"sequence"`
+	Recipients []string `json:"recipients"`
+	Digest     string   `json:"digest"`
+	Bytes      int      `json:"bytes"`
+}
+
+func notificationCount() (int, error) {
+	response, err := httpClient().Get("http://127.0.0.1:18096/messages")
+	if err != nil {
+		return 0, err
+	}
+	defer response.Body.Close()
+	var result struct {
+		Count int `json:"count"`
+	}
+	if response.StatusCode != http.StatusOK || json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result) != nil {
+		return 0, fmt.Errorf("notification count status=%d", response.StatusCode)
+	}
+	return result.Count, nil
+}
+
+func waitNotification(previous int, timeout time.Duration) (notificationRecord, error) {
+	deadline := time.Now().Add(timeout)
+	for time.Now().Before(deadline) {
+		response, err := httpClient().Get("http://127.0.0.1:18096/messages")
+		if err == nil {
+			var result struct {
+				Count    int                  `json:"count"`
+				Messages []notificationRecord `json:"messages"`
+			}
+			decodeErr := json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result)
+			response.Body.Close()
+			if decodeErr == nil && result.Count > previous && len(result.Messages) == result.Count {
+				current := result.Messages[len(result.Messages)-1]
+				if current.Digest != "" && current.Bytes > 0 && len(current.Recipients) == 1 && current.Recipients[0] == "synthetic-user@example.invalid" {
+					return current, nil
+				}
+			}
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	return notificationRecord{}, fmt.Errorf("Keycloak binding notification missing")
+}
+
+func keycloakAdminToken() (string, error) {
+	values := url.Values{"grant_type": {"password"}, "client_id": {"admin-cli"}, "username": {"lab-admin"}, "password": {"lab-admin-only"}}
+	status, body, err := formRequest("http://127.0.0.1:18091/realms/master/protocol/openid-connect/token", values, "", "")
+	if err != nil || status != http.StatusOK {
+		return "", fmt.Errorf("admin token status=%d: %w", status, err)
+	}
+	var result struct {
+		AccessToken string `json:"access_token"`
+	}
+	if json.Unmarshal(body, &result) != nil || result.AccessToken == "" {
+		return "", fmt.Errorf("admin token response is invalid")
+	}
+	return result.AccessToken, nil
+}
+
+func keycloakAdminRequest(method, path string, value any, authorize bool) (int, []byte, error) {
+	var body io.Reader
+	if value != nil {
+		data, err := json.Marshal(value)
+		if err != nil {
+			return 0, nil, err
+		}
+		body = bytes.NewReader(data)
+	}
+	req, err := http.NewRequest(method, "http://127.0.0.1:18091"+path, body)
+	if err != nil {
+		return 0, nil, err
+	}
+	if value != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	if authorize {
+		token, tokenErr := keycloakAdminToken()
+		if tokenErr != nil {
+			return 0, nil, tokenErr
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	response, err := httpClient().Do(req)
+	if err != nil {
+		return 0, nil, err
+	}
+	defer response.Body.Close()
+	data, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+	return response.StatusCode, data, err
+}
+
+func syntheticUserID() (string, error) {
+	status, data, err := keycloakAdminRequest(http.MethodGet, "/admin/realms/zero-trust/users?username=synthetic-user&exact=true", nil, true)
+	if err != nil || status != http.StatusOK {
+		return "", fmt.Errorf("user lookup status=%d: %w", status, err)
+	}
+	var users []map[string]any
+	if json.Unmarshal(data, &users) != nil || len(users) != 1 {
+		return "", fmt.Errorf("synthetic user is not unique")
+	}
+	id, _ := users[0]["id"].(string)
+	if id == "" {
+		return "", fmt.Errorf("synthetic user id missing")
+	}
+	return id, nil
+}
+
+func resetUserPassword(password string) error {
+	id, err := syntheticUserID()
+	if err != nil {
+		return err
+	}
+	status, _, err := keycloakAdminRequest(http.MethodPut, "/admin/realms/zero-trust/users/"+id+"/reset-password", map[string]any{"type": "password", "value": password, "temporary": false}, true)
+	if err != nil || status != http.StatusNoContent {
+		return fmt.Errorf("password reset status=%d: %w", status, err)
+	}
+	return nil
+}
+
+func sendPasswordActionEmail() error {
+	id, err := syntheticUserID()
+	if err != nil {
+		return err
+	}
+	status, _, err := keycloakAdminRequest(http.MethodPut, "/admin/realms/zero-trust/users/"+id+"/execute-actions-email?client_id=zt-browser&redirect_uri="+url.QueryEscape("http://127.0.0.1:18093/callback")+"&lifespan=300", []string{"UPDATE_PASSWORD"}, true)
+	if err != nil || status != http.StatusNoContent {
+		return fmt.Errorf("binding notification status=%d: %w", status, err)
+	}
+	return nil
+}
+
+func keycloakClient(clientID string) (string, map[string]any, error) {
+	status, data, err := keycloakAdminRequest(http.MethodGet, "/admin/realms/zero-trust/clients?clientId="+url.QueryEscape(clientID), nil, true)
+	if err != nil || status != http.StatusOK {
+		return "", nil, fmt.Errorf("client lookup status=%d: %w", status, err)
+	}
+	var clients []map[string]any
+	if json.Unmarshal(data, &clients) != nil || len(clients) != 1 {
+		return "", nil, fmt.Errorf("client representation is not unique")
+	}
+	id, _ := clients[0]["id"].(string)
+	if id == "" {
+		return "", nil, fmt.Errorf("client id missing")
+	}
+	return id, clients[0], nil
+}
+
+func regenerateClientSecret(id string) (string, error) {
+	status, data, err := keycloakAdminRequest(http.MethodPost, "/admin/realms/zero-trust/clients/"+id+"/client-secret", nil, true)
+	if err != nil || status != http.StatusOK {
+		return "", fmt.Errorf("client secret rotation status=%d: %w", status, err)
+	}
+	var result struct {
+		Value string `json:"value"`
+	}
+	if json.Unmarshal(data, &result) != nil || result.Value == "" {
+		return "", fmt.Errorf("rotated client secret missing")
+	}
+	return result.Value, nil
+}
+
+func restoreClientSecret(id string, representation map[string]any, secret string) error {
+	copyValue := make(map[string]any, len(representation)+1)
+	for key, value := range representation {
+		copyValue[key] = value
+	}
+	copyValue["secret"] = secret
+	status, _, err := keycloakAdminRequest(http.MethodPut, "/admin/realms/zero-trust/clients/"+id, copyValue, true)
+	if err != nil || status != http.StatusNoContent {
+		return fmt.Errorf("client secret restore status=%d: %w", status, err)
+	}
+	return nil
+}
+
+func clientTokenForStatus(clientID, secret string) (int, string, error) {
+	values := url.Values{"grant_type": {"client_credentials"}, "client_id": {clientID}}
+	if secret != "" {
+		values.Set("client_secret", secret)
+	}
+	status, body, err := formRequest("http://127.0.0.1:18091/realms/zero-trust/protocol/openid-connect/token", values, "", "")
+	if err != nil {
+		return 0, "", err
+	}
+	var result struct {
+		AccessToken string `json:"access_token"`
+	}
+	_ = json.Unmarshal(body, &result)
+	return status, result.AccessToken, nil
+}
+
+func formRequest(endpoint string, values url.Values, basicUser, basicPassword string) (int, []byte, error) {
+	req, err := http.NewRequest(http.MethodPost, endpoint, strings.NewReader(values.Encode()))
+	if err != nil {
+		return 0, nil, err
+	}
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	if basicUser != "" {
+		req.SetBasicAuth(basicUser, basicPassword)
+	}
+	response, err := httpClient().Do(req)
+	if err != nil {
+		return 0, nil, err
+	}
+	defer response.Body.Close()
+	data, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+	return response.StatusCode, data, err
+}
+
+func oidcLogin(password string) (oidcTokens, bool, error) {
+	authorization, ok, err := authorizeCode(password)
+	if err != nil || !ok {
+		return oidcTokens{}, ok, err
+	}
+	tokens, status, err := exchangeAuthorizationCode(authorization.Code, authorization.Verifier)
+	if err != nil {
+		return oidcTokens{}, false, err
+	}
+	if status != http.StatusOK {
+		return oidcTokens{}, false, nil
+	}
+	if validateJWT(tokens.AccessToken, "zt-resource", "") != nil || validateJWT(tokens.IDToken, "zt-browser", authorization.Nonce) != nil {
+		return oidcTokens{}, false, fmt.Errorf("OIDC token validation failed")
+	}
+	return tokens, true, nil
+}
+
+var formActionPattern = regexp.MustCompile(`(?i)<form[^>]+action="([^"]+)"`)
+
+func authorizeCode(password string) (oidcAuthorization, bool, error) {
+	verifier, err := randomURLValue(48)
+	if err != nil {
+		return oidcAuthorization{}, false, err
+	}
+	state, err := randomURLValue(24)
+	if err != nil {
+		return oidcAuthorization{}, false, err
+	}
+	nonce, err := randomURLValue(24)
+	if err != nil {
+		return oidcAuthorization{}, false, err
+	}
+	challengeValue := sha256.Sum256([]byte(verifier))
+	query := url.Values{
+		"client_id": {"zt-browser"}, "redirect_uri": {"http://127.0.0.1:18093/callback"}, "response_type": {"code"}, "scope": {"openid profile email"},
+		"state": {state}, "nonce": {nonce}, "code_challenge": {base64.RawURLEncoding.EncodeToString(challengeValue[:])}, "code_challenge_method": {"S256"},
+	}
+	jar, _ := cookiejar.New(nil)
+	client := &http.Client{Timeout: 5 * time.Second, Jar: jar, CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }}
+	authURL := "http://127.0.0.1:18091/realms/zero-trust/protocol/openid-connect/auth?" + query.Encode()
+	response, err := client.Get(authURL)
+	if err != nil {
+		return oidcAuthorization{}, false, err
+	}
+	body, _ := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+	response.Body.Close()
+	match := formActionPattern.FindSubmatch(body)
+	if response.StatusCode != http.StatusOK || len(match) != 2 {
+		return oidcAuthorization{}, false, fmt.Errorf("Keycloak login form status=%d", response.StatusCode)
+	}
+	action := rewriteKeycloakURL(html.UnescapeString(string(match[1])))
+	form := url.Values{"username": {"synthetic-user"}, "password": {password}, "credentialId": {""}}
+	req, _ := http.NewRequest(http.MethodPost, action, strings.NewReader(form.Encode()))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.Header.Set("Referer", authURL)
+	response, err = client.Do(req)
+	if err != nil {
+		return oidcAuthorization{}, false, err
+	}
+	if response.StatusCode == http.StatusOK {
+		response.Body.Close()
+		return oidcAuthorization{}, false, nil
+	}
+	location := response.Header.Get("Location")
+	response.Body.Close()
+	for step := 0; step < 5; step++ {
+		if location == "" {
+			return oidcAuthorization{}, false, fmt.Errorf("OIDC redirect location missing at step=%d status=%d", step, response.StatusCode)
+		}
+		parsed, parseErr := url.Parse(location)
+		if parseErr != nil {
+			return oidcAuthorization{}, false, parseErr
+		}
+		if parsed.Host == "127.0.0.1:18093" && parsed.Path == "/callback" {
+			if parsed.Query().Get("state") != state || parsed.Query().Get("code") == "" {
+				return oidcAuthorization{}, false, fmt.Errorf("OIDC callback state/code mismatch")
+			}
+			return oidcAuthorization{Code: parsed.Query().Get("code"), State: state, Nonce: nonce, Verifier: verifier}, true, nil
+		}
+		response, err = client.Get(rewriteKeycloakURL(location))
+		if err != nil {
+			return oidcAuthorization{}, false, err
+		}
+		if response.StatusCode == http.StatusOK {
+			body, _ := io.ReadAll(io.LimitReader(response.Body, 4096))
+			response.Body.Close()
+			return oidcAuthorization{}, false, fmt.Errorf("OIDC redirect returned login/action page at step=%d body=%q", step, strings.TrimSpace(string(body)))
+		}
+		location = response.Header.Get("Location")
+		response.Body.Close()
+	}
+	return oidcAuthorization{}, false, fmt.Errorf("OIDC callback redirect missing")
+}
+
+func rewriteKeycloakURL(value string) string {
+	return strings.Replace(value, "http://keycloak:8080", "http://127.0.0.1:18091", 1)
+}
+
+func exchangeAuthorizationCode(code, verifier string) (oidcTokens, int, error) {
+	values := url.Values{
+		"grant_type": {"authorization_code"}, "client_id": {"zt-browser"}, "redirect_uri": {"http://127.0.0.1:18093/callback"}, "code": {code}, "code_verifier": {verifier},
+	}
+	status, body, err := formRequest("http://127.0.0.1:18091/realms/zero-trust/protocol/openid-connect/token", values, "", "")
+	if err != nil {
+		return oidcTokens{}, 0, err
+	}
+	var result oidcTokens
+	_ = json.Unmarshal(body, &result)
+	return result, status, nil
+}
+
+func validateJWT(token, audience, nonce string) error {
+	parts := strings.Split(token, ".")
+	if len(parts) != 3 {
+		return fmt.Errorf("JWT segment count")
+	}
+	headerData, err := base64.RawURLEncoding.DecodeString(parts[0])
+	if err != nil {
+		return err
+	}
+	claims, err := jwtPayload(token)
+	if err != nil {
+		return err
+	}
+	var header map[string]any
+	if json.Unmarshal(headerData, &header) != nil || header["alg"] != "RS256" || (header["typ"] != "JWT" && header["typ"] != "at+jwt") {
+		return fmt.Errorf("JWT alg/typ mismatch")
+	}
+	if claims["iss"] != "http://keycloak:8080/realms/zero-trust" || !audienceContains(claims["aud"], audience) {
+		return fmt.Errorf("JWT issuer/audience mismatch")
+	}
+	now := float64(time.Now().Unix())
+	if exp, ok := claims["exp"].(float64); !ok || exp <= now {
+		return fmt.Errorf("JWT expired")
+	}
+	if nbf, ok := claims["nbf"].(float64); ok && nbf > now {
+		return fmt.Errorf("JWT not active")
+	}
+	if nonce != "" && claims["nonce"] != nonce {
+		return fmt.Errorf("JWT nonce mismatch")
+	}
+	response, err := httpClient().Get("http://127.0.0.1:18091/realms/zero-trust/protocol/openid-connect/certs")
+	if err != nil {
+		return err
+	}
+	defer response.Body.Close()
+	var jwks struct {
+		Keys []struct{ Kid, Kty, Alg, N, E string } `json:"keys"`
+	}
+	if response.StatusCode != http.StatusOK || json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&jwks) != nil {
+		return fmt.Errorf("JWKS status=%d", response.StatusCode)
+	}
+	kid, _ := header["kid"].(string)
+	for _, key := range jwks.Keys {
+		if key.Kid != kid || key.Kty != "RSA" || key.Alg != "RS256" {
+			continue
+		}
+		nBytes, nErr := base64.RawURLEncoding.DecodeString(key.N)
+		eBytes, eErr := base64.RawURLEncoding.DecodeString(key.E)
+		if nErr != nil || eErr != nil {
+			return fmt.Errorf("JWKS key encoding")
+		}
+		exponent := new(big.Int).SetBytes(eBytes).Int64()
+		signature, sigErr := base64.RawURLEncoding.DecodeString(parts[2])
+		if sigErr != nil {
+			return sigErr
+		}
+		signed := sha256.Sum256([]byte(parts[0] + "." + parts[1]))
+		return rsa.VerifyPKCS1v15(&rsa.PublicKey{N: new(big.Int).SetBytes(nBytes), E: int(exponent)}, crypto.SHA256, signed[:], signature)
+	}
+	return fmt.Errorf("JWT signing key missing")
+}
+
+func jwtPayload(token string) (map[string]any, error) {
+	parts := strings.Split(token, ".")
+	if len(parts) != 3 {
+		return nil, fmt.Errorf("JWT segment count")
+	}
+	data, err := base64.RawURLEncoding.DecodeString(parts[1])
+	if err != nil {
+		return nil, err
+	}
+	var claims map[string]any
+	if json.Unmarshal(data, &claims) != nil {
+		return nil, fmt.Errorf("JWT claims invalid")
+	}
+	return claims, nil
+}
+
+func audienceContains(value any, expected string) bool {
+	switch current := value.(type) {
+	case string:
+		return current == expected
+	case []any:
+		for _, item := range current {
+			if item == expected {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func mutateJWT(token string, headerChanges, claimChanges map[string]any, signatureMode string) (string, error) {
+	parts := strings.Split(token, ".")
+	if len(parts) != 3 {
+		return "", fmt.Errorf("JWT segment count")
+	}
+	headerData, err := base64.RawURLEncoding.DecodeString(parts[0])
+	if err != nil {
+		return "", err
+	}
+	var header map[string]any
+	if json.Unmarshal(headerData, &header) != nil {
+		return "", fmt.Errorf("JWT header invalid")
+	}
+	claims, err := jwtPayload(token)
+	if err != nil {
+		return "", err
+	}
+	for key, value := range headerChanges {
+		header[key] = value
+	}
+	for key, value := range claimChanges {
+		claims[key] = value
+	}
+	newHeader, _ := json.Marshal(header)
+	newClaims, _ := json.Marshal(claims)
+	signature := ""
+	if signatureMode == "preserve" {
+		signature = parts[2]
+	}
+	return base64.RawURLEncoding.EncodeToString(newHeader) + "." + base64.RawURLEncoding.EncodeToString(newClaims) + "." + signature, nil
+}
+
+func randomURLValue(size int) (string, error) {
+	data := make([]byte, size)
+	if _, err := rand.Read(data); err != nil {
+		return "", err
+	}
+	return base64.RawURLEncoding.EncodeToString(data), nil
 }
 
 func componentIdentities(output, relativeRoot, canonicalRoot, surface string, item variant) ([]map[string]any, error) {
@@ -355,17 +1073,18 @@ func tokenSubject(token string) (string, error) {
 	return result.Subject, nil
 }
 
-func decisionTelemetry(decisionID string) ([]byte, []byte, error) {
+func decisionTelemetry(decisionID string) ([]byte, []byte, []byte, error) {
 	deadline := time.Now().Add(8 * time.Second)
 	for time.Now().Before(deadline) {
 		logLine := matchingJSONLine(logPath, decisionID)
 		traceLine := matchingJSONLine(tracePath, decisionID)
-		if len(logLine) > 0 && len(traceLine) > 0 {
-			return logLine, traceLine, nil
+		metricLine := matchingJSONLine(metricPath, decisionID)
+		if len(logLine) > 0 && len(traceLine) > 0 && len(metricLine) > 0 {
+			return logLine, traceLine, metricLine, nil
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
-	return nil, nil, fmt.Errorf("decision telemetry missing: %s", decisionID)
+	return nil, nil, nil, fmt.Errorf("decision telemetry missing: %s", decisionID)
 }
 
 func matchingJSONLine(path, needle string) []byte {

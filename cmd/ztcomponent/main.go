@@ -3,8 +3,10 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"crypto/rand"
+	"crypto/sha256"
 	"crypto/subtle"
 	"crypto/tls"
 	"crypto/x509"
@@ -14,6 +16,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -47,6 +50,8 @@ func main() {
 		err = runPosture()
 	case "resource":
 		err = runResource()
+	case "smtp":
+		err = runSMTPSink()
 	default:
 		err = fmt.Errorf("unknown component mode: %s", os.Args[1])
 	}
@@ -184,7 +189,7 @@ func authorize(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("x-zt-authz-span-id", authzSpanID)
 	w.WriteHeader(http.StatusOK)
 	emit("authz", "decision", map[string]any{"decision_id": decisionID, "result": "permit", "reason": decision.Reason, "client_id": identity.ClientID, "device": device.DeviceID, "path": path})
-	emitMetric("authz", "zero_trust.authz.decisions", "permit", authzPermitCounter.Add(1))
+	emitMetric("authz", "zero_trust.authz.decisions", "permit", decisionID, authzPermitCounter.Add(1))
 	emitSpan("authz", "zero-trust.authz.permit", traceID, authzSpanID, "", decisionID, "permit", started)
 }
 
@@ -268,7 +273,7 @@ func evaluate(identity introspection, device posture, method, path string) (poli
 }
 
 func evaluateOpenFGA(identity introspection, device posture, method, path string) (policyDecision, error) {
-	if !identity.Active || identity.ClientID != "zt-client" {
+	if !identity.Active || (identity.ClientID != "zt-client" && identity.ClientID != "zt-browser") {
 		return policyDecision{Reason: "identity_default_deny"}, nil
 	}
 	if !device.Compliant || !device.Fresh {
@@ -318,7 +323,10 @@ func initializeOpenFGA() {
 		return
 	}
 	write := map[string]any{
-		"writes":                 map[string]any{"tuple_keys": []any{map[string]any{"user": "user:zt-client", "relation": "viewer", "object": "document:protected"}}},
+		"writes": map[string]any{"tuple_keys": []any{
+			map[string]any{"user": "user:zt-client", "relation": "viewer", "object": "document:protected"},
+			map[string]any{"user": "user:zt-browser", "relation": "viewer", "object": "document:protected"},
+		}},
 		"authorization_model_id": created.AuthorizationModelID,
 	}
 	if err := postJSON(endpoint+"/stores/"+store.ID+"/write", write, nil); err != nil {
@@ -360,7 +368,7 @@ func deny(w http.ResponseWriter, decisionID, reason string, cause error, traceID
 		fields["error_class"] = fmt.Sprintf("%T", cause)
 	}
 	emit("authz", "decision", fields)
-	emitMetric("authz", "zero_trust.authz.decisions", "deny", authzDenyCounter.Add(1))
+	emitMetric("authz", "zero_trust.authz.decisions", "deny", decisionID, authzDenyCounter.Add(1))
 	emitSpan("authz", "zero-trust.authz.deny", traceID, spanID, "", decisionID, "deny", started)
 }
 
@@ -408,7 +416,7 @@ func runResource() error {
 		}
 		writeJSON(w, map[string]any{"resource": "synthetic-record", "classification": "restricted", "decision_id": decisionID, "decision_reason": decisionReason, "subject": r.Header.Get("x-zt-subject")})
 		emit("resource", "access", map[string]any{"decision_id": decisionID, "result": "served"})
-		emitMetric("resource", "zero_trust.resource.requests", "served", resourceServeCounter.Add(1))
+		emitMetric("resource", "zero_trust.resource.requests", "served", decisionID, resourceServeCounter.Add(1))
 		_, resourceSpanID := traceIdentifiers()
 		emitSpan("resource", "zero-trust.resource.served", traceID, resourceSpanID, parentSpanID, decisionID, "served", started)
 	})
@@ -490,7 +498,7 @@ func emitSpan(component, name, traceID, spanID, parentSpanID, decisionID, result
 	}
 }
 
-func emitMetric(component, name, result string, count uint64) {
+func emitMetric(component, name, result, decisionID string, count uint64) {
 	endpoint := os.Getenv("OTEL_HTTP_ENDPOINT")
 	if endpoint == "" {
 		return
@@ -500,7 +508,7 @@ func emitMetric(component, name, result string, count uint64) {
 		"resource": map[string]any{"attributes": []any{attribute("service.name", component)}},
 		"scopeMetrics": []any{map[string]any{"scope": map[string]any{"name": "zero-trust-definitive-lab"}, "metrics": []any{map[string]any{
 			"name": name, "unit": "1", "sum": map[string]any{"aggregationTemporality": 2, "isMonotonic": true, "dataPoints": []any{map[string]any{
-				"timeUnixNano": now, "asInt": fmt.Sprintf("%d", count), "attributes": []any{attribute("zero_trust.result", result)},
+				"timeUnixNano": now, "asInt": fmt.Sprintf("%d", count), "attributes": []any{attribute("zero_trust.result", result), attribute("zero_trust.decision_id", decisionID)},
 			}}},
 		}}}},
 	}}}
@@ -510,6 +518,114 @@ func emitMetric(component, name, result string, count uint64) {
 	response, err := client().Do(req)
 	if err == nil {
 		response.Body.Close()
+	}
+}
+
+type smtpMessage struct {
+	Sequence   int      `json:"sequence"`
+	Recipients []string `json:"recipients"`
+	Digest     string   `json:"digest"`
+	Bytes      int      `json:"bytes"`
+}
+
+func runSMTPSink() error {
+	listener, err := net.Listen("tcp", ":1025")
+	if err != nil {
+		return err
+	}
+	var mu sync.RWMutex
+	messages := make([]smtpMessage, 0)
+	go func() {
+		for {
+			connection, acceptErr := listener.Accept()
+			if acceptErr != nil {
+				return
+			}
+			go captureSMTP(connection, &mu, &messages)
+		}
+	}()
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	mux.HandleFunc("GET /messages", func(w http.ResponseWriter, _ *http.Request) {
+		mu.RLock()
+		result := append([]smtpMessage(nil), messages...)
+		mu.RUnlock()
+		writeJSON(w, map[string]any{"messages": result, "count": len(result)})
+	})
+	return http.ListenAndServe(":8080", mux)
+}
+
+func captureSMTP(connection net.Conn, mu *sync.RWMutex, messages *[]smtpMessage) {
+	defer connection.Close()
+	reader := bufio.NewReader(connection)
+	writer := bufio.NewWriter(connection)
+	writeSMTP := func(value string) bool {
+		if _, err := writer.WriteString(value + "\r\n"); err != nil {
+			return false
+		}
+		return writer.Flush() == nil
+	}
+	if !writeSMTP("220 zero-trust-notification ESMTP") {
+		return
+	}
+	recipients := []string{}
+	for {
+		line, err := reader.ReadString('\n')
+		if err != nil {
+			return
+		}
+		command := strings.TrimSpace(line)
+		upper := strings.ToUpper(command)
+		switch {
+		case strings.HasPrefix(upper, "EHLO"), strings.HasPrefix(upper, "HELO"):
+			if _, err := writer.WriteString("250-zero-trust-notification\r\n250 8BITMIME\r\n"); err != nil || writer.Flush() != nil {
+				return
+			}
+		case strings.HasPrefix(upper, "MAIL FROM:"):
+			recipients = recipients[:0]
+			if !writeSMTP("250 2.1.0 sender accepted") {
+				return
+			}
+		case strings.HasPrefix(upper, "RCPT TO:"):
+			recipients = append(recipients, strings.Trim(strings.TrimSpace(command[len("RCPT TO:"):]), "<>"))
+			if !writeSMTP("250 2.1.5 recipient accepted") {
+				return
+			}
+		case upper == "DATA":
+			if !writeSMTP("354 end data with <CR><LF>.<CR><LF>") {
+				return
+			}
+			var data bytes.Buffer
+			for {
+				dataLine, readErr := reader.ReadString('\n')
+				if readErr != nil {
+					return
+				}
+				if strings.TrimRight(dataLine, "\r\n") == "." {
+					break
+				}
+				data.WriteString(dataLine)
+			}
+			sum := sha256.Sum256(data.Bytes())
+			mu.Lock()
+			*messages = append(*messages, smtpMessage{Sequence: len(*messages) + 1, Recipients: append([]string(nil), recipients...), Digest: "sha256:" + hex.EncodeToString(sum[:]), Bytes: data.Len()})
+			mu.Unlock()
+			if !writeSMTP("250 2.0.0 message accepted") {
+				return
+			}
+		case upper == "RSET":
+			recipients = recipients[:0]
+			if !writeSMTP("250 2.0.0 reset") {
+				return
+			}
+		case upper == "QUIT":
+			writeSMTP("221 2.0.0 bye")
+			return
+		default:
+			if !writeSMTP("250 2.0.0 ok") {
+				return
+			}
+		}
 	}
 }
 

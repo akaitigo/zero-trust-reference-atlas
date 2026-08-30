@@ -70,8 +70,28 @@
     },
     "scenario_index": {
       "path": "evidence/scenarios/index.json",
-      "digest": "sha256:789d20e15210781caaf4f0c29cfb8069a3c0f90cb7028bf8dd770b3863c9571f",
-      "bytes": 378567
+      "digest": "sha256:a87a65e254019b97ffaba19771016aa0888c25c6f93f588db46f76520f438963",
+      "bytes": 378793
+    },
+    "tranche_001_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-001/results.json",
+      "digest": "sha256:7c45fbec0c574d64b68104d014ac426e8dee9fe0fed2375dd45cedea14449fe9",
+      "bytes": 67571
+    },
+    "tranche_001_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-001/bundle-manifest.json",
+      "digest": "sha256:10c1e37a582f88c9a7fdad8c9c09ca8ce545de45112bf2bec5baf87f62e5cdc5",
+      "bytes": 18166
+    },
+    "tranche_014_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/results.json",
+      "digest": "sha256:5cd4bfe6c8f37925858abf4a3f98d662bf332a3cfea8f3183083c9bab28a3ad3",
+      "bytes": 63655
+    },
+    "tranche_014_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/bundle-manifest.json",
+      "digest": "sha256:dff12ae0e3c77c4f8849198f98811754fac8a11884832985147cbcb356bd38de",
+      "bytes": 17352
     },
     "integration_manifest": {
       "path": "integration/manifest.yaml",
@@ -80,13 +100,13 @@
     },
     "idp_configuration": {
       "path": "integration/keycloak/realm.json",
-      "digest": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
-      "bytes": 2204
+      "digest": "sha256:7bfe8d8d1be3bdc9b4e36cccafd6d1fd8d3a762819a38f9e3450e54410d52d42",
+      "bytes": 3117
     },
     "pdp_configuration": {
       "path": "integration/opa/zero_trust.rego",
-      "digest": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
-      "bytes": 628
+      "digest": "sha256:bc362476574164b3857a913d1c5c8dc91d03beddea03eb0ac441912b1486eebf",
+      "bytes": 644
     },
     "pep_configuration": {
       "path": "integration/envoy/envoy.yaml",
@@ -100,22 +120,22 @@
     },
     "integration_evidence": {
       "path": "evidence/definitive/integration-scenarios.json",
-      "digest": "sha256:bb5d86a7962f5defb86843f2b44985c4ca3aecf000f1e2bfd9f790d5792c1fb1",
-      "bytes": 16289
+      "digest": "sha256:e103590af06b098c13d7f6acd027a4dd8dfc16b88131f78595228dbbdc858933",
+      "bytes": 16283
     },
     "telemetry_evidence": {
       "path": "evidence/definitive/runtime-metrics.json",
-      "digest": "sha256:a112707e8f49b653e41c5789071b6aabd153564667e619021e9d20c96d78c784",
+      "digest": "sha256:8d6165b9aa3067fe0821876b962dfe39572bed93d9d2f1315cfc81905314827d",
       "bytes": 797
     },
     "trace_evidence": {
       "path": "evidence/definitive/distributed-traces.json",
-      "digest": "sha256:6aee5a2c478b1dfe517bfb1dc8c5928440f96a1f89415f08480806096de49266",
-      "bytes": 1821
+      "digest": "sha256:584064545b2e7415ee1aeb4533cfdb893e55b33318702c6daa48591b8c729ae9",
+      "bytes": 1808
     },
     "operations_evidence": {
       "path": "evidence/definitive/operations-exercise.json",
-      "digest": "sha256:e44ec3f1aeff8932ed4dbb4cfce007a07c90323d2e2dc8343f748c83b3f6b848",
+      "digest": "sha256:21885163026e9ffc050eff5436058e6f5bd0bfd8812f0abdd21212db553729da",
       "bytes": 1079
     }
   },
@@ -618,17 +638,32 @@
     "authority_promoted_surfaces": 0,
     "authority_atomic_rows": 0,
     "dedicated_runtime_closure": {
-      "closed": 8,
+      "closed": 16,
       "total": 1820
+    },
+    "dedicated_runtime_tranches": {
+      "zt-tranche-001": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-014": {
+        "passed": 8,
+        "total": 8
+      }
     },
     "scenario_gap_closure": {
       "closed": 0,
       "total": 910
     },
+    "reference_proofs": {
+      "total": 910,
+      "digest_valid": 910,
+      "scenario_gap_closed": 0
+    },
     "evidence_graph": {
       "status": "current",
-      "inputs": 19,
-      "outputs": 1047,
+      "inputs": 20,
+      "outputs": 1129,
       "stale": 0
     },
     "completion_effect": "none"
@@ -640,9 +675,10 @@
     "Coverageは33 targetをcoveredとする一方、Definitive Inventoryは91件すべて未verifiedであり、planned 52、partial 24、bounded-only 15である。",
     "Authority queueの2786 anchorは全件pending-humanで、human reviewとdecisionは0、Authority promotionは0、authority semanticsはnon-exhaustive、Depth寄与は0である。",
     "Control Plane管理保護は一部partialへ進んだが、残るplanned項目と専用Runtime未閉鎖のためDefinitive Gapとして扱った。",
-    "Surface×Scenario×Variantの専用Runtime Closureは8/1,820で、未実行1,812 cellをGapとして維持し、集約Integration Evidenceを専用Closureへ流用していない。",
-    "Scenario gap closureは0/910、Authority atomic rowは0であり、tranche 8 cellの成功をBehavior row completionへ昇格していない。",
-    "Evidence Graphは19 inputs、1,047 outputs、stale 0のcurrent状態である。",
+    "Surface×Scenario×Variantの専用Runtime Closureは16/1,820で、未実行1,804 cellをGapとして維持し、集約Integration Evidenceを専用Closureへ流用していない。",
+    "zt-tranche-001とzt-tranche-014は各8/8 first-attempt passだが、Scenario gap closureは0/910、Authority atomic rowは0であり、tranche成功をBehavior row completionへ昇格していない。",
+    "910 Reference proofは全件digest一致だがbehavior-specific gapであり、専用RuntimeまたはAuthority atomic closureの代替にしない。",
+    "Evidence Graphは20 inputs、1,129 outputs、stale 0のcurrent状態である。",
     "Evidence Graphの観測値はこのForward Eval更新直前のsource snapshotへBindingし、Graph内のSkill Eval output件数やdigestをCompletion根拠へ循環利用しない。",
     "atlas.yamlとDepth parityのstatusはincompleteであり、このEvalは変更しない。",
     "Telemetry Artifactは実Runtime Metricを含むが、distributed traceはEnvoy、IdP、Posture、PDP spanを未収集で、timed human handoffとretention/access-control exerciseも未実施である。",

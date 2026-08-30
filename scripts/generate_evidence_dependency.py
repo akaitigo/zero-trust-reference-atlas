@@ -186,6 +186,11 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "harness.dedicated-runtime-authentication",
+        "kind": "harness",
+        "members": ["integration/scripts/tranche-001.sh"],
+    },
+    {
         "id": "harness.skill-eval",
         "kind": "harness",
         "members": [
@@ -246,7 +251,7 @@ RUNS = {
     },
     "run.dedicated-tranches": {
         "execution_kind": "runtime",
-        "command": "make dedicated-tranche-014",
+        "command": "make dedicated-tranche-001 dedicated-tranche-014",
         "started_at": "2026-08-30T00:00:00Z",
         "completed_at": "2026-08-30T00:01:00Z",
         "runtime_identity": {
@@ -608,7 +613,7 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
     if path == "evidence/scenarios/closure-plan.json":
         return "closure-plan", proof + ["harness.evidence-dependency-generator", path_to_id["evidence/scenarios/index.json"]], "run.closure-plan"
     if path.startswith("evidence/scenarios/dedicated-runtime-tranches/"):
-        return "runtime-evidence", container + ["harness.dedicated-runtime"], "run.dedicated-tranches"
+        return "runtime-evidence", container + ["harness.dedicated-runtime", "harness.dedicated-runtime-authentication"], "run.dedicated-tranches"
     if path.startswith("evals/") or path.endswith("generated/skill-eval.json"):
         return "skill-eval", skill, "run.skill-eval"
     if path.startswith("evidence/records/"):

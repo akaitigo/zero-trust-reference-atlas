@@ -6,7 +6,7 @@ default decision := {"allow": false, "reason": "default_deny"}
 
 decision := {"allow": true, "reason": "policy_satisfied"} if {
   input.token.active == true
-  input.token.client_id == "zt-client"
+  input.token.client_id in {"zt-client", "zt-browser"}
   input.device.compliant == true
   input.device.fresh == true
   input.request.method == "GET"

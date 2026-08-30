@@ -39,8 +39,8 @@
     },
     "evidence/definitive/reference-system-scenarios.json": {
       "path": "evidence/definitive/reference-system-scenarios.json",
-      "digest": "sha256:fabe94e8015a25d19354a488fd65385ab57e30b1505e5196975b3d9d3b8fbb2e",
-      "bytes": 58222
+      "digest": "sha256:0f8ec68237d17dd87ca71bf5ac84b08ff6c60f4b9d0ad0a1d13c233db90d5245",
+      "bytes": 58214
     }
   },
   "dedicated_runtime_report": {
@@ -53,9 +53,14 @@
   },
   "dedicated_runtime_tranche_bundles": [
     {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-001/bundle-manifest.json",
+      "digest": "sha256:10c1e37a582f88c9a7fdad8c9c09ca8ce545de45112bf2bec5baf87f62e5cdc5",
+      "bytes": 18166
+    },
+    {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/bundle-manifest.json",
-      "digest": "sha256:1f5474d67b9b1501b2fce5f3daa7b526aa16e245f1c373ac9722a928ac71c88c",
-      "bytes": 15536
+      "digest": "sha256:dff12ae0e3c77c4f8849198f98811754fac8a11884832985147cbcb356bd38de",
+      "bytes": 17352
     }
   ],
   "contract_migration": {
@@ -533,8 +538,8 @@
     "rows": 910,
     "dedicated_artifacts": 910,
     "required_variant_execution_cells": 1820,
-    "closed_variant_execution_cells": 8,
-    "variant_execution_gaps": 1812,
+    "closed_variant_execution_cells": 16,
+    "variant_execution_gaps": 1804,
     "scenario_gap_closed_rows": 0,
     "scenario_gap_rows": 910,
     "authority_atomic_rows": 0,
@@ -578,7 +583,7 @@
       "scenario_gap_closed": 0,
       "explicit_gaps": 91,
       "required_variant_cells": 182,
-      "closed_variant_cells": 8,
+      "closed_variant_cells": 16,
       "authority_atomic": 0,
       "completion_eligible": 0
     },
@@ -987,7 +992,7 @@
       "behavior_id": "authentication.oidc-code-pkce",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/failure.proof.json",
-      "digest": "sha256:64280d655f8ce419177245f530d7b817aa414c3e2724bbfb63181c42102ec9c5",
+      "digest": "sha256:f2c68610814bad6c84d4d05da3a922c39170c12b49b6d56e8a9366e70945e2d7",
       "status": "behavior-specific-gap"
     },
     {
@@ -1147,7 +1152,7 @@
       "behavior_id": "authentication.authenticator-lifecycle",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/failure.proof.json",
-      "digest": "sha256:376b9ad23b731c475b5d99b76af49d16ea5b1fde840514b38e4d005bfd0e38ff",
+      "digest": "sha256:a9c3b1e185541fc507b109fcd7feb295c75e90eaefc1afcc26f076ef99eb38df",
       "status": "behavior-specific-gap"
     },
     {
@@ -1227,7 +1232,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/failure.proof.json",
-      "digest": "sha256:8fcb15d21bf3e17926c9f5f1b998c7a0aea78d8781963b152a3983d151d9c7b3",
+      "digest": "sha256:4ef28760c17e73a6a3a6a8f688a0460f085b25f57fa6ce4ca96d235399bba8fe",
       "status": "behavior-specific-gap"
     },
     {
@@ -1307,7 +1312,7 @@
       "behavior_id": "authentication.jwt-validation",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.jwt-validation/failure.proof.json",
-      "digest": "sha256:c12573581546e53d84080cec2620129669f44e0d38edcfe77db2cac7f537aed7",
+      "digest": "sha256:6451658269a6508a43e54605fb33fade6066eda24949120407f98393b94024c9",
       "status": "behavior-specific-gap"
     },
     {
@@ -2907,7 +2912,7 @@
       "behavior_id": "pep.proxy-mediation",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.proxy-mediation/failure.proof.json",
-      "digest": "sha256:d33e6ecc146f97f76d51371a0b4c1db7744e9dc7713a9f3ba68266e20a53073c",
+      "digest": "sha256:bca5df210fb4a11283ebf22d8eea777179b09d7288c35e4a3aeb55af3e8f0760",
       "status": "behavior-specific-gap"
     },
     {
@@ -2987,7 +2992,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/failure.proof.json",
-      "digest": "sha256:80a1be05f4f05856640fc5125ef40f6dfefff2d3c58b162cfd8509a171fe54d6",
+      "digest": "sha256:ba2b1119d46ecfed5343369125ff3325104c96bb85762b4971f6fbbeff4ad874",
       "status": "behavior-specific-gap"
     },
     {
@@ -3067,7 +3072,7 @@
       "behavior_id": "pep.fail-safe",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.fail-safe/failure.proof.json",
-      "digest": "sha256:25b053c668828beb04eb82234bdae53a86302e925cba9600da35ab907cf0f3e1",
+      "digest": "sha256:bdcf2edd36dd4d8a701c368d1322197a13aeb8c75fe518e31d85f5d97176cf46",
       "status": "behavior-specific-gap"
     },
     {
@@ -3147,7 +3152,7 @@
       "behavior_id": "pep.bypass-resistance",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.bypass-resistance/failure.proof.json",
-      "digest": "sha256:cbdd4ac0e42d3d7ef483e9f924a6612c055b044b26ca6881251924dba18c3171",
+      "digest": "sha256:69b808ef49d5de7315f8c1ca8b3a43d78eb6a6af17854b92b73f139c26c420e1",
       "status": "behavior-specific-gap"
     },
     {

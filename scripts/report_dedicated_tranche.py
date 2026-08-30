@@ -93,6 +93,9 @@ def verify_tranche(staging: Path, tranche_id: str, keys: set[tuple[str, str, str
         artifacts = test.get("artifacts")
         if not isinstance(artifacts, dict) or set(artifacts) != {"token", "decision", "log", "trace"}:
             raise RuntimeError(f"Tranche Runtime rowの4 Artifactが揃いません: {key}")
+        metric_artifact = test.get("metric_artifact")
+        if not isinstance(metric_artifact, dict):
+            raise RuntimeError(f"Tranche Runtime rowの専用Metric Artifactがありません: {key}")
         components = test.get("runtime_identity", {}).get("components", [])
         contract_roles = {
             item.get("contract_role", item.get("role"))
@@ -101,7 +104,7 @@ def verify_tranche(staging: Path, tranche_id: str, keys: set[tuple[str, str, str
         }
         if not isinstance(components, list) or contract_roles != {"identity", "policy", "enforcement", "telemetry"}:
             raise RuntimeError(f"Tranche Runtime rowのcomponent identityが揃いません: {key}")
-        for artifact in list(artifacts.values()) + [item.get("identity_artifact") for item in components]:
+        for artifact in list(artifacts.values()) + [metric_artifact] + [item.get("identity_artifact") for item in components]:
             artifact_path(staging, artifact, prefix)
             canonical = artifact["path"]
             if canonical in paths:

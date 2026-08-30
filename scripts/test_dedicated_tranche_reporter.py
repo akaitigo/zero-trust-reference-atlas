@@ -48,6 +48,7 @@ class DedicatedTrancheReporterTest(unittest.TestCase):
                 name: self._binding(f"{relative}/{name}.json", {"name": name, "surface": surface, "profile": profile})
                 for name in ("token", "decision", "log", "trace")
             }
+            metric = self._binding(f"{relative}/metric.json", {"name": "metric", "surface": surface, "profile": profile})
             components = []
             for role in ("identity", "policy", "enforcement", "telemetry"):
                 identity = self._binding(f"{relative}/runtime-identity-{role}.json", {"role": role, "surface": surface, "profile": profile})
@@ -63,6 +64,7 @@ class DedicatedTrancheReporterTest(unittest.TestCase):
                 "final_status": "passed",
                 "error": None,
                 "artifacts": artifacts,
+                "metric_artifact": metric,
                 "runtime_identity": {"components": components},
             })
         report = {
@@ -85,6 +87,13 @@ class DedicatedTrancheReporterTest(unittest.TestCase):
         report["tests"].pop()
         (self.staging / "results.json").write_text(json.dumps(report), encoding="utf-8")
         with self.assertRaisesRegex(RuntimeError, "全cell"):
+            reporter.verify_tranche(self.staging, self.tranche_id, self.keys)
+
+    def test_missing_metric_is_rejected(self) -> None:
+        report = json.loads((self.staging / "results.json").read_text(encoding="utf-8"))
+        report["tests"][0].pop("metric_artifact")
+        (self.staging / "results.json").write_text(json.dumps(report), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Metric"):
             reporter.verify_tranche(self.staging, self.tranche_id, self.keys)
 
     def test_failed_publication_retains_prior_bundle(self) -> None:
