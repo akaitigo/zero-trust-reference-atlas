@@ -316,6 +316,18 @@
         "fixtures/tranche-004/oracle-negative.fixture.json"
       ],
       "baseline_digest": "sha256:5b16ca92ed708c13be78f9be5619575ad929f82fddb0b057dc0c50e7d9bf5bf0"
+    },
+    {
+      "id": "harness.core-v2-root-candidate",
+      "kind": "harness",
+      "members": [
+        "schemas/core-v2-root-candidate.schema.json",
+        "fixtures/core-v2-root-candidate/negative.fixture.json",
+        "scripts/generate_core_v2_root_candidate.py",
+        "scripts/verify_core_v2_root_candidate.py",
+        "scripts/test_core_v2_root_candidate.py"
+      ],
+      "baseline_digest": "sha256:573b21d202bfb7ec112b0c1ab5fa28a78498262302b19734dc349ad16376d65d"
     }
   ],
   "required_output_paths": [
@@ -1892,6 +1904,7 @@
     "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-070/runtime-artifacts/authentication.oidc-code-pkce/recovery/keycloak-openfga-envoy-otel/token.json",
     "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-070/runtime-artifacts/authentication.oidc-code-pkce/recovery/keycloak-openfga-envoy-otel/trace.json",
     "evidence/scenarios/index.json",
+    "inventory/core-v2-root-candidate.json",
     "inventory/surface-inventory-gap.json",
     "provenance.yaml",
     "verification.matrix.yaml"

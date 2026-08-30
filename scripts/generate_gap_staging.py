@@ -67,6 +67,7 @@ def render() -> bytes:
             "unclassified_pending": queue_summary["pending_human"],
         },
         "verification_gap": {
+            "root_candidate": binding("inventory/core-v2-root-candidate.json"),
             "matrix": binding("verification.matrix.yaml"),
             "scenario_index": binding("evidence/scenarios/index.json"),
             "closure_plan": binding("evidence/scenarios/closure-plan.json"),

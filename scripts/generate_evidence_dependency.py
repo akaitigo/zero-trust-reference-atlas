@@ -172,6 +172,17 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "harness.core-v2-root-candidate",
+        "kind": "harness",
+        "members": [
+            "schemas/core-v2-root-candidate.schema.json",
+            "fixtures/core-v2-root-candidate/negative.fixture.json",
+            "scripts/generate_core_v2_root_candidate.py",
+            "scripts/verify_core_v2_root_candidate.py",
+            "scripts/test_core_v2_root_candidate.py",
+        ],
+    },
+    {
         "id": "harness.tranche-004-contract",
         "kind": "harness",
         "members": [
@@ -371,6 +382,13 @@ RUNS = {
         "started_at": "2026-08-31T00:00:00Z",
         "completed_at": "2026-08-31T00:00:00Z",
         "runtime_identity": {"runtime": "python3", "profile": "local-read-only-authority-gap"},
+    },
+    "run.core-v2-root-candidate": {
+        "execution_kind": "derived",
+        "command": "make core-v2-root-candidate core-v2-root-candidate-check",
+        "started_at": "2026-08-31T00:00:00Z",
+        "completed_at": "2026-08-31T00:00:00Z",
+        "runtime_identity": {"runtime": "python3", "profile": "local-non-promotable-root-candidate"},
     },
     "run.tranche-004-contract": {
         "execution_kind": "derived",
@@ -756,7 +774,7 @@ def discover_output_paths() -> list[str]:
         for path in ROOT.glob(pattern):
             if path.is_file() and not path.is_symlink():
                 paths.add(str(path.relative_to(ROOT)))
-    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "inventory/surface-inventory-gap.json", "verification.matrix.yaml", "provenance.yaml"})
+    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "inventory/core-v2-root-candidate.json", "inventory/surface-inventory-gap.json", "verification.matrix.yaml", "provenance.yaml"})
     return sorted(paths)
 
 
@@ -775,6 +793,19 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
     dedicated_outputs = [output_id(candidate) for candidate in path_to_id if candidate.startswith("evidence/scenarios/dedicated-runtime-tranches/")]
     proof = ["source.authority-inventory", "source.control-plane-config", "harness.reference-proof", "harness.closure-progress-nonregression", "runtime.go-container-toolchain", "profile.implementation-variants", *authority_outputs, *dedicated_outputs]
     skill = ["source.skill-router", "harness.skill-eval", "runtime.go-container-toolchain", "profile.local"]
+    if path == "inventory/core-v2-root-candidate.json":
+        return "derived-evidence", [
+            "source.authority-inventory",
+            "harness.authority-audit",
+            "harness.core-v2-root-candidate",
+            "harness.verification-matrix",
+            "runtime.go-container-toolchain",
+            "profile.local",
+            *authority_outputs,
+            path_to_id["evidence/scenarios/index.json"],
+            path_to_id["evidence/scenarios/closure-plan.json"],
+            path_to_id["verification.matrix.yaml"],
+        ], "run.core-v2-root-candidate"
     if path == "inventory/surface-inventory-gap.json":
         return "derived-evidence", [
             "source.authority-inventory",
@@ -784,6 +815,7 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
             "runtime.go-container-toolchain",
             "profile.local",
             *authority_outputs,
+            path_to_id["inventory/core-v2-root-candidate.json"],
             path_to_id["evidence/scenarios/index.json"],
             path_to_id["evidence/scenarios/closure-plan.json"],
             path_to_id["verification.matrix.yaml"],

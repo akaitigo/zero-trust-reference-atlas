@@ -1,0 +1,4012 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-core-v2-root-candidate-v1",
+  "atlas_id": "zero-trust-reference-atlas",
+  "epoch": "2026-08-28",
+  "status": "incomplete-human-review-and-runtime-gaps",
+  "artifact_kind": "non-promotable-root-candidate-staging",
+  "publication": {
+    "surface_inventory": {
+      "path": "surface.inventory.yaml",
+      "published": false,
+      "core_schema_eligible": false,
+      "reason": "Human Review済みfinal Authority Artifactとincluded atomic behaviorが0件のためroot artifactは未発行。"
+    },
+    "verification_matrix": {
+      "path": "verification.matrix.yaml",
+      "published": true,
+      "core_schema_eligible": true,
+      "completion_eligible": false,
+      "reason": "全91 Behavior×10 Scenarioを列挙するがAuthority atomic bindingとRuntime closureが未完のためcompletion対象外。"
+    }
+  },
+  "bindings": {
+    "candidate_schema": {
+      "path": "schemas/core-v2-root-candidate.schema.json",
+      "digest": "sha256:5edd78b9d2e916fc82709a4890e63a1393c230af8dfeda4c34dd803ed70613ec"
+    },
+    "negative_fixture": {
+      "path": "fixtures/core-v2-root-candidate/negative.fixture.json",
+      "digest": "sha256:5e2949ea58a16cafde80efc0878c9c31b07aa359e7bea53a129d7642a277b570"
+    },
+    "sources_lock": {
+      "path": "sources.lock.yaml",
+      "digest": "sha256:bc500ac7b01df58edf7c0d561136146cc27b6c3d5636578087dbca429607a419"
+    },
+    "coverage": {
+      "path": "coverage.yaml",
+      "digest": "sha256:2455d2b15d748eb7d2674ea0d73ea843a8d4943d77bbb6b17627476983eb9054"
+    },
+    "authority_body": {
+      "path": "authority/body-inventory.snapshot.json",
+      "digest": "sha256:0b55d8d14d8fba879d21c7805efcfd4af27e7546ff11b6664c8774d8252c9a98"
+    },
+    "authority_queue": {
+      "path": "authority/review-queue.snapshot.json",
+      "digest": "sha256:3c97fe24f10f2e82fd222e00d1638d4f59eb1720798b2c278612995825014ae3"
+    },
+    "authority_decisions": {
+      "path": "authority/reviews/decisions.json",
+      "digest": "sha256:14e9a20d767ccaef046e1ca3a3bb1c5a7cf1bb9b7c1469d7f0fe567c8c0d2e8f"
+    },
+    "definitive_inventory": {
+      "path": "inventory/definitive-v2.yaml",
+      "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f"
+    },
+    "verification_matrix": {
+      "path": "verification.matrix.yaml",
+      "digest": "sha256:5c2db72ecc9807ec3f82ec5ff0b6e3d453a485ef441d1d5419a6f6c42bb935e4"
+    },
+    "scenario_index": {
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:efe29b26e57557fff9ca9539cd1f72c153cbe33164393d3ca553fc9739ec917c"
+    },
+    "closure_plan": {
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:ac3083a6044b1596baca4af8f7608b3b59f13eaae18a7e0e9284437691a2a908"
+    }
+  },
+  "authority_state": {
+    "locked_source_entries": 16,
+    "unique_documents": 16,
+    "raw_anchors": 2786,
+    "queued_anchors": 2786,
+    "pending_human": 2786,
+    "human_reviewed": 0,
+    "decisions": 0,
+    "included": 0,
+    "promoted_surface_artifacts": 0,
+    "promoted_atomic_behaviors": 0,
+    "authority_semantics_exhaustive": false,
+    "semantic_credit": 0
+  },
+  "coverage_state": {
+    "authority_lock_digest": "sha256:bc500ac7b01df58edf7c0d561136146cc27b6c3d5636578087dbca429607a419",
+    "target_sets": 18,
+    "targets": 33,
+    "covered_targets": 33,
+    "authority_reviewed_behavior_mappings": 0,
+    "target_counts_count_as_surface_items": false,
+    "semantic_credit": 0
+  },
+  "candidate_summary": {
+    "behavior_candidates": 91,
+    "matrix_rows": 910,
+    "scenarios_per_behavior": 10,
+    "variant_profiles": 2,
+    "required_variant_execution_cells": 1820,
+    "closed_variant_execution_cells": 64,
+    "variant_execution_gaps": 1756,
+    "runtime_closed_rows": 32,
+    "runtime_gap_rows": 878,
+    "authority_atomic_rows": 0,
+    "completion_eligible_rows": 0,
+    "candidate_rows_count_as_surface_items": false,
+    "candidate_rows_count_as_matrix_closure": false
+  },
+  "behavior_candidates": [
+    {
+      "behavior_id": "authentication.authenticator-lifecycle",
+      "domain": "authentication",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.authentication.authenticator-lifecycle.normal",
+          "proof.behavior.authentication.authenticator-lifecycle.boundary",
+          "proof.behavior.authentication.authenticator-lifecycle.refusal",
+          "proof.behavior.authentication.authenticator-lifecycle.failure",
+          "proof.behavior.authentication.authenticator-lifecycle.recovery",
+          "proof.behavior.authentication.authenticator-lifecycle.migration",
+          "proof.behavior.authentication.authenticator-lifecycle.operations",
+          "proof.behavior.authentication.authenticator-lifecycle.security",
+          "proof.behavior.authentication.authenticator-lifecycle.performance",
+          "proof.behavior.authentication.authenticator-lifecycle.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 4,
+        "runtime_gap_rows": 6,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "authentication.client-credentials",
+      "domain": "authentication",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "ietf-rfc-9700",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.authentication.client-credentials.normal",
+          "proof.behavior.authentication.client-credentials.boundary",
+          "proof.behavior.authentication.client-credentials.refusal",
+          "proof.behavior.authentication.client-credentials.failure",
+          "proof.behavior.authentication.client-credentials.recovery",
+          "proof.behavior.authentication.client-credentials.migration",
+          "proof.behavior.authentication.client-credentials.operations",
+          "proof.behavior.authentication.client-credentials.security",
+          "proof.behavior.authentication.client-credentials.performance",
+          "proof.behavior.authentication.client-credentials.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 4,
+        "runtime_gap_rows": 6,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "authentication.jwt-validation",
+      "domain": "authentication",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-8725",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.authentication.jwt-validation.normal",
+          "proof.behavior.authentication.jwt-validation.boundary",
+          "proof.behavior.authentication.jwt-validation.refusal",
+          "proof.behavior.authentication.jwt-validation.failure",
+          "proof.behavior.authentication.jwt-validation.recovery",
+          "proof.behavior.authentication.jwt-validation.migration",
+          "proof.behavior.authentication.jwt-validation.operations",
+          "proof.behavior.authentication.jwt-validation.security",
+          "proof.behavior.authentication.jwt-validation.performance",
+          "proof.behavior.authentication.jwt-validation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 4,
+        "runtime_gap_rows": 6,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "authentication.oidc-code-pkce",
+      "domain": "authentication",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-9700",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.authentication.oidc-code-pkce.normal",
+          "proof.behavior.authentication.oidc-code-pkce.boundary",
+          "proof.behavior.authentication.oidc-code-pkce.refusal",
+          "proof.behavior.authentication.oidc-code-pkce.failure",
+          "proof.behavior.authentication.oidc-code-pkce.recovery",
+          "proof.behavior.authentication.oidc-code-pkce.migration",
+          "proof.behavior.authentication.oidc-code-pkce.operations",
+          "proof.behavior.authentication.oidc-code-pkce.security",
+          "proof.behavior.authentication.oidc-code-pkce.performance",
+          "proof.behavior.authentication.oidc-code-pkce.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 4,
+        "runtime_gap_rows": 6,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "authentication.phishing-resistant",
+      "domain": "authentication",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4",
+        "w3c-webauthn-2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.authentication.phishing-resistant.normal",
+          "proof.behavior.authentication.phishing-resistant.boundary",
+          "proof.behavior.authentication.phishing-resistant.refusal",
+          "proof.behavior.authentication.phishing-resistant.failure",
+          "proof.behavior.authentication.phishing-resistant.recovery",
+          "proof.behavior.authentication.phishing-resistant.migration",
+          "proof.behavior.authentication.phishing-resistant.operations",
+          "proof.behavior.authentication.phishing-resistant.security",
+          "proof.behavior.authentication.phishing-resistant.performance",
+          "proof.behavior.authentication.phishing-resistant.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "availability.component-outage",
+      "domain": "performance-availability",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-1800-35",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.availability.component-outage.normal",
+          "proof.behavior.availability.component-outage.boundary",
+          "proof.behavior.availability.component-outage.refusal",
+          "proof.behavior.availability.component-outage.failure",
+          "proof.behavior.availability.component-outage.recovery",
+          "proof.behavior.availability.component-outage.migration",
+          "proof.behavior.availability.component-outage.operations",
+          "proof.behavior.availability.component-outage.security",
+          "proof.behavior.availability.component-outage.performance",
+          "proof.behavior.availability.component-outage.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "continuous.clock-ordering",
+      "domain": "continuous-evaluation",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-8725",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.continuous.clock-ordering.normal",
+          "proof.behavior.continuous.clock-ordering.boundary",
+          "proof.behavior.continuous.clock-ordering.refusal",
+          "proof.behavior.continuous.clock-ordering.failure",
+          "proof.behavior.continuous.clock-ordering.recovery",
+          "proof.behavior.continuous.clock-ordering.migration",
+          "proof.behavior.continuous.clock-ordering.operations",
+          "proof.behavior.continuous.clock-ordering.security",
+          "proof.behavior.continuous.clock-ordering.performance",
+          "proof.behavior.continuous.clock-ordering.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "continuous.long-lived-channel",
+      "domain": "continuous-evaluation",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "oidf-oidc-backchannel"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.continuous.long-lived-channel.normal",
+          "proof.behavior.continuous.long-lived-channel.boundary",
+          "proof.behavior.continuous.long-lived-channel.refusal",
+          "proof.behavior.continuous.long-lived-channel.failure",
+          "proof.behavior.continuous.long-lived-channel.recovery",
+          "proof.behavior.continuous.long-lived-channel.migration",
+          "proof.behavior.continuous.long-lived-channel.operations",
+          "proof.behavior.continuous.long-lived-channel.security",
+          "proof.behavior.continuous.long-lived-channel.performance",
+          "proof.behavior.continuous.long-lived-channel.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "continuous.risk-change",
+      "domain": "continuous-evaluation",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.continuous.risk-change.normal",
+          "proof.behavior.continuous.risk-change.boundary",
+          "proof.behavior.continuous.risk-change.refusal",
+          "proof.behavior.continuous.risk-change.failure",
+          "proof.behavior.continuous.risk-change.recovery",
+          "proof.behavior.continuous.risk-change.migration",
+          "proof.behavior.continuous.risk-change.operations",
+          "proof.behavior.continuous.risk-change.security",
+          "proof.behavior.continuous.risk-change.performance",
+          "proof.behavior.continuous.risk-change.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "control.admin-authz",
+      "domain": "control-plane-protection",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.control.admin-authz.normal",
+          "proof.behavior.control.admin-authz.boundary",
+          "proof.behavior.control.admin-authz.refusal",
+          "proof.behavior.control.admin-authz.failure",
+          "proof.behavior.control.admin-authz.recovery",
+          "proof.behavior.control.admin-authz.migration",
+          "proof.behavior.control.admin-authz.operations",
+          "proof.behavior.control.admin-authz.security",
+          "proof.behavior.control.admin-authz.performance",
+          "proof.behavior.control.admin-authz.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "control.policy-change-safety",
+      "domain": "control-plane-protection",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.control.policy-change-safety.normal",
+          "proof.behavior.control.policy-change-safety.boundary",
+          "proof.behavior.control.policy-change-safety.refusal",
+          "proof.behavior.control.policy-change-safety.failure",
+          "proof.behavior.control.policy-change-safety.recovery",
+          "proof.behavior.control.policy-change-safety.migration",
+          "proof.behavior.control.policy-change-safety.operations",
+          "proof.behavior.control.policy-change-safety.security",
+          "proof.behavior.control.policy-change-safety.performance",
+          "proof.behavior.control.policy-change-safety.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "control.secret-key-management",
+      "domain": "control-plane-protection",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.control.secret-key-management.normal",
+          "proof.behavior.control.secret-key-management.boundary",
+          "proof.behavior.control.secret-key-management.refusal",
+          "proof.behavior.control.secret-key-management.failure",
+          "proof.behavior.control.secret-key-management.recovery",
+          "proof.behavior.control.secret-key-management.migration",
+          "proof.behavior.control.secret-key-management.operations",
+          "proof.behavior.control.secret-key-management.security",
+          "proof.behavior.control.secret-key-management.performance",
+          "proof.behavior.control.secret-key-management.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "control.telemetry-plane-protection",
+      "domain": "control-plane-protection",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.control.telemetry-plane-protection.normal",
+          "proof.behavior.control.telemetry-plane-protection.boundary",
+          "proof.behavior.control.telemetry-plane-protection.refusal",
+          "proof.behavior.control.telemetry-plane-protection.failure",
+          "proof.behavior.control.telemetry-plane-protection.recovery",
+          "proof.behavior.control.telemetry-plane-protection.migration",
+          "proof.behavior.control.telemetry-plane-protection.operations",
+          "proof.behavior.control.telemetry-plane-protection.security",
+          "proof.behavior.control.telemetry-plane-protection.performance",
+          "proof.behavior.control.telemetry-plane-protection.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "data.at-rest-key-lifecycle",
+      "domain": "data",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-1800-35"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.data.at-rest-key-lifecycle.normal",
+          "proof.behavior.data.at-rest-key-lifecycle.boundary",
+          "proof.behavior.data.at-rest-key-lifecycle.refusal",
+          "proof.behavior.data.at-rest-key-lifecycle.failure",
+          "proof.behavior.data.at-rest-key-lifecycle.recovery",
+          "proof.behavior.data.at-rest-key-lifecycle.migration",
+          "proof.behavior.data.at-rest-key-lifecycle.operations",
+          "proof.behavior.data.at-rest-key-lifecycle.security",
+          "proof.behavior.data.at-rest-key-lifecycle.performance",
+          "proof.behavior.data.at-rest-key-lifecycle.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "data.classification-enforcement",
+      "domain": "data",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.data.classification-enforcement.normal",
+          "proof.behavior.data.classification-enforcement.boundary",
+          "proof.behavior.data.classification-enforcement.refusal",
+          "proof.behavior.data.classification-enforcement.failure",
+          "proof.behavior.data.classification-enforcement.recovery",
+          "proof.behavior.data.classification-enforcement.migration",
+          "proof.behavior.data.classification-enforcement.operations",
+          "proof.behavior.data.classification-enforcement.security",
+          "proof.behavior.data.classification-enforcement.performance",
+          "proof.behavior.data.classification-enforcement.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "data.egress-obligation",
+      "domain": "data",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.data.egress-obligation.normal",
+          "proof.behavior.data.egress-obligation.boundary",
+          "proof.behavior.data.egress-obligation.refusal",
+          "proof.behavior.data.egress-obligation.failure",
+          "proof.behavior.data.egress-obligation.recovery",
+          "proof.behavior.data.egress-obligation.migration",
+          "proof.behavior.data.egress-obligation.operations",
+          "proof.behavior.data.egress-obligation.security",
+          "proof.behavior.data.egress-obligation.performance",
+          "proof.behavior.data.egress-obligation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "data.in-transit",
+      "domain": "data",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-207a",
+        "spiffe-x509-svid"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.data.in-transit.normal",
+          "proof.behavior.data.in-transit.boundary",
+          "proof.behavior.data.in-transit.refusal",
+          "proof.behavior.data.in-transit.failure",
+          "proof.behavior.data.in-transit.recovery",
+          "proof.behavior.data.in-transit.migration",
+          "proof.behavior.data.in-transit.operations",
+          "proof.behavior.data.in-transit.security",
+          "proof.behavior.data.in-transit.performance",
+          "proof.behavior.data.in-transit.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "device.inventory-binding",
+      "domain": "device-posture",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.device.inventory-binding.normal",
+          "proof.behavior.device.inventory-binding.boundary",
+          "proof.behavior.device.inventory-binding.refusal",
+          "proof.behavior.device.inventory-binding.failure",
+          "proof.behavior.device.inventory-binding.recovery",
+          "proof.behavior.device.inventory-binding.migration",
+          "proof.behavior.device.inventory-binding.operations",
+          "proof.behavior.device.inventory-binding.security",
+          "proof.behavior.device.inventory-binding.performance",
+          "proof.behavior.device.inventory-binding.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "device.posture-outage",
+      "domain": "device-posture",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.device.posture-outage.normal",
+          "proof.behavior.device.posture-outage.boundary",
+          "proof.behavior.device.posture-outage.refusal",
+          "proof.behavior.device.posture-outage.failure",
+          "proof.behavior.device.posture-outage.recovery",
+          "proof.behavior.device.posture-outage.migration",
+          "proof.behavior.device.posture-outage.operations",
+          "proof.behavior.device.posture-outage.security",
+          "proof.behavior.device.posture-outage.performance",
+          "proof.behavior.device.posture-outage.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "device.quarantine-remediation",
+      "domain": "device-posture",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-1800-35"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.device.quarantine-remediation.normal",
+          "proof.behavior.device.quarantine-remediation.boundary",
+          "proof.behavior.device.quarantine-remediation.refusal",
+          "proof.behavior.device.quarantine-remediation.failure",
+          "proof.behavior.device.quarantine-remediation.recovery",
+          "proof.behavior.device.quarantine-remediation.migration",
+          "proof.behavior.device.quarantine-remediation.operations",
+          "proof.behavior.device.quarantine-remediation.security",
+          "proof.behavior.device.quarantine-remediation.performance",
+          "proof.behavior.device.quarantine-remediation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "device.signal-provenance",
+      "domain": "device-posture",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "nist-sp-1800-35",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.device.signal-provenance.normal",
+          "proof.behavior.device.signal-provenance.boundary",
+          "proof.behavior.device.signal-provenance.refusal",
+          "proof.behavior.device.signal-provenance.failure",
+          "proof.behavior.device.signal-provenance.recovery",
+          "proof.behavior.device.signal-provenance.migration",
+          "proof.behavior.device.signal-provenance.operations",
+          "proof.behavior.device.signal-provenance.security",
+          "proof.behavior.device.signal-provenance.performance",
+          "proof.behavior.device.signal-provenance.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "failure.backup-restore",
+      "domain": "failure-recovery",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-1800-35"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.failure.backup-restore.normal",
+          "proof.behavior.failure.backup-restore.boundary",
+          "proof.behavior.failure.backup-restore.refusal",
+          "proof.behavior.failure.backup-restore.failure",
+          "proof.behavior.failure.backup-restore.recovery",
+          "proof.behavior.failure.backup-restore.migration",
+          "proof.behavior.failure.backup-restore.operations",
+          "proof.behavior.failure.backup-restore.security",
+          "proof.behavior.failure.backup-restore.performance",
+          "proof.behavior.failure.backup-restore.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "failure.idp-outage",
+      "domain": "failure-recovery",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.failure.idp-outage.normal",
+          "proof.behavior.failure.idp-outage.boundary",
+          "proof.behavior.failure.idp-outage.refusal",
+          "proof.behavior.failure.idp-outage.failure",
+          "proof.behavior.failure.idp-outage.recovery",
+          "proof.behavior.failure.idp-outage.migration",
+          "proof.behavior.failure.idp-outage.operations",
+          "proof.behavior.failure.idp-outage.security",
+          "proof.behavior.failure.idp-outage.performance",
+          "proof.behavior.failure.idp-outage.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "failure.offline-degraded",
+      "domain": "failure-recovery",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.failure.offline-degraded.normal",
+          "proof.behavior.failure.offline-degraded.boundary",
+          "proof.behavior.failure.offline-degraded.refusal",
+          "proof.behavior.failure.offline-degraded.failure",
+          "proof.behavior.failure.offline-degraded.recovery",
+          "proof.behavior.failure.offline-degraded.migration",
+          "proof.behavior.failure.offline-degraded.operations",
+          "proof.behavior.failure.offline-degraded.security",
+          "proof.behavior.failure.offline-degraded.performance",
+          "proof.behavior.failure.offline-degraded.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "failure.policy-outage",
+      "domain": "failure-recovery",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.failure.policy-outage.normal",
+          "proof.behavior.failure.policy-outage.boundary",
+          "proof.behavior.failure.policy-outage.refusal",
+          "proof.behavior.failure.policy-outage.failure",
+          "proof.behavior.failure.policy-outage.recovery",
+          "proof.behavior.failure.policy-outage.migration",
+          "proof.behavior.failure.policy-outage.operations",
+          "proof.behavior.failure.policy-outage.security",
+          "proof.behavior.failure.policy-outage.performance",
+          "proof.behavior.failure.policy-outage.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "failure.telemetry-outage",
+      "domain": "failure-recovery",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.failure.telemetry-outage.normal",
+          "proof.behavior.failure.telemetry-outage.boundary",
+          "proof.behavior.failure.telemetry-outage.refusal",
+          "proof.behavior.failure.telemetry-outage.failure",
+          "proof.behavior.failure.telemetry-outage.recovery",
+          "proof.behavior.failure.telemetry-outage.migration",
+          "proof.behavior.failure.telemetry-outage.operations",
+          "proof.behavior.failure.telemetry-outage.security",
+          "proof.behavior.failure.telemetry-outage.performance",
+          "proof.behavior.failure.telemetry-outage.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "identity.proofing-enrollment-redress",
+      "domain": "identity-proofing",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.identity.proofing-enrollment-redress.normal",
+          "proof.behavior.identity.proofing-enrollment-redress.boundary",
+          "proof.behavior.identity.proofing-enrollment-redress.refusal",
+          "proof.behavior.identity.proofing-enrollment-redress.failure",
+          "proof.behavior.identity.proofing-enrollment-redress.recovery",
+          "proof.behavior.identity.proofing-enrollment-redress.migration",
+          "proof.behavior.identity.proofing-enrollment-redress.operations",
+          "proof.behavior.identity.proofing-enrollment-redress.security",
+          "proof.behavior.identity.proofing-enrollment-redress.performance",
+          "proof.behavior.identity.proofing-enrollment-redress.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "identity.proofing-resolution",
+      "domain": "identity-proofing",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.identity.proofing-resolution.normal",
+          "proof.behavior.identity.proofing-resolution.boundary",
+          "proof.behavior.identity.proofing-resolution.refusal",
+          "proof.behavior.identity.proofing-resolution.failure",
+          "proof.behavior.identity.proofing-resolution.recovery",
+          "proof.behavior.identity.proofing-resolution.migration",
+          "proof.behavior.identity.proofing-resolution.operations",
+          "proof.behavior.identity.proofing-resolution.security",
+          "proof.behavior.identity.proofing-resolution.performance",
+          "proof.behavior.identity.proofing-resolution.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "identity.proofing-validation",
+      "domain": "identity-proofing",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.identity.proofing-validation.normal",
+          "proof.behavior.identity.proofing-validation.boundary",
+          "proof.behavior.identity.proofing-validation.refusal",
+          "proof.behavior.identity.proofing-validation.failure",
+          "proof.behavior.identity.proofing-validation.recovery",
+          "proof.behavior.identity.proofing-validation.migration",
+          "proof.behavior.identity.proofing-validation.operations",
+          "proof.behavior.identity.proofing-validation.security",
+          "proof.behavior.identity.proofing-validation.performance",
+          "proof.behavior.identity.proofing-validation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "identity.proofing-verification",
+      "domain": "identity-proofing",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.identity.proofing-verification.normal",
+          "proof.behavior.identity.proofing-verification.boundary",
+          "proof.behavior.identity.proofing-verification.refusal",
+          "proof.behavior.identity.proofing-verification.failure",
+          "proof.behavior.identity.proofing-verification.recovery",
+          "proof.behavior.identity.proofing-verification.migration",
+          "proof.behavior.identity.proofing-verification.operations",
+          "proof.behavior.identity.proofing-verification.security",
+          "proof.behavior.identity.proofing-verification.performance",
+          "proof.behavior.identity.proofing-verification.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "interoperability.cloud-live-control-plane",
+      "domain": "interoperability",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.interoperability.cloud-live-control-plane.normal",
+          "proof.behavior.interoperability.cloud-live-control-plane.boundary",
+          "proof.behavior.interoperability.cloud-live-control-plane.refusal",
+          "proof.behavior.interoperability.cloud-live-control-plane.failure",
+          "proof.behavior.interoperability.cloud-live-control-plane.recovery",
+          "proof.behavior.interoperability.cloud-live-control-plane.migration",
+          "proof.behavior.interoperability.cloud-live-control-plane.operations",
+          "proof.behavior.interoperability.cloud-live-control-plane.security",
+          "proof.behavior.interoperability.cloud-live-control-plane.performance",
+          "proof.behavior.interoperability.cloud-live-control-plane.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "interoperability.oidc-provider",
+      "domain": "interoperability",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-9700",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.interoperability.oidc-provider.normal",
+          "proof.behavior.interoperability.oidc-provider.boundary",
+          "proof.behavior.interoperability.oidc-provider.refusal",
+          "proof.behavior.interoperability.oidc-provider.failure",
+          "proof.behavior.interoperability.oidc-provider.recovery",
+          "proof.behavior.interoperability.oidc-provider.migration",
+          "proof.behavior.interoperability.oidc-provider.operations",
+          "proof.behavior.interoperability.oidc-provider.security",
+          "proof.behavior.interoperability.oidc-provider.performance",
+          "proof.behavior.interoperability.oidc-provider.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "interoperability.policy-engine",
+      "domain": "interoperability",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.interoperability.policy-engine.normal",
+          "proof.behavior.interoperability.policy-engine.boundary",
+          "proof.behavior.interoperability.policy-engine.refusal",
+          "proof.behavior.interoperability.policy-engine.failure",
+          "proof.behavior.interoperability.policy-engine.recovery",
+          "proof.behavior.interoperability.policy-engine.migration",
+          "proof.behavior.interoperability.policy-engine.operations",
+          "proof.behavior.interoperability.policy-engine.security",
+          "proof.behavior.interoperability.policy-engine.performance",
+          "proof.behavior.interoperability.policy-engine.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "interoperability.telemetry",
+      "domain": "interoperability",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.interoperability.telemetry.normal",
+          "proof.behavior.interoperability.telemetry.boundary",
+          "proof.behavior.interoperability.telemetry.refusal",
+          "proof.behavior.interoperability.telemetry.failure",
+          "proof.behavior.interoperability.telemetry.recovery",
+          "proof.behavior.interoperability.telemetry.migration",
+          "proof.behavior.interoperability.telemetry.operations",
+          "proof.behavior.interoperability.telemetry.security",
+          "proof.behavior.interoperability.telemetry.performance",
+          "proof.behavior.interoperability.telemetry.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "interoperability.workload-identity",
+      "domain": "interoperability",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "spiffe-standard",
+        "spiffe-workload-api",
+        "spiffe-x509-svid"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.interoperability.workload-identity.normal",
+          "proof.behavior.interoperability.workload-identity.boundary",
+          "proof.behavior.interoperability.workload-identity.refusal",
+          "proof.behavior.interoperability.workload-identity.failure",
+          "proof.behavior.interoperability.workload-identity.recovery",
+          "proof.behavior.interoperability.workload-identity.migration",
+          "proof.behavior.interoperability.workload-identity.operations",
+          "proof.behavior.interoperability.workload-identity.security",
+          "proof.behavior.interoperability.workload-identity.performance",
+          "proof.behavior.interoperability.workload-identity.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "migration.identity-client",
+      "domain": "migration",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-9700",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.migration.identity-client.normal",
+          "proof.behavior.migration.identity-client.boundary",
+          "proof.behavior.migration.identity-client.refusal",
+          "proof.behavior.migration.identity-client.failure",
+          "proof.behavior.migration.identity-client.recovery",
+          "proof.behavior.migration.identity-client.migration",
+          "proof.behavior.migration.identity-client.operations",
+          "proof.behavior.migration.identity-client.security",
+          "proof.behavior.migration.identity-client.performance",
+          "proof.behavior.migration.identity-client.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "migration.observe-shadow-cutover",
+      "domain": "migration",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "nist-sp-1800-35",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.migration.observe-shadow-cutover.normal",
+          "proof.behavior.migration.observe-shadow-cutover.boundary",
+          "proof.behavior.migration.observe-shadow-cutover.refusal",
+          "proof.behavior.migration.observe-shadow-cutover.failure",
+          "proof.behavior.migration.observe-shadow-cutover.recovery",
+          "proof.behavior.migration.observe-shadow-cutover.migration",
+          "proof.behavior.migration.observe-shadow-cutover.operations",
+          "proof.behavior.migration.observe-shadow-cutover.security",
+          "proof.behavior.migration.observe-shadow-cutover.performance",
+          "proof.behavior.migration.observe-shadow-cutover.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "migration.policy-data",
+      "domain": "migration",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.migration.policy-data.normal",
+          "proof.behavior.migration.policy-data.boundary",
+          "proof.behavior.migration.policy-data.refusal",
+          "proof.behavior.migration.policy-data.failure",
+          "proof.behavior.migration.policy-data.recovery",
+          "proof.behavior.migration.policy-data.migration",
+          "proof.behavior.migration.policy-data.operations",
+          "proof.behavior.migration.policy-data.security",
+          "proof.behavior.migration.policy-data.performance",
+          "proof.behavior.migration.policy-data.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "network.bypass-detection",
+      "domain": "network-microsegmentation",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-1800-35",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.network.bypass-detection.normal",
+          "proof.behavior.network.bypass-detection.boundary",
+          "proof.behavior.network.bypass-detection.refusal",
+          "proof.behavior.network.bypass-detection.failure",
+          "proof.behavior.network.bypass-detection.recovery",
+          "proof.behavior.network.bypass-detection.migration",
+          "proof.behavior.network.bypass-detection.operations",
+          "proof.behavior.network.bypass-detection.security",
+          "proof.behavior.network.bypass-detection.performance",
+          "proof.behavior.network.bypass-detection.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "network.default-isolation",
+      "domain": "network-microsegmentation",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.network.default-isolation.normal",
+          "proof.behavior.network.default-isolation.boundary",
+          "proof.behavior.network.default-isolation.refusal",
+          "proof.behavior.network.default-isolation.failure",
+          "proof.behavior.network.default-isolation.recovery",
+          "proof.behavior.network.default-isolation.migration",
+          "proof.behavior.network.default-isolation.operations",
+          "proof.behavior.network.default-isolation.security",
+          "proof.behavior.network.default-isolation.performance",
+          "proof.behavior.network.default-isolation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "network.encrypted-path",
+      "domain": "network-microsegmentation",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207a",
+        "spiffe-x509-svid"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.network.encrypted-path.normal",
+          "proof.behavior.network.encrypted-path.boundary",
+          "proof.behavior.network.encrypted-path.refusal",
+          "proof.behavior.network.encrypted-path.failure",
+          "proof.behavior.network.encrypted-path.recovery",
+          "proof.behavior.network.encrypted-path.migration",
+          "proof.behavior.network.encrypted-path.operations",
+          "proof.behavior.network.encrypted-path.security",
+          "proof.behavior.network.encrypted-path.performance",
+          "proof.behavior.network.encrypted-path.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "network.identity-microsegmentation",
+      "domain": "network-microsegmentation",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.network.identity-microsegmentation.normal",
+          "proof.behavior.network.identity-microsegmentation.boundary",
+          "proof.behavior.network.identity-microsegmentation.refusal",
+          "proof.behavior.network.identity-microsegmentation.failure",
+          "proof.behavior.network.identity-microsegmentation.recovery",
+          "proof.behavior.network.identity-microsegmentation.migration",
+          "proof.behavior.network.identity-microsegmentation.operations",
+          "proof.behavior.network.identity-microsegmentation.security",
+          "proof.behavior.network.identity-microsegmentation.performance",
+          "proof.behavior.network.identity-microsegmentation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "network.ingress-egress",
+      "domain": "network-microsegmentation",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.network.ingress-egress.normal",
+          "proof.behavior.network.ingress-egress.boundary",
+          "proof.behavior.network.ingress-egress.refusal",
+          "proof.behavior.network.ingress-egress.failure",
+          "proof.behavior.network.ingress-egress.recovery",
+          "proof.behavior.network.ingress-egress.migration",
+          "proof.behavior.network.ingress-egress.operations",
+          "proof.behavior.network.ingress-egress.security",
+          "proof.behavior.network.ingress-egress.performance",
+          "proof.behavior.network.ingress-egress.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "operations.credential-rotation",
+      "domain": "operations",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-8725",
+        "nist-sp-800-63-4",
+        "spiffe-workload-api"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.operations.credential-rotation.normal",
+          "proof.behavior.operations.credential-rotation.boundary",
+          "proof.behavior.operations.credential-rotation.refusal",
+          "proof.behavior.operations.credential-rotation.failure",
+          "proof.behavior.operations.credential-rotation.recovery",
+          "proof.behavior.operations.credential-rotation.migration",
+          "proof.behavior.operations.credential-rotation.operations",
+          "proof.behavior.operations.credential-rotation.security",
+          "proof.behavior.operations.credential-rotation.performance",
+          "proof.behavior.operations.credential-rotation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "operations.incident-exercise",
+      "domain": "operations",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.operations.incident-exercise.normal",
+          "proof.behavior.operations.incident-exercise.boundary",
+          "proof.behavior.operations.incident-exercise.refusal",
+          "proof.behavior.operations.incident-exercise.failure",
+          "proof.behavior.operations.incident-exercise.recovery",
+          "proof.behavior.operations.incident-exercise.migration",
+          "proof.behavior.operations.incident-exercise.operations",
+          "proof.behavior.operations.incident-exercise.security",
+          "proof.behavior.operations.incident-exercise.performance",
+          "proof.behavior.operations.incident-exercise.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "operations.oncall-reconstruction",
+      "domain": "operations",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.operations.oncall-reconstruction.normal",
+          "proof.behavior.operations.oncall-reconstruction.boundary",
+          "proof.behavior.operations.oncall-reconstruction.refusal",
+          "proof.behavior.operations.oncall-reconstruction.failure",
+          "proof.behavior.operations.oncall-reconstruction.recovery",
+          "proof.behavior.operations.oncall-reconstruction.migration",
+          "proof.behavior.operations.oncall-reconstruction.operations",
+          "proof.behavior.operations.oncall-reconstruction.security",
+          "proof.behavior.operations.oncall-reconstruction.performance",
+          "proof.behavior.operations.oncall-reconstruction.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "operations.policy-rollout",
+      "domain": "operations",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.operations.policy-rollout.normal",
+          "proof.behavior.operations.policy-rollout.boundary",
+          "proof.behavior.operations.policy-rollout.refusal",
+          "proof.behavior.operations.policy-rollout.failure",
+          "proof.behavior.operations.policy-rollout.recovery",
+          "proof.behavior.operations.policy-rollout.migration",
+          "proof.behavior.operations.policy-rollout.operations",
+          "proof.behavior.operations.policy-rollout.security",
+          "proof.behavior.operations.policy-rollout.performance",
+          "proof.behavior.operations.policy-rollout.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "operations.upgrade-compatibility",
+      "domain": "operations",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-1800-35"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.operations.upgrade-compatibility.normal",
+          "proof.behavior.operations.upgrade-compatibility.boundary",
+          "proof.behavior.operations.upgrade-compatibility.refusal",
+          "proof.behavior.operations.upgrade-compatibility.failure",
+          "proof.behavior.operations.upgrade-compatibility.recovery",
+          "proof.behavior.operations.upgrade-compatibility.migration",
+          "proof.behavior.operations.upgrade-compatibility.operations",
+          "proof.behavior.operations.upgrade-compatibility.security",
+          "proof.behavior.operations.upgrade-compatibility.performance",
+          "proof.behavior.operations.upgrade-compatibility.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pdp.context-policy",
+      "domain": "policy-decision",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pdp.context-policy.normal",
+          "proof.behavior.pdp.context-policy.boundary",
+          "proof.behavior.pdp.context-policy.refusal",
+          "proof.behavior.pdp.context-policy.failure",
+          "proof.behavior.pdp.context-policy.recovery",
+          "proof.behavior.pdp.context-policy.migration",
+          "proof.behavior.pdp.context-policy.operations",
+          "proof.behavior.pdp.context-policy.security",
+          "proof.behavior.pdp.context-policy.performance",
+          "proof.behavior.pdp.context-policy.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pdp.decision-cache",
+      "domain": "policy-decision",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-7662",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pdp.decision-cache.normal",
+          "proof.behavior.pdp.decision-cache.boundary",
+          "proof.behavior.pdp.decision-cache.refusal",
+          "proof.behavior.pdp.decision-cache.failure",
+          "proof.behavior.pdp.decision-cache.recovery",
+          "proof.behavior.pdp.decision-cache.migration",
+          "proof.behavior.pdp.decision-cache.operations",
+          "proof.behavior.pdp.decision-cache.security",
+          "proof.behavior.pdp.decision-cache.performance",
+          "proof.behavior.pdp.decision-cache.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pdp.multi-implementation-equivalence",
+      "domain": "policy-decision",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pdp.multi-implementation-equivalence.normal",
+          "proof.behavior.pdp.multi-implementation-equivalence.boundary",
+          "proof.behavior.pdp.multi-implementation-equivalence.refusal",
+          "proof.behavior.pdp.multi-implementation-equivalence.failure",
+          "proof.behavior.pdp.multi-implementation-equivalence.recovery",
+          "proof.behavior.pdp.multi-implementation-equivalence.migration",
+          "proof.behavior.pdp.multi-implementation-equivalence.operations",
+          "proof.behavior.pdp.multi-implementation-equivalence.security",
+          "proof.behavior.pdp.multi-implementation-equivalence.performance",
+          "proof.behavior.pdp.multi-implementation-equivalence.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pdp.policy-distribution-integrity",
+      "domain": "policy-decision",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pdp.policy-distribution-integrity.normal",
+          "proof.behavior.pdp.policy-distribution-integrity.boundary",
+          "proof.behavior.pdp.policy-distribution-integrity.refusal",
+          "proof.behavior.pdp.policy-distribution-integrity.failure",
+          "proof.behavior.pdp.policy-distribution-integrity.recovery",
+          "proof.behavior.pdp.policy-distribution-integrity.migration",
+          "proof.behavior.pdp.policy-distribution-integrity.operations",
+          "proof.behavior.pdp.policy-distribution-integrity.security",
+          "proof.behavior.pdp.policy-distribution-integrity.performance",
+          "proof.behavior.pdp.policy-distribution-integrity.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pep.bypass-resistance",
+      "domain": "policy-enforcement",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "nist-sp-1800-35",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pep.bypass-resistance.normal",
+          "proof.behavior.pep.bypass-resistance.boundary",
+          "proof.behavior.pep.bypass-resistance.refusal",
+          "proof.behavior.pep.bypass-resistance.failure",
+          "proof.behavior.pep.bypass-resistance.recovery",
+          "proof.behavior.pep.bypass-resistance.migration",
+          "proof.behavior.pep.bypass-resistance.operations",
+          "proof.behavior.pep.bypass-resistance.security",
+          "proof.behavior.pep.bypass-resistance.performance",
+          "proof.behavior.pep.bypass-resistance.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pep.fail-safe",
+      "domain": "policy-enforcement",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pep.fail-safe.normal",
+          "proof.behavior.pep.fail-safe.boundary",
+          "proof.behavior.pep.fail-safe.refusal",
+          "proof.behavior.pep.fail-safe.failure",
+          "proof.behavior.pep.fail-safe.recovery",
+          "proof.behavior.pep.fail-safe.migration",
+          "proof.behavior.pep.fail-safe.operations",
+          "proof.behavior.pep.fail-safe.security",
+          "proof.behavior.pep.fail-safe.performance",
+          "proof.behavior.pep.fail-safe.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pep.identity-context-forwarding",
+      "domain": "policy-enforcement",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207a",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pep.identity-context-forwarding.normal",
+          "proof.behavior.pep.identity-context-forwarding.boundary",
+          "proof.behavior.pep.identity-context-forwarding.refusal",
+          "proof.behavior.pep.identity-context-forwarding.failure",
+          "proof.behavior.pep.identity-context-forwarding.recovery",
+          "proof.behavior.pep.identity-context-forwarding.migration",
+          "proof.behavior.pep.identity-context-forwarding.operations",
+          "proof.behavior.pep.identity-context-forwarding.security",
+          "proof.behavior.pep.identity-context-forwarding.performance",
+          "proof.behavior.pep.identity-context-forwarding.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pep.proxy-mediation",
+      "domain": "policy-enforcement",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "nist-sp-1800-35",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pep.proxy-mediation.normal",
+          "proof.behavior.pep.proxy-mediation.boundary",
+          "proof.behavior.pep.proxy-mediation.refusal",
+          "proof.behavior.pep.proxy-mediation.failure",
+          "proof.behavior.pep.proxy-mediation.recovery",
+          "proof.behavior.pep.proxy-mediation.migration",
+          "proof.behavior.pep.proxy-mediation.operations",
+          "proof.behavior.pep.proxy-mediation.security",
+          "proof.behavior.pep.proxy-mediation.performance",
+          "proof.behavior.pep.proxy-mediation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 1,
+        "runtime_gap_rows": 9,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "performance.decision-latency",
+      "domain": "performance-availability",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "ietf-rfc-7662",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.performance.decision-latency.normal",
+          "proof.behavior.performance.decision-latency.boundary",
+          "proof.behavior.performance.decision-latency.refusal",
+          "proof.behavior.performance.decision-latency.failure",
+          "proof.behavior.performance.decision-latency.recovery",
+          "proof.behavior.performance.decision-latency.migration",
+          "proof.behavior.performance.decision-latency.operations",
+          "proof.behavior.performance.decision-latency.security",
+          "proof.behavior.performance.decision-latency.performance",
+          "proof.behavior.performance.decision-latency.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "performance.revocation-latency",
+      "domain": "performance-availability",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-7009",
+        "oidf-oidc-backchannel"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.performance.revocation-latency.normal",
+          "proof.behavior.performance.revocation-latency.boundary",
+          "proof.behavior.performance.revocation-latency.refusal",
+          "proof.behavior.performance.revocation-latency.failure",
+          "proof.behavior.performance.revocation-latency.recovery",
+          "proof.behavior.performance.revocation-latency.migration",
+          "proof.behavior.performance.revocation-latency.operations",
+          "proof.behavior.performance.revocation-latency.security",
+          "proof.behavior.performance.revocation-latency.performance",
+          "proof.behavior.performance.revocation-latency.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "performance.telemetry-load",
+      "domain": "performance-availability",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.performance.telemetry-load.normal",
+          "proof.behavior.performance.telemetry-load.boundary",
+          "proof.behavior.performance.telemetry-load.refusal",
+          "proof.behavior.performance.telemetry-load.failure",
+          "proof.behavior.performance.telemetry-load.recovery",
+          "proof.behavior.performance.telemetry-load.migration",
+          "proof.behavior.performance.telemetry-load.operations",
+          "proof.behavior.performance.telemetry-load.security",
+          "proof.behavior.performance.telemetry-load.performance",
+          "proof.behavior.performance.telemetry-load.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pip.conflict-resolution",
+      "domain": "policy-information",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pip.conflict-resolution.normal",
+          "proof.behavior.pip.conflict-resolution.boundary",
+          "proof.behavior.pip.conflict-resolution.refusal",
+          "proof.behavior.pip.conflict-resolution.failure",
+          "proof.behavior.pip.conflict-resolution.recovery",
+          "proof.behavior.pip.conflict-resolution.migration",
+          "proof.behavior.pip.conflict-resolution.operations",
+          "proof.behavior.pip.conflict-resolution.security",
+          "proof.behavior.pip.conflict-resolution.performance",
+          "proof.behavior.pip.conflict-resolution.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pip.freshness-provenance",
+      "domain": "policy-information",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pip.freshness-provenance.normal",
+          "proof.behavior.pip.freshness-provenance.boundary",
+          "proof.behavior.pip.freshness-provenance.refusal",
+          "proof.behavior.pip.freshness-provenance.failure",
+          "proof.behavior.pip.freshness-provenance.recovery",
+          "proof.behavior.pip.freshness-provenance.migration",
+          "proof.behavior.pip.freshness-provenance.operations",
+          "proof.behavior.pip.freshness-provenance.security",
+          "proof.behavior.pip.freshness-provenance.performance",
+          "proof.behavior.pip.freshness-provenance.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "pip.privacy-minimization",
+      "domain": "policy-information",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.pip.privacy-minimization.normal",
+          "proof.behavior.pip.privacy-minimization.boundary",
+          "proof.behavior.pip.privacy-minimization.refusal",
+          "proof.behavior.pip.privacy-minimization.failure",
+          "proof.behavior.pip.privacy-minimization.recovery",
+          "proof.behavior.pip.privacy-minimization.migration",
+          "proof.behavior.pip.privacy-minimization.operations",
+          "proof.behavior.pip.privacy-minimization.security",
+          "proof.behavior.pip.privacy-minimization.performance",
+          "proof.behavior.pip.privacy-minimization.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "privacy.data-minimization",
+      "domain": "privacy",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.privacy.data-minimization.normal",
+          "proof.behavior.privacy.data-minimization.boundary",
+          "proof.behavior.privacy.data-minimization.refusal",
+          "proof.behavior.privacy.data-minimization.failure",
+          "proof.behavior.privacy.data-minimization.recovery",
+          "proof.behavior.privacy.data-minimization.migration",
+          "proof.behavior.privacy.data-minimization.operations",
+          "proof.behavior.privacy.data-minimization.security",
+          "proof.behavior.privacy.data-minimization.performance",
+          "proof.behavior.privacy.data-minimization.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "privacy.pseudonymous-correlation",
+      "domain": "privacy",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.privacy.pseudonymous-correlation.normal",
+          "proof.behavior.privacy.pseudonymous-correlation.boundary",
+          "proof.behavior.privacy.pseudonymous-correlation.refusal",
+          "proof.behavior.privacy.pseudonymous-correlation.failure",
+          "proof.behavior.privacy.pseudonymous-correlation.recovery",
+          "proof.behavior.privacy.pseudonymous-correlation.migration",
+          "proof.behavior.privacy.pseudonymous-correlation.operations",
+          "proof.behavior.privacy.pseudonymous-correlation.security",
+          "proof.behavior.privacy.pseudonymous-correlation.performance",
+          "proof.behavior.privacy.pseudonymous-correlation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "privacy.redress-disclosure",
+      "domain": "privacy",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.privacy.redress-disclosure.normal",
+          "proof.behavior.privacy.redress-disclosure.boundary",
+          "proof.behavior.privacy.redress-disclosure.refusal",
+          "proof.behavior.privacy.redress-disclosure.failure",
+          "proof.behavior.privacy.redress-disclosure.recovery",
+          "proof.behavior.privacy.redress-disclosure.migration",
+          "proof.behavior.privacy.redress-disclosure.operations",
+          "proof.behavior.privacy.redress-disclosure.security",
+          "proof.behavior.privacy.redress-disclosure.performance",
+          "proof.behavior.privacy.redress-disclosure.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "resource.action-purpose",
+      "domain": "resource",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.resource.action-purpose.normal",
+          "proof.behavior.resource.action-purpose.boundary",
+          "proof.behavior.resource.action-purpose.refusal",
+          "proof.behavior.resource.action-purpose.failure",
+          "proof.behavior.resource.action-purpose.recovery",
+          "proof.behavior.resource.action-purpose.migration",
+          "proof.behavior.resource.action-purpose.operations",
+          "proof.behavior.resource.action-purpose.security",
+          "proof.behavior.resource.action-purpose.performance",
+          "proof.behavior.resource.action-purpose.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "resource.inventory-classification",
+      "domain": "resource",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.resource.inventory-classification.normal",
+          "proof.behavior.resource.inventory-classification.boundary",
+          "proof.behavior.resource.inventory-classification.refusal",
+          "proof.behavior.resource.inventory-classification.failure",
+          "proof.behavior.resource.inventory-classification.recovery",
+          "proof.behavior.resource.inventory-classification.migration",
+          "proof.behavior.resource.inventory-classification.operations",
+          "proof.behavior.resource.inventory-classification.security",
+          "proof.behavior.resource.inventory-classification.performance",
+          "proof.behavior.resource.inventory-classification.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "resource.lifecycle",
+      "domain": "resource",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.resource.lifecycle.normal",
+          "proof.behavior.resource.lifecycle.boundary",
+          "proof.behavior.resource.lifecycle.refusal",
+          "proof.behavior.resource.lifecycle.failure",
+          "proof.behavior.resource.lifecycle.recovery",
+          "proof.behavior.resource.lifecycle.migration",
+          "proof.behavior.resource.lifecycle.operations",
+          "proof.behavior.resource.lifecycle.security",
+          "proof.behavior.resource.lifecycle.performance",
+          "proof.behavior.resource.lifecycle.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "revocation.propagation-bound",
+      "domain": "revocation",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "ietf-rfc-7009",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.revocation.propagation-bound.normal",
+          "proof.behavior.revocation.propagation-bound.boundary",
+          "proof.behavior.revocation.propagation-bound.refusal",
+          "proof.behavior.revocation.propagation-bound.failure",
+          "proof.behavior.revocation.propagation-bound.recovery",
+          "proof.behavior.revocation.propagation-bound.migration",
+          "proof.behavior.revocation.propagation-bound.operations",
+          "proof.behavior.revocation.propagation-bound.security",
+          "proof.behavior.revocation.propagation-bound.performance",
+          "proof.behavior.revocation.propagation-bound.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "revocation.session-logout",
+      "domain": "revocation",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "oidf-oidc-backchannel",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.revocation.session-logout.normal",
+          "proof.behavior.revocation.session-logout.boundary",
+          "proof.behavior.revocation.session-logout.refusal",
+          "proof.behavior.revocation.session-logout.failure",
+          "proof.behavior.revocation.session-logout.recovery",
+          "proof.behavior.revocation.session-logout.migration",
+          "proof.behavior.revocation.session-logout.operations",
+          "proof.behavior.revocation.session-logout.security",
+          "proof.behavior.revocation.session-logout.performance",
+          "proof.behavior.revocation.session-logout.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "revocation.token-endpoint",
+      "domain": "revocation",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "ietf-rfc-7009",
+        "ietf-rfc-7662"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.revocation.token-endpoint.normal",
+          "proof.behavior.revocation.token-endpoint.boundary",
+          "proof.behavior.revocation.token-endpoint.refusal",
+          "proof.behavior.revocation.token-endpoint.failure",
+          "proof.behavior.revocation.token-endpoint.recovery",
+          "proof.behavior.revocation.token-endpoint.migration",
+          "proof.behavior.revocation.token-endpoint.operations",
+          "proof.behavior.revocation.token-endpoint.security",
+          "proof.behavior.revocation.token-endpoint.performance",
+          "proof.behavior.revocation.token-endpoint.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "revocation.workload-credential",
+      "domain": "revocation",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "spiffe-workload-api",
+        "spiffe-x509-svid"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.revocation.workload-credential.normal",
+          "proof.behavior.revocation.workload-credential.boundary",
+          "proof.behavior.revocation.workload-credential.refusal",
+          "proof.behavior.revocation.workload-credential.failure",
+          "proof.behavior.revocation.workload-credential.recovery",
+          "proof.behavior.revocation.workload-credential.migration",
+          "proof.behavior.revocation.workload-credential.operations",
+          "proof.behavior.revocation.workload-credential.security",
+          "proof.behavior.revocation.workload-credential.performance",
+          "proof.behavior.revocation.workload-credential.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "session.creation-binding",
+      "domain": "session",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4",
+        "oidf-oidc-core-errata2"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.session.creation-binding.normal",
+          "proof.behavior.session.creation-binding.boundary",
+          "proof.behavior.session.creation-binding.refusal",
+          "proof.behavior.session.creation-binding.failure",
+          "proof.behavior.session.creation-binding.recovery",
+          "proof.behavior.session.creation-binding.migration",
+          "proof.behavior.session.creation-binding.operations",
+          "proof.behavior.session.creation-binding.security",
+          "proof.behavior.session.creation-binding.performance",
+          "proof.behavior.session.creation-binding.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "session.logout-propagation",
+      "domain": "session",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-7009",
+        "oidf-oidc-backchannel"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.session.logout-propagation.normal",
+          "proof.behavior.session.logout-propagation.boundary",
+          "proof.behavior.session.logout-propagation.refusal",
+          "proof.behavior.session.logout-propagation.failure",
+          "proof.behavior.session.logout-propagation.recovery",
+          "proof.behavior.session.logout-propagation.migration",
+          "proof.behavior.session.logout-propagation.operations",
+          "proof.behavior.session.logout-propagation.security",
+          "proof.behavior.session.logout-propagation.performance",
+          "proof.behavior.session.logout-propagation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "session.sender-constrained-token",
+      "domain": "session",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "ietf-rfc-9449",
+        "ietf-rfc-9700"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.session.sender-constrained-token.normal",
+          "proof.behavior.session.sender-constrained-token.boundary",
+          "proof.behavior.session.sender-constrained-token.refusal",
+          "proof.behavior.session.sender-constrained-token.failure",
+          "proof.behavior.session.sender-constrained-token.recovery",
+          "proof.behavior.session.sender-constrained-token.migration",
+          "proof.behavior.session.sender-constrained-token.operations",
+          "proof.behavior.session.sender-constrained-token.security",
+          "proof.behavior.session.sender-constrained-token.performance",
+          "proof.behavior.session.sender-constrained-token.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "session.timeout-reauth",
+      "domain": "session",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.session.timeout-reauth.normal",
+          "proof.behavior.session.timeout-reauth.boundary",
+          "proof.behavior.session.timeout-reauth.refusal",
+          "proof.behavior.session.timeout-reauth.failure",
+          "proof.behavior.session.timeout-reauth.recovery",
+          "proof.behavior.session.timeout-reauth.migration",
+          "proof.behavior.session.timeout-reauth.operations",
+          "proof.behavior.session.timeout-reauth.security",
+          "proof.behavior.session.timeout-reauth.performance",
+          "proof.behavior.session.timeout-reauth.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "skill.gap-safety",
+      "domain": "skill",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.skill.gap-safety.normal",
+          "proof.behavior.skill.gap-safety.boundary",
+          "proof.behavior.skill.gap-safety.refusal",
+          "proof.behavior.skill.gap-safety.failure",
+          "proof.behavior.skill.gap-safety.recovery",
+          "proof.behavior.skill.gap-safety.migration",
+          "proof.behavior.skill.gap-safety.operations",
+          "proof.behavior.skill.gap-safety.security",
+          "proof.behavior.skill.gap-safety.performance",
+          "proof.behavior.skill.gap-safety.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "skill.implementation-routing",
+      "domain": "skill",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "nist-sp-800-207a"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.skill.implementation-routing.normal",
+          "proof.behavior.skill.implementation-routing.boundary",
+          "proof.behavior.skill.implementation-routing.refusal",
+          "proof.behavior.skill.implementation-routing.failure",
+          "proof.behavior.skill.implementation-routing.recovery",
+          "proof.behavior.skill.implementation-routing.migration",
+          "proof.behavior.skill.implementation-routing.operations",
+          "proof.behavior.skill.implementation-routing.security",
+          "proof.behavior.skill.implementation-routing.performance",
+          "proof.behavior.skill.implementation-routing.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "skill.operations-diagnosis",
+      "domain": "skill",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.skill.operations-diagnosis.normal",
+          "proof.behavior.skill.operations-diagnosis.boundary",
+          "proof.behavior.skill.operations-diagnosis.refusal",
+          "proof.behavior.skill.operations-diagnosis.failure",
+          "proof.behavior.skill.operations-diagnosis.recovery",
+          "proof.behavior.skill.operations-diagnosis.migration",
+          "proof.behavior.skill.operations-diagnosis.operations",
+          "proof.behavior.skill.operations-diagnosis.security",
+          "proof.behavior.skill.operations-diagnosis.performance",
+          "proof.behavior.skill.operations-diagnosis.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "telemetry.decision-trace",
+      "domain": "telemetry",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.telemetry.decision-trace.normal",
+          "proof.behavior.telemetry.decision-trace.boundary",
+          "proof.behavior.telemetry.decision-trace.refusal",
+          "proof.behavior.telemetry.decision-trace.failure",
+          "proof.behavior.telemetry.decision-trace.recovery",
+          "proof.behavior.telemetry.decision-trace.migration",
+          "proof.behavior.telemetry.decision-trace.operations",
+          "proof.behavior.telemetry.decision-trace.security",
+          "proof.behavior.telemetry.decision-trace.performance",
+          "proof.behavior.telemetry.decision-trace.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "telemetry.integrity-retention",
+      "domain": "telemetry",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "nist-sp-800-207",
+        "nist-sp-800-63-4"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.telemetry.integrity-retention.normal",
+          "proof.behavior.telemetry.integrity-retention.boundary",
+          "proof.behavior.telemetry.integrity-retention.refusal",
+          "proof.behavior.telemetry.integrity-retention.failure",
+          "proof.behavior.telemetry.integrity-retention.recovery",
+          "proof.behavior.telemetry.integrity-retention.migration",
+          "proof.behavior.telemetry.integrity-retention.operations",
+          "proof.behavior.telemetry.integrity-retention.security",
+          "proof.behavior.telemetry.integrity-retention.performance",
+          "proof.behavior.telemetry.integrity-retention.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "telemetry.otel-export",
+      "domain": "telemetry",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.telemetry.otel-export.normal",
+          "proof.behavior.telemetry.otel-export.boundary",
+          "proof.behavior.telemetry.otel-export.refusal",
+          "proof.behavior.telemetry.otel-export.failure",
+          "proof.behavior.telemetry.otel-export.recovery",
+          "proof.behavior.telemetry.otel-export.migration",
+          "proof.behavior.telemetry.otel-export.operations",
+          "proof.behavior.telemetry.otel-export.security",
+          "proof.behavior.telemetry.otel-export.performance",
+          "proof.behavior.telemetry.otel-export.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "telemetry.security-signals",
+      "domain": "telemetry",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.telemetry.security-signals.normal",
+          "proof.behavior.telemetry.security-signals.boundary",
+          "proof.behavior.telemetry.security-signals.refusal",
+          "proof.behavior.telemetry.security-signals.failure",
+          "proof.behavior.telemetry.security-signals.recovery",
+          "proof.behavior.telemetry.security-signals.migration",
+          "proof.behavior.telemetry.security-signals.operations",
+          "proof.behavior.telemetry.security-signals.security",
+          "proof.behavior.telemetry.security-signals.performance",
+          "proof.behavior.telemetry.security-signals.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "threat.authorization-subversion",
+      "domain": "threat-abuse",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "ietf-rfc-9700",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.threat.authorization-subversion.normal",
+          "proof.behavior.threat.authorization-subversion.boundary",
+          "proof.behavior.threat.authorization-subversion.refusal",
+          "proof.behavior.threat.authorization-subversion.failure",
+          "proof.behavior.threat.authorization-subversion.recovery",
+          "proof.behavior.threat.authorization-subversion.migration",
+          "proof.behavior.threat.authorization-subversion.operations",
+          "proof.behavior.threat.authorization-subversion.security",
+          "proof.behavior.threat.authorization-subversion.performance",
+          "proof.behavior.threat.authorization-subversion.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "threat.control-plane-abuse",
+      "domain": "threat-abuse",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "cisa-ztmm-v2",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.threat.control-plane-abuse.normal",
+          "proof.behavior.threat.control-plane-abuse.boundary",
+          "proof.behavior.threat.control-plane-abuse.refusal",
+          "proof.behavior.threat.control-plane-abuse.failure",
+          "proof.behavior.threat.control-plane-abuse.recovery",
+          "proof.behavior.threat.control-plane-abuse.migration",
+          "proof.behavior.threat.control-plane-abuse.operations",
+          "proof.behavior.threat.control-plane-abuse.security",
+          "proof.behavior.threat.control-plane-abuse.performance",
+          "proof.behavior.threat.control-plane-abuse.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "threat.network-bypass",
+      "domain": "threat-abuse",
+      "coverage_state": "partial",
+      "authority_source_ids": [
+        "nist-sp-1800-35",
+        "nist-sp-800-207"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.threat.network-bypass.normal",
+          "proof.behavior.threat.network-bypass.boundary",
+          "proof.behavior.threat.network-bypass.refusal",
+          "proof.behavior.threat.network-bypass.failure",
+          "proof.behavior.threat.network-bypass.recovery",
+          "proof.behavior.threat.network-bypass.migration",
+          "proof.behavior.threat.network-bypass.operations",
+          "proof.behavior.threat.network-bypass.security",
+          "proof.behavior.threat.network-bypass.performance",
+          "proof.behavior.threat.network-bypass.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "threat.token-theft-replay",
+      "domain": "threat-abuse",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "ietf-rfc-8725",
+        "ietf-rfc-9449",
+        "ietf-rfc-9700"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.threat.token-theft-replay.normal",
+          "proof.behavior.threat.token-theft-replay.boundary",
+          "proof.behavior.threat.token-theft-replay.refusal",
+          "proof.behavior.threat.token-theft-replay.failure",
+          "proof.behavior.threat.token-theft-replay.recovery",
+          "proof.behavior.threat.token-theft-replay.migration",
+          "proof.behavior.threat.token-theft-replay.operations",
+          "proof.behavior.threat.token-theft-replay.security",
+          "proof.behavior.threat.token-theft-replay.performance",
+          "proof.behavior.threat.token-theft-replay.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "workload.federation-boundary",
+      "domain": "workload-identity",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-207a",
+        "spiffe-standard"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.workload.federation-boundary.normal",
+          "proof.behavior.workload.federation-boundary.boundary",
+          "proof.behavior.workload.federation-boundary.refusal",
+          "proof.behavior.workload.federation-boundary.failure",
+          "proof.behavior.workload.federation-boundary.recovery",
+          "proof.behavior.workload.federation-boundary.migration",
+          "proof.behavior.workload.federation-boundary.operations",
+          "proof.behavior.workload.federation-boundary.security",
+          "proof.behavior.workload.federation-boundary.performance",
+          "proof.behavior.workload.federation-boundary.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "workload.spiffe-attestation",
+      "domain": "workload-identity",
+      "coverage_state": "bounded-only",
+      "authority_source_ids": [
+        "nist-sp-800-207a",
+        "spiffe-standard",
+        "spiffe-workload-api"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.workload.spiffe-attestation.normal",
+          "proof.behavior.workload.spiffe-attestation.boundary",
+          "proof.behavior.workload.spiffe-attestation.refusal",
+          "proof.behavior.workload.spiffe-attestation.failure",
+          "proof.behavior.workload.spiffe-attestation.recovery",
+          "proof.behavior.workload.spiffe-attestation.migration",
+          "proof.behavior.workload.spiffe-attestation.operations",
+          "proof.behavior.workload.spiffe-attestation.security",
+          "proof.behavior.workload.spiffe-attestation.performance",
+          "proof.behavior.workload.spiffe-attestation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "workload.svid-rotation",
+      "domain": "workload-identity",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "spiffe-workload-api",
+        "spiffe-x509-svid"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.workload.svid-rotation.normal",
+          "proof.behavior.workload.svid-rotation.boundary",
+          "proof.behavior.workload.svid-rotation.refusal",
+          "proof.behavior.workload.svid-rotation.failure",
+          "proof.behavior.workload.svid-rotation.recovery",
+          "proof.behavior.workload.svid-rotation.migration",
+          "proof.behavior.workload.svid-rotation.operations",
+          "proof.behavior.workload.svid-rotation.security",
+          "proof.behavior.workload.svid-rotation.performance",
+          "proof.behavior.workload.svid-rotation.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    },
+    {
+      "behavior_id": "workload.x509-svid-mtls",
+      "domain": "workload-identity",
+      "coverage_state": "planned",
+      "authority_source_ids": [
+        "nist-sp-800-207a",
+        "spiffe-x509-svid"
+      ],
+      "authority_atomic_binding": null,
+      "human_reviewed": false,
+      "promotion_eligible": false,
+      "semantic_credit": 0,
+      "matrix": {
+        "row_ids": [
+          "proof.behavior.workload.x509-svid-mtls.normal",
+          "proof.behavior.workload.x509-svid-mtls.boundary",
+          "proof.behavior.workload.x509-svid-mtls.refusal",
+          "proof.behavior.workload.x509-svid-mtls.failure",
+          "proof.behavior.workload.x509-svid-mtls.recovery",
+          "proof.behavior.workload.x509-svid-mtls.migration",
+          "proof.behavior.workload.x509-svid-mtls.operations",
+          "proof.behavior.workload.x509-svid-mtls.security",
+          "proof.behavior.workload.x509-svid-mtls.performance",
+          "proof.behavior.workload.x509-svid-mtls.compatibility"
+        ],
+        "scenarios": [
+          "normal",
+          "boundary",
+          "refusal",
+          "failure",
+          "recovery",
+          "migration",
+          "operations",
+          "security",
+          "performance",
+          "compatibility"
+        ],
+        "required_rows": 10,
+        "runtime_closed_rows": 0,
+        "runtime_gap_rows": 10,
+        "completion_eligible_rows": 0
+      }
+    }
+  ],
+  "completion_effect": "none"
+}

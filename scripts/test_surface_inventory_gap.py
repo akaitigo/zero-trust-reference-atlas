@@ -13,10 +13,13 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATE_METADATA_PATHS = {
+AUTHORITY_METADATA_PATHS = {
     "authority/body-inventory.snapshot.json",
     "authority/review-queue.snapshot.json",
     "authority/reviews/decisions.json",
+}
+NON_PROMOTABLE_CANDIDATE_PATHS = AUTHORITY_METADATA_PATHS | {
+    "inventory/core-v2-root-candidate.json",
 }
 
 
@@ -32,7 +35,7 @@ def assert_no_candidate_promotion(inventory: dict) -> None:
     artifact_paths = {
         item.get("path") for item in inventory.get("authority_artifacts", [])
     }
-    promoted_candidates = artifact_paths & CANDIDATE_METADATA_PATHS
+    promoted_candidates = artifact_paths & NON_PROMOTABLE_CANDIDATE_PATHS
     assert not promoted_candidates, (
         "未Review candidate/control metadataをAuthority Surface Artifactへ昇格してはならない: "
         + ", ".join(sorted(promoted_candidates))
@@ -69,11 +72,11 @@ def main() -> int:
         binding["path"]: binding["digest"]
         for binding in gap["authority_bindings"].values()
     }
-    assert set(expected_bindings) == CANDIDATE_METADATA_PATHS
+    assert set(expected_bindings) == AUTHORITY_METADATA_PATHS
     for relative, expected in expected_bindings.items():
         assert digest(ROOT / relative) == expected, f"Authority binding digest mismatch: {relative}"
 
-    for candidate_path in sorted(CANDIDATE_METADATA_PATHS):
+    for candidate_path in sorted(NON_PROMOTABLE_CANDIDATE_PATHS):
         false_promotion = dict(unpublished_inventory)
         false_promotion["authority_artifacts"] = [{"path": candidate_path}]
         try:
@@ -108,9 +111,15 @@ def main() -> int:
     assert queue["status"] == decisions["status"] == "incomplete-human-review-required"
 
     verification_gap = gap["verification_gap"]
-    for item in (verification_gap["matrix"], verification_gap["scenario_index"], verification_gap["closure_plan"]):
+    for item in (
+        verification_gap["root_candidate"],
+        verification_gap["matrix"],
+        verification_gap["scenario_index"],
+        verification_gap["closure_plan"],
+    ):
         assert digest(ROOT / item["path"]) == item["digest"]
     assert verification_gap == {
+        "root_candidate": verification_gap["root_candidate"],
         "matrix": verification_gap["matrix"],
         "scenario_index": verification_gap["scenario_index"],
         "closure_plan": verification_gap["closure_plan"],
