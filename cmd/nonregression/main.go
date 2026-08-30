@@ -157,6 +157,9 @@ func checkSnapshot(root, path string) error {
 	if s.SchemaVersion != 1 || s.SourceCommit == "" {
 		return fmt.Errorf("非後退Baselineのversionまたはsource commitが不正です")
 	}
+	if err := requireBaselineCommit(root, s.SourceCommit); err != nil {
+		return err
+	}
 	for key, relative := range map[string]string{
 		"coverage": "coverage.yaml", "claims": "atlas/claims/claims.yaml",
 		"proofs": "atlas/proof-obligations/proof-obligations.yaml", "sources": "sources.lock.yaml",
@@ -434,6 +437,25 @@ func checkCI(root string, contract ciContract) error {
 	if strings.Count(text, "runs-on:") < contract.MinimumJobs {
 		return fmt.Errorf("CI job数がBaseline未満です")
 	}
+	if err := requireSubjectFullHistory(text); err != nil {
+		return err
+	}
+	return nil
+}
+
+func requireSubjectFullHistory(workflow string) error {
+	const checkout = "uses: actions/checkout@v4"
+	start := strings.Index(workflow, checkout)
+	if start < 0 {
+		return fmt.Errorf("Subject checkoutがありません")
+	}
+	step := workflow[start:]
+	if end := strings.Index(step, "\n      - name:"); end >= 0 {
+		step = step[:end]
+	}
+	if !strings.Contains(step, "fetch-depth: 0") {
+		return fmt.Errorf("Subject checkoutがshallowです: 非後退Baseline commit取得のためfetch-depth: 0が必要です")
+	}
 	return nil
 }
 
@@ -500,6 +522,20 @@ func gitFile(root, commit, path string) ([]byte, error) {
 		return nil, fmt.Errorf("Baseline取得失敗 %s: %w", path, err)
 	}
 	return output, nil
+}
+
+func requireBaselineCommit(root, commit string) error {
+	if err := validCommit(root, commit); err != nil {
+		return fmt.Errorf("非後退Baseline commitが取得されていません: %s (shallow checkout禁止、current file fallback禁止): %w", commit, err)
+	}
+	resolved, err := exec.Command("git", "-C", root, "rev-parse", commit+"^{commit}").Output()
+	if err != nil {
+		return fmt.Errorf("非後退Baseline commit identityを検証できません: %s: %w", commit, err)
+	}
+	if strings.TrimSpace(string(resolved)) != commit {
+		return fmt.Errorf("非後退Baseline commit identityが固定SHAと一致しません: want=%s actual=%s", commit, strings.TrimSpace(string(resolved)))
+	}
+	return nil
 }
 
 func gitPaths(root, commit, prefix string) ([]string, error) {
