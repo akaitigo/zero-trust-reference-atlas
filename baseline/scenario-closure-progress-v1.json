@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
   "id": "zero-trust-closure-progress-baseline-v1",
-  "source_commit": "eece426e83926148c16cbc3338af3d394c88b4bc",
-  "completed_rows_floor": 16,
-  "planned_rows_ceiling": 894,
+  "source_commit": "3193c2eb2546f22f85af25f541f65706ebaf6d07",
+  "completed_rows_floor": 20,
+  "planned_rows_ceiling": 890,
   "runtime_closed_tranches": [
     "zt-tranche-001",
     "zt-tranche-014",
     "zt-tranche-024",
-    "zt-tranche-047"
+    "zt-tranche-047",
+    "zt-tranche-070"
   ],
   "closed_rows": [
     {"id": "proof.behavior.authentication.authenticator-lifecycle.failure", "proof_path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/failure.proof.json"},
@@ -26,6 +27,10 @@
     {"id": "proof.behavior.authentication.authenticator-lifecycle.refusal", "proof_path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/refusal.proof.json"},
     {"id": "proof.behavior.authentication.client-credentials.refusal", "proof_path": "evidence/scenarios/behaviors/authentication.client-credentials/refusal.proof.json"},
     {"id": "proof.behavior.authentication.jwt-validation.refusal", "proof_path": "evidence/scenarios/behaviors/authentication.jwt-validation/refusal.proof.json"},
-    {"id": "proof.behavior.authentication.oidc-code-pkce.refusal", "proof_path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/refusal.proof.json"}
+    {"id": "proof.behavior.authentication.oidc-code-pkce.refusal", "proof_path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/refusal.proof.json"},
+    {"id": "proof.behavior.authentication.authenticator-lifecycle.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/recovery.proof.json"},
+    {"id": "proof.behavior.authentication.client-credentials.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.client-credentials/recovery.proof.json"},
+    {"id": "proof.behavior.authentication.jwt-validation.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.jwt-validation/recovery.proof.json"},
+    {"id": "proof.behavior.authentication.oidc-code-pkce.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/recovery.proof.json"}
   ]
 }

@@ -73,7 +73,7 @@ func main() {
 	}
 	trancheID = *requestedTranche
 	switch trancheID {
-	case "zt-tranche-001", "zt-tranche-014":
+	case "zt-tranche-001", "zt-tranche-002", "zt-tranche-014":
 		scenarioID = "failure"
 	case "zt-tranche-024":
 		scenarioID = "security"
@@ -129,7 +129,9 @@ func run(output string) error {
 		return err
 	}
 	surfaces := []string{"pep.bypass-resistance", "pep.fail-safe", "pep.identity-context-forwarding", "pep.proxy-mediation"}
-	if authenticationTranche() {
+	if trancheID == "zt-tranche-002" {
+		surfaces = []string{"authentication.phishing-resistant", "availability.component-outage", "continuous.clock-ordering", "continuous.long-lived-channel"}
+	} else if authenticationTranche() {
 		surfaces = []string{"authentication.authenticator-lifecycle", "authentication.client-credentials", "authentication.jwt-validation", "authentication.oidc-code-pkce"}
 	}
 	tests := make([]map[string]any, 0, len(variants)*len(surfaces))
@@ -161,7 +163,7 @@ func run(output string) error {
 }
 
 func authenticationTranche() bool {
-	return trancheID == "zt-tranche-001" || trancheID == "zt-tranche-024" || trancheID == "zt-tranche-047" || trancheID == "zt-tranche-070"
+	return trancheID == "zt-tranche-001" || trancheID == "zt-tranche-002" || trancheID == "zt-tranche-024" || trancheID == "zt-tranche-047" || trancheID == "zt-tranche-070"
 }
 
 func runCell(output, surface string, item variant, sourceBindings, harnessBindings []map[string]string) (map[string]any, error) {
@@ -248,6 +250,93 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 		assertions = []string{"direct-route-blocked", "missing-token-rejected", "deny-enforced"}
 		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "missing_or_invalid_bearer" || !directBlocked {
 			return nil, fmt.Errorf("proxy mediation oracle failed: %+v", observed)
+		}
+	case "availability.component-outage":
+		postureRestored := false
+		if err := compose("stop", "posture"); err != nil {
+			return nil, err
+		}
+		defer func() {
+			if !postureRestored {
+				_ = compose("start", "posture")
+			}
+		}()
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		if err := compose("start", "posture"); err != nil {
+			return nil, err
+		}
+		if err := waitHTTP("http://127.0.0.1:18092/health", http.StatusNoContent, 30*time.Second); err != nil {
+			return nil, err
+		}
+		postureRestored = true
+		recovery := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"outage_status": 403, "outage_reason": "posture_unavailable", "recovery_status": 200}
+		observed = map[string]any{"outage_status": result.Status, "outage_reason": result.Reason, "recovery_status": recovery.Status, "component_restored": postureRestored}
+		assertions = []string{"posture-component-stopped", "component-outage-fail-closed", "no-cached-posture-permit", "component-readiness-restored", "fresh-recovery-decision"}
+		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "posture_unavailable" || recovery.Err != nil || recovery.Status != http.StatusOK {
+			return nil, fmt.Errorf("component outage oracle failed: %+v", observed)
+		}
+	case "continuous.clock-ordering":
+		clientID, representation, err := keycloakClient("zt-client")
+		if err != nil {
+			return nil, err
+		}
+		shortRepresentation, err := clientWithAccessTokenLifespan(representation, 3)
+		if err != nil {
+			return nil, err
+		}
+		restored := false
+		if err := updateKeycloakClient(clientID, shortRepresentation); err != nil {
+			return nil, err
+		}
+		defer func() {
+			if !restored {
+				_ = updateKeycloakClient(clientID, representation)
+			}
+		}()
+		shortToken, err := clientToken()
+		if err != nil {
+			return nil, err
+		}
+		claims, err := jwtPayload(shortToken)
+		if err != nil {
+			return nil, err
+		}
+		iat, iatOK := numericClaim(claims["iat"])
+		exp, expOK := numericClaim(claims["exp"])
+		if !iatOK || !expOK || exp <= iat || exp-iat > 5 {
+			return nil, fmt.Errorf("short token clock contract not applied: iat=%d exp=%d", iat, exp)
+		}
+		wait := time.Until(time.Unix(exp, 0).Add(time.Second))
+		if wait > 0 {
+			time.Sleep(wait)
+		}
+		token = shortToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		if err := updateKeycloakClient(clientID, representation); err != nil {
+			return nil, err
+		}
+		restored = true
+		expected = map[string]any{"issued_before_expiry": true, "bounded_lifetime_seconds": 3, "request_after_expiry": true, "expired_status": 403, "expired_reason": "inactive_or_unverifiable_token", "client_configuration_restored": true}
+		observed = map[string]any{"issued_at": iat, "expires_at": exp, "lifetime_seconds": exp - iat, "observed_at": time.Now().Unix(), "expired_status": result.Status, "expired_reason": result.Reason, "client_configuration_restored": restored}
+		assertions = []string{"idp-issued-short-lived-token", "issued-at-precedes-expiry", "request-occurs-after-expiry", "expired-token-fail-closed", "client-lifespan-restored"}
+		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "inactive_or_unverifiable_token" || time.Now().Unix() <= exp {
+			return nil, fmt.Errorf("clock ordering oracle failed: %+v", observed)
+		}
+	case "continuous.long-lived-channel":
+		initial := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		if initial.Err != nil || initial.Status != http.StatusOK || initial.DecisionID == "" {
+			return nil, fmt.Errorf("long-lived channel initial permit failed: status=%d", initial.Status)
+		}
+		if err := revokeToken(token); err != nil {
+			return nil, err
+		}
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"initial_status": 200, "same_credential_reused": true, "revocation_status": 403, "revocation_reason": "inactive_or_unverifiable_token", "fresh_decision_required": true}
+		observed = map[string]any{"initial_status": initial.Status, "initial_decision_id": initial.DecisionID, "revocation_status": result.Status, "revocation_reason": result.Reason, "post_revocation_decision_id": result.DecisionID, "decision_changed": initial.DecisionID != result.DecisionID}
+		assertions = []string{"channel-established-with-active-token", "rfc7009-revocation-applied", "same-channel-credential-revalidated", "revoked-continuation-fail-closed", "fresh-deny-decision-emitted"}
+		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "inactive_or_unverifiable_token" || result.DecisionID == "" || initial.DecisionID == result.DecisionID {
+			return nil, fmt.Errorf("long-lived channel oracle failed: %+v", observed)
 		}
 	default:
 		return nil, fmt.Errorf("unknown surface: %s", surface)
@@ -483,6 +572,24 @@ func runAuthenticationCell(output, surface string, item variant, sourceBindings,
 		assertions = []string{"authorization-code-state-bound", "pkce-s256-enforced", "issuer-audience-signature-validated", "id-token-nonce-validated", "code-replay-rejected", "browser-token-policy-enforced"}
 		if !accessValid || !idValid || replayStatus < 400 || wrongVerifierStatus < 400 || result.Err != nil || result.Status != http.StatusOK {
 			return nil, fmt.Errorf("OIDC code PKCE oracle failed: %+v", observed)
+		}
+	case "authentication.phishing-resistant":
+		tokens, loginOK, err := oidcLogin("lab-user-only")
+		if err != nil || !loginOK {
+			return nil, fmt.Errorf("password authentication precondition: %w", err)
+		}
+		claims, err := jwtPayload(tokens.AccessToken)
+		if err != nil {
+			return nil, err
+		}
+		acr := fmt.Sprint(claims["acr"])
+		token = tokens.AccessToken
+		result = requestPath(item.Endpoint, "/phishing-resistant", token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"password_login": true, "idp_acr_present": true, "phishing_resistant_acr": false, "pep_status": 403, "reason": "phishing_resistant_authentication_required"}
+		observed = map[string]any{"password_login": loginOK, "idp_acr": acr, "idp_acr_present": acr != "" && acr != "<nil>", "phishing_resistant_acr": acr == "urn:zero-trust:acr:phishing-resistant", "pep_status": result.Status, "reason": result.Reason}
+		assertions = []string{"real-keycloak-password-authentication", "idp-acr-bound-to-policy-input", "password-acr-not-promoted-to-phishing-resistant", "pdp-requires-phishing-resistant-acr", "pep-fail-closed"}
+		if acr == "" || acr == "<nil>" || acr == "urn:zero-trust:acr:phishing-resistant" || result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "phishing_resistant_authentication_required" {
+			return nil, fmt.Errorf("phishing-resistant failure oracle failed: %+v", observed)
 		}
 	default:
 		return nil, fmt.Errorf("unknown authentication surface: %s", surface)
@@ -895,6 +1002,32 @@ func keycloakClient(clientID string) (string, map[string]any, error) {
 	return id, clients[0], nil
 }
 
+func clientWithAccessTokenLifespan(representation map[string]any, seconds int) (map[string]any, error) {
+	data, err := json.Marshal(representation)
+	if err != nil {
+		return nil, err
+	}
+	var cloned map[string]any
+	if err := json.Unmarshal(data, &cloned); err != nil {
+		return nil, err
+	}
+	attributes, _ := cloned["attributes"].(map[string]any)
+	if attributes == nil {
+		attributes = map[string]any{}
+		cloned["attributes"] = attributes
+	}
+	attributes["access.token.lifespan"] = fmt.Sprint(seconds)
+	return cloned, nil
+}
+
+func updateKeycloakClient(id string, representation map[string]any) error {
+	status, _, err := keycloakAdminRequest(http.MethodPut, "/admin/realms/zero-trust/clients/"+id, representation, true)
+	if err != nil || status != http.StatusNoContent {
+		return fmt.Errorf("client representation update status=%d: %w", status, err)
+	}
+	return nil
+}
+
 func regenerateClientSecret(id string) (string, error) {
 	status, data, err := keycloakAdminRequest(http.MethodPost, "/admin/realms/zero-trust/clients/"+id+"/client-secret", nil, true)
 	if err != nil || status != http.StatusOK {
@@ -936,6 +1069,15 @@ func clientTokenForStatus(clientID, secret string) (int, string, error) {
 	}
 	_ = json.Unmarshal(body, &result)
 	return status, result.AccessToken, nil
+}
+
+func revokeToken(token string) error {
+	values := url.Values{"token": {token}, "token_type_hint": {"access_token"}}
+	status, _, err := formRequest("http://127.0.0.1:18091/realms/zero-trust/protocol/openid-connect/revoke", values, "zt-client", "lab-client-only")
+	if err != nil || status != http.StatusOK {
+		return fmt.Errorf("RFC 7009 revocation status=%d: %w", status, err)
+	}
+	return nil
 }
 
 func formRequest(endpoint string, values url.Values, basicUser, basicPassword string) (int, []byte, error) {
@@ -1160,6 +1302,18 @@ func audienceContains(value any, expected string) bool {
 	return false
 }
 
+func numericClaim(value any) (int64, bool) {
+	switch current := value.(type) {
+	case float64:
+		return int64(current), true
+	case json.Number:
+		parsed, err := current.Int64()
+		return parsed, err == nil
+	default:
+		return 0, false
+	}
+}
+
 func mutateJWT(token string, headerChanges, claimChanges map[string]any, signatureMode string) (string, error) {
 	parts := strings.Split(token, ".")
 	if len(parts) != 3 {
@@ -1234,7 +1388,11 @@ func componentIdentities(output, relativeRoot, canonicalRoot, surface string, it
 }
 
 func request(endpoint, token string, headers map[string]string) responseResult {
-	req, _ := http.NewRequest(http.MethodGet, endpoint+"/protected", nil)
+	return requestPath(endpoint, "/protected", token, headers)
+}
+
+func requestPath(endpoint, path, token string, headers map[string]string) responseResult {
+	req, _ := http.NewRequest(http.MethodGet, endpoint+path, nil)
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}

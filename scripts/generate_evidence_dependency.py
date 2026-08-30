@@ -200,6 +200,11 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "members": ["integration/scripts/tranche-001.sh"],
     },
     {
+        "id": "harness.dedicated-runtime-mixed-failure",
+        "kind": "harness",
+        "members": ["integration/scripts/tranche-002.sh"],
+    },
+    {
         "id": "harness.dedicated-runtime-authentication-security",
         "kind": "harness",
         "members": ["integration/scripts/tranche-024.sh"],
@@ -275,7 +280,7 @@ RUNS = {
     },
     "run.dedicated-tranches": {
         "execution_kind": "runtime",
-        "command": "make dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070",
+        "command": "make dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070",
         "started_at": "2026-08-30T00:00:00Z",
         "completed_at": "2026-08-30T00:01:00Z",
         "runtime_identity": {
@@ -744,6 +749,7 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
         return "runtime-evidence", container + [
             "harness.dedicated-runtime",
             "harness.dedicated-runtime-authentication",
+            "harness.dedicated-runtime-mixed-failure",
             "harness.dedicated-runtime-authentication-security",
             "harness.dedicated-runtime-authentication-refusal",
             "harness.dedicated-runtime-authentication-recovery",

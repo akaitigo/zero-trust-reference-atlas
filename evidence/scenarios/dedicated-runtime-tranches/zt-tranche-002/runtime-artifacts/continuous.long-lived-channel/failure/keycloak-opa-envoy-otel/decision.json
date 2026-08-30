@@ -1,0 +1,27 @@
+{
+  "assertions": [
+    "channel-established-with-active-token",
+    "rfc7009-revocation-applied",
+    "same-channel-credential-revalidated",
+    "revoked-continuation-fail-closed",
+    "fresh-deny-decision-emitted"
+  ],
+  "decision_id": "runtime-decision-783c896269eb-000007",
+  "expected": {
+    "fresh_decision_required": true,
+    "initial_status": 200,
+    "revocation_reason": "inactive_or_unverifiable_token",
+    "revocation_status": 403,
+    "same_credential_reused": true
+  },
+  "observed": {
+    "decision_changed": true,
+    "initial_decision_id": "runtime-decision-783c896269eb-000006",
+    "initial_status": 200,
+    "post_revocation_decision_id": "runtime-decision-783c896269eb-000007",
+    "revocation_reason": "inactive_or_unverifiable_token",
+    "revocation_status": 403
+  },
+  "passed": true,
+  "reason": "inactive_or_unverifiable_token"
+}

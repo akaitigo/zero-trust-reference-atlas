@@ -1,0 +1,23 @@
+{
+  "assertions": [
+    "posture-component-stopped",
+    "component-outage-fail-closed",
+    "no-cached-posture-permit",
+    "component-readiness-restored",
+    "fresh-recovery-decision"
+  ],
+  "decision_id": "runtime-decision-783c896269eb-000003",
+  "expected": {
+    "outage_reason": "posture_unavailable",
+    "outage_status": 403,
+    "recovery_status": 200
+  },
+  "observed": {
+    "component_restored": true,
+    "outage_reason": "posture_unavailable",
+    "outage_status": 403,
+    "recovery_status": 200
+  },
+  "passed": true,
+  "reason": "posture_unavailable"
+}

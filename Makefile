@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test closure-progress-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test neutral-language legal certificate certificate-verify dco dco-test check release-check
+.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test closure-progress-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test ci-action-pins ci-action-pins-test neutral-language legal certificate certificate-verify dco dco-test check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -55,6 +55,9 @@ dedicated-runtime-report:
 
 dedicated-tranche-001:
 	integration/scripts/tranche-001.sh
+
+dedicated-tranche-002:
+	integration/scripts/tranche-002.sh
 
 dedicated-tranche-014:
 	integration/scripts/tranche-014.sh
@@ -143,6 +146,12 @@ scanner-test:
 	python3 scripts/scan_repository.py --version
 	python3 scripts/test_scan_repository.py
 
+ci-action-pins:
+	python3 scripts/check_ci_action_pins.py --workflow .github/workflows/ci.yml
+
+ci-action-pins-test:
+	python3 scripts/test_ci_action_pins.py
+
 neutral-language:
 	python3 scripts/scan_repository.py --root . --profile neutral-language
 
@@ -167,6 +176,6 @@ dco:
 dco-test:
 	python3 scripts/test_dco.py
 
-check: fmt-check vet test manifest-validate audit evidence-check evidence-dependency-check evidence-dependency-negative-test authority-extraction closure non-regression container-config skill-eval skill-validate scanner-test neutral-language legal dco-test dco
+check: fmt-check vet test manifest-validate audit evidence-check evidence-dependency-check evidence-dependency-negative-test authority-extraction closure non-regression container-config skill-eval skill-validate scanner-test ci-action-pins ci-action-pins-test neutral-language legal dco-test dco
 
 release-check: check definitive-release-gate certificate-verify

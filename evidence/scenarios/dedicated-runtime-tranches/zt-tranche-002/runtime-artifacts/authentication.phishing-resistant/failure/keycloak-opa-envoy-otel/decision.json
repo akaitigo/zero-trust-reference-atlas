@@ -1,0 +1,27 @@
+{
+  "assertions": [
+    "real-keycloak-password-authentication",
+    "idp-acr-bound-to-policy-input",
+    "password-acr-not-promoted-to-phishing-resistant",
+    "pdp-requires-phishing-resistant-acr",
+    "pep-fail-closed"
+  ],
+  "decision_id": "runtime-decision-783c896269eb-000002",
+  "expected": {
+    "idp_acr_present": true,
+    "password_login": true,
+    "pep_status": 403,
+    "phishing_resistant_acr": false,
+    "reason": "phishing_resistant_authentication_required"
+  },
+  "observed": {
+    "idp_acr": "1",
+    "idp_acr_present": true,
+    "password_login": true,
+    "pep_status": 403,
+    "phishing_resistant_acr": false,
+    "reason": "phishing_resistant_authentication_required"
+  },
+  "passed": true,
+  "reason": "phishing_resistant_authentication_required"
+}

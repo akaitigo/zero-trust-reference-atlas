@@ -125,6 +125,7 @@ type introspection struct {
 	Subject  string `json:"sub"`
 	Issuer   string `json:"iss"`
 	Expiry   int64  `json:"exp"`
+	ACR      string `json:"acr"`
 }
 
 type opaResponse struct {
@@ -249,7 +250,7 @@ func evaluate(identity introspection, device posture, method, path string) (poli
 		return evaluateOpenFGA(identity, device, method, path)
 	}
 	payload := map[string]any{"input": map[string]any{
-		"token":   map[string]any{"active": identity.Active, "client_id": identity.ClientID, "subject": identity.Subject},
+		"token":   map[string]any{"active": identity.Active, "client_id": identity.ClientID, "subject": identity.Subject, "acr": identity.ACR},
 		"device":  device,
 		"request": map[string]any{"method": method, "path": path},
 	}}
@@ -279,8 +280,11 @@ func evaluateOpenFGA(identity introspection, device posture, method, path string
 	if !device.Compliant || !device.Fresh {
 		return policyDecision{Reason: "posture_default_deny"}, nil
 	}
-	if method != http.MethodGet || path != "/protected" {
+	if method != http.MethodGet || (path != "/protected" && path != "/phishing-resistant") {
 		return policyDecision{Reason: "request_default_deny"}, nil
+	}
+	if path == "/phishing-resistant" && identity.ACR != "urn:zero-trust:acr:phishing-resistant" {
+		return policyDecision{Reason: "phishing_resistant_authentication_required"}, nil
 	}
 	openFGAOnce.Do(initializeOpenFGA)
 	if openFGAInitErr != nil {

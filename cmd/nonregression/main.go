@@ -42,6 +42,11 @@ type ciContract struct {
 	RequiredGate string   `json:"required_gate"`
 }
 
+const (
+	checkoutAction = "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+	setupGoAction  = "actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff"
+)
+
 func main() {
 	freeze := flag.String("freeze", "", "公開mainのcommitからbaselineを生成する")
 	root := flag.String("root", ".", "Repository root")
@@ -69,7 +74,7 @@ func freezeSnapshot(root, output, commit string) error {
 	}
 	commit = strings.TrimSpace(string(resolved))
 	s := snapshot{SchemaVersion: 1, SourceCommit: commit, Documents: map[string]any{}, CI: ciContract{
-		Runner: "ubuntu-latest", Actions: []string{"actions/checkout@v4", "actions/setup-go@v5"},
+		Runner: "ubuntu-latest", Actions: []string{checkoutAction, setupGoAction},
 		GoVersion: "1.26.x", MinimumJobs: 1, RequiredGate: "make check",
 	}}
 	for key, path := range map[string]string{
@@ -429,7 +434,13 @@ func checkCI(root string, contract ciContract) error {
 		return err
 	}
 	text := string(data)
-	for _, required := range append(contract.Actions, contract.Runner, contract.GoVersion, contract.RequiredGate) {
+	for _, baselineAction := range contract.Actions {
+		required := immutableActionReplacement(baselineAction)
+		if !strings.Contains(text, required) {
+			return fmt.Errorf("CI非後退要件がありません: %s (baseline=%s)", required, baselineAction)
+		}
+	}
+	for _, required := range []string{contract.Runner, contract.GoVersion, contract.RequiredGate} {
 		if !strings.Contains(text, required) {
 			return fmt.Errorf("CI非後退要件がありません: %s", required)
 		}
@@ -443,9 +454,23 @@ func checkCI(root string, contract ciContract) error {
 	return nil
 }
 
+func immutableActionReplacement(baseline string) string {
+	switch baseline {
+	case "actions/checkout@v4":
+		return checkoutAction
+	case "actions/setup-go@v5":
+		return setupGoAction
+	default:
+		return baseline
+	}
+}
+
 func requireSubjectFullHistory(workflow string) error {
-	const checkout = "uses: actions/checkout@v4"
+	const checkout = "uses: " + checkoutAction
 	const headRef = "ref: ${{ github.event.pull_request.head.sha || github.sha }}"
+	if strings.Contains(workflow, "uses: actions/checkout@v4") {
+		return fmt.Errorf("Subject checkoutのmutable tagは禁止です: immutable commit SHAへ固定してください")
+	}
 	start := strings.Index(workflow, checkout)
 	if start < 0 {
 		return fmt.Errorf("Subject checkoutがありません")
