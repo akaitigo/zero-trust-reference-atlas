@@ -1,0 +1,236 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "2bafc7351eda417fec7cbe2acea22387",
+              "spanId": "0a290b7c91a4b207",
+              "name": "zero-trust.authz.permit",
+              "kind": 1,
+              "startTimeUnixNano": "1788116980609379468",
+              "endTimeUnixNano": "1788116980717323301",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-31ee4bf992e9-000002"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "permit"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "2bafc7351eda417fec7cbe2acea22387",
+              "spanId": "2a687fd74200c933",
+              "parentSpanId": "0a290b7c91a4b207",
+              "name": "zero-trust.resource.served",
+              "kind": 1,
+              "startTimeUnixNano": "1788116980727387093",
+              "endTimeUnixNano": "1788116980734540968",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-31ee4bf992e9-000002"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "served"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "e41c9b3ab60e4f4781d7307264b5d32e",
+              "spanId": "26d2d3705f39a627",
+              "name": "zero-trust.authz.deny",
+              "kind": 1,
+              "startTimeUnixNano": "1788116980763827010",
+              "endTimeUnixNano": "1788116980799680801",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-31ee4bf992e9-000003"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "deny"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "0d7049800d8f828a2826463ff1083609",
+              "spanId": "d1c600e9b4816a8d",
+              "name": "zero-trust.authz.permit",
+              "kind": 1,
+              "startTimeUnixNano": "1788116980810655468",
+              "endTimeUnixNano": "1788116980829894551",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-31ee4bf992e9-000004"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "permit"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "0d7049800d8f828a2826463ff1083609",
+              "spanId": "7172d11d5019694c",
+              "parentSpanId": "d1c600e9b4816a8d",
+              "name": "zero-trust.resource.served",
+              "kind": 1,
+              "startTimeUnixNano": "1788116980832073926",
+              "endTimeUnixNano": "1788116980837555010",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-31ee4bf992e9-000004"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "served"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test closure-progress-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test ci-action-pins ci-action-pins-test neutral-language legal certificate certificate-verify dco dco-test check release-check
+.PHONY: fmt-check vet test evidence evidence-check verification-matrix verification-matrix-check reference-proofs reference-proofs-check reference-proof-contract-test closure-progress-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-003 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test ci-action-pins ci-action-pins-test neutral-language legal certificate certificate-verify dco dco-test check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -32,6 +32,13 @@ evidence-check:
 	python3 scripts/test_dedicated_tranche_reporter.py
 	python3 scripts/generate_evidence_dependency.py --check
 
+verification-matrix:
+	python3 scripts/generate_verification_matrix.py
+
+verification-matrix-check:
+	python3 scripts/generate_verification_matrix.py --check
+	python3 scripts/test_verification_matrix.py
+
 reference-proofs:
 	python3 scripts/generate_reference_proofs.py
 
@@ -58,6 +65,9 @@ dedicated-tranche-001:
 
 dedicated-tranche-002:
 	integration/scripts/tranche-002.sh
+
+dedicated-tranche-003:
+	integration/scripts/tranche-003.sh
 
 dedicated-tranche-014:
 	integration/scripts/tranche-014.sh
@@ -96,7 +106,7 @@ release-assets-check:
 
 manifest-validate:
 	test "$$(git -C "$(ATLAS_CORE_DIR)" rev-parse HEAD)" = "$(CORE_COMMIT)"
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas validate "$(CURDIR)/atlas.yaml" "$(CURDIR)/mastery.yaml" "$(CURDIR)/sources.lock.yaml" "$(CURDIR)/coverage.yaml" "$(CURDIR)/skill.package.yaml" "$(CURDIR)/provenance.yaml" "$(CURDIR)/definitive.yaml" "$(CURDIR)/migrations/core-v1.yaml" "$(CURDIR)/migrations/definitive-v2.yaml" "$(CURDIR)/third_party/manifest.yaml" "$(CURDIR)"/claims/*.claim.json "$(CURDIR)"/evidence/records/*.evidence.json "$(CURDIR)"/evals/*.skill-eval.json "$(CURDIR)"/evals/*.definitive-skill-eval.json "$(CURDIR)/evidence/completion-certificate.json"
+	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas validate "$(CURDIR)/atlas.yaml" "$(CURDIR)/mastery.yaml" "$(CURDIR)/sources.lock.yaml" "$(CURDIR)/coverage.yaml" "$(CURDIR)/skill.package.yaml" "$(CURDIR)/provenance.yaml" "$(CURDIR)/definitive.yaml" "$(CURDIR)/verification.matrix.yaml" "$(CURDIR)/migrations/core-v1.yaml" "$(CURDIR)/migrations/definitive-v2.yaml" "$(CURDIR)/third_party/manifest.yaml" "$(CURDIR)"/claims/*.claim.json "$(CURDIR)"/evidence/records/*.evidence.json "$(CURDIR)"/evals/*.skill-eval.json "$(CURDIR)"/evals/*.definitive-skill-eval.json "$(CURDIR)/evidence/completion-certificate.json"
 
 audit:
 	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas audit "$(CURDIR)"
@@ -176,6 +186,6 @@ dco:
 dco-test:
 	python3 scripts/test_dco.py
 
-check: fmt-check vet test manifest-validate audit evidence-check evidence-dependency-check evidence-dependency-negative-test authority-extraction closure non-regression container-config skill-eval skill-validate scanner-test ci-action-pins ci-action-pins-test neutral-language legal dco-test dco
+check: fmt-check vet test verification-matrix-check manifest-validate audit evidence-check evidence-dependency-check evidence-dependency-negative-test authority-extraction closure non-regression container-config skill-eval skill-validate scanner-test ci-action-pins ci-action-pins-test neutral-language legal dco-test dco
 
 release-check: check definitive-release-gate certificate-verify

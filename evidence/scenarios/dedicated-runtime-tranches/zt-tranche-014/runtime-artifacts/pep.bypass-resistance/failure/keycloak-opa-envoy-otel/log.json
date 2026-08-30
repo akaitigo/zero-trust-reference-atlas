@@ -18,10 +18,66 @@
           },
           "logRecords": [
             {
-              "timeUnixNano": "1788115180791585552",
+              "timeUnixNano": "1788117064966861048",
               "severityText": "INFO",
               "body": {
-                "stringValue": "{\"client_id\":\"zt-client\",\"component\":\"authz\",\"decision_id\":\"runtime-decision-783c896269eb-000016\",\"device\":\"managed-001\",\"event\":\"decision\",\"path\":\"/protected\",\"reason\":\"policy_satisfied\",\"result\":\"permit\"}"
+                "stringValue": "{\"component\":\"authz\",\"decision_id\":\"runtime-decision-5b2a7948a2f9-000022\",\"error_class\":\"*errors.errorString\",\"event\":\"decision\",\"reason\":\"missing_or_invalid_bearer\",\"result\":\"deny\"}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1788117064977413673",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "{\"component\":\"authz\",\"decision_id\":\"runtime-decision-31ee4bf992e9-000022\",\"error_class\":\"*errors.errorString\",\"event\":\"decision\",\"reason\":\"missing_or_invalid_bearer\",\"result\":\"deny\"}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1788117065003901465",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "{\"client_id\":\"zt-client\",\"component\":\"authz\",\"decision_id\":\"runtime-decision-5b2a7948a2f9-000023\",\"device\":\"managed-001\",\"event\":\"decision\",\"path\":\"/protected\",\"reason\":\"policy_satisfied\",\"result\":\"permit\"}"
               }
             }
           ]
@@ -46,10 +102,10 @@
           },
           "logRecords": [
             {
-              "timeUnixNano": "1788115180796782469",
+              "timeUnixNano": "1788117065006519673",
               "severityText": "INFO",
               "body": {
-                "stringValue": "{\"component\":\"resource\",\"decision_id\":\"runtime-decision-783c896269eb-000016\",\"event\":\"access\",\"result\":\"served\"}"
+                "stringValue": "{\"component\":\"resource\",\"decision_id\":\"runtime-decision-5b2a7948a2f9-000023\",\"event\":\"access\",\"result\":\"served\"}"
               }
             }
           ]

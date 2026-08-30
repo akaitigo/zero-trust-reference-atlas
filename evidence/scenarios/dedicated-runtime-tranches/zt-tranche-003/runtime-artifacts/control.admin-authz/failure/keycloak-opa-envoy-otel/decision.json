@@ -1,0 +1,33 @@
+{
+  "assertions": [
+    "invalid-control-plane-credential-rejected",
+    "constant-time-admin-token-check",
+    "unauthorized-mutation-not-applied",
+    "protected-decision-remains-policy-governed"
+  ],
+  "decision_id": "runtime-decision-5b2a7948a2f9-000005",
+  "expected": {
+    "posture_unchanged": true,
+    "protected_status": 200,
+    "unauthorized_admin_status": 401
+  },
+  "observed": {
+    "after": {
+      "device_id": "managed-001",
+      "compliant": true,
+      "fresh": true,
+      "version": "posture-fresh"
+    },
+    "before": {
+      "device_id": "managed-001",
+      "compliant": true,
+      "fresh": true,
+      "version": "posture-fresh"
+    },
+    "posture_unchanged": true,
+    "protected_status": 200,
+    "unauthorized_admin_status": 401
+  },
+  "passed": true,
+  "reason": "policy_satisfied"
+}

@@ -41,15 +41,15 @@
       "id": "surface-atomic-behavior-variant", "status": "partial",
       "denominator": "91 authority-derived required atomic Zero Trust items and applicable implementation variants",
       "proof_granularity": "surface locator × one atomic item × Target × Claim × comparable real implementation variant",
-      "evidence_paths": ["inventory/definitive-v2.yaml", "coverage.yaml", "evidence/definitive/policy-comparison.json", "evidence/scenarios/index.json"],
-      "gaps": ["91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定し、24 row・48 cellを専用Runtimeで閉じたが、Scenario gapは886、Authority atomic bindingは0である。", "第二IdP・PEP・Telemetryを含む製品横断Variant Inventory、Core v2専用Target/Claim/Verification closureが未完了である。"]
+      "evidence_paths": ["inventory/definitive-v2.yaml", "coverage.yaml", "evidence/definitive/policy-comparison.json", "evidence/scenarios/index.json", "verification.matrix.yaml"],
+      "gaps": ["91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定し、28 row・56 cellを専用Runtimeで閉じたが、Scenario gapは882、Authority atomic bindingは0である。", "第二IdP・PEP・Telemetryを含む製品横断Variant Inventory、Core v2専用Target/Claim/Verification closureが未完了である。"]
     },
     {
       "id": "real-runtime-lab", "status": "partial",
       "denominator": "required item × local/container/cloud-live/hybrid/device runtime profile",
       "proof_granularity": "atomic item × runtime profile × exact component version × source/harness digest × artifact",
       "evidence_paths": ["integration/compose.yaml", "evidence/definitive/integration-scenarios.json", "integration/reference-system.yaml", "evidence/scenarios/index.json", "scripts/report_dedicated_runtime.py"],
-      "gaps": ["集約OIDC/PDP/PEP/Telemetry container proofは専用Surface×Scenario×Variant実行へ流用せず、6 dedicated trancheで48/1,820 cellを閉じた。原子的Reporterは実装済みだが公開可能なfull dedicated runtime bundleはまだない。", "SPIFFE Workload API、実Device posture、cloud-live、hybrid profileもない。"]
+      "gaps": ["集約OIDC/PDP/PEP/Telemetry container proofは専用Surface×Scenario×Variant実行へ流用せず、7 dedicated trancheで56/1,820 cellを閉じた。原子的Reporterは実装済みだが公開可能なfull dedicated runtime bundleはまだない。", "SPIFFE Workload API、実Device posture、cloud-live、hybrid profileもない。"]
     },
     {
       "id": "scenario-normal", "status": "partial",
@@ -77,7 +77,7 @@
       "denominator": "91 required Zero Trust items × applicable component/control-plane failure modes",
       "proof_granularity": "one atomic item × injected failure × fail-closed/degraded oracle × artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/failure.json"],
-      "gaps": ["IdP+PDP同時offlineのdefault denyに加え、phishing-resistant要求、component outage、clock ordering、long-lived channelのfailureを実Containerで追加し、failureは12/91 row・24/182 cellを全Variant専用Runtimeで閉じたが、Authority atomic bindingは0で、Network partition、明示的emergency degraded allow、backup lossも未完了である。"]
+      "gaps": ["IdP+PDP同時offlineのdefault denyに加え、phishing-resistant要求、component outage、clock ordering、long-lived channel、risk change、Control Plane authorization、Policy change safety、secret key managementのfailureを実Containerで追加し、failureは16/91 row・32/182 cellを全Variant専用Runtimeで閉じたが、Authority atomic bindingは0で、Network partition、明示的emergency degraded allow、backup lossも未完了である。"]
     },
     {
       "id": "scenario-recovery", "status": "partial",
@@ -126,14 +126,14 @@
       "denominator": "every required scenario row",
       "proof_granularity": "one item × one scenario × one profile × one Proof × one uniquely bound token/decision/log/trace/metric/artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/dependency-graph.json", "evidence/definitive/operations-exercise.json", "evidence/definitive/performance.json", "evidence/definitive/distributed-traces.json", "evidence/definitive/runtime-metrics.json", "docs/SCENARIO_GAP_CLOSURE.md", "docs/EVIDENCE_DEPENDENCY_GRAPH.md", "scripts/report_dedicated_runtime.py", "scripts/test_atomic_evidence_reporter.py"],
-      "gaps": ["910 row・1,820 Variant cellすべてにClosure predicateと推移stale契約を記録し、24 row・48 cellへ専用token/decision/log/trace/metric、Oracle、Source/Harness digest、Runtime identityを原子的保存したが、Scenario gapは886、Authority atomic bindingは0である。", "集約Trace/Log/Decision/Token metadataは残886 rowへ流用せず、秘密最小化と両立する専用Artifact生成も未完了である。"]
+      "gaps": ["910 row・1,820 Variant cellすべてにClosure predicateと推移stale契約を記録し、28 row・56 cellへ専用token/decision/log/trace/metric、Oracle、Source/Harness digest、Runtime identityを原子的保存したが、Scenario gapは882、Authority atomic bindingは0である。", "集約Trace/Log/Decision/Token metadataは残882 rowへ流用せず、秘密最小化と両立する専用Artifact生成も未完了である。"]
     },
     {
       "id": "integrated-reference-system", "status": "partial",
       "denominator": "authority-derived Identity/Policy/Enforcement/Resource/Telemetry architecture surfaces",
       "proof_granularity": "reference system manifest × real responsibility boundaries × cross-component failure/recovery × artifact",
       "evidence_paths": ["integration/reference-system.yaml", "integration/manifest.yaml", "integration/compose.yaml", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "scripts/report_dedicated_runtime.py"],
-      "gaps": ["10 Scenario統合実行は固定したがSurface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 24/910、Variant cell Closure 48/1,820、completion eligible 0である。", "実Workload API、第二IdP、第二PEP、第二Telemetry、cloud/hybrid systemもない。"]
+      "gaps": ["10 Scenario統合実行は固定したがSurface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 28/910、Variant cell Closure 56/1,820、completion eligible 0である。", "実Workload API、第二IdP、第二PEP、第二Telemetry、cloud/hybrid systemもない。"]
     },
     {
       "id": "skill-eval", "status": "partial",

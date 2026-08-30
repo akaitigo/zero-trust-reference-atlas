@@ -164,6 +164,14 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "harness.verification-matrix",
+        "kind": "harness",
+        "members": [
+            "scripts/generate_verification_matrix.py",
+            "scripts/test_verification_matrix.py",
+        ],
+    },
+    {
         "id": "harness.authority-audit",
         "kind": "harness",
         "members": [
@@ -203,6 +211,11 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "id": "harness.dedicated-runtime-mixed-failure",
         "kind": "harness",
         "members": ["integration/scripts/tranche-002.sh"],
+    },
+    {
+        "id": "harness.dedicated-runtime-continuous-control-failure",
+        "kind": "harness",
+        "members": ["integration/scripts/tranche-003.sh"],
     },
     {
         "id": "harness.dedicated-runtime-authentication-security",
@@ -280,7 +293,7 @@ RUNS = {
     },
     "run.dedicated-tranches": {
         "execution_kind": "runtime",
-        "command": "make dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070",
+        "command": "make dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-003 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070",
         "started_at": "2026-08-30T00:00:00Z",
         "completed_at": "2026-08-30T00:01:00Z",
         "runtime_identity": {
@@ -300,6 +313,12 @@ RUNS = {
         "command": "python3 scripts/generate_reference_proofs.py",
         "started_at": "2026-08-29T00:10:00+09:00",
         "completed_at": "2026-08-29T00:11:00+09:00",
+    },
+    "run.verification-matrix": {
+        "execution_kind": "derived",
+        "command": "make verification-matrix verification-matrix-check",
+        "started_at": "2026-08-30T00:00:00Z",
+        "completed_at": "2026-08-30T00:01:00Z",
     },
     "run.closure-plan": {
         "execution_kind": "derived",
@@ -696,7 +715,7 @@ def discover_output_paths() -> list[str]:
         for path in ROOT.glob(pattern):
             if path.is_file() and not path.is_symlink():
                 paths.add(str(path.relative_to(ROOT)))
-    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "provenance.yaml"})
+    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "verification.matrix.yaml", "provenance.yaml"})
     return sorted(paths)
 
 
@@ -745,11 +764,14 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
         return "scenario-proof", proof + proof_ids, "run.reference-proofs"
     if path == "evidence/scenarios/closure-plan.json":
         return "closure-plan", proof + ["harness.evidence-dependency-generator", path_to_id["evidence/scenarios/index.json"]], "run.closure-plan"
+    if path == "verification.matrix.yaml":
+        return "derived-evidence", proof + ["harness.verification-matrix", path_to_id["evidence/scenarios/closure-plan.json"]], "run.verification-matrix"
     if path.startswith("evidence/scenarios/dedicated-runtime-tranches/"):
         return "runtime-evidence", container + [
             "harness.dedicated-runtime",
             "harness.dedicated-runtime-authentication",
             "harness.dedicated-runtime-mixed-failure",
+            "harness.dedicated-runtime-continuous-control-failure",
             "harness.dedicated-runtime-authentication-security",
             "harness.dedicated-runtime-authentication-refusal",
             "harness.dedicated-runtime-authentication-recovery",

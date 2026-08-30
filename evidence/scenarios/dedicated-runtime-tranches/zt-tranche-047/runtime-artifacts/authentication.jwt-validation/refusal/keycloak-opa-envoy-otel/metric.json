@@ -33,12 +33,12 @@
                       {
                         "key": "zero_trust.decision_id",
                         "value": {
-                          "stringValue": "runtime-decision-783c896269eb-000033"
+                          "stringValue": "runtime-decision-5b2a7948a2f9-000039"
                         }
                       }
                     ],
-                    "timeUnixNano": "1788115202308061715",
-                    "asInt": "20"
+                    "timeUnixNano": "1788117094857831632",
+                    "asInt": "21"
                   }
                 ],
                 "aggregationTemporality": 2,
@@ -82,12 +82,61 @@
                       {
                         "key": "zero_trust.decision_id",
                         "value": {
-                          "stringValue": "runtime-decision-783c896269eb-000034"
+                          "stringValue": "runtime-decision-5b2a7948a2f9-000040"
                         }
                       }
                     ],
-                    "timeUnixNano": "1788115202318158923",
-                    "asInt": "21"
+                    "timeUnixNano": "1788117094875282132",
+                    "asInt": "22"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.authz.decisions",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "deny"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-5b2a7948a2f9-000041"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788117094887637798",
+                    "asInt": "23"
                   }
                 ],
                 "aggregationTemporality": 2,

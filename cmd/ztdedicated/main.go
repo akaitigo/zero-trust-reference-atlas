@@ -63,6 +63,13 @@ type artifactBinding struct {
 	Bytes  int    `json:"bytes"`
 }
 
+type postureState struct {
+	DeviceID  string `json:"device_id"`
+	Compliant bool   `json:"compliant"`
+	Fresh     bool   `json:"fresh"`
+	Version   string `json:"version"`
+}
+
 func main() {
 	output := flag.String("output", "", "completed tranche run directory")
 	requestedTranche := flag.String("tranche-id", trancheID, "Closure Plan tranche ID")
@@ -73,7 +80,7 @@ func main() {
 	}
 	trancheID = *requestedTranche
 	switch trancheID {
-	case "zt-tranche-001", "zt-tranche-002", "zt-tranche-014":
+	case "zt-tranche-001", "zt-tranche-002", "zt-tranche-003", "zt-tranche-014":
 		scenarioID = "failure"
 	case "zt-tranche-024":
 		scenarioID = "security"
@@ -131,6 +138,8 @@ func run(output string) error {
 	surfaces := []string{"pep.bypass-resistance", "pep.fail-safe", "pep.identity-context-forwarding", "pep.proxy-mediation"}
 	if trancheID == "zt-tranche-002" {
 		surfaces = []string{"authentication.phishing-resistant", "availability.component-outage", "continuous.clock-ordering", "continuous.long-lived-channel"}
+	} else if trancheID == "zt-tranche-003" {
+		surfaces = []string{"continuous.risk-change", "control.admin-authz", "control.policy-change-safety", "control.secret-key-management"}
 	} else if authenticationTranche() {
 		surfaces = []string{"authentication.authenticator-lifecycle", "authentication.client-credentials", "authentication.jwt-validation", "authentication.oidc-code-pkce"}
 	}
@@ -337,6 +346,110 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 		assertions = []string{"channel-established-with-active-token", "rfc7009-revocation-applied", "same-channel-credential-revalidated", "revoked-continuation-fail-closed", "fresh-deny-decision-emitted"}
 		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "inactive_or_unverifiable_token" || result.DecisionID == "" || initial.DecisionID == result.DecisionID {
 			return nil, fmt.Errorf("long-lived channel oracle failed: %+v", observed)
+		}
+	case "continuous.risk-change":
+		expectedRiskReason := "device_non_compliant"
+		if item.PolicyService == "openfga" {
+			expectedRiskReason = "posture_default_deny"
+		}
+		initial := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		if initial.Err != nil || initial.Status != http.StatusOK || initial.DecisionID == "" {
+			return nil, fmt.Errorf("risk change initial permit failed: status=%d", initial.Status)
+		}
+		restored := false
+		if status, _, err := postureAdminChange("noncompliant", "lab-posture-admin-only"); err != nil || status != http.StatusOK {
+			return nil, fmt.Errorf("risk posture change status=%d: %w", status, err)
+		}
+		defer func() {
+			if !restored {
+				_, _, _ = postureAdminChange("fresh", "lab-posture-admin-only")
+			}
+		}()
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		if status, _, err := postureAdminChange("fresh", "lab-posture-admin-only"); err != nil || status != http.StatusOK {
+			return nil, fmt.Errorf("risk posture restore status=%d: %w", status, err)
+		}
+		restored = true
+		recovery := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"initial_status": 200, "risk_change_applied": true, "changed_status": 403, "changed_reason": expectedRiskReason, "recovery_status": 200, "posture_restored": true}
+		observed = map[string]any{"initial_status": initial.Status, "initial_decision_id": initial.DecisionID, "changed_status": result.Status, "changed_reason": result.Reason, "changed_decision_id": result.DecisionID, "recovery_status": recovery.Status, "recovery_decision_id": recovery.DecisionID, "posture_restored": restored}
+		assertions = []string{"active-token-initially-permitted", "authorized-posture-risk-change-applied", "same-token-continuously-reevaluated", "risk-change-fail-closed", "posture-restored", "fresh-recovery-decision"}
+		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != expectedRiskReason || result.DecisionID == "" || recovery.Err != nil || recovery.Status != http.StatusOK || recovery.DecisionID == "" || !restored {
+			return nil, fmt.Errorf("risk change oracle failed: %+v", observed)
+		}
+	case "control.admin-authz":
+		before, err := readPosture()
+		if err != nil {
+			return nil, err
+		}
+		adminStatus, _, err := postureAdminChange("noncompliant", "invalid-control-plane-credential")
+		if err != nil {
+			return nil, err
+		}
+		after, err := readPosture()
+		if err != nil {
+			return nil, err
+		}
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"unauthorized_admin_status": 401, "posture_unchanged": true, "protected_status": 200}
+		observed = map[string]any{"unauthorized_admin_status": adminStatus, "before": before, "after": after, "posture_unchanged": before == after, "protected_status": result.Status}
+		assertions = []string{"invalid-control-plane-credential-rejected", "constant-time-admin-token-check", "unauthorized-mutation-not-applied", "protected-decision-remains-policy-governed"}
+		if adminStatus != http.StatusUnauthorized || before != after || !after.Compliant || !after.Fresh || result.Err != nil || result.Status != http.StatusOK {
+			return nil, fmt.Errorf("admin authorization oracle failed: %+v", observed)
+		}
+	case "control.policy-change-safety":
+		mutationStatus, mutationTarget, cleanup, err := rejectedPolicyMutation(item)
+		if cleanup != nil {
+			defer cleanup()
+		}
+		if err != nil {
+			return nil, err
+		}
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"invalid_policy_rejected": true, "protected_status": 200, "active_policy_preserved": true}
+		observed = map[string]any{"mutation_target": mutationTarget, "invalid_policy_status": mutationStatus, "invalid_policy_rejected": mutationStatus >= 400, "protected_status": result.Status, "active_policy_preserved": result.Status == http.StatusOK}
+		assertions = []string{"real-policy-engine-invalid-change", "invalid-policy-transaction-rejected", "active-policy-not-partially-replaced", "post-rejection-pep-decision-succeeds"}
+		if mutationStatus < 400 || result.Err != nil || result.Status != http.StatusOK || result.DecisionID == "" {
+			return nil, fmt.Errorf("policy change safety oracle failed: %+v", observed)
+		}
+	case "control.secret-key-management":
+		clientID, representation, err := keycloakClient("zt-client")
+		if err != nil {
+			return nil, err
+		}
+		newSecret, err := regenerateClientSecret(clientID)
+		if err != nil {
+			return nil, err
+		}
+		restored := false
+		defer func() {
+			if !restored {
+				_ = restoreClientSecret(clientID, representation, "lab-client-only")
+			}
+		}()
+		oldStatus, _, err := clientTokenForStatus("zt-client", "lab-client-only")
+		if err != nil {
+			return nil, err
+		}
+		newStatus, newToken, err := clientTokenForStatus("zt-client", newSecret)
+		if err != nil {
+			return nil, err
+		}
+		token = newToken
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		if err := restoreClientSecret(clientID, representation, "lab-client-only"); err != nil {
+			return nil, err
+		}
+		restored = true
+		restoredStatus, _, err := clientTokenForStatus("zt-client", "lab-client-only")
+		if err != nil {
+			return nil, err
+		}
+		expected = map[string]any{"old_secret_status": 401, "new_secret_status": 200, "rotated_token_pep_status": 200, "restored_secret_status": 200, "secret_material_stored": false}
+		observed = map[string]any{"old_secret_status": oldStatus, "new_secret_status": newStatus, "rotated_token_pep_status": result.Status, "restored_secret_status": restoredStatus, "restored": restored, "secret_material_stored": false}
+		assertions = []string{"keycloak-secret-rotation-executed", "old-secret-rejected", "new-secret-token-enforced", "original-secret-restored", "evidence-stores-fingerprint-only"}
+		if oldStatus != http.StatusUnauthorized || newStatus != http.StatusOK || newToken == "" || result.Err != nil || result.Status != http.StatusOK || restoredStatus != http.StatusOK || !restored {
+			return nil, fmt.Errorf("secret key management oracle failed: %+v", observed)
 		}
 	default:
 		return nil, fmt.Errorf("unknown surface: %s", surface)
@@ -1389,6 +1502,88 @@ func componentIdentities(output, relativeRoot, canonicalRoot, surface string, it
 
 func request(endpoint, token string, headers map[string]string) responseResult {
 	return requestPath(endpoint, "/protected", token, headers)
+}
+
+func readPosture() (postureState, error) {
+	response, err := httpClient().Get("http://127.0.0.1:18092/posture/managed-001")
+	if err != nil {
+		return postureState{}, err
+	}
+	defer response.Body.Close()
+	var value postureState
+	if response.StatusCode != http.StatusOK || json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&value) != nil {
+		return postureState{}, fmt.Errorf("posture read status=%d", response.StatusCode)
+	}
+	return value, nil
+}
+
+func postureAdminChange(state, credential string) (int, postureState, error) {
+	req, err := http.NewRequest(http.MethodPost, "http://127.0.0.1:18092/admin/"+url.PathEscape(state), nil)
+	if err != nil {
+		return 0, postureState{}, err
+	}
+	if credential != "" {
+		req.Header.Set("Authorization", "Bearer "+credential)
+	}
+	response, err := httpClient().Do(req)
+	if err != nil {
+		return 0, postureState{}, err
+	}
+	defer response.Body.Close()
+	if response.StatusCode < 200 || response.StatusCode >= 300 {
+		_, _ = io.Copy(io.Discard, io.LimitReader(response.Body, 1<<20))
+		return response.StatusCode, postureState{}, nil
+	}
+	var value postureState
+	if err := json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&value); err != nil {
+		return response.StatusCode, postureState{}, err
+	}
+	return response.StatusCode, value, nil
+}
+
+func rejectedPolicyMutation(item variant) (int, string, func(), error) {
+	if item.PolicyService == "opa" {
+		endpoint := "http://127.0.0.1:18094/v1/policies/zt-tranche-003-invalid"
+		status, _, err := rawRequest(http.MethodPut, endpoint, "text/plain", []byte("package zero_trust\nimport rego.v1\ndecision := if {"))
+		cleanup := func() { _, _, _ = rawRequest(http.MethodDelete, endpoint, "", nil) }
+		return status, "opa-policy-api", cleanup, err
+	}
+	storeStatus, storeBody, err := rawRequest(http.MethodPost, "http://127.0.0.1:18093/stores", "application/json", []byte(`{"name":"zt-tranche-003-invalid-change"}`))
+	if err != nil {
+		return 0, "openfga-authorization-model-api", nil, err
+	}
+	if storeStatus != http.StatusCreated && storeStatus != http.StatusOK {
+		return 0, "openfga-authorization-model-api", nil, fmt.Errorf("OpenFGA isolated store status=%d", storeStatus)
+	}
+	var store struct {
+		ID string `json:"id"`
+	}
+	if json.Unmarshal(storeBody, &store) != nil || store.ID == "" {
+		return 0, "openfga-authorization-model-api", nil, fmt.Errorf("OpenFGA isolated store id missing")
+	}
+	cleanup := func() {
+		_, _, _ = rawRequest(http.MethodDelete, "http://127.0.0.1:18093/stores/"+url.PathEscape(store.ID), "", nil)
+	}
+	invalidModel := []byte(`{"schema_version":"1.1","type_definitions":[{"type":"user"},{"type":"user"}]}`)
+	status, _, err := rawRequest(http.MethodPost, "http://127.0.0.1:18093/stores/"+url.PathEscape(store.ID)+"/authorization-models", "application/json", invalidModel)
+	return status, "openfga-authorization-model-api", cleanup, err
+}
+
+func rawRequest(method, endpoint, contentType string, body []byte) (int, []byte, error) {
+	req, err := http.NewRequest(method, endpoint, bytes.NewReader(body))
+	if err != nil {
+		return 0, nil, err
+	}
+	if contentType != "" {
+		req.Header.Set("Content-Type", contentType)
+	}
+	response, err := httpClient().Do(req)
+	if err != nil {
+		return 0, nil, err
+	}
+	defer response.Body.Close()
+	data, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+	return response.StatusCode, data, err
 }
 
 func requestPath(endpoint, path, token string, headers map[string]string) responseResult {

@@ -1,0 +1,23 @@
+{
+  "assertions": [
+    "real-policy-engine-invalid-change",
+    "invalid-policy-transaction-rejected",
+    "active-policy-not-partially-replaced",
+    "post-rejection-pep-decision-succeeds"
+  ],
+  "decision_id": "runtime-decision-5b2a7948a2f9-000006",
+  "expected": {
+    "active_policy_preserved": true,
+    "invalid_policy_rejected": true,
+    "protected_status": 200
+  },
+  "observed": {
+    "active_policy_preserved": true,
+    "invalid_policy_rejected": true,
+    "invalid_policy_status": 400,
+    "mutation_target": "opa-policy-api",
+    "protected_status": 200
+  },
+  "passed": true,
+  "reason": "policy_satisfied"
+}
