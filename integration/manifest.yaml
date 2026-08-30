@@ -52,6 +52,7 @@ required_scenarios:
   - {id: offline-recovery, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
   - {id: pep-failure-dedicated-runtime-tranche-014, state: verified, harness: integration/scripts/tranche-014.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/bundle-manifest.json}
   - {id: authentication-security-dedicated-runtime-tranche-024, state: verified, harness: integration/scripts/tranche-024.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-024/bundle-manifest.json}
+  - {id: authentication-refusal-dedicated-runtime-tranche-047, state: verified, harness: integration/scripts/tranche-047.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-047/bundle-manifest.json}
 assurance_artifacts:
   product_comparison: {state: partial, path: evidence/definitive/policy-comparison.json}
   performance: {state: partial, path: evidence/definitive/performance.json}

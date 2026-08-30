@@ -19,6 +19,7 @@ MANIFEST_PATH = "integration/reference-system.yaml"
 SCENARIO_OUTPUT = "evidence/definitive/reference-system-scenarios.json"
 INDEX_OUTPUT = "evidence/scenarios/index.json"
 PROOF_ROOT = "evidence/scenarios/behaviors"
+PROGRESS_BASELINE = "baseline/scenario-closure-progress-v1.json"
 FIXED_TIME = "2026-08-28T00:00:00+09:00"
 
 DOMAIN_COMPONENTS = {
@@ -560,7 +561,7 @@ def evaluate_dedicated_record(
     }
 
 
-def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str, Any], check: bool) -> dict[str, Any]:
+def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str, Any]) -> tuple[dict[str, Any], dict[str, bytes]]:
     inventory = load_yaml("inventory/definitive-v2.yaml")
     sources = {item["id"]: item for item in load_yaml("sources.lock.yaml")["sources"]}
     decisions = load_json("authority/reviews/decisions.json")
@@ -583,7 +584,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
 
     files = []
     proofs = []
-    expected_paths = set()
+    rendered_proofs: dict[str, bytes] = {}
     for item in inventory["items"]:
         authority_sources = []
         for authority_id in item["authority_ids"]:
@@ -681,14 +682,9 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
             }
             relative = f"{PROOF_ROOT}/{item['id']}/{scenario_id}.proof.json"
             data = render(proof)
-            write_or_check(relative, data, check)
-            expected_paths.add(relative)
+            rendered_proofs[relative] = data
             proofs.append(proof)
             files.append({"id": proof["id"], "behavior_id": item["id"], "scenario": scenario_id, "path": relative, "digest": digest(data), "status": proof["status"]})
-
-    actual_paths = {str(path.relative_to(ROOT)) for path in (ROOT / PROOF_ROOT).glob("*/*.proof.json")}
-    if check and actual_paths != expected_paths:
-        raise RuntimeError(f"Behavior Proof file setが一致しません: expected={len(expected_paths)} actual={len(actual_paths)}")
     states = Counter(item["state"] for item in inventory["items"])
     by_scenario = {}
     for scenario_id in manifest["scenario_order"]:
@@ -733,7 +729,7 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
         for proof in proofs
         for entry in proof["dedicated_variant_runtime"]
     )
-    return {
+    index = {
         "schema_version": 1,
         "id": "zero-trust-behavior-scenario-proof-matrix-v1",
         "atlas_id": "zero-trust-reference-atlas",
@@ -786,6 +782,48 @@ def generate_behavior_matrix(manifest: dict[str, Any], scenario_report: dict[str
             "Authority Human review decisionとの一意Mappingがない間はCompletion eligible rowを0にする。",
         ],
     }
+    return index, rendered_proofs
+
+
+def closed_rows(index: dict[str, Any]) -> dict[str, str]:
+    return {
+        item["id"]: item["path"]
+        for item in index.get("files", [])
+        if item.get("status") == "bounded-dedicated-runtime-proof"
+    }
+
+
+def progress_floor_errors(index: dict[str, Any]) -> list[str]:
+    baseline = load_json(PROGRESS_BASELINE)
+    candidate = closed_rows(index)
+    errors = []
+    if index["summary"]["scenario_gap_closed_rows"] < baseline["completed_rows_floor"]:
+        errors.append("completed count decrease")
+    if index["summary"]["scenario_gap_rows"] > baseline["planned_rows_ceiling"]:
+        errors.append("planned count increase")
+    for row in baseline["closed_rows"]:
+        if candidate.get(row["id"]) != row["proof_path"]:
+            errors.append(f"closed proof binding missing: {row['id']}")
+    return errors
+
+
+def publish_behavior_matrix(
+    scenario_report: dict[str, Any], index: dict[str, Any], rendered_proofs: dict[str, bytes], check: bool
+) -> None:
+    errors = progress_floor_errors(index)
+    if errors:
+        if check:
+            raise RuntimeError("Reference Proof progress非後退違反: " + ", ".join(errors))
+        print("Reference Proof publicationを保留しました: " + ", ".join(errors))
+        return
+    write_or_check(SCENARIO_OUTPUT, render(scenario_report), check)
+    for relative, data in rendered_proofs.items():
+        write_or_check(relative, data, check)
+    expected_paths = set(rendered_proofs)
+    actual_paths = {str(path.relative_to(ROOT)) for path in (ROOT / PROOF_ROOT).glob("*/*.proof.json")}
+    if actual_paths != expected_paths:
+        raise RuntimeError(f"Behavior Proof file setが一致しません: expected={len(expected_paths)} actual={len(actual_paths)}")
+    write_or_check(INDEX_OUTPUT, render(index), check)
 
 
 def main() -> int:
@@ -796,9 +834,8 @@ def main() -> int:
     if manifest["scenario_order"] != [item["id"] for item in manifest["scenarios"]] or len(manifest["scenario_order"]) != 10:
         raise RuntimeError("Reference Systemは固定10 Scenario順序でなければなりません")
     scenario_report = generate_scenario_report(manifest)
-    write_or_check(SCENARIO_OUTPUT, render(scenario_report), args.check)
-    index = generate_behavior_matrix(manifest, scenario_report, args.check)
-    write_or_check(INDEX_OUTPUT, render(index), args.check)
+    index, rendered_proofs = generate_behavior_matrix(manifest, scenario_report)
+    publish_behavior_matrix(scenario_report, index, rendered_proofs, args.check)
     summary = index["summary"]
     if (
         summary["rows"] != 910

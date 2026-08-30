@@ -21,6 +21,7 @@ GRAPH_PATH = ROOT / "evidence/dependency-graph.json"
 RERUN_LEDGER_PATH = ROOT / "evidence/rerun-ledger.json"
 PLAN_PATH = ROOT / "evidence/scenarios/closure-plan.json"
 INDEX_PATH = ROOT / "evidence/scenarios/index.json"
+PROGRESS_BASELINE_PATH = ROOT / "baseline/scenario-closure-progress-v1.json"
 CAPTURED_AT = "2026-08-29T01:00:00+09:00"
 
 SCENARIO_RISK = {
@@ -155,6 +156,14 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "members": ["scripts/generate_evidence_dependency.py"],
     },
     {
+        "id": "harness.closure-progress-nonregression",
+        "kind": "harness",
+        "members": [
+            "baseline/scenario-closure-progress-v1.json",
+            "scripts/test_closure_progress_nonregression.py",
+        ],
+    },
+    {
         "id": "harness.authority-audit",
         "kind": "harness",
         "members": [
@@ -194,6 +203,11 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "id": "harness.dedicated-runtime-authentication-security",
         "kind": "harness",
         "members": ["integration/scripts/tranche-024.sh"],
+    },
+    {
+        "id": "harness.dedicated-runtime-authentication-refusal",
+        "kind": "harness",
+        "members": ["integration/scripts/tranche-047.sh"],
     },
     {
         "id": "harness.skill-eval",
@@ -256,7 +270,7 @@ RUNS = {
     },
     "run.dedicated-tranches": {
         "execution_kind": "runtime",
-        "command": "make dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024",
+        "command": "make dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047",
         "started_at": "2026-08-30T00:00:00Z",
         "completed_at": "2026-08-30T00:01:00Z",
         "runtime_identity": {
@@ -486,6 +500,67 @@ def build_closure_plan(index: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def closed_plan_rows(plan: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {
+        row["id"]: row
+        for row in plan.get("rows", [])
+        if row.get("status") == "runtime-closed"
+    }
+
+
+def closure_progress_errors(previous: dict[str, Any], candidate: dict[str, Any], baseline: dict[str, Any]) -> list[str]:
+    errors = []
+    previous_closed = closed_plan_rows(previous)
+    candidate_closed = closed_plan_rows(candidate)
+    if candidate["summary"]["completed_rows"] < previous["summary"]["completed_rows"]:
+        errors.append("completed count decrease")
+    if candidate["summary"]["planned_rows"] > previous["summary"]["planned_rows"]:
+        errors.append("planned count increase")
+    if candidate["summary"]["completed_rows"] < baseline["completed_rows_floor"]:
+        errors.append("completed rows below signed checkpoint floor")
+    if candidate["summary"]["planned_rows"] > baseline["planned_rows_ceiling"]:
+        errors.append("planned rows above signed checkpoint ceiling")
+    missing_tranches = set(previous.get("runtime_closed_tranches", [])) - set(candidate.get("runtime_closed_tranches", []))
+    missing_tranches.update(set(baseline["runtime_closed_tranches"]) - set(candidate.get("runtime_closed_tranches", [])))
+    if missing_tranches:
+        errors.append("closed tranche deletion: " + ",".join(sorted(missing_tranches)))
+    for row_id, row in previous_closed.items():
+        replacement = candidate_closed.get(row_id)
+        if replacement is None:
+            errors.append(f"row status downgrade: {row_id}")
+        elif replacement.get("proof_path") != row.get("proof_path"):
+            errors.append(f"proof binding disappearance: {row_id}")
+    for row in baseline["closed_rows"]:
+        replacement = candidate_closed.get(row["id"])
+        if replacement is None:
+            errors.append(f"signed closed row missing: {row['id']}")
+        elif replacement.get("proof_path") != row["proof_path"]:
+            errors.append(f"signed proof binding disappearance: {row['id']}")
+    return errors
+
+
+def apply_signed_progress_floor(candidate: dict[str, Any], baseline: dict[str, Any]) -> dict[str, Any]:
+    floor = json.loads(json.dumps(candidate))
+    expected_paths = {row["id"]: row["proof_path"] for row in baseline["closed_rows"]}
+    rows = {row["id"]: row for row in floor["rows"]}
+    for row_id, proof_path in expected_paths.items():
+        row = rows.get(row_id)
+        if row is None or row.get("proof_path") != proof_path:
+            raise RuntimeError(f"署名checkpointのClosure row bindingを復元できません: {row_id}")
+        row["status"] = "runtime-closed"
+    closed_tranches = set(baseline["runtime_closed_tranches"])
+    for tranche in floor["tranches"]:
+        if tranche["id"] in closed_tranches:
+            tranche["runtime_status"] = "runtime-closed"
+    completed = sum(row["status"] == "runtime-closed" for row in floor["rows"])
+    floor["summary"]["completed_rows"] = completed
+    floor["summary"]["planned_rows"] = len(floor["rows"]) - completed
+    floor["runtime_closed_tranches"] = [
+        tranche["id"] for tranche in floor["tranches"] if tranche["runtime_status"] == "runtime-closed"
+    ]
+    return floor
+
+
 def core_proof_structure(index: dict[str, Any]) -> dict[str, Any]:
     files = []
     for item in index["files"]:
@@ -628,7 +703,7 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
         ]
     ]
     dedicated_outputs = [output_id(candidate) for candidate in path_to_id if candidate.startswith("evidence/scenarios/dedicated-runtime-tranches/")]
-    proof = ["source.authority-inventory", "source.control-plane-config", "harness.reference-proof", "runtime.go-container-toolchain", "profile.implementation-variants", *authority_outputs, *dedicated_outputs]
+    proof = ["source.authority-inventory", "source.control-plane-config", "harness.reference-proof", "harness.closure-progress-nonregression", "runtime.go-container-toolchain", "profile.implementation-variants", *authority_outputs, *dedicated_outputs]
     skill = ["source.skill-router", "harness.skill-eval", "runtime.go-container-toolchain", "profile.local"]
     if path.startswith("authority/") or path.endswith("authority-body-non-regression.json"):
         return "derived-evidence", authority, "run.authority-audit"
@@ -665,6 +740,7 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
             "harness.dedicated-runtime",
             "harness.dedicated-runtime-authentication",
             "harness.dedicated-runtime-authentication-security",
+            "harness.dedicated-runtime-authentication-refusal",
         ], "run.dedicated-tranches"
     if path.startswith("evals/") or path.endswith("generated/skill-eval.json"):
         return "skill-eval", skill, "run.skill-eval"
@@ -1015,8 +1091,22 @@ def main() -> int:
     if args.initialize_baseline and args.extend_baseline:
         raise RuntimeError("baseline初期化と加法拡張は同時指定できません")
     index = load_json(INDEX_PATH)
-    plan = build_closure_plan(index)
-    write_or_check(PLAN_PATH, render(plan), args.check)
+    candidate_plan = build_closure_plan(index)
+    previous_plan = load_json(PLAN_PATH) if PLAN_PATH.is_file() else candidate_plan
+    progress_baseline = load_json(PROGRESS_BASELINE_PATH)
+    progress_errors = closure_progress_errors(previous_plan, candidate_plan, progress_baseline)
+    if progress_errors:
+        if args.check:
+            raise RuntimeError("Closure Plan progress非後退違反: " + ", ".join(progress_errors))
+        if previous_plan["summary"]["completed_rows"] >= progress_baseline["completed_rows_floor"]:
+            plan = previous_plan
+        else:
+            plan = apply_signed_progress_floor(candidate_plan, progress_baseline)
+            write_or_check(PLAN_PATH, render(plan), False)
+        print("Closure Plan publicationを保留しました: " + ", ".join(progress_errors))
+    else:
+        plan = candidate_plan
+        write_or_check(PLAN_PATH, render(plan), args.check)
     output_paths = discover_output_paths()
     if args.record_rerun:
         record_reruns(args.record_rerun, output_paths)

@@ -14,7 +14,7 @@ Frontendの入力数やEvidence件数は閾値として用いない。入力は�
 - Runtime: Go toolchain、Container build、固定component version
 - Profile: `local`、`container`、OPA/OpenFGAを含むimplementation variant
 
-`baseline/evidence-dependency-v1.json`は各入力集合のmemberと初期digestを固定する。member削除や既存集合からの退避は入力追加として扱わず、非後退違反とする。
+`baseline/evidence-dependency-v1.json`は各入力集合のmemberと初期digestを固定する。member削除や既存集合からの退避は入力追加として扱わず、非後退違反とする。`baseline/scenario-closure-progress-v1.json`は署名checkpointのclosed row/trancheとproof pathを別の進捗floorとして固定する。
 
 ## Evidenceと再実行
 
@@ -43,5 +43,6 @@ Graphは認証・認可・端末状態・Workload Identity・segmentation・revo
 - Closure Plan row、risk順、tranche membershipの縮小
 - `local`/`container` profileまたはSkill Eval閾値の格下げ
 - rerun ledgerのinput/output digestまたは担当output集合の不一致
+- 公開済みclosed trancheの削除、row status downgrade、proof binding消失、completed count減少またはplanned count増加
 
 Graph policy、入力集合、全output path、Proof/Plan構造、profile、閾値は`migrations/non-regression-v1.yaml`へ加法接続する。`definitive.yaml`はGraphを必須参照し、Subject Definitive CertificateはCore Schemaの`evidence_dependency_digest`がない限り発行できない。現Repositoryは他のDefinitive Gapが残るため、Certificateは生成せず`status: incomplete`を維持する。

@@ -18,23 +18,70 @@
           },
           "spans": [
             {
-              "traceId": "ed3521822791266808731b1476365295",
-              "spanId": "4eab1f9641b7e898",
+              "traceId": "2a0184fc460d3d10362ac6aea526ba7c",
+              "spanId": "42f37f9dd3197ae0",
               "name": "zero-trust.authz.permit",
               "kind": 1,
-              "startTimeUnixNano": "1788107464791644221",
-              "endTimeUnixNano": "1788107464928084929",
+              "startTimeUnixNano": "1788109214039943502",
+              "endTimeUnixNano": "1788109214162959252",
               "attributes": [
                 {
                   "key": "zero_trust.decision_id",
                   "value": {
-                    "stringValue": "runtime-decision-4550aabd8a86-000007"
+                    "stringValue": "runtime-decision-ff9edf629a44-000007"
                   }
                 },
                 {
                   "key": "zero_trust.result",
                   "value": {
                     "stringValue": "permit"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "2a0184fc460d3d10362ac6aea526ba7c",
+              "spanId": "587d133e7834e509",
+              "parentSpanId": "42f37f9dd3197ae0",
+              "name": "zero-trust.resource.served",
+              "kind": 1,
+              "startTimeUnixNano": "1788109214177355294",
+              "endTimeUnixNano": "1788109214208208877",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-ff9edf629a44-000007"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "served"
                   }
                 }
               ],

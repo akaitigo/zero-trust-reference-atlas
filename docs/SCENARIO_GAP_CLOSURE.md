@@ -28,7 +28,9 @@ Reporterは全入力を`evidence/scenarios/.dedicated-runtime-next-<transaction>
 
 公開後の入力reportは`evidence/scenarios/dedicated-runtime/results.json`となる。IDは`zero-trust-dedicated-surface-scenario-runtime-v1`とし、各実行を`tests`へ記録する。検証器はbundleが存在しない場合をgapとして扱い、manifest不一致、未知・重複rowを拒否する。この保存契約はfrontend-behavior-atlas commit `7175de4305afb308722d5b83475e91c18da64957`の原子的Evidence方式をZero Trust Runtime bundleへ写像したものである。
 
-Closure Planのbounded trancheは`make dedicated-tranche-014`や`make dedicated-tranche-024`のように専用Harnessで実行する。tranche内の全row×全宣言Variantがfirst-attempt passした場合だけ、`evidence/scenarios/dedicated-runtime-tranches/<tranche-id>`へ別の原子的bundleとして公開する。部分成功、未知・重複key、Artifact共有、component contract不一致では公開せず、直前成功bundleを保持する。公開済みtranche recordは対応するVariant cellだけを`closed-by-dedicated-runtime`にできるが、未実行cell、製品横断Variant Inventory、Authority atomic bindingを代替しない。full-run bundleの全1,820 cell要件も緩和しない。
+Closure Planのbounded trancheは`make dedicated-tranche-014`、`make dedicated-tranche-024`、`make dedicated-tranche-047`のように専用Harnessで実行する。tranche内の全row×全宣言Variantがfirst-attempt passした場合だけ、`evidence/scenarios/dedicated-runtime-tranches/<tranche-id>`へ別の原子的bundleとして公開する。部分成功、未知・重複key、Artifact共有、component contract不一致では公開せず、直前成功bundleを保持する。公開済みtranche recordは対応するVariant cellだけを`closed-by-dedicated-runtime`にできるが、未実行cell、製品横断Variant Inventory、Authority atomic bindingを代替しない。full-run bundleの全1,820 cell要件も緩和しない。
+
+`baseline/scenario-closure-progress-v1.json`は署名checkpointのclosed row、proof path、closed tranche、completed/planned floorを固定する。候補Reference ProofとClosure Planが既存公開closed集合を包含しない途中状態では公開を保留し、full-pass候補だけを一時fileからrenameする。closed tranche削除、row downgrade、proof binding消失、completed減少/planned増加は`make closure-progress-test`で拒否する。
 
 ## 非Closure Evidence
 

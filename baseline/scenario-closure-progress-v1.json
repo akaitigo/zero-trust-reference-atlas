@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-closure-progress-baseline-v1",
+  "source_commit": "94ae20ff9f15e018c8613d56f251d9c6a9b48563",
+  "completed_rows_floor": 12,
+  "planned_rows_ceiling": 898,
+  "runtime_closed_tranches": [
+    "zt-tranche-001",
+    "zt-tranche-014",
+    "zt-tranche-024"
+  ],
+  "closed_rows": [
+    {"id": "proof.behavior.authentication.authenticator-lifecycle.failure", "proof_path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/failure.proof.json"},
+    {"id": "proof.behavior.authentication.client-credentials.failure", "proof_path": "evidence/scenarios/behaviors/authentication.client-credentials/failure.proof.json"},
+    {"id": "proof.behavior.authentication.jwt-validation.failure", "proof_path": "evidence/scenarios/behaviors/authentication.jwt-validation/failure.proof.json"},
+    {"id": "proof.behavior.authentication.oidc-code-pkce.failure", "proof_path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/failure.proof.json"},
+    {"id": "proof.behavior.pep.bypass-resistance.failure", "proof_path": "evidence/scenarios/behaviors/pep.bypass-resistance/failure.proof.json"},
+    {"id": "proof.behavior.pep.fail-safe.failure", "proof_path": "evidence/scenarios/behaviors/pep.fail-safe/failure.proof.json"},
+    {"id": "proof.behavior.pep.identity-context-forwarding.failure", "proof_path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/failure.proof.json"},
+    {"id": "proof.behavior.pep.proxy-mediation.failure", "proof_path": "evidence/scenarios/behaviors/pep.proxy-mediation/failure.proof.json"},
+    {"id": "proof.behavior.authentication.authenticator-lifecycle.security", "proof_path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/security.proof.json"},
+    {"id": "proof.behavior.authentication.client-credentials.security", "proof_path": "evidence/scenarios/behaviors/authentication.client-credentials/security.proof.json"},
+    {"id": "proof.behavior.authentication.jwt-validation.security", "proof_path": "evidence/scenarios/behaviors/authentication.jwt-validation/security.proof.json"},
+    {"id": "proof.behavior.authentication.oidc-code-pkce.security", "proof_path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/security.proof.json"}
+  ]
+}

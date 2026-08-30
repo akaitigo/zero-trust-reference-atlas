@@ -3,7 +3,7 @@ ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test neutral-language legal certificate certificate-verify dco dco-test check release-check
+.PHONY: fmt-check vet test evidence evidence-check reference-proofs reference-proofs-check reference-proof-contract-test closure-progress-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test neutral-language legal certificate certificate-verify dco dco-test check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
@@ -27,6 +27,7 @@ evidence-check:
 	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets --check
 	python3 scripts/generate_reference_proofs.py --check
 	python3 scripts/test_reference_proof_contract.py
+	python3 scripts/test_closure_progress_nonregression.py
 	python3 scripts/test_atomic_evidence_reporter.py
 	python3 scripts/test_dedicated_tranche_reporter.py
 	python3 scripts/generate_evidence_dependency.py --check
@@ -40,6 +41,9 @@ reference-proofs-check:
 
 reference-proof-contract-test:
 	python3 scripts/test_reference_proof_contract.py
+
+closure-progress-test:
+	python3 scripts/test_closure_progress_nonregression.py
 
 atomic-evidence-test:
 	python3 scripts/test_atomic_evidence_reporter.py
@@ -57,6 +61,9 @@ dedicated-tranche-014:
 
 dedicated-tranche-024:
 	integration/scripts/tranche-024.sh
+
+dedicated-tranche-047:
+	integration/scripts/tranche-047.sh
 
 evidence-dependency:
 	python3 scripts/generate_evidence_dependency.py

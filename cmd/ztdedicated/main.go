@@ -72,12 +72,16 @@ func main() {
 		os.Exit(2)
 	}
 	trancheID = *requestedTranche
-	if trancheID != "zt-tranche-001" && trancheID != "zt-tranche-014" && trancheID != "zt-tranche-024" {
+	switch trancheID {
+	case "zt-tranche-001", "zt-tranche-014":
+		scenarioID = "failure"
+	case "zt-tranche-024":
+		scenarioID = "security"
+	case "zt-tranche-047":
+		scenarioID = "refusal"
+	default:
 		fmt.Fprintln(os.Stderr, "エラー: unsupported tranche:", trancheID)
 		os.Exit(2)
-	}
-	if trancheID == "zt-tranche-024" {
-		scenarioID = "security"
 	}
 	if err := run(*output); err != nil {
 		fmt.Fprintln(os.Stderr, "エラー:", err)
@@ -89,7 +93,7 @@ func run(output string) error {
 	if err := waitHTTP("http://127.0.0.1:18091/realms/zero-trust/.well-known/openid-configuration", http.StatusOK, 90*time.Second); err != nil {
 		return err
 	}
-	if trancheID == "zt-tranche-001" || trancheID == "zt-tranche-024" {
+	if authenticationTranche() {
 		if err := waitHTTP("http://127.0.0.1:18096/health", http.StatusNoContent, 30*time.Second); err != nil {
 			return err
 		}
@@ -119,7 +123,7 @@ func run(output string) error {
 		return err
 	}
 	surfaces := []string{"pep.bypass-resistance", "pep.fail-safe", "pep.identity-context-forwarding", "pep.proxy-mediation"}
-	if trancheID == "zt-tranche-001" || trancheID == "zt-tranche-024" {
+	if authenticationTranche() {
 		surfaces = []string{"authentication.authenticator-lifecycle", "authentication.client-credentials", "authentication.jwt-validation", "authentication.oidc-code-pkce"}
 	}
 	tests := make([]map[string]any, 0, len(variants)*len(surfaces))
@@ -148,6 +152,10 @@ func run(output string) error {
 	}
 	fmt.Printf("専用Runtime trancheを実行しました: %s cells=%d\n", trancheID, len(tests))
 	return nil
+}
+
+func authenticationTranche() bool {
+	return trancheID == "zt-tranche-001" || trancheID == "zt-tranche-024" || trancheID == "zt-tranche-047"
 }
 
 func runCell(output, surface string, item variant, sourceBindings, harnessBindings []map[string]string) (map[string]any, error) {
@@ -290,7 +298,7 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 			"isolation":  map[string]any{"compose_project": "zero-trust-definitive-lab", "external_targets": false, "synthetic_data_only": true},
 			"components": components,
 		},
-		"oracle":    map[string]any{"id": "oracle." + surface + "." + item.ID, "expected": expected, "observed": observed, "assertions": assertions, "passed": true},
+		"oracle":    map[string]any{"id": "oracle." + surface + "." + scenarioID + "." + item.ID, "expected": expected, "observed": observed, "assertions": assertions, "passed": true},
 		"artifacts": artifacts, "metric_artifact": metricArtifact,
 	}, nil
 }
@@ -518,7 +526,7 @@ func runAuthenticationCell(output, surface string, item variant, sourceBindings,
 			"run_id": "run-" + trancheID + "-" + item.ID + "-" + strings.ReplaceAll(surface, ".", "-"), "profile": item.ID,
 			"generated_at": time.Now().UTC().Format(time.RFC3339), "isolation": map[string]any{"compose_project": "zero-trust-definitive-lab", "external_targets": false, "synthetic_data_only": true}, "components": components,
 		},
-		"oracle":    map[string]any{"id": "oracle." + surface + "." + item.ID, "expected": expected, "observed": observed, "assertions": assertions, "passed": true},
+		"oracle":    map[string]any{"id": "oracle." + surface + "." + scenarioID + "." + item.ID, "expected": expected, "observed": observed, "assertions": assertions, "passed": true},
 		"artifacts": artifacts, "metric_artifact": metricArtifact,
 	}, nil
 }
