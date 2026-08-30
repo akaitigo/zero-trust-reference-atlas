@@ -196,6 +196,7 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "kind": "harness",
         "members": [
             "cmd/ztdedicated/main.go",
+            "integration/scripts/tranche-004.sh",
             "integration/scripts/tranche-014.sh",
             "scripts/report_dedicated_tranche.py",
             "scripts/test_dedicated_tranche_reporter.py",
@@ -293,7 +294,7 @@ RUNS = {
     },
     "run.dedicated-tranches": {
         "execution_kind": "runtime",
-        "command": "make dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-003 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070",
+        "command": "make dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-003 dedicated-tranche-004 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070",
         "started_at": "2026-08-30T00:00:00Z",
         "completed_at": "2026-08-30T00:01:00Z",
         "runtime_identity": {

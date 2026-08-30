@@ -113,7 +113,7 @@ rows:
 - behavior_id: control.telemetry-plane-protection
   scenario: failure
   applicability: required
-  rationale: 宣言済み2 Variant中0件のみ専用Runtime Proofで閉鎖。未閉鎖Variantは実行Gapとして維持する。
+  rationale: 宣言済み2 Variantを専用Runtime Proofで閉鎖済み。Authority atomic binding未完のためcompletion対象外。
   proof_obligation_id: proof.behavior.control.telemetry-plane-protection.failure
   evidence_ids:
   - proof.behavior.control.telemetry-plane-protection.failure
@@ -122,7 +122,7 @@ rows:
 - behavior_id: data.at-rest-key-lifecycle
   scenario: failure
   applicability: required
-  rationale: 宣言済み2 Variant中0件のみ専用Runtime Proofで閉鎖。未閉鎖Variantは実行Gapとして維持する。
+  rationale: 宣言済み2 Variantを専用Runtime Proofで閉鎖済み。Authority atomic binding未完のためcompletion対象外。
   proof_obligation_id: proof.behavior.data.at-rest-key-lifecycle.failure
   evidence_ids:
   - proof.behavior.data.at-rest-key-lifecycle.failure
@@ -131,7 +131,7 @@ rows:
 - behavior_id: data.classification-enforcement
   scenario: failure
   applicability: required
-  rationale: 宣言済み2 Variant中0件のみ専用Runtime Proofで閉鎖。未閉鎖Variantは実行Gapとして維持する。
+  rationale: 宣言済み2 Variantを専用Runtime Proofで閉鎖済み。Authority atomic binding未完のためcompletion対象外。
   proof_obligation_id: proof.behavior.data.classification-enforcement.failure
   evidence_ids:
   - proof.behavior.data.classification-enforcement.failure
@@ -140,7 +140,7 @@ rows:
 - behavior_id: data.egress-obligation
   scenario: failure
   applicability: required
-  rationale: 宣言済み2 Variant中0件のみ専用Runtime Proofで閉鎖。未閉鎖Variantは実行Gapとして維持する。
+  rationale: 宣言済み2 Variantを専用Runtime Proofで閉鎖済み。Authority atomic binding未完のためcompletion対象外。
   proof_obligation_id: proof.behavior.data.egress-obligation.failure
   evidence_ids:
   - proof.behavior.data.egress-obligation.failure

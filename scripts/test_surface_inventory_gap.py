@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Surface Inventory未昇格状態をAuthority Queueへ束縛する。"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CANDIDATE_METADATA_PATHS = {
+    "authority/body-inventory.snapshot.json",
+    "authority/review-queue.snapshot.json",
+    "authority/reviews/decisions.json",
+}
+
+
+def digest(path: Path) -> str:
+    return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_json(relative: str) -> dict:
+    return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+
+def assert_no_candidate_promotion(inventory: dict) -> None:
+    artifact_paths = {
+        item.get("path") for item in inventory.get("authority_artifacts", [])
+    }
+    promoted_candidates = artifact_paths & CANDIDATE_METADATA_PATHS
+    assert not promoted_candidates, (
+        "未Review candidate/control metadataをAuthority Surface Artifactへ昇格してはならない: "
+        + ", ".join(sorted(promoted_candidates))
+    )
+
+
+def main() -> int:
+    coverage = yaml.safe_load((ROOT / "coverage.yaml").read_text(encoding="utf-8"))
+    gap = load_json("inventory/surface-inventory-gap.json")
+    body = load_json("authority/body-inventory.snapshot.json")
+    queue = load_json("authority/review-queue.snapshot.json")
+    decisions = load_json("authority/reviews/decisions.json")
+
+    root_inventory = ROOT / gap["root_inventory"]["path"]
+    depth_parity = yaml.safe_load((ROOT / "depth.parity.yaml").read_text(encoding="utf-8"))
+    assert depth_parity["completion_status"] == "incomplete"
+    assert depth_parity["rows"] == [], "未Review SurfaceをDepth Parity rowへ昇格してはならない"
+    reference = depth_parity["reference"]
+    assert reference["path"] == "authority/FE_DEPTH_REFERENCE.json"
+    assert digest(ROOT / reference["path"]) == reference["digest"]
+    assert not root_inventory.exists(), (
+        "review済みfinal Authority Surfaceが0件の間はroot Surface Inventoryを発行してはならない"
+    )
+    assert gap["root_inventory"]["published"] is False
+
+    unpublished_inventory = {
+        "authority_lock_digest": coverage["authority_lock_digest"],
+        "authority_artifacts": [],
+        "items": [],
+    }
+    assert_no_candidate_promotion(unpublished_inventory)
+
+    expected_bindings = {
+        binding["path"]: binding["digest"]
+        for binding in gap["authority_bindings"].values()
+    }
+    assert set(expected_bindings) == CANDIDATE_METADATA_PATHS
+    for relative, expected in expected_bindings.items():
+        assert digest(ROOT / relative) == expected, f"Authority binding digest mismatch: {relative}"
+
+    for candidate_path in sorted(CANDIDATE_METADATA_PATHS):
+        false_promotion = dict(unpublished_inventory)
+        false_promotion["authority_artifacts"] = [{"path": candidate_path}]
+        try:
+            assert_no_candidate_promotion(false_promotion)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError(f"偽昇格negative fixtureを拒否できない: {candidate_path}")
+
+    queue_summary = queue["summary"]
+    denominator = gap["denominator"]
+    assert denominator["eligible_documents"] == queue_summary["eligible_documents"]
+    assert denominator["raw_anchors"] == body["summary"]["raw_anchors"]
+    assert denominator["pending_human"] == queue_summary["pending_human"]
+    assert denominator["human_reviewed"] == queue_summary["human_reviewed"]
+    assert denominator["included"] == queue_summary["included"]
+    assert denominator["excluded"] == queue_summary["excluded"]
+    assert denominator["unclassified_pending"] == queue_summary["pending_human"]
+    assert denominator["promoted_inventory_items"] == 0
+    assert len(decisions["decisions"]) == queue_summary["decisions"] == 0
+
+    policy = gap["completion_policy"]
+    assert policy == {
+        "machine_proposals_are_inventory_items": False,
+        "target_counts_contribute_to_surface_completeness": False,
+        "raw_anchor_counts_contribute_to_depth": False,
+        "human_decision_required_for_promotion": True,
+        "root_inventory_schema_complete": False,
+        "root_inventory_completion_effect": "none",
+    }
+    assert gap["status"] == queue["status"] == decisions["status"]
+
+    audit = subprocess.run(
+        [
+            "go",
+            "-C",
+            str(ROOT / ".deps/reference-atlas-core"),
+            "run",
+            "./cmd/atlas",
+            "audit",
+            str(ROOT),
+            "--gate",
+            "definitive",
+        ],
+        cwd=ROOT,
+        env={**os.environ, "GOCACHE": str(ROOT / ".cache/go-build")},
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    assert audit.returncode != 0, "未発行root Surface InventoryでDefinitive auditが成功してはならない"
+    assert "surface.inventory.yaml" in audit.stdout, audit.stdout
+    assert "読み込めません" in audit.stdout, audit.stdout
+    print(
+        "Surface Inventory Gap検証済み: "
+        f"root=unpublished pending-human={denominator['pending_human']} "
+        "promoted=0 completion-effect=none target-count-contribution=false"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

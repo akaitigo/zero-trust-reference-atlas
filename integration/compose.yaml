@@ -26,6 +26,9 @@ services:
       context: ..
       dockerfile: integration/Dockerfile
     command: ["smtp"]
+    environment:
+      OTEL_BASIC_AUTH_USER: telemetry-writer
+      OTEL_BASIC_AUTH_PASSWORD: lab-otel-only
     ports:
       - "127.0.0.1:18096:8080"
     networks: [control, host-access]
@@ -62,6 +65,8 @@ services:
     command: ["posture"]
     environment:
       OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+      OTEL_BASIC_AUTH_USER: telemetry-writer
+      OTEL_BASIC_AUTH_PASSWORD: lab-otel-only
       POSTURE_ADMIN_TOKEN: lab-posture-admin-only
     ports:
       - "127.0.0.1:18092:8080"
@@ -79,6 +84,8 @@ services:
       POSTURE_URL: http://posture:8080
       OPA_URL: http://opa:8181/v1/data/zero_trust/decision
       OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+      OTEL_BASIC_AUTH_USER: telemetry-writer
+      OTEL_BASIC_AUTH_PASSWORD: lab-otel-only
     depends_on: [keycloak, opa, posture, otel]
     networks: [control, edge]
 
@@ -95,6 +102,8 @@ services:
       POLICY_BACKEND: openfga
       OPENFGA_URL: http://openfga:8080
       OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+      OTEL_BASIC_AUTH_USER: telemetry-writer
+      OTEL_BASIC_AUTH_PASSWORD: lab-otel-only
     depends_on: [keycloak, openfga, posture, otel]
     networks: [control, edge]
 
@@ -109,6 +118,8 @@ services:
       TLS_CA: /runtime/pki/ca.crt
       REQUIRED_CLIENT_SPIFFE_ID: spiffe://zero-trust.test/envoy
       OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
+      OTEL_BASIC_AUTH_USER: telemetry-writer
+      OTEL_BASIC_AUTH_PASSWORD: lab-otel-only
     volumes:
       - ./runtime/pki:/runtime/pki:ro
     networks: [protected, control]

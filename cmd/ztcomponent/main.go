@@ -5,6 +5,8 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"crypto/aes"
+	"crypto/cipher"
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
@@ -140,6 +142,98 @@ type policyDecision struct {
 	Reason string
 }
 
+type encryptedRecord struct {
+	Key        []byte
+	Nonce      []byte
+	Ciphertext []byte
+	Version    int
+}
+
+type dataVault struct {
+	mu       sync.Mutex
+	current  encryptedRecord
+	previous *encryptedRecord
+}
+
+func newDataVault() (*dataVault, error) {
+	record, err := encryptRecord([]byte(`{"record":"synthetic-restricted-value"}`), 1)
+	if err != nil {
+		return nil, err
+	}
+	return &dataVault{current: record}, nil
+}
+
+func encryptRecord(plaintext []byte, version int) (encryptedRecord, error) {
+	key := make([]byte, 32)
+	if _, err := rand.Read(key); err != nil {
+		return encryptedRecord{}, err
+	}
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return encryptedRecord{}, err
+	}
+	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		return encryptedRecord{}, err
+	}
+	nonce := make([]byte, gcm.NonceSize())
+	if _, err := rand.Read(nonce); err != nil {
+		return encryptedRecord{}, err
+	}
+	return encryptedRecord{Key: key, Nonce: nonce, Ciphertext: gcm.Seal(nil, nonce, plaintext, nil), Version: version}, nil
+}
+
+func decryptRecord(record encryptedRecord) ([]byte, error) {
+	block, err := aes.NewCipher(record.Key)
+	if err != nil {
+		return nil, err
+	}
+	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		return nil, err
+	}
+	return gcm.Open(nil, record.Nonce, record.Ciphertext, nil)
+}
+
+func (vault *dataVault) read() ([]byte, int, string, error) {
+	vault.mu.Lock()
+	defer vault.mu.Unlock()
+	plaintext, err := decryptRecord(vault.current)
+	if err != nil {
+		return nil, 0, "", err
+	}
+	ciphertextDigest := sha256.Sum256(vault.current.Ciphertext)
+	return plaintext, vault.current.Version, hex.EncodeToString(ciphertextDigest[:]), nil
+}
+
+func (vault *dataVault) rotate() (int, int, error) {
+	vault.mu.Lock()
+	defer vault.mu.Unlock()
+	plaintext, err := decryptRecord(vault.current)
+	if err != nil {
+		return 0, 0, err
+	}
+	previous := vault.current
+	next, err := encryptRecord(plaintext, previous.Version+1)
+	if err != nil {
+		return 0, 0, err
+	}
+	vault.previous = &previous
+	vault.current = next
+	return previous.Version, next.Version, nil
+}
+
+func (vault *dataVault) restore() (int, error) {
+	vault.mu.Lock()
+	defer vault.mu.Unlock()
+	if vault.previous == nil {
+		return 0, errors.New("restore pointがありません")
+	}
+	vault.current = *vault.previous
+	vault.previous = nil
+	return vault.current.Version, nil
+}
+
 func runAuthz() error {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) })
@@ -174,7 +268,7 @@ func authorize(w http.ResponseWriter, r *http.Request) {
 		deny(w, decisionID, "posture_unavailable", err, traceID, authzSpanID, started)
 		return
 	}
-	decision, err := evaluate(identity, device, r.Method, path)
+	decision, err := evaluate(identity, device, r.Method, path, r.Header.Get("x-data-classification"), r.Header.Get("x-data-purpose"), r.Header.Get("x-egress-approved"))
 	if err != nil {
 		deny(w, decisionID, "policy_unavailable", err, traceID, authzSpanID, started)
 		return
@@ -184,6 +278,7 @@ func authorize(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("x-zt-subject", first(identity.Subject, identity.ClientID))
+	w.Header().Set("x-zt-client-id", identity.ClientID)
 	w.Header().Set("x-zt-decision-id", decisionID)
 	w.Header().Set("x-zt-reason", decision.Reason)
 	w.Header().Set("x-zt-trace-id", traceID)
@@ -245,14 +340,14 @@ func fetchPosture(deviceID string) (posture, error) {
 	return result, json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result)
 }
 
-func evaluate(identity introspection, device posture, method, path string) (policyDecision, error) {
+func evaluate(identity introspection, device posture, method, path, classification, purpose, egressApproved string) (policyDecision, error) {
 	if os.Getenv("POLICY_BACKEND") == "openfga" {
-		return evaluateOpenFGA(identity, device, method, path)
+		return evaluateOpenFGA(identity, device, method, path, classification, purpose, egressApproved)
 	}
 	payload := map[string]any{"input": map[string]any{
 		"token":   map[string]any{"active": identity.Active, "client_id": identity.ClientID, "subject": identity.Subject, "acr": identity.ACR},
 		"device":  device,
-		"request": map[string]any{"method": method, "path": path},
+		"request": map[string]any{"method": method, "path": path, "classification": classification, "purpose": purpose, "egress_approved": egressApproved},
 	}}
 	data, _ := json.Marshal(payload)
 	response, err := client().Post(requiredEnv("OPA_URL"), "application/json", bytes.NewReader(data))
@@ -273,14 +368,21 @@ func evaluate(identity introspection, device posture, method, path string) (poli
 	return policyDecision{Allow: result.Result.Allow, Reason: result.Result.Reason}, nil
 }
 
-func evaluateOpenFGA(identity introspection, device posture, method, path string) (policyDecision, error) {
+func evaluateOpenFGA(identity introspection, device posture, method, path, classification, purpose, egressApproved string) (policyDecision, error) {
 	if !identity.Active || (identity.ClientID != "zt-client" && identity.ClientID != "zt-browser") {
 		return policyDecision{Reason: "identity_default_deny"}, nil
 	}
 	if !device.Compliant || !device.Fresh {
 		return policyDecision{Reason: "posture_default_deny"}, nil
 	}
-	if method != http.MethodGet || (path != "/protected" && path != "/phishing-resistant") {
+	if classification != "" && classification != "restricted" {
+		return policyDecision{Reason: "classification_default_deny"}, nil
+	}
+	if purpose == "export" && egressApproved != "true" {
+		return policyDecision{Reason: "egress_obligation_unsatisfied"}, nil
+	}
+	dataAdmin := method == http.MethodPost && identity.ClientID == "zt-client" && (path == "/admin/key/rotate" || path == "/admin/key/restore")
+	if !dataAdmin && (method != http.MethodGet || (path != "/protected" && path != "/phishing-resistant")) {
 		return policyDecision{Reason: "request_default_deny"}, nil
 	}
 	if path == "/phishing-resistant" && identity.ACR != "urn:zero-trust:acr:phishing-resistant" {
@@ -407,22 +509,80 @@ func runResource() error {
 			return fmt.Errorf("required SPIFFE IDがありません")
 		},
 	}
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /protected", func(w http.ResponseWriter, r *http.Request) {
-		started := time.Now()
+	vault, err := newDataVault()
+	if err != nil {
+		return err
+	}
+	verifiedContext := func(w http.ResponseWriter, r *http.Request) (string, string, string, string, bool) {
 		decisionID := r.Header.Get("x-zt-decision-id")
 		decisionReason := r.Header.Get("x-zt-reason")
 		traceID := r.Header.Get("x-zt-trace-id")
 		parentSpanID := r.Header.Get("x-zt-authz-span-id")
 		if decisionID == "" || decisionReason == "" || r.Header.Get("x-zt-subject") == "" || len(traceID) != 32 || len(parentSpanID) != 16 {
 			http.Error(w, "verified context missing", http.StatusForbidden)
+			return "", "", "", "", false
+		}
+		return decisionID, decisionReason, traceID, parentSpanID, true
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /protected", func(w http.ResponseWriter, r *http.Request) {
+		started := time.Now()
+		decisionID, decisionReason, traceID, parentSpanID, ok := verifiedContext(w, r)
+		if !ok {
 			return
 		}
-		writeJSON(w, map[string]any{"resource": "synthetic-record", "classification": "restricted", "decision_id": decisionID, "decision_reason": decisionReason, "subject": r.Header.Get("x-zt-subject")})
+		plaintext, keyVersion, ciphertextDigest, err := vault.read()
+		if err != nil {
+			http.Error(w, "encrypted record unavailable", http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, map[string]any{"resource": "synthetic-record", "value": string(plaintext), "classification": "restricted", "key_version": keyVersion, "ciphertext_digest": ciphertextDigest, "key_material_exposed": false, "decision_id": decisionID, "decision_reason": decisionReason, "subject": r.Header.Get("x-zt-subject")})
 		emit("resource", "access", map[string]any{"decision_id": decisionID, "result": "served"})
 		emitMetric("resource", "zero_trust.resource.requests", "served", decisionID, resourceServeCounter.Add(1))
 		_, resourceSpanID := traceIdentifiers()
 		emitSpan("resource", "zero-trust.resource.served", traceID, resourceSpanID, parentSpanID, decisionID, "served", started)
+	})
+	mux.HandleFunc("POST /admin/key/rotate", func(w http.ResponseWriter, r *http.Request) {
+		started := time.Now()
+		decisionID, decisionReason, traceID, parentSpanID, ok := verifiedContext(w, r)
+		if !ok {
+			return
+		}
+		if r.Header.Get("x-zt-client-id") != "zt-client" {
+			http.Error(w, "service identity required", http.StatusForbidden)
+			return
+		}
+		previous, current, err := vault.rotate()
+		if err != nil {
+			http.Error(w, "key rotation failed", http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, map[string]any{"resource": "synthetic-record", "operation": "key-rotate", "previous_version": previous, "key_version": current, "previous_key_active": false, "key_material_exposed": false, "decision_id": decisionID, "decision_reason": decisionReason, "subject": r.Header.Get("x-zt-subject")})
+		emit("resource", "key_rotated", map[string]any{"decision_id": decisionID, "previous_version": previous, "key_version": current})
+		emitMetric("resource", "zero_trust.resource.key_operations", "rotated", decisionID, resourceServeCounter.Add(1))
+		_, resourceSpanID := traceIdentifiers()
+		emitSpan("resource", "zero-trust.resource.key-rotated", traceID, resourceSpanID, parentSpanID, decisionID, "rotated", started)
+	})
+	mux.HandleFunc("POST /admin/key/restore", func(w http.ResponseWriter, r *http.Request) {
+		started := time.Now()
+		decisionID, decisionReason, traceID, parentSpanID, ok := verifiedContext(w, r)
+		if !ok {
+			return
+		}
+		if r.Header.Get("x-zt-client-id") != "zt-client" {
+			http.Error(w, "service identity required", http.StatusForbidden)
+			return
+		}
+		current, err := vault.restore()
+		if err != nil {
+			http.Error(w, "key restore failed", http.StatusConflict)
+			return
+		}
+		writeJSON(w, map[string]any{"resource": "synthetic-record", "operation": "key-restore", "key_version": current, "key_material_exposed": false, "decision_id": decisionID, "decision_reason": decisionReason, "subject": r.Header.Get("x-zt-subject")})
+		emit("resource", "key_restored", map[string]any{"decision_id": decisionID, "key_version": current})
+		emitMetric("resource", "zero_trust.resource.key_operations", "restored", decisionID, resourceServeCounter.Add(1))
+		_, resourceSpanID := traceIdentifiers()
+		emitSpan("resource", "zero-trust.resource.key-restored", traceID, resourceSpanID, parentSpanID, decisionID, "restored", started)
 	})
 	server := &http.Server{Addr: ":8443", Handler: mux, TLSConfig: tlsConfig, ReadHeaderTimeout: 3 * time.Second}
 	return server.ListenAndServeTLS("", "")
@@ -446,9 +606,18 @@ func emit(component, event string, fields map[string]any) {
 	encoded, _ := json.Marshal(payload)
 	req, _ := http.NewRequest(http.MethodPost, endpoint, bytes.NewReader(encoded))
 	req.Header.Set("Content-Type", "application/json")
+	setTelemetryAuthorization(req)
 	response, err := client().Do(req)
 	if err == nil {
 		response.Body.Close()
+	}
+}
+
+func setTelemetryAuthorization(req *http.Request) {
+	username := os.Getenv("OTEL_BASIC_AUTH_USER")
+	password := os.Getenv("OTEL_BASIC_AUTH_PASSWORD")
+	if username != "" && password != "" {
+		req.SetBasicAuth(username, password)
 	}
 }
 
@@ -496,6 +665,7 @@ func emitSpan(component, name, traceID, spanID, parentSpanID, decisionID, result
 	encoded, _ := json.Marshal(payload)
 	req, _ := http.NewRequest(http.MethodPost, strings.TrimSuffix(endpoint, "/v1/logs")+"/v1/traces", bytes.NewReader(encoded))
 	req.Header.Set("Content-Type", "application/json")
+	setTelemetryAuthorization(req)
 	response, err := client().Do(req)
 	if err == nil {
 		response.Body.Close()
@@ -519,6 +689,7 @@ func emitMetric(component, name, result, decisionID string, count uint64) {
 	encoded, _ := json.Marshal(payload)
 	req, _ := http.NewRequest(http.MethodPost, strings.TrimSuffix(endpoint, "/v1/logs")+"/v1/metrics", bytes.NewReader(encoded))
 	req.Header.Set("Content-Type", "application/json")
+	setTelemetryAuthorization(req)
 	response, err := client().Do(req)
 	if err == nil {
 		response.Body.Close()

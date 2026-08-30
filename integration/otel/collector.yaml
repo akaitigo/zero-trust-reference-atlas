@@ -1,8 +1,15 @@
+extensions:
+  basicauth/server:
+    htpasswd:
+      inline: |
+        telemetry-writer:{SHA}6NBNukNH3PMqaoX7tOmKz348A1Y=
 receivers:
   otlp:
     protocols:
       http:
         endpoint: 0.0.0.0:4318
+        auth:
+          authenticator: basicauth/server
 processors:
   batch: {}
   attributes/redact:
@@ -29,6 +36,7 @@ exporters:
       max_days: 1
       max_backups: 2
 service:
+  extensions: [basicauth/server]
   pipelines:
     logs:
       receivers: [otlp]

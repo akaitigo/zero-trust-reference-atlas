@@ -39,8 +39,8 @@
     },
     "evidence/definitive/reference-system-scenarios.json": {
       "path": "evidence/definitive/reference-system-scenarios.json",
-      "digest": "sha256:fa750c16ba2db3afa7405a6857d18b8dfdddc35a9a1a332897d238207643b396",
-      "bytes": 58235
+      "digest": "sha256:20d74d4dcc74e00ff870339b27f6a7ef4f448f17fbe8dc0a97545bb1914ca549",
+      "bytes": 58232
     }
   },
   "dedicated_runtime_report": {
@@ -54,37 +54,42 @@
   "dedicated_runtime_tranche_bundles": [
     {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-001/bundle-manifest.json",
-      "digest": "sha256:68100d6c2ebc8691eebcc031d77d1271ab859507194e8125c1ed9282dcbe36aa",
+      "digest": "sha256:923a03e312d52e098469c36db735cbeb029b1c0a532d493cbf3a2b21f1338e3c",
       "bytes": 18166
     },
     {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-002/bundle-manifest.json",
-      "digest": "sha256:0d9284e470b59f42c07397ba896cdf1fa91a9ae067173155ba02b29c92234ff2",
+      "digest": "sha256:9482c4e5e9c32829891a12663e7d1d27110994263f0b2a75dd6e4db9cd6d6941",
       "bytes": 17926
     },
     {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-003/bundle-manifest.json",
-      "digest": "sha256:6b0938db345741d42324cbf3acdfdce54d320d0a5c49b8adc2cf93761f31d561",
+      "digest": "sha256:77583581e6691b022310b65e0dea7035ab27f356dc13b31f899c4702f40272ae",
       "bytes": 17608
     },
     {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004/bundle-manifest.json",
+      "digest": "sha256:0fb8780bceb6db2ad7bfd75725f64903ddefd4b42c4fc1343d307ff0e4c5371f",
+      "bytes": 17881
+    },
+    {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/bundle-manifest.json",
-      "digest": "sha256:0ae241fc03670edeb034cc1d0c157cef1e6af56efc2ec2aae01f86b1022fda37",
+      "digest": "sha256:9a15d7ee8ba6e50bfd1d3772a6b7203c6af9f0d75bbaa41a878b6b29e55b0ffa",
       "bytes": 17352
     },
     {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-024/bundle-manifest.json",
-      "digest": "sha256:c67e6923cf718460bf6177d0ed0e5ed578ba906aa76f5ce86c7a88283974b72a",
+      "digest": "sha256:4209486fa0c1ad13a763746d509b4e03ba4bf81026ebf8b99ed3ac5d7f251f93",
       "bytes": 18237
     },
     {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-047/bundle-manifest.json",
-      "digest": "sha256:ebd3017d042f96f5856955aff3a264cd9e05600707ca0b90c30fe67f6e927f53",
+      "digest": "sha256:bdd0b5650151d92c3b0d62a19cb7b0c8b7ceadb509596bf4a8ccd878921aacbe",
       "bytes": 18166
     },
     {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-070/bundle-manifest.json",
-      "digest": "sha256:34d983bf980238e18850276af27d24667906d0e674d391dde9ec96c969bf1cdd",
+      "digest": "sha256:10d73b14e8c91af100171a4c0a81e74f20a3ff68296e02c28266d8de87980f08",
       "bytes": 18238
     }
   ],
@@ -563,10 +568,10 @@
     "rows": 910,
     "dedicated_artifacts": 910,
     "required_variant_execution_cells": 1820,
-    "closed_variant_execution_cells": 56,
-    "variant_execution_gaps": 1764,
-    "scenario_gap_closed_rows": 28,
-    "scenario_gap_rows": 882,
+    "closed_variant_execution_cells": 64,
+    "variant_execution_gaps": 1756,
+    "scenario_gap_closed_rows": 32,
+    "scenario_gap_rows": 878,
     "authority_atomic_rows": 0,
     "completion_eligible_rows": 0,
     "inventory_state_counts": {
@@ -605,10 +610,10 @@
     },
     "failure": {
       "rows": 91,
-      "scenario_gap_closed": 16,
-      "explicit_gaps": 75,
+      "scenario_gap_closed": 20,
+      "explicit_gaps": 71,
       "required_variant_cells": 182,
-      "closed_variant_cells": 32,
+      "closed_variant_cells": 40,
       "authority_atomic": 0,
       "completion_eligible": 0
     },
@@ -1009,7 +1014,7 @@
       "behavior_id": "authentication.oidc-code-pkce",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/refusal.proof.json",
-      "digest": "sha256:1c42940a5d0b81d4f78f39349d87e9ffbd2b7a8493adbdc574740d7987baacff",
+      "digest": "sha256:913b22f65282ecce2ad3dc14bba86d81c0d6fb2a18f9b528e74f5e9f802617a3",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1017,7 +1022,7 @@
       "behavior_id": "authentication.oidc-code-pkce",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/failure.proof.json",
-      "digest": "sha256:dc7f956c42d3da906629bc04e2d5c74f2124e0bbc9fd99d5276332844aeeec2b",
+      "digest": "sha256:2a4bce72cfdc205e8198adf704a1f0e4e7ef5d12e8625db74f8f83b06e5cbd9b",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1025,7 +1030,7 @@
       "behavior_id": "authentication.oidc-code-pkce",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/recovery.proof.json",
-      "digest": "sha256:8f0094f75ef2afbba11c2de936705ca7d4741e52ccd575a0123d29693265b720",
+      "digest": "sha256:333457afed02386aeebb549587bdb1b6676ebef6e5116ff3376516b62c600337",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1049,7 +1054,7 @@
       "behavior_id": "authentication.oidc-code-pkce",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/security.proof.json",
-      "digest": "sha256:53cbf6c319066b0c4fb494e496dfb098acb28453f6cda39afee767274eedb9c8",
+      "digest": "sha256:79902f0d6255c8093c7604417560244f1de595b7472a660703e71a0bdbde254d",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1097,7 +1102,7 @@
       "behavior_id": "authentication.phishing-resistant",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.phishing-resistant/failure.proof.json",
-      "digest": "sha256:73d532976f68899b5883691825c8fb98769fbf704bd6a88c99947fc55973aa25",
+      "digest": "sha256:8b0aabc8b6124f92590c2e5dddb3ec8719962ba6ffb57c5b47e485b83b8f0bfe",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1169,7 +1174,7 @@
       "behavior_id": "authentication.authenticator-lifecycle",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/refusal.proof.json",
-      "digest": "sha256:1ecc2cbbfba811e8ab8685ae90badfef94fcec22cea376b416937b89a0725ced",
+      "digest": "sha256:20831857c52678be76975c2b933672f0972963b0ee3b26ce40fff07a46aa6b9e",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1177,7 +1182,7 @@
       "behavior_id": "authentication.authenticator-lifecycle",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/failure.proof.json",
-      "digest": "sha256:f119bb8ba9cc1610b48da1494ccde1ccbb72370e7eb498dbabbef54e9432f4bb",
+      "digest": "sha256:1a238cf968ce3138b705313b51afee49545fb30bde61ccdc2fcd641d17e45527",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1185,7 +1190,7 @@
       "behavior_id": "authentication.authenticator-lifecycle",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/recovery.proof.json",
-      "digest": "sha256:72320d48996dbf425128bbddbbecde96085ecc27ea11830be448a4b73c8f5972",
+      "digest": "sha256:1bd283fb8c35c17e3ce98ce54c043404bf965a9e61bde0448a9006fdb8c28e4f",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1209,7 +1214,7 @@
       "behavior_id": "authentication.authenticator-lifecycle",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/security.proof.json",
-      "digest": "sha256:5e1f7932735ad67224adf473dbabf5973a6a7b20c53feccb12d2ca7fdabdac7a",
+      "digest": "sha256:87b72acfe5c94f4cdaf3745755b4896a5caac2bc43f4336beb970c8090082784",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1249,7 +1254,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/refusal.proof.json",
-      "digest": "sha256:6ff1b92387a2202aa8a848e560e1b3179ff49e41d2d23505c0a56bb0d03c8943",
+      "digest": "sha256:f64231be4da8582af2cd90f226a0bbe6e3aadb93c3d8e26bc32ebc902b4d347d",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1257,7 +1262,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/failure.proof.json",
-      "digest": "sha256:65bb58a3d657f61c47e9c7ac292f7ed9df3cca8da3d814f7fd8a8bb95a7fdfee",
+      "digest": "sha256:6539d551911f58101706ed68003d2c982b921202b366dc44c9751784c8e1f350",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1265,7 +1270,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/recovery.proof.json",
-      "digest": "sha256:1748862757d7b0c55f5d68bdcad404d90af4f5182829bbcf0e61f491d375f501",
+      "digest": "sha256:59810ed75702eac39f0105604663ff5711e8788338bd408d21faa1f7bd53109d",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1289,7 +1294,7 @@
       "behavior_id": "authentication.client-credentials",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/authentication.client-credentials/security.proof.json",
-      "digest": "sha256:2e27accc7e6c8f9b38e5fb8bae3931829a331332eed3376dff2a8310e30ea81d",
+      "digest": "sha256:36e032108d4cedc60eb52d85a72af23a5aad350bd7958b8a22c5416da6af73ce",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1329,7 +1334,7 @@
       "behavior_id": "authentication.jwt-validation",
       "scenario": "refusal",
       "path": "evidence/scenarios/behaviors/authentication.jwt-validation/refusal.proof.json",
-      "digest": "sha256:f82471ee0b68c6b9b2e2d8800f7fd8a5d7ea5cd7f5045de6a675c7553f4ada8a",
+      "digest": "sha256:0a880e1324e5831d16c7ccc6229d28da62dbcdd89d473040a7a403351cb2da02",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1337,7 +1342,7 @@
       "behavior_id": "authentication.jwt-validation",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/authentication.jwt-validation/failure.proof.json",
-      "digest": "sha256:892f1261c24f221ba317f18fab936514e66b35941b6db3d15d3fa272b6e2e40f",
+      "digest": "sha256:562660c249c55c69f295e96922a72a378ac6330be0c3edca6736bb857cbbf7f7",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1345,7 +1350,7 @@
       "behavior_id": "authentication.jwt-validation",
       "scenario": "recovery",
       "path": "evidence/scenarios/behaviors/authentication.jwt-validation/recovery.proof.json",
-      "digest": "sha256:2211ad21acef52824bd3f52a69a28a3afa88be91ac97e5d2ad766c28bf58b12c",
+      "digest": "sha256:d7429ca142425607577003b9b842b741fd7e1725c1a249f9e8855d620de3f37e",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -1369,7 +1374,7 @@
       "behavior_id": "authentication.jwt-validation",
       "scenario": "security",
       "path": "evidence/scenarios/behaviors/authentication.jwt-validation/security.proof.json",
-      "digest": "sha256:0cea137764071b12e27e8327c9c4a4c86a051bb736c84277e877f47b9cf91a01",
+      "digest": "sha256:0bebdefec5b9243ec0df6cbaf935ddfb85a7d778e3420d6843df8f48b9f3c9f2",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -2937,7 +2942,7 @@
       "behavior_id": "pep.proxy-mediation",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.proxy-mediation/failure.proof.json",
-      "digest": "sha256:1594174299412bf9267d4bdaf156df6b9c3d7a312c39d94a62a300ecb547d3bd",
+      "digest": "sha256:e348b273b006b0dc159a1fecc43138737d8951fb73963289c56640bffc5695cc",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -3017,7 +3022,7 @@
       "behavior_id": "pep.identity-context-forwarding",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.identity-context-forwarding/failure.proof.json",
-      "digest": "sha256:3d47d81e94858aec2e8a2663f09bf1f040b7b5d7fb648efab90ad8e696396d8f",
+      "digest": "sha256:07b9cf722bb537704336c2b26ccf5c88357a1433123e1589a118e74b9afc1c2f",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -3097,7 +3102,7 @@
       "behavior_id": "pep.fail-safe",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.fail-safe/failure.proof.json",
-      "digest": "sha256:2b87c002a73f6de125a13a601a722119ee34284056fce4046b5bf42dff0c8d1f",
+      "digest": "sha256:03e98cff6682dad2e78bfc806a468e736eac8f94cc893e543de4874d51556bc9",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -3177,7 +3182,7 @@
       "behavior_id": "pep.bypass-resistance",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/pep.bypass-resistance/failure.proof.json",
-      "digest": "sha256:2fe772e0b006880ce7c8e23fd743addb65f7411fd9434a16dfb55efc72dad96d",
+      "digest": "sha256:1a8852ce652e8722c3f7b7f9f9cc7537bfa143c6b8627589e867fca977d9d21d",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -3497,8 +3502,8 @@
       "behavior_id": "data.classification-enforcement",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/data.classification-enforcement/failure.proof.json",
-      "digest": "sha256:9afe9b7dbf17045fa62635e6b61fdf48f0739fec292909bc3b0ead5ed0bd1c5d",
-      "status": "behavior-specific-gap"
+      "digest": "sha256:9a54b21e2ced27e7f83ae9e2a34db30a1beb4c3dc97a974f6db475345a1d75c3",
+      "status": "bounded-dedicated-runtime-proof"
     },
     {
       "id": "proof.behavior.data.classification-enforcement.recovery",
@@ -3657,8 +3662,8 @@
       "behavior_id": "data.at-rest-key-lifecycle",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/data.at-rest-key-lifecycle/failure.proof.json",
-      "digest": "sha256:60d35615a215e9b4ca1d980aa9f362bfba2af7c717aa8542ce7231db5cc89a3a",
-      "status": "behavior-specific-gap"
+      "digest": "sha256:6cd5bce918f5d48f2b1460ff026dd3df67bc60d955e896574a778bff8bf09aeb",
+      "status": "bounded-dedicated-runtime-proof"
     },
     {
       "id": "proof.behavior.data.at-rest-key-lifecycle.recovery",
@@ -3737,8 +3742,8 @@
       "behavior_id": "data.egress-obligation",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/data.egress-obligation/failure.proof.json",
-      "digest": "sha256:234407797a67ea017de1e0e668382a490c0431e1f28c487852ea490ec5b366a6",
-      "status": "behavior-specific-gap"
+      "digest": "sha256:f2d9569f69862482c12caa583a051b2d9e9756320d1f1cbcb95aad058671bedd",
+      "status": "bounded-dedicated-runtime-proof"
     },
     {
       "id": "proof.behavior.data.egress-obligation.recovery",
@@ -4217,7 +4222,7 @@
       "behavior_id": "continuous.risk-change",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/continuous.risk-change/failure.proof.json",
-      "digest": "sha256:c52b1b6aae1c4e4bceee4f22c24ecd4705be76e8b78da959c5240920ba9e1c19",
+      "digest": "sha256:649e24f68d2473468bb69f0aa5bdbf37b06949abd4220122ce99064487092b3c",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -4297,7 +4302,7 @@
       "behavior_id": "continuous.long-lived-channel",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/continuous.long-lived-channel/failure.proof.json",
-      "digest": "sha256:0b670b3b44a6f03cac4858c3215f848125f7153500e5fadc00e2780f5e981fef",
+      "digest": "sha256:e2b86d61e79f7eab273988a9b8eed14fa815b461573ec81160d55ea070621982",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -4377,7 +4382,7 @@
       "behavior_id": "continuous.clock-ordering",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/continuous.clock-ordering/failure.proof.json",
-      "digest": "sha256:954abb60d7d18bd0736f1c09e1775d56ce76a07e11591c405f69829ef8487129",
+      "digest": "sha256:51ce1c16f40a91c53e55a1b0c056d026fcf3967101fccc0543d3f8896c02abd4",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -5657,7 +5662,7 @@
       "behavior_id": "control.admin-authz",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/control.admin-authz/failure.proof.json",
-      "digest": "sha256:e815bbba8f8404cf0e1f9d7744b6d1d9772747bf9fd0aafc5d888b8dac8726ef",
+      "digest": "sha256:885724e3db53a95b462b40e4662d158fec4135cb40f2eef60f3fa4765e49698c",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -5737,7 +5742,7 @@
       "behavior_id": "control.secret-key-management",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/control.secret-key-management/failure.proof.json",
-      "digest": "sha256:337d68067151df8ea64d7901baa2461543c3ab878d93dcf0f9954345755e3b99",
+      "digest": "sha256:2dc14ae2509459ca7cbe9ca2cf83ebfedb63e771c2d8a575b14e2d66af7365e7",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -5817,7 +5822,7 @@
       "behavior_id": "control.policy-change-safety",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/control.policy-change-safety/failure.proof.json",
-      "digest": "sha256:cf0e5f3517ab40649eed350c3e3da5bd1c5d53a0b2f89e5b426bbb6cb5cdaa29",
+      "digest": "sha256:1ed88d80dc56d728352b4be01a4c4a5d9e7244744609399e24c742c4fda441bb",
       "status": "bounded-dedicated-runtime-proof"
     },
     {
@@ -5897,8 +5902,8 @@
       "behavior_id": "control.telemetry-plane-protection",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/control.telemetry-plane-protection/failure.proof.json",
-      "digest": "sha256:61689bc227510e65754d4324f4227d17086e8a5689cef0fa33489a53409033e8",
-      "status": "behavior-specific-gap"
+      "digest": "sha256:63bde443f80371b3c51432c522e24845e7189e399a2bcf2c2f342315726d26ec",
+      "status": "bounded-dedicated-runtime-proof"
     },
     {
       "id": "proof.behavior.control.telemetry-plane-protection.recovery",
@@ -7577,7 +7582,7 @@
       "behavior_id": "availability.component-outage",
       "scenario": "failure",
       "path": "evidence/scenarios/behaviors/availability.component-outage/failure.proof.json",
-      "digest": "sha256:0f3948799af549144143dec3b8d4b52dc508527b1bd4a229f8bdc790acd8088d",
+      "digest": "sha256:d689c4496e3c69178b33fb39060259c46320b8989cd828aee03f80c407140f57",
       "status": "bounded-dedicated-runtime-proof"
     },
     {

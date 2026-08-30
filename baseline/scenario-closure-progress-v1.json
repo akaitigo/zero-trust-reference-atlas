@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "id": "zero-trust-closure-progress-baseline-v1",
-  "source_commit": "059b9f1a64aecd1c036e9f36daf31593d979ae4a",
-  "completed_rows_floor": 24,
-  "planned_rows_ceiling": 886,
+  "source_commit": "0a355a78a4e0342c75c41444ab8dc7db09cc4450",
+  "completed_rows_floor": 28,
+  "planned_rows_ceiling": 882,
   "runtime_closed_tranches": [
     "zt-tranche-001",
     "zt-tranche-002",
+    "zt-tranche-003",
     "zt-tranche-014",
     "zt-tranche-024",
     "zt-tranche-047",
@@ -36,6 +37,10 @@
     {"id": "proof.behavior.authentication.authenticator-lifecycle.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.authenticator-lifecycle/recovery.proof.json"},
     {"id": "proof.behavior.authentication.client-credentials.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.client-credentials/recovery.proof.json"},
     {"id": "proof.behavior.authentication.jwt-validation.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.jwt-validation/recovery.proof.json"},
-    {"id": "proof.behavior.authentication.oidc-code-pkce.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/recovery.proof.json"}
+    {"id": "proof.behavior.authentication.oidc-code-pkce.recovery", "proof_path": "evidence/scenarios/behaviors/authentication.oidc-code-pkce/recovery.proof.json"},
+    {"id": "proof.behavior.continuous.risk-change.failure", "proof_path": "evidence/scenarios/behaviors/continuous.risk-change/failure.proof.json"},
+    {"id": "proof.behavior.control.admin-authz.failure", "proof_path": "evidence/scenarios/behaviors/control.admin-authz/failure.proof.json"},
+    {"id": "proof.behavior.control.policy-change-safety.failure", "proof_path": "evidence/scenarios/behaviors/control.policy-change-safety/failure.proof.json"},
+    {"id": "proof.behavior.control.secret-key-management.failure", "proof_path": "evidence/scenarios/behaviors/control.secret-key-management/failure.proof.json"}
   ]
 }

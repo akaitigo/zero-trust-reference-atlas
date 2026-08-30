@@ -80,7 +80,7 @@ func main() {
 	}
 	trancheID = *requestedTranche
 	switch trancheID {
-	case "zt-tranche-001", "zt-tranche-002", "zt-tranche-003", "zt-tranche-014":
+	case "zt-tranche-001", "zt-tranche-002", "zt-tranche-003", "zt-tranche-004", "zt-tranche-014":
 		scenarioID = "failure"
 	case "zt-tranche-024":
 		scenarioID = "security"
@@ -140,6 +140,8 @@ func run(output string) error {
 		surfaces = []string{"authentication.phishing-resistant", "availability.component-outage", "continuous.clock-ordering", "continuous.long-lived-channel"}
 	} else if trancheID == "zt-tranche-003" {
 		surfaces = []string{"continuous.risk-change", "control.admin-authz", "control.policy-change-safety", "control.secret-key-management"}
+	} else if trancheID == "zt-tranche-004" {
+		surfaces = []string{"control.telemetry-plane-protection", "data.at-rest-key-lifecycle", "data.classification-enforcement", "data.egress-obligation"}
 	} else if authenticationTranche() {
 		surfaces = []string{"authentication.authenticator-lifecycle", "authentication.client-credentials", "authentication.jwt-validation", "authentication.oidc-code-pkce"}
 	}
@@ -450,6 +452,81 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 		assertions = []string{"keycloak-secret-rotation-executed", "old-secret-rejected", "new-secret-token-enforced", "original-secret-restored", "evidence-stores-fingerprint-only"}
 		if oldStatus != http.StatusUnauthorized || newStatus != http.StatusOK || newToken == "" || result.Err != nil || result.Status != http.StatusOK || restoredStatus != http.StatusOK || !restored {
 			return nil, fmt.Errorf("secret key management oracle failed: %+v", observed)
+		}
+	case "control.telemetry-plane-protection":
+		probeOutput, probeErr := composeOutput("exec", "-T", "runner", "wget", "-S", "-O", "/dev/null", "--header=Content-Type: application/json", "--post-data={\"resourceLogs\":[]}", "http://otel:4318/v1/logs")
+		unauthorizedRejected := probeErr != nil && strings.Contains(probeOutput, "401")
+		connection, dialErr := net.DialTimeout("tcp", "127.0.0.1:4318", time.Second)
+		if connection != nil {
+			connection.Close()
+		}
+		hostIngestBlocked := dialErr != nil
+		_, queryErr := composeOutput("exec", "-T", "runner", "wget", "-qO-", "--timeout=2", "http://otel:13133/")
+		queryBlocked := queryErr != nil
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		expected = map[string]any{"unauthorized_ingest_rejected": true, "host_ingest_blocked": true, "query_endpoint_blocked": true, "post_failure_decision_status": 200}
+		observed = map[string]any{"unauthorized_ingest_rejected": unauthorizedRejected, "probe_error": probeErr != nil, "host_ingest_blocked": hostIngestBlocked, "query_endpoint_blocked": queryBlocked, "post_failure_decision_status": result.Status, "post_failure_decision_id": result.DecisionID}
+		assertions = []string{"otel-server-authenticator-enforced", "unauthorized-ingest-rejected", "host-ingest-not-exposed", "query-admin-endpoint-not-enabled", "rejected-ingest-does-not-bypass-policy", "authorized-telemetry-still-correlates"}
+		if !unauthorizedRejected || !hostIngestBlocked || !queryBlocked || result.Err != nil || result.Status != http.StatusOK || result.DecisionID == "" {
+			return nil, fmt.Errorf("telemetry plane protection oracle failed: %+v probe=%q", observed, probeOutput)
+		}
+	case "data.at-rest-key-lifecycle":
+		initial := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		var initialBody map[string]any
+		if initial.Err != nil || initial.Status != http.StatusOK || json.Unmarshal(initial.Body, &initialBody) != nil {
+			return nil, fmt.Errorf("initial encrypted record read failed: status=%d", initial.Status)
+		}
+		rotated := requestMethodPath(http.MethodPost, item.Endpoint, "/admin/key/rotate", token, map[string]string{"x-device-id": "managed-001"})
+		var rotatedBody map[string]any
+		if rotated.Err != nil || rotated.Status != http.StatusOK || json.Unmarshal(rotated.Body, &rotatedBody) != nil {
+			return nil, fmt.Errorf("at-rest key rotation failed: status=%d", rotated.Status)
+		}
+		rotatedRead := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		var rotatedReadBody map[string]any
+		if rotatedRead.Err != nil || rotatedRead.Status != http.StatusOK || json.Unmarshal(rotatedRead.Body, &rotatedReadBody) != nil {
+			return nil, fmt.Errorf("rotated encrypted record read failed: status=%d", rotatedRead.Status)
+		}
+		restore := requestMethodPath(http.MethodPost, item.Endpoint, "/admin/key/restore", token, map[string]string{"x-device-id": "managed-001"})
+		var restoreBody map[string]any
+		if restore.Err != nil || restore.Status != http.StatusOK || json.Unmarshal(restore.Body, &restoreBody) != nil {
+			return nil, fmt.Errorf("at-rest key restore failed: status=%d", restore.Status)
+		}
+		restoredRead := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+		var restoredReadBody map[string]any
+		if restoredRead.Err != nil || restoredRead.Status != http.StatusOK || json.Unmarshal(restoredRead.Body, &restoredReadBody) != nil {
+			return nil, fmt.Errorf("restored encrypted record read failed: status=%d", restoredRead.Status)
+		}
+		initialVersion := int(initialBody["key_version"].(float64))
+		rotatedVersion := int(rotatedReadBody["key_version"].(float64))
+		restoredVersion := int(restoredReadBody["key_version"].(float64))
+		keyMaterialHidden := initialBody["key_material_exposed"] == false && rotatedBody["key_material_exposed"] == false && restoreBody["key_material_exposed"] == false
+		result = restore
+		expected = map[string]any{"initial_status": 200, "rotation_status": 200, "key_version_advanced": true, "ciphertext_changed": true, "previous_key_disabled": true, "restore_status": 200, "original_version_restored": true, "key_material_exposed": false}
+		observed = map[string]any{"initial_status": initial.Status, "initial_key_version": initialVersion, "initial_ciphertext_digest": initialBody["ciphertext_digest"], "rotation_status": rotated.Status, "rotated_key_version": rotatedVersion, "rotated_ciphertext_digest": rotatedReadBody["ciphertext_digest"], "previous_key_disabled": rotatedBody["previous_key_active"] == false, "restore_status": restore.Status, "restored_key_version": restoredVersion, "key_material_exposed": !keyMaterialHidden}
+		assertions = []string{"resource-aes-gcm-at-rest", "service-identity-key-operation", "key-version-advanced", "ciphertext-reencrypted", "previous-key-disabled", "restore-point-applied", "key-material-not-emitted"}
+		if rotatedVersion <= initialVersion || rotatedReadBody["ciphertext_digest"] == initialBody["ciphertext_digest"] || rotatedBody["previous_key_active"] != false || restoredVersion != initialVersion || !keyMaterialHidden || result.DecisionID == "" {
+			return nil, fmt.Errorf("at-rest key lifecycle oracle failed: %+v", observed)
+		}
+	case "data.classification-enforcement":
+		expectedReason := "classification_mismatch"
+		if item.PolicyService == "openfga" {
+			expectedReason = "classification_default_deny"
+		}
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001", "x-data-classification": "public"})
+		expected = map[string]any{"forged_classification": "public", "resource_classification": "restricted", "status": 403, "reason": expectedReason}
+		observed = map[string]any{"forged_classification": "public", "protected_status": result.Status, "reason": result.Reason, "decision_id": result.DecisionID}
+		assertions = []string{"classification-header-forwarded-to-pdp", "restricted-resource-downgrade-rejected", "default-deny-enforced", "deny-telemetry-correlated"}
+		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != expectedReason || result.DecisionID == "" {
+			return nil, fmt.Errorf("classification enforcement oracle failed: %+v", observed)
+		}
+	case "data.egress-obligation":
+		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001", "x-data-purpose": "export"})
+		approved := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001", "x-data-purpose": "export", "x-egress-approved": "true"})
+		expected = map[string]any{"unapproved_export_status": 403, "unapproved_export_reason": "egress_obligation_unsatisfied", "approved_export_status": 200}
+		observed = map[string]any{"unapproved_export_status": result.Status, "unapproved_export_reason": result.Reason, "unapproved_decision_id": result.DecisionID, "approved_export_status": approved.Status, "approved_decision_id": approved.DecisionID}
+		assertions = []string{"purpose-and-obligation-forwarded-to-pdp", "unapproved-export-blocked", "explicit-egress-obligation-required", "approved-export-policy-path-remains-available", "deny-telemetry-correlated"}
+		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "egress_obligation_unsatisfied" || result.DecisionID == "" || approved.Err != nil || approved.Status != http.StatusOK || approved.DecisionID == "" {
+			return nil, fmt.Errorf("egress obligation oracle failed: %+v", observed)
 		}
 	default:
 		return nil, fmt.Errorf("unknown surface: %s", surface)
@@ -1587,7 +1664,11 @@ func rawRequest(method, endpoint, contentType string, body []byte) (int, []byte,
 }
 
 func requestPath(endpoint, path, token string, headers map[string]string) responseResult {
-	req, _ := http.NewRequest(http.MethodGet, endpoint+path, nil)
+	return requestMethodPath(http.MethodGet, endpoint, path, token, headers)
+}
+
+func requestMethodPath(method, endpoint, path, token string, headers map[string]string) responseResult {
+	req, _ := http.NewRequest(method, endpoint+path, nil)
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}

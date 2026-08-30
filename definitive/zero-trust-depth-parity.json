@@ -42,7 +42,7 @@
       "denominator": "91 authority-derived required atomic Zero Trust items and applicable implementation variants",
       "proof_granularity": "surface locator × one atomic item × Target × Claim × comparable real implementation variant",
       "evidence_paths": ["inventory/definitive-v2.yaml", "coverage.yaml", "evidence/definitive/policy-comparison.json", "evidence/scenarios/index.json", "verification.matrix.yaml"],
-      "gaps": ["91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定し、28 row・56 cellを専用Runtimeで閉じたが、Scenario gapは882、Authority atomic bindingは0である。", "第二IdP・PEP・Telemetryを含む製品横断Variant Inventory、Core v2専用Target/Claim/Verification closureが未完了である。"]
+      "gaps": ["91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定し、32 row・64 cellを専用Runtimeで閉じたが、Scenario gapは878、Authority atomic bindingは0である。", "第二IdP・PEP・Telemetryを含む製品横断Variant Inventory、Core v2専用Target/Claim/Verification closureが未完了である。"]
     },
     {
       "id": "real-runtime-lab", "status": "partial",
@@ -126,14 +126,14 @@
       "denominator": "every required scenario row",
       "proof_granularity": "one item × one scenario × one profile × one Proof × one uniquely bound token/decision/log/trace/metric/artifact",
       "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/dependency-graph.json", "evidence/definitive/operations-exercise.json", "evidence/definitive/performance.json", "evidence/definitive/distributed-traces.json", "evidence/definitive/runtime-metrics.json", "docs/SCENARIO_GAP_CLOSURE.md", "docs/EVIDENCE_DEPENDENCY_GRAPH.md", "scripts/report_dedicated_runtime.py", "scripts/test_atomic_evidence_reporter.py"],
-      "gaps": ["910 row・1,820 Variant cellすべてにClosure predicateと推移stale契約を記録し、28 row・56 cellへ専用token/decision/log/trace/metric、Oracle、Source/Harness digest、Runtime identityを原子的保存したが、Scenario gapは882、Authority atomic bindingは0である。", "集約Trace/Log/Decision/Token metadataは残882 rowへ流用せず、秘密最小化と両立する専用Artifact生成も未完了である。"]
+      "gaps": ["910 row・1,820 Variant cellすべてにClosure predicateと推移stale契約を記録し、32 row・64 cellへ専用token/decision/log/trace/metric、Oracle、Source/Harness digest、Runtime identityを原子的保存したが、Scenario gapは878、Authority atomic bindingは0である。", "集約Trace/Log/Decision/Token metadataは残878 rowへ流用せず、秘密最小化と両立する専用Artifact生成も未完了である。"]
     },
     {
       "id": "integrated-reference-system", "status": "partial",
       "denominator": "authority-derived Identity/Policy/Enforcement/Resource/Telemetry architecture surfaces",
       "proof_granularity": "reference system manifest × real responsibility boundaries × cross-component failure/recovery × artifact",
       "evidence_paths": ["integration/reference-system.yaml", "integration/manifest.yaml", "integration/compose.yaml", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "scripts/report_dedicated_runtime.py"],
-      "gaps": ["10 Scenario統合実行は固定したがSurface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 28/910、Variant cell Closure 56/1,820、completion eligible 0である。", "実Workload API、第二IdP、第二PEP、第二Telemetry、cloud/hybrid systemもない。"]
+      "gaps": ["10 Scenario統合実行は固定したがSurface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 32/910、Variant cell Closure 64/1,820、completion eligible 0である。", "実Workload API、第二IdP、第二PEP、第二Telemetry、cloud/hybrid systemもない。"]
     },
     {
       "id": "skill-eval", "status": "partial",

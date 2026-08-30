@@ -1,0 +1,27 @@
+{
+  "assertions": [
+    "otel-server-authenticator-enforced",
+    "unauthorized-ingest-rejected",
+    "host-ingest-not-exposed",
+    "query-admin-endpoint-not-enabled",
+    "rejected-ingest-does-not-bypass-policy",
+    "authorized-telemetry-still-correlates"
+  ],
+  "decision_id": "runtime-decision-7122ccb75a99-000002",
+  "expected": {
+    "host_ingest_blocked": true,
+    "post_failure_decision_status": 200,
+    "query_endpoint_blocked": true,
+    "unauthorized_ingest_rejected": true
+  },
+  "observed": {
+    "host_ingest_blocked": true,
+    "post_failure_decision_id": "runtime-decision-7122ccb75a99-000002",
+    "post_failure_decision_status": 200,
+    "probe_error": true,
+    "query_endpoint_blocked": true,
+    "unauthorized_ingest_rejected": true
+  },
+  "passed": true,
+  "reason": "policy_satisfied"
+}

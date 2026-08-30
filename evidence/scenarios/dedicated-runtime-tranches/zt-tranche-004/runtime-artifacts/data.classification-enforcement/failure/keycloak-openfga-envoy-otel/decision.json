@@ -1,0 +1,23 @@
+{
+  "assertions": [
+    "classification-header-forwarded-to-pdp",
+    "restricted-resource-downgrade-rejected",
+    "default-deny-enforced",
+    "deny-telemetry-correlated"
+  ],
+  "decision_id": "runtime-decision-8968897ec3cd-000008",
+  "expected": {
+    "forged_classification": "public",
+    "reason": "classification_default_deny",
+    "resource_classification": "restricted",
+    "status": 403
+  },
+  "observed": {
+    "decision_id": "runtime-decision-8968897ec3cd-000008",
+    "forged_classification": "public",
+    "protected_status": 403,
+    "reason": "classification_default_deny"
+  },
+  "passed": true,
+  "reason": "classification_default_deny"
+}

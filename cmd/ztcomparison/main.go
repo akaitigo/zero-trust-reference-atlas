@@ -142,7 +142,7 @@ func opaDecision(subject, device string, active, fresh bool) (bool, error) {
 	body := map[string]any{"input": map[string]any{
 		"token":   map[string]any{"active": active, "client_id": subject},
 		"device":  map[string]any{"device_id": device, "compliant": true, "fresh": fresh},
-		"request": map[string]any{"method": "GET", "path": "/protected"},
+		"request": map[string]any{"method": "GET", "path": "/protected", "classification": "", "purpose": "", "egress_approved": ""},
 	}}
 	var result struct {
 		Result struct {

@@ -22,14 +22,14 @@
 - decision-bound Scenarioではrun固有Decision IDをLogとTraceへ結合した。Telemetry outageはCollector不達を期待値とし、Log/Trace欠落を成功Telemetryとして扱っていない。
 - Performance 310/310、Policy比較4/4、分散Trace3,453件、Runtime Metric 824件、Operations decision 4,841件・correlated 3,175件を最新Scenario Artifactから再生成した。
 - Evidence Dependency Graphへcontinuous/control failure、mixed failure、authentication security/refusal/recovery Harness input group、Closure進捗非後退group、7個のruntime-closed trancheの全Artifactを加法固定した。Graphは27 input、1,500 output、10 runで`stale=0`であり、run ledgerは現在のancestor/output digest、runtime identity、first attemptを照合する。
-- root `verification.matrix.yaml`は91 Behavior×10 Scenarioの910 required rowを列挙し、各rowを同IDの専用Proofへ接続する。Proof内の2 Variant recordを検証し、28 closed rowと882 gap rowを区別する。未閉鎖rowをnot-applicableへ移していない。
+- root `verification.matrix.yaml`は91 Behavior×10 Scenarioの910 required rowを列挙し、各rowを同IDの専用Proofへ接続する。Proof内の2 Variant recordを検証し、32 closed rowと878 gap rowを区別する。未閉鎖rowをnot-applicableへ移していない。
 - Evidence Dependency Graphのnegative fixtureは7件で、変更、漏れ、退避、構造縮小、rerun output digest不一致を拒否する。
 - 失敗runは`evidence/history/failed-runs/`へ分離保存し、直前成功Evidenceを部分上書きしない。
 
 ## 非後退と未完条件
 
 - 公開済みbaselineのTarget、Claim、Proof、Evidence、Source、Skill、Lab、CI denominatorを削除・格下げしていない。
-- 10 Scenario×91 Behavior×2 Variantの専用Runtime closureは56/1,820 cell、28/910 rowである。上記22統合Scenarioを各Behavior固有Proofへ流用せず、未実行1,764 cellと882 rowをGapとして保持する。
+- 10 Scenario×91 Behavior×2 Variantの専用Runtime closureは64/1,820 cell、32/910 rowである。上記22統合Scenarioを各Behavior固有Proofへ流用せず、未実行1,756 cellと878 rowをGapとして保持する。
 - Authorityは16 document、2786 raw anchorで、全件`pending-human`、promotion 0、Depth contribution 0である。
 - 外部Cloud、実Account、phishing-resistant identity proofing、全Control Plane role separation、署名Policy bundle、backup/restore等は未実証である。
 - このため`atlas.yaml`は`status: incomplete`を維持し、Definitive certificateを発行しない。

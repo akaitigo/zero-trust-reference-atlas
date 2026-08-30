@@ -33,10 +33,14 @@ static_resources:
                             patterns:
                               - exact: authorization
                               - exact: x-device-id
+                              - exact: x-data-classification
+                              - exact: x-data-purpose
+                              - exact: x-egress-approved
                         authorization_response:
                           allowed_upstream_headers:
                             patterns:
                               - exact: x-zt-subject
+                              - exact: x-zt-client-id
                               - exact: x-zt-decision-id
                               - exact: x-zt-reason
                               - exact: x-zt-trace-id
