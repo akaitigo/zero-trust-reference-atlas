@@ -104,6 +104,14 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "source.gap-staging-contract",
+        "kind": "source",
+        "members": [
+            "authority/FE_DEPTH_REFERENCE.json",
+            "depth.parity.yaml",
+        ],
+    },
+    {
         "id": "harness.local-labs",
         "kind": "harness",
         "members": [
@@ -154,6 +162,23 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "id": "harness.evidence-dependency-generator",
         "kind": "harness",
         "members": ["scripts/generate_evidence_dependency.py"],
+    },
+    {
+        "id": "harness.gap-staging",
+        "kind": "harness",
+        "members": [
+            "scripts/generate_gap_staging.py",
+            "scripts/test_surface_inventory_gap.py",
+        ],
+    },
+    {
+        "id": "harness.tranche-004-contract",
+        "kind": "harness",
+        "members": [
+            "scripts/verify_tranche_004_contract.py",
+            "scripts/test_tranche_004_contract.py",
+            "fixtures/tranche-004/oracle-negative.fixture.json",
+        ],
     },
     {
         "id": "harness.closure-progress-nonregression",
@@ -339,6 +364,20 @@ RUNS = {
         "started_at": "2026-08-28T00:00:00+09:00",
         "completed_at": "2026-08-28T00:01:00+09:00",
         "runtime_identity": {"runtime": "python3", "profile": "local", "forward_eval": "independent-agent-recorded"},
+    },
+    "run.gap-staging": {
+        "execution_kind": "derived",
+        "command": "make gap-staging gap-staging-check surface-inventory-gap-test",
+        "started_at": "2026-08-31T00:00:00Z",
+        "completed_at": "2026-08-31T00:00:00Z",
+        "runtime_identity": {"runtime": "python3", "profile": "local-read-only-authority-gap"},
+    },
+    "run.tranche-004-contract": {
+        "execution_kind": "derived",
+        "command": "make tranche-004-contract tranche-004-contract-check",
+        "started_at": "2026-08-31T00:00:00Z",
+        "completed_at": "2026-08-31T00:00:00Z",
+        "runtime_identity": {"runtime": "python3", "profile": "existing-evidence-read-only", "runtime_rerun": False},
     },
 }
 
@@ -705,6 +744,7 @@ def discover_output_paths() -> list[str]:
     paths: set[str] = set()
     patterns = [
         "authority/*.snapshot.json",
+        "evidence/contracts/*.json",
         "evidence/generated/*.json",
         "evidence/records/*.evidence.json",
         "evidence/definitive/*.json",
@@ -716,7 +756,7 @@ def discover_output_paths() -> list[str]:
         for path in ROOT.glob(pattern):
             if path.is_file() and not path.is_symlink():
                 paths.add(str(path.relative_to(ROOT)))
-    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "verification.matrix.yaml", "provenance.yaml"})
+    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "inventory/surface-inventory-gap.json", "verification.matrix.yaml", "provenance.yaml"})
     return sorted(paths)
 
 
@@ -735,6 +775,32 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
     dedicated_outputs = [output_id(candidate) for candidate in path_to_id if candidate.startswith("evidence/scenarios/dedicated-runtime-tranches/")]
     proof = ["source.authority-inventory", "source.control-plane-config", "harness.reference-proof", "harness.closure-progress-nonregression", "runtime.go-container-toolchain", "profile.implementation-variants", *authority_outputs, *dedicated_outputs]
     skill = ["source.skill-router", "harness.skill-eval", "runtime.go-container-toolchain", "profile.local"]
+    if path == "inventory/surface-inventory-gap.json":
+        return "derived-evidence", [
+            "source.authority-inventory",
+            "source.gap-staging-contract",
+            "harness.authority-audit",
+            "harness.gap-staging",
+            "runtime.go-container-toolchain",
+            "profile.local",
+            *authority_outputs,
+            path_to_id["evidence/scenarios/index.json"],
+            path_to_id["evidence/scenarios/closure-plan.json"],
+            path_to_id["verification.matrix.yaml"],
+        ], "run.gap-staging"
+    if path == "evidence/contracts/tranche-004.contract.json":
+        tranche_outputs = [
+            output_id(candidate)
+            for candidate in path_to_id
+            if candidate.startswith("evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004/")
+        ]
+        return "derived-evidence", [
+            "harness.tranche-004-contract",
+            "harness.dedicated-runtime",
+            path_to_id["evidence/scenarios/closure-plan.json"],
+            path_to_id["verification.matrix.yaml"],
+            *tranche_outputs,
+        ], "run.tranche-004-contract"
     if path.startswith("authority/") or path.endswith("authority-body-non-regression.json"):
         return "derived-evidence", authority, "run.authority-audit"
     if path.startswith("evidence/generated/") and not path.endswith("skill-eval.json"):

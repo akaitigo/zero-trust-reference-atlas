@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-tranche-004-oracle-negative-v1",
+  "mutations": [
+    {
+      "id": "telemetry-pass-flag-without-required-assertion",
+      "surface_id": "control.telemetry-plane-protection",
+      "field": "oracle.assertions",
+      "value": ["unauthorized-ingest-rejected"],
+      "expected_error": "oracle assertion contract"
+    },
+    {
+      "id": "key-version-did-not-advance",
+      "surface_id": "data.at-rest-key-lifecycle",
+      "field": "oracle.observed.rotated_key_version",
+      "value_from": "oracle.observed.initial_key_version",
+      "expected_error": "at-rest key lifecycle oracle"
+    },
+    {
+      "id": "classification-wrong-deny-reason",
+      "surface_id": "data.classification-enforcement",
+      "field": "oracle.observed.reason",
+      "value": "generic_deny",
+      "expected_error": "classification enforcement oracle"
+    },
+    {
+      "id": "egress-approved-path-denied",
+      "surface_id": "data.egress-obligation",
+      "field": "oracle.observed.approved_export_status",
+      "value": 403,
+      "expected_error": "egress obligation oracle"
+    },
+    {
+      "id": "source-binding-digest-only-tamper",
+      "surface_id": "data.egress-obligation",
+      "field": "source_bindings.0.digest",
+      "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_error": "source binding"
+    }
+  ]
+}

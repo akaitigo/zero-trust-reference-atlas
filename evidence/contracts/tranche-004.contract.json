@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-tranche-004-contract-v1",
+  "atlas_id": "zero-trust-reference-atlas",
+  "tranche_id": "zt-tranche-004",
+  "status": "verified-existing-runtime-evidence",
+  "verification_mode": "read-only-no-runtime-rerun",
+  "runtime_rerun_performed": false,
+  "counts": {
+    "surfaces": 4,
+    "variant_profiles": 2,
+    "cells": 8,
+    "oracles": 8
+  },
+  "bindings": {
+    "results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004/results.json",
+      "digest": "sha256:0b8a1a05989f48135f6dc6bdaeab328a444816ed11d8139d72d90cf3114d5f9e",
+      "bytes": 68732
+    },
+    "bundle_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004/bundle-manifest.json",
+      "digest": "sha256:0fb8780bceb6db2ad7bfd75725f64903ddefd4b42c4fc1343d307ff0e4c5371f",
+      "bytes": 17881
+    },
+    "closure_plan": {
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:ac3083a6044b1596baca4af8f7608b3b59f13eaae18a7e0e9284437691a2a908",
+      "bytes": 544264
+    },
+    "verification_matrix": {
+      "path": "verification.matrix.yaml",
+      "digest": "sha256:5c2db72ecc9807ec3f82ec5ff0b6e3d453a485ef441d1d5419a6f6c42bb935e4",
+      "bytes": 384432
+    },
+    "negative_fixture": {
+      "path": "fixtures/tranche-004/oracle-negative.fixture.json",
+      "digest": "sha256:d80336e6c2047dc4e1e91cea87d75b0a0dbce24fa895d81ccf6188160879e69c",
+      "bytes": 1404
+    }
+  },
+  "oracle_ids": [
+    "oracle.control.telemetry-plane-protection.failure.keycloak-opa-envoy-otel",
+    "oracle.control.telemetry-plane-protection.failure.keycloak-openfga-envoy-otel",
+    "oracle.data.at-rest-key-lifecycle.failure.keycloak-opa-envoy-otel",
+    "oracle.data.at-rest-key-lifecycle.failure.keycloak-openfga-envoy-otel",
+    "oracle.data.classification-enforcement.failure.keycloak-opa-envoy-otel",
+    "oracle.data.classification-enforcement.failure.keycloak-openfga-envoy-otel",
+    "oracle.data.egress-obligation.failure.keycloak-opa-envoy-otel",
+    "oracle.data.egress-obligation.failure.keycloak-openfga-envoy-otel"
+  ],
+  "verified_artifact_count": 72,
+  "completion_effect": "none"
+}

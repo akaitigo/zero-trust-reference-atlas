@@ -104,7 +104,33 @@ def main() -> int:
         "root_inventory_schema_complete": False,
         "root_inventory_completion_effect": "none",
     }
-    assert gap["status"] == queue["status"] == decisions["status"]
+    assert gap["status"] == "incomplete-human-review-and-runtime-gaps"
+    assert queue["status"] == decisions["status"] == "incomplete-human-review-required"
+
+    verification_gap = gap["verification_gap"]
+    for item in (verification_gap["matrix"], verification_gap["scenario_index"], verification_gap["closure_plan"]):
+        assert digest(ROOT / item["path"]) == item["digest"]
+    assert verification_gap == {
+        "matrix": verification_gap["matrix"],
+        "scenario_index": verification_gap["scenario_index"],
+        "closure_plan": verification_gap["closure_plan"],
+        "matrix_rows": 910,
+        "required_rows": 910,
+        "runtime_closed_rows": 32,
+        "runtime_gap_rows": 878,
+        "required_variant_execution_cells": 1820,
+        "closed_variant_execution_cells": 64,
+        "variant_execution_gaps": 1756,
+        "authority_atomic_rows": 0,
+        "completion_eligible_rows": 0,
+        "planned_rows": 878,
+        "completion_effect": "none",
+    }
+    depth_gap = gap["depth_parity_gap"]
+    assert digest(ROOT / depth_gap["document"]["path"]) == depth_gap["document"]["digest"]
+    assert depth_gap["completion_status"] == "incomplete"
+    assert depth_gap["rows"] == 0
+    assert depth_gap["completion_effect"] == "none"
 
     audit = subprocess.run(
         [
@@ -131,7 +157,7 @@ def main() -> int:
     print(
         "Surface Inventory Gap検証済み: "
         f"root=unpublished pending-human={denominator['pending_human']} "
-        "promoted=0 completion-effect=none target-count-contribution=false"
+        "promoted=0 runtime-closed=32/910 eligible=0 completion-effect=none"
     )
     return 0
 

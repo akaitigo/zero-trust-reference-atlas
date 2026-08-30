@@ -3,7 +3,7 @@
   "id": "zero-trust-surface-inventory-gap-v1",
   "atlas_id": "zero-trust-reference-atlas",
   "epoch": "2026-08-28",
-  "status": "incomplete-human-review-required",
+  "status": "incomplete-human-review-and-runtime-gaps",
   "root_inventory": {
     "path": "surface.inventory.yaml",
     "published": false,
@@ -33,6 +33,40 @@
     "promoted_inventory_items": 0,
     "unclassified_pending": 2786
   },
+  "verification_gap": {
+    "matrix": {
+      "path": "verification.matrix.yaml",
+      "digest": "sha256:5c2db72ecc9807ec3f82ec5ff0b6e3d453a485ef441d1d5419a6f6c42bb935e4"
+    },
+    "scenario_index": {
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:efe29b26e57557fff9ca9539cd1f72c153cbe33164393d3ca553fc9739ec917c"
+    },
+    "closure_plan": {
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:ac3083a6044b1596baca4af8f7608b3b59f13eaae18a7e0e9284437691a2a908"
+    },
+    "matrix_rows": 910,
+    "required_rows": 910,
+    "runtime_closed_rows": 32,
+    "runtime_gap_rows": 878,
+    "required_variant_execution_cells": 1820,
+    "closed_variant_execution_cells": 64,
+    "variant_execution_gaps": 1756,
+    "authority_atomic_rows": 0,
+    "completion_eligible_rows": 0,
+    "planned_rows": 878,
+    "completion_effect": "none"
+  },
+  "depth_parity_gap": {
+    "document": {
+      "path": "depth.parity.yaml",
+      "digest": "sha256:083c4c5188351d23d2e3285a5bbbc9725d37809c84a371e75cee3324be48c4dd"
+    },
+    "completion_status": "incomplete",
+    "rows": 0,
+    "completion_effect": "none"
+  },
   "completion_policy": {
     "machine_proposals_are_inventory_items": false,
     "target_counts_contribute_to_surface_completeness": false,
@@ -41,5 +75,5 @@
     "root_inventory_schema_complete": false,
     "root_inventory_completion_effect": "none"
   },
-  "gap_reason": "Authority raw anchors remain pending human primary-source review; no included Surface may be promoted into the subject-definitive inventory."
+  "gap_reason": "Authority raw anchors remain pending human primary-source review; runtime and atomic Authority closure remain incomplete, so no final Surface Inventory item is promoted."
 }
