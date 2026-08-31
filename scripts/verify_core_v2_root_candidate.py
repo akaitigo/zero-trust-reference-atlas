@@ -51,13 +51,13 @@ def verify_document(candidate: dict[str, Any]) -> None:
     authority = candidate.get("authority_state", {})
     if authority.get("semantic_credit") != 0:
         raise RuntimeError("semantic credit must remain zero")
-    expected_authority = expected["authority_state"]
-    if authority != expected_authority:
-        raise RuntimeError("Authority denominator mismatch")
     if any(authority.get(key) != 0 for key in ("human_reviewed", "decisions", "included", "promoted_surface_artifacts", "promoted_atomic_behaviors")):
         raise RuntimeError("Human Review state mismatch")
     if authority.get("authority_semantics_exhaustive") is not False:
         raise RuntimeError("Authority semantics must remain incomplete")
+    expected_authority = expected["authority_state"]
+    if authority != expected_authority:
+        raise RuntimeError("Authority denominator mismatch")
 
     coverage = candidate.get("coverage_state", {})
     if coverage.get("target_counts_count_as_surface_items") is not False or coverage.get("semantic_credit") != 0:

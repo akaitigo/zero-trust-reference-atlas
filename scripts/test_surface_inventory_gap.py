@@ -68,6 +68,9 @@ def main() -> int:
     decisions = load_json("authority/reviews/decisions.json")
     fixture = load_json("fixtures/surface-inventory-gap/negative.fixture.json")
 
+    assert len(fixture["mutations"]) == 10
+    assert len(fixture["false_promotions"]) == 6
+
     verifier.verify_document(copy.deepcopy(gap))
 
     root_inventory = ROOT / gap["root_inventory"]["path"]

@@ -9,6 +9,12 @@
       "expected_error": "root Surface Inventory must remain unpublished"
     },
     {
+      "id": "claim-surface-core-schema-eligible",
+      "field": "publication.surface_inventory.core_schema_eligible",
+      "value": true,
+      "expected_error": "root Surface Inventory must remain unpublished"
+    },
+    {
       "id": "grant-machine-semantic-credit",
       "field": "authority_state.semantic_credit",
       "value": 1,
@@ -22,6 +28,12 @@
     },
     {
       "id": "invent-human-review",
+      "field": "authority_state.human_reviewed",
+      "value": 1,
+      "expected_error": "Human Review state mismatch"
+    },
+    {
+      "id": "invent-reviewed-surface-artifact",
       "field": "behavior_candidates.0.human_reviewed",
       "value": true,
       "expected_error": "unreviewed candidate promotion"
@@ -61,6 +73,12 @@
       "field": "candidate_summary.runtime_closed_rows",
       "value": 33,
       "expected_error": "runtime closure count mismatch"
+    },
+    {
+      "id": "grant-completion-eligible-row",
+      "field": "candidate_summary.completion_eligible_rows",
+      "value": 1,
+      "expected_error": "candidate summary mismatch"
     }
   ]
 }

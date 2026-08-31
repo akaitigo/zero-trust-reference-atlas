@@ -47,7 +47,7 @@ class CoreV2RootCandidateTest(unittest.TestCase):
         self.assertEqual(910, len(set(row_ids)))
 
     def test_declared_false_promotion_and_shrink_mutations_are_rejected(self) -> None:
-        self.assertEqual(10, len(self.fixture["mutations"]))
+        self.assertEqual(13, len(self.fixture["mutations"]))
         for mutation in self.fixture["mutations"]:
             with self.subTest(mutation=mutation["id"]):
                 candidate = copy.deepcopy(self.candidate)

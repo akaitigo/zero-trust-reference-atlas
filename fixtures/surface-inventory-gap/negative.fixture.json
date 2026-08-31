@@ -8,9 +8,21 @@
       "expected_error": "root Surface Inventory must remain unpublished"
     },
     {
+      "id": "rewrite-publication-condition",
+      "field": "root_inventory.publication_condition",
+      "value": "always-publish",
+      "expected_error": "root Surface Inventory must remain unpublished"
+    },
+    {
       "id": "shrink-pending-human-denominator",
       "field": "denominator.pending_human",
       "value": 2785,
+      "expected_error": "Authority denominator mismatch"
+    },
+    {
+      "id": "invent-promoted-inventory-item",
+      "field": "denominator.promoted_inventory_items",
+      "value": 1,
       "expected_error": "Authority denominator mismatch"
     },
     {
@@ -41,6 +53,12 @@
       "id": "remove-human-review-requirement",
       "field": "completion_policy.human_decision_required_for_promotion",
       "value": false,
+      "expected_error": "Completion policy mismatch"
+    },
+    {
+      "id": "claim-root-schema-complete",
+      "field": "completion_policy.root_inventory_schema_complete",
+      "value": true,
       "expected_error": "Completion policy mismatch"
     }
   ],
