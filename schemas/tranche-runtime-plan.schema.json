@@ -42,6 +42,7 @@
         "dedicated_surface_handlers",
         "blockers",
         "execution_route",
+        "planned_runner_selection_contract",
         "planned_harness_contract",
         "execution_prerequisites"
       ],
@@ -123,6 +124,41 @@
                 "mixed-generation_forbidden": {"const": true}
               }
             }
+          }
+        },
+        "planned_runner_selection_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "requested_tranche_id",
+            "requested_scenario",
+            "required_cli_flags",
+            "supported_tranche_ids",
+            "requested_tranche_supported",
+            "unsupported_tranche_fail_closed",
+            "status"
+          ],
+          "properties": {
+            "path": {"const": "cmd/ztdedicated/main.go"},
+            "requested_tranche_id": {"const": "zt-tranche-005"},
+            "requested_scenario": {"const": "failure"},
+            "required_cli_flags": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            },
+            "supported_tranche_ids": {
+              "type": "array",
+              "minItems": 8,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            },
+            "requested_tranche_supported": {"type": "boolean"},
+            "unsupported_tranche_fail_closed": {"const": true},
+            "status": {"type": "string", "enum": ["missing-tranche-case", "supported-unverified"]}
           }
         },
         "execution_prerequisites": {

@@ -12,11 +12,11 @@
   "bindings": {
     "schema": {
       "path": "schemas/tranche-runtime-plan.schema.json",
-      "digest": "sha256:7287bea3b0220794230b918ac4de86dce944439e8399e2bac75309a9a81c890c"
+      "digest": "sha256:20feabf142910203d6d2fcc39a6f17dd2dc2beb9d0a550a5b88a14bad29f0564"
     },
     "negative_fixture": {
       "path": "fixtures/tranche-005/plan-negative.fixture.json",
-      "digest": "sha256:7781e5f63a2662dbc579193fb77e4f1430112e45a7fda45db2dedbe9928aab7d"
+      "digest": "sha256:5e257870c03c92cbc06a95ac2e9650ce450ae255913cffcb4fd82578cb4e6ac2"
     },
     "closure_plan": {
       "path": "evidence/scenarios/closure-plan.json",
@@ -135,6 +135,28 @@
       "runner_command": "go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output <staging-directory>",
       "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
       "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"
+    },
+    "planned_runner_selection_contract": {
+      "path": "cmd/ztdedicated/main.go",
+      "requested_tranche_id": "zt-tranche-005",
+      "requested_scenario": "failure",
+      "required_cli_flags": [
+        "--tranche-id",
+        "--output"
+      ],
+      "supported_tranche_ids": [
+        "zt-tranche-001",
+        "zt-tranche-002",
+        "zt-tranche-003",
+        "zt-tranche-004",
+        "zt-tranche-014",
+        "zt-tranche-024",
+        "zt-tranche-047",
+        "zt-tranche-070"
+      ],
+      "requested_tranche_supported": false,
+      "unsupported_tranche_fail_closed": true,
+      "status": "missing-tranche-case"
     },
     "planned_harness_contract": {
       "path": "integration/scripts/tranche-005.sh",

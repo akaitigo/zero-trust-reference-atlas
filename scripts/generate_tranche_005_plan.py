@@ -80,6 +80,11 @@ def load_json(relative: str) -> dict[str, Any]:
 def runtime_readiness() -> dict[str, Any]:
     runner = (ROOT / RUNNER).read_text(encoding="utf-8")
     runner_accepts = re.search(r'case\s+[^\n]*"zt-tranche-005"', runner) is not None
+    supported_tranches = sorted(set(re.findall(r'"(zt-tranche-\d+)"', runner)))
+    fail_closed = (
+        'fmt.Fprintln(os.Stderr, "エラー: unsupported tranche:", trancheID)' in runner
+        and "os.Exit(2)" in runner
+    )
     harness_present = (ROOT / HARNESS).is_file() and not (ROOT / HARNESS).is_symlink()
     handlers = [
         {"behavior_id": behavior_id, "implemented": f'case "{behavior_id}":' in runner}
@@ -130,6 +135,16 @@ def runtime_readiness() -> dict[str, Any]:
             "runner_command": "go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output <staging-directory>",
             "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
             "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005",
+        },
+        "planned_runner_selection_contract": {
+            "path": RUNNER,
+            "requested_tranche_id": TRANCHE_ID,
+            "requested_scenario": "failure",
+            "required_cli_flags": ["--tranche-id", "--output"],
+            "supported_tranche_ids": supported_tranches,
+            "requested_tranche_supported": runner_accepts,
+            "unsupported_tranche_fail_closed": fail_closed,
+            "status": "supported-unverified" if runner_accepts else "missing-tranche-case",
         },
         "planned_harness_contract": {
             "path": HARNESS,

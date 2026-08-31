@@ -49,6 +49,28 @@ class Tranche005PlanTest(unittest.TestCase):
         self.assertEqual(3, len(readiness["blockers"]))
         self.assertEqual(
             {
+                "path": "cmd/ztdedicated/main.go",
+                "requested_tranche_id": "zt-tranche-005",
+                "requested_scenario": "failure",
+                "required_cli_flags": ["--tranche-id", "--output"],
+                "supported_tranche_ids": [
+                    "zt-tranche-001",
+                    "zt-tranche-002",
+                    "zt-tranche-003",
+                    "zt-tranche-004",
+                    "zt-tranche-014",
+                    "zt-tranche-024",
+                    "zt-tranche-047",
+                    "zt-tranche-070",
+                ],
+                "requested_tranche_supported": False,
+                "unsupported_tranche_fail_closed": True,
+                "status": "missing-tranche-case",
+            },
+            readiness["planned_runner_selection_contract"],
+        )
+        self.assertEqual(
+            {
                 "path": "integration/scripts/tranche-005.sh",
                 "present": False,
                 "status": "missing",
@@ -101,7 +123,7 @@ class Tranche005PlanTest(unittest.TestCase):
         )
 
     def test_negative_mutations_are_rejected(self) -> None:
-        self.assertEqual(24, len(self.fixture["mutations"]))
+        self.assertEqual(27, len(self.fixture["mutations"]))
         for mutation in self.fixture["mutations"]:
             with self.subTest(mutation=mutation["id"]):
                 candidate = copy.deepcopy(self.document)
