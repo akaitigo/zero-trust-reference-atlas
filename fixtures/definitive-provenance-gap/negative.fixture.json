@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-definitive-provenance-gap-negative-v1",
+  "mutations": [
+    {"id": "claim-complete", "field": "status", "value": "complete", "expected_error": "provenance gap status mismatch"},
+    {"id": "grant-completion-effect", "field": "completion_effect", "value": "definitive", "expected_error": "completion effect must remain none"},
+    {"id": "grant-semantic-credit", "field": "promotion.semantic_credit", "value": 1, "expected_error": "semantic credit must remain zero"},
+    {"id": "promote-bounded-provenance", "field": "bounded_artifact_provenance.provenance_entries_count_as_definitive_closure", "value": true, "expected_error": "bounded provenance must not count as definitive closure"},
+    {"id": "publish-root-inventory", "field": "definitive_denominator.root_surface_inventory_published", "value": true, "expected_error": "root Surface Inventory must remain unpublished"},
+    {"id": "invent-human-review", "field": "definitive_denominator.human_reviewed", "value": 1, "expected_error": "Authority denominator mismatch"},
+    {"id": "invent-authority-atomic-row", "field": "definitive_denominator.authority_atomic_rows", "value": 1, "expected_error": "Definitive denominator mismatch"},
+    {"id": "invent-completion-eligible-row", "field": "definitive_denominator.completion_eligible_rows", "value": 1, "expected_error": "Definitive denominator mismatch"},
+    {"id": "claim-tranche-runtime", "field": "definitive_denominator.next_tranche_runtime_executed", "value": true, "expected_error": "next tranche must remain unexecuted"},
+    {"id": "shrink-variant-denominator", "field": "definitive_denominator.required_variant_execution_cells", "value": 1819, "expected_error": "Definitive denominator mismatch"},
+    {"id": "remove-gap", "field": "gaps", "operation": "remove-last", "expected_error": "provenance gap set mismatch"}
+  ]
+}
