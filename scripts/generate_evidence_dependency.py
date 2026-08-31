@@ -908,6 +908,9 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
         return "derived-evidence", [
             "source.authority-inventory",
             "source.control-plane-config",
+            "source.identity-device-workload",
+            "source.openfga-enforcement-lane",
+            "harness.dedicated-runtime",
             "harness.tranche-005-plan",
             "runtime.go-container-toolchain",
             "profile.container",

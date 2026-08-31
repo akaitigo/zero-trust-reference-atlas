@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,15 @@ SCHEMA = "schemas/tranche-runtime-plan.schema.json"
 FIXTURE = "fixtures/tranche-005/plan-negative.fixture.json"
 TRANCHE_ID = "zt-tranche-005"
 PROFILES = ["keycloak-opa-envoy-otel", "keycloak-openfga-envoy-otel"]
+BEHAVIORS = [
+    "data.in-transit",
+    "device.inventory-binding",
+    "device.posture-outage",
+    "device.quarantine-remediation",
+]
+RUNNER = "cmd/ztdedicated/main.go"
+REPORTER = "scripts/report_dedicated_tranche.py"
+HARNESS = "integration/scripts/tranche-005.sh"
 ORACLES = {
     "data.in-transit": {
         "assertions": [
@@ -65,6 +75,63 @@ def binding(relative: str) -> dict[str, str]:
 
 def load_json(relative: str) -> dict[str, Any]:
     return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+
+def runtime_readiness() -> dict[str, Any]:
+    runner = (ROOT / RUNNER).read_text(encoding="utf-8")
+    runner_accepts = re.search(r'case\s+[^\n]*"zt-tranche-005"', runner) is not None
+    harness_present = (ROOT / HARNESS).is_file() and not (ROOT / HARNESS).is_symlink()
+    handlers = [
+        {"behavior_id": behavior_id, "implemented": f'case "{behavior_id}":' in runner}
+        for behavior_id in BEHAVIORS
+    ]
+    blockers = []
+    if not runner_accepts:
+        blockers.append(
+            {
+                "id": "gap.tranche-005.runner-selection",
+                "path": RUNNER,
+                "required": "zt-tranche-005をfailure Scenarioとして明示受理するrunner選択",
+            }
+        )
+    if not harness_present:
+        blockers.append(
+            {
+                "id": "gap.tranche-005.harness",
+                "path": HARNESS,
+                "required": "隔離compose起動からatomic reporterまでを固定する専用Harness",
+            }
+        )
+    missing_handlers = [item["behavior_id"] for item in handlers if not item["implemented"]]
+    if missing_handlers:
+        blockers.append(
+            {
+                "id": "gap.tranche-005.dedicated-handlers",
+                "path": RUNNER,
+                "required": "4 Behavior固有の刺激・Oracle・回復検証handler",
+                "behavior_ids": missing_handlers,
+            }
+        )
+    ready = runner_accepts and harness_present and not missing_handlers
+    compose = yaml.safe_load((ROOT / "integration/compose.yaml").read_text(encoding="utf-8"))
+    return {
+        "ready": ready,
+        "runner_accepts_tranche": runner_accepts,
+        "harness_present": harness_present,
+        "dedicated_surface_handlers": handlers,
+        "blockers": blockers,
+        "execution_route": {
+            "harness_path": HARNESS,
+            "runner_path": RUNNER,
+            "reporter_path": REPORTER,
+            "compose_path": "integration/compose.yaml",
+            "compose_project": "zero-trust-definitive-lab",
+            "required_services": list(compose["services"]),
+            "runner_command": "go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output <staging-directory>",
+            "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
+            "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005",
+        },
+    }
 
 
 def build_document() -> dict[str, Any]:
@@ -127,7 +194,13 @@ def build_document() -> dict[str, Any]:
             "prior_tranche_contract": binding("evidence/contracts/tranche-004.contract.json"),
             "reference_system": binding("integration/reference-system.yaml"),
             "compose_definition": binding("integration/compose.yaml"),
+            "dedicated_runtime_runner": binding(RUNNER),
+            "dedicated_tranche_reporter": binding(REPORTER),
+            "identity_device_runtime": binding("cmd/ztcomponent/main.go"),
+            "opa_policy": binding("integration/opa/zero_trust.rego"),
+            "openfga_contract": binding("integration/openfga/README.md"),
         },
+        "runtime_readiness": runtime_readiness(),
         "counts": {
             "behavior_rows": 4,
             "variant_profiles": 2,

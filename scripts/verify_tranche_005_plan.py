@@ -45,6 +45,23 @@ def verify_document(candidate: dict[str, Any]) -> None:
     if candidate.get("human_review_performed") is not False:
         raise RuntimeError("Human Review must remain unperformed")
 
+    readiness = candidate.get("runtime_readiness", {})
+    expected_readiness = expected["runtime_readiness"]
+    if readiness.get("ready") != expected_readiness["ready"]:
+        raise RuntimeError("runtime readiness mismatch")
+    if readiness.get("runner_accepts_tranche") != expected_readiness["runner_accepts_tranche"]:
+        raise RuntimeError("runner support mismatch")
+    if readiness.get("harness_present") != expected_readiness["harness_present"]:
+        raise RuntimeError("harness readiness mismatch")
+    if readiness.get("dedicated_surface_handlers") != expected_readiness["dedicated_surface_handlers"]:
+        raise RuntimeError("dedicated handler readiness mismatch")
+    if readiness.get("blockers") != expected_readiness["blockers"]:
+        raise RuntimeError("readiness blocker contract mismatch")
+    if readiness.get("execution_route") != expected_readiness["execution_route"]:
+        raise RuntimeError("execution route mismatch")
+    if readiness != expected_readiness:
+        raise RuntimeError("runtime readiness projection mismatch")
+
     counts = candidate.get("counts", {})
     if counts != expected["counts"]:
         raise RuntimeError("cell denominator mismatch")
@@ -96,7 +113,11 @@ def main() -> int:
     args = parser.parse_args()
     candidate = json.loads(Path(args.input).read_text(encoding="utf-8"))
     verify_document(candidate)
-    print("tranche-005計画契約検証済み: cells=8 open=8 runtime=false completion-effect=none")
+    readiness = candidate["runtime_readiness"]
+    print(
+        "tranche-005計画契約検証済み: "
+        f"cells=8 open=8 runtime=false ready={str(readiness['ready']).lower()} blockers={len(readiness['blockers'])}"
+    )
     return 0
 
 

@@ -12,6 +12,13 @@
     {"id": "remove-required-artifact", "field": "cells.0.required_artifacts", "value": ["token", "decision", "log", "trace"], "expected_error": "required artifact contract mismatch"},
     {"id": "collapse-oracle-identity", "field": "cells.1.oracle.id", "value_from": "cells.0.oracle.id", "expected_error": "oracle identity mismatch"},
     {"id": "shrink-cell-denominator", "field": "cells", "operation": "remove-last", "expected_error": "cell denominator mismatch"},
-    {"id": "invent-authority-binding", "field": "cells.0.authority_atomic_binding", "value": "anchor-invented", "expected_error": "Authority atomic binding must remain absent"}
+    {"id": "invent-authority-binding", "field": "cells.0.authority_atomic_binding", "value": "anchor-invented", "expected_error": "Authority atomic binding must remain absent"},
+    {"id": "claim-runtime-ready", "field": "runtime_readiness.ready", "value": true, "expected_error": "runtime readiness mismatch"},
+    {"id": "claim-runner-support", "field": "runtime_readiness.runner_accepts_tranche", "value": true, "expected_error": "runner support mismatch"},
+    {"id": "claim-harness-present", "field": "runtime_readiness.harness_present", "value": true, "expected_error": "harness readiness mismatch"},
+    {"id": "claim-handler-implemented", "field": "runtime_readiness.dedicated_surface_handlers.0.implemented", "value": true, "expected_error": "dedicated handler readiness mismatch"},
+    {"id": "drop-readiness-blocker", "field": "runtime_readiness.blockers", "operation": "remove-last", "expected_error": "readiness blocker contract mismatch"},
+    {"id": "shrink-compose-service-scope", "field": "runtime_readiness.execution_route.required_services", "operation": "remove-last", "expected_error": "execution route mismatch"},
+    {"id": "reuse-prior-evidence-root", "field": "runtime_readiness.execution_route.evidence_root", "value": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004", "expected_error": "execution route mismatch"}
   ]
 }

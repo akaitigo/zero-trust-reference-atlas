@@ -40,14 +40,21 @@ class Tranche005PlanTest(unittest.TestCase):
         self.assertEqual(8, self.document["counts"]["runtime_gap_cells"])
         self.assertEqual(0, self.document["counts"]["runtime_closed_cells"])
         self.assertEqual("none", self.document["completion_effect"])
+        readiness = self.document["runtime_readiness"]
+        self.assertFalse(readiness["ready"])
+        self.assertFalse(readiness["runner_accepts_tranche"])
+        self.assertFalse(readiness["harness_present"])
+        self.assertEqual(4, len(readiness["dedicated_surface_handlers"]))
+        self.assertTrue(all(not item["implemented"] for item in readiness["dedicated_surface_handlers"]))
+        self.assertEqual(3, len(readiness["blockers"]))
 
     def test_negative_mutations_are_rejected(self) -> None:
-        self.assertEqual(11, len(self.fixture["mutations"]))
+        self.assertEqual(18, len(self.fixture["mutations"]))
         for mutation in self.fixture["mutations"]:
             with self.subTest(mutation=mutation["id"]):
                 candidate = copy.deepcopy(self.document)
                 if mutation.get("operation") == "remove-last":
-                    candidate[mutation["field"]].pop()
+                    lookup(candidate, mutation["field"]).pop()
                 else:
                     value = lookup(candidate, mutation["value_from"]) if "value_from" in mutation else mutation["value"]
                     assign(candidate, mutation["field"], value)

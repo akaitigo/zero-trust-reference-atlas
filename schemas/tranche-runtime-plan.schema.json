@@ -16,6 +16,7 @@
     "semantic_credit",
     "completion_effect",
     "bindings",
+    "runtime_readiness",
     "counts",
     "cells"
   ],
@@ -31,6 +32,68 @@
     "semantic_credit": {"const": 0},
     "completion_effect": {"const": "none"},
     "bindings": {"type": "object"},
+    "runtime_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready",
+        "runner_accepts_tranche",
+        "harness_present",
+        "dedicated_surface_handlers",
+        "blockers",
+        "execution_route"
+      ],
+      "properties": {
+        "ready": {"type": "boolean"},
+        "runner_accepts_tranche": {"type": "boolean"},
+        "harness_present": {"type": "boolean"},
+        "dedicated_surface_handlers": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["behavior_id", "implemented"],
+            "properties": {
+              "behavior_id": {"type": "string"},
+              "implemented": {"type": "boolean"}
+            }
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "minItems": 0,
+          "items": {"type": "object"}
+        },
+        "execution_route": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "harness_path",
+            "runner_path",
+            "reporter_path",
+            "compose_path",
+            "compose_project",
+            "required_services",
+            "runner_command",
+            "reporter_command",
+            "evidence_root"
+          ],
+          "properties": {
+            "harness_path": {"const": "integration/scripts/tranche-005.sh"},
+            "runner_path": {"const": "cmd/ztdedicated/main.go"},
+            "reporter_path": {"const": "scripts/report_dedicated_tranche.py"},
+            "compose_path": {"const": "integration/compose.yaml"},
+            "compose_project": {"const": "zero-trust-definitive-lab"},
+            "required_services": {"type": "array", "minItems": 12, "uniqueItems": true, "items": {"type": "string"}},
+            "runner_command": {"type": "string", "minLength": 1},
+            "reporter_command": {"type": "string", "minLength": 1},
+            "evidence_root": {"const": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"}
+          }
+        }
+      }
+    },
     "counts": {"type": "object"},
     "cells": {"type": "array", "minItems": 8, "maxItems": 8}
   }
