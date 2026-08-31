@@ -42,6 +42,7 @@
         "dedicated_surface_handlers",
         "blockers",
         "execution_route",
+        "planned_harness_contract",
         "execution_prerequisites"
       ],
       "properties": {
@@ -91,6 +92,37 @@
             "runner_command": {"type": "string", "minLength": 1},
             "reporter_command": {"type": "string", "minLength": 1},
             "evidence_root": {"const": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"}
+          }
+        },
+        "planned_harness_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "present", "status", "required_phases", "publish_contract"],
+          "properties": {
+            "path": {"const": "integration/scripts/tranche-005.sh"},
+            "present": {"type": "boolean"},
+            "status": {"type": "string", "enum": ["missing", "present-unverified"]},
+            "required_phases": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            },
+            "publish_contract": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "atomic_publish_required",
+                "retain_prior_success_on_failure",
+                "mixed-generation_forbidden"
+              ],
+              "properties": {
+                "atomic_publish_required": {"const": true},
+                "retain_prior_success_on_failure": {"const": true},
+                "mixed-generation_forbidden": {"const": true}
+              }
+            }
           }
         },
         "execution_prerequisites": {

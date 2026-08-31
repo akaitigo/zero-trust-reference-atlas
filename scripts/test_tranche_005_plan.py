@@ -49,6 +49,27 @@ class Tranche005PlanTest(unittest.TestCase):
         self.assertEqual(3, len(readiness["blockers"]))
         self.assertEqual(
             {
+                "path": "integration/scripts/tranche-005.sh",
+                "present": False,
+                "status": "missing",
+                "required_phases": [
+                    "preflight-capacity-report",
+                    "compose-up",
+                    "service-health-check",
+                    "dedicated-runner-execution",
+                    "atomic-reporter-publication",
+                    "compose-down",
+                ],
+                "publish_contract": {
+                    "atomic_publish_required": True,
+                    "retain_prior_success_on_failure": True,
+                    "mixed-generation_forbidden": True,
+                },
+            },
+            readiness["planned_harness_contract"],
+        )
+        self.assertEqual(
+            {
                 "heavy_runtime_allowed_now": False,
                 "preflight_status": "blocked",
                 "compose_start_requires_explicit_slot": True,
@@ -80,7 +101,7 @@ class Tranche005PlanTest(unittest.TestCase):
         )
 
     def test_negative_mutations_are_rejected(self) -> None:
-        self.assertEqual(22, len(self.fixture["mutations"]))
+        self.assertEqual(24, len(self.fixture["mutations"]))
         for mutation in self.fixture["mutations"]:
             with self.subTest(mutation=mutation["id"]):
                 candidate = copy.deepcopy(self.document)

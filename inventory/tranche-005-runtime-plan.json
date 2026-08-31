@@ -12,11 +12,11 @@
   "bindings": {
     "schema": {
       "path": "schemas/tranche-runtime-plan.schema.json",
-      "digest": "sha256:3258b02beaf2b16eac0231604d1bf8f83698adf553c8f8a9b07d6458a5285a34"
+      "digest": "sha256:7287bea3b0220794230b918ac4de86dce944439e8399e2bac75309a9a81c890c"
     },
     "negative_fixture": {
       "path": "fixtures/tranche-005/plan-negative.fixture.json",
-      "digest": "sha256:3e76caab1c6766745d2a6417f2340a11cade8e5e1a2c9cd0773e78e2697b373e"
+      "digest": "sha256:7781e5f63a2662dbc579193fb77e4f1430112e45a7fda45db2dedbe9928aab7d"
     },
     "closure_plan": {
       "path": "evidence/scenarios/closure-plan.json",
@@ -135,6 +135,24 @@
       "runner_command": "go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output <staging-directory>",
       "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
       "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"
+    },
+    "planned_harness_contract": {
+      "path": "integration/scripts/tranche-005.sh",
+      "present": false,
+      "status": "missing",
+      "required_phases": [
+        "preflight-capacity-report",
+        "compose-up",
+        "service-health-check",
+        "dedicated-runner-execution",
+        "atomic-reporter-publication",
+        "compose-down"
+      ],
+      "publish_contract": {
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true,
+        "mixed-generation_forbidden": true
+      }
     },
     "execution_prerequisites": {
       "heavy_runtime_allowed_now": false,

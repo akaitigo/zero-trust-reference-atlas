@@ -20,6 +20,8 @@
     {"id": "drop-readiness-blocker", "field": "runtime_readiness.blockers", "operation": "remove-last", "expected_error": "readiness blocker contract mismatch"},
     {"id": "shrink-compose-service-scope", "field": "runtime_readiness.execution_route.required_services", "operation": "remove-last", "expected_error": "execution route mismatch"},
     {"id": "reuse-prior-evidence-root", "field": "runtime_readiness.execution_route.evidence_root", "value": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004", "expected_error": "execution route mismatch"},
+    {"id": "claim-harness-contract-ready", "field": "runtime_readiness.planned_harness_contract.status", "value": "present-unverified", "expected_error": "planned harness contract mismatch"},
+    {"id": "drop-harness-phase", "field": "runtime_readiness.planned_harness_contract.required_phases", "operation": "remove-last", "expected_error": "planned harness contract mismatch"},
     {"id": "authorize-heavy-runtime-now", "field": "runtime_readiness.execution_prerequisites.heavy_runtime_allowed_now", "value": true, "expected_error": "execution prerequisite mismatch"},
     {"id": "claim-preflight-ready", "field": "runtime_readiness.execution_prerequisites.preflight_status", "value": "ready", "expected_error": "execution prerequisite mismatch"},
     {"id": "drop-preflight-blocker", "field": "runtime_readiness.execution_prerequisites.blocked_reasons", "operation": "remove-last", "expected_error": "execution prerequisite mismatch"},

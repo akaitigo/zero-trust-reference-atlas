@@ -131,6 +131,24 @@ def runtime_readiness() -> dict[str, Any]:
             "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
             "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005",
         },
+        "planned_harness_contract": {
+            "path": HARNESS,
+            "present": harness_present,
+            "status": "missing" if not harness_present else "present-unverified",
+            "required_phases": [
+                "preflight-capacity-report",
+                "compose-up",
+                "service-health-check",
+                "dedicated-runner-execution",
+                "atomic-reporter-publication",
+                "compose-down",
+            ],
+            "publish_contract": {
+                "atomic_publish_required": True,
+                "retain_prior_success_on_failure": True,
+                "mixed-generation_forbidden": True,
+            },
+        },
         "execution_prerequisites": {
             "heavy_runtime_allowed_now": False,
             "preflight_status": "blocked",
