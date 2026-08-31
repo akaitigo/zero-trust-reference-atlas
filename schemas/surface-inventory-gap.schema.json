@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/zero-trust-reference-atlas/schemas/surface-inventory-gap.schema.json",
+  "title": "Zero Trust surface inventory gap staging",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "atlas_id",
+    "epoch",
+    "status",
+    "root_inventory",
+    "authority_bindings",
+    "denominator",
+    "verification_gap",
+    "runtime_progress",
+    "depth_parity_gap",
+    "completion_policy",
+    "gap_reason"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "zero-trust-surface-inventory-gap-v1"},
+    "atlas_id": {"const": "zero-trust-reference-atlas"},
+    "epoch": {"const": "2026-08-28"},
+    "status": {"const": "incomplete-human-review-and-runtime-gaps"},
+    "root_inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "published", "publication_condition"],
+      "properties": {
+        "path": {"const": "surface.inventory.yaml"},
+        "published": {"const": false},
+        "publication_condition": {"const": "at-least-one-human-reviewed-final-authority-surface-artifact-and-item"}
+      }
+    },
+    "authority_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["body_inventory", "review_queue", "decisions"],
+      "properties": {
+        "body_inventory": {"$ref": "#/$defs/binding"},
+        "review_queue": {"$ref": "#/$defs/binding"},
+        "decisions": {"$ref": "#/$defs/binding"}
+      }
+    },
+    "denominator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eligible_documents",
+        "raw_anchors",
+        "pending_human",
+        "human_reviewed",
+        "included",
+        "excluded",
+        "promoted_inventory_items",
+        "unclassified_pending"
+      ],
+      "properties": {
+        "eligible_documents": {"type": "integer", "minimum": 1},
+        "raw_anchors": {"type": "integer", "minimum": 1},
+        "pending_human": {"type": "integer", "minimum": 1},
+        "human_reviewed": {"const": 0},
+        "included": {"const": 0},
+        "excluded": {"const": 0},
+        "promoted_inventory_items": {"const": 0},
+        "unclassified_pending": {"type": "integer", "minimum": 1}
+      }
+    },
+    "verification_gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_candidate",
+        "latest_read_only_runtime_contract",
+        "next_runtime_plan",
+        "matrix",
+        "scenario_index",
+        "closure_plan",
+        "matrix_rows",
+        "required_rows",
+        "runtime_closed_rows",
+        "runtime_gap_rows",
+        "required_variant_execution_cells",
+        "closed_variant_execution_cells",
+        "variant_execution_gaps",
+        "authority_atomic_rows",
+        "completion_eligible_rows",
+        "planned_rows",
+        "completion_effect"
+      ],
+      "properties": {
+        "root_candidate": {"$ref": "#/$defs/binding"},
+        "latest_read_only_runtime_contract": {"$ref": "#/$defs/binding"},
+        "next_runtime_plan": {"$ref": "#/$defs/binding"},
+        "matrix": {"$ref": "#/$defs/binding"},
+        "scenario_index": {"$ref": "#/$defs/binding"},
+        "closure_plan": {"$ref": "#/$defs/binding"},
+        "matrix_rows": {"const": 910},
+        "required_rows": {"const": 910},
+        "runtime_closed_rows": {"type": "integer", "minimum": 0, "maximum": 910},
+        "runtime_gap_rows": {"type": "integer", "minimum": 0, "maximum": 910},
+        "required_variant_execution_cells": {"const": 1820},
+        "closed_variant_execution_cells": {"type": "integer", "minimum": 0, "maximum": 1820},
+        "variant_execution_gaps": {"type": "integer", "minimum": 0, "maximum": 1820},
+        "authority_atomic_rows": {"const": 0},
+        "completion_eligible_rows": {"const": 0},
+        "planned_rows": {"type": "integer", "minimum": 0, "maximum": 910},
+        "completion_effect": {"const": "none"}
+      }
+    },
+    "runtime_progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "latest_read_only_contract_id",
+        "next_tranche_id",
+        "next_tranche_status",
+        "next_tranche_required_cells",
+        "runtime_execution_performed",
+        "compose_started",
+        "semantic_credit",
+        "completion_effect"
+      ],
+      "properties": {
+        "latest_read_only_contract_id": {"const": "zero-trust-tranche-004-contract-v1"},
+        "next_tranche_id": {"const": "zt-tranche-005"},
+        "next_tranche_status": {"const": "planned-runtime-required"},
+        "next_tranche_required_cells": {"const": 8},
+        "runtime_execution_performed": {"const": false},
+        "compose_started": {"const": false},
+        "semantic_credit": {"const": 0},
+        "completion_effect": {"const": "none"}
+      }
+    },
+    "depth_parity_gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document", "completion_status", "rows", "completion_effect"],
+      "properties": {
+        "document": {"$ref": "#/$defs/binding"},
+        "completion_status": {"const": "incomplete"},
+        "rows": {"const": 0},
+        "completion_effect": {"const": "none"}
+      }
+    },
+    "completion_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "machine_proposals_are_inventory_items",
+        "target_counts_contribute_to_surface_completeness",
+        "raw_anchor_counts_contribute_to_depth",
+        "human_decision_required_for_promotion",
+        "root_inventory_schema_complete",
+        "root_inventory_completion_effect"
+      ],
+      "properties": {
+        "machine_proposals_are_inventory_items": {"const": false},
+        "target_counts_contribute_to_surface_completeness": {"const": false},
+        "raw_anchor_counts_contribute_to_depth": {"const": false},
+        "human_decision_required_for_promotion": {"const": true},
+        "root_inventory_schema_complete": {"const": false},
+        "root_inventory_completion_effect": {"const": "none"}
+      }
+    },
+    "gap_reason": {"type": "string", "minLength": 20}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "digest"],
+      "properties": {
+        "path": {"type": "string", "minLength": 2},
+        "digest": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

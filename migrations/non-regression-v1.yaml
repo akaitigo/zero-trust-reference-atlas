@@ -32,7 +32,7 @@ additive_definitive_contract:
   evidence_dependency_graph: evidence/dependency-graph.json
   evidence_dependency_baseline:
     path: baseline/evidence-dependency-v1.json
-    digest: sha256:aafdcc39d3c52d53c5642f3ba52cf77cb65c942d5befa6a0b96e5e3503cfb7bc
+    digest: sha256:ac8fd716000640d06952cde52a91543915adc11ce622353c1995af47ef290373
   closure_progress_baseline:
     path: baseline/scenario-closure-progress-v1.json
     digest: sha256:37d76d0590a12a2fd8bedbb54bd108eed15b9024d6dbf3a63c18be15bc34d6f3
@@ -45,6 +45,7 @@ additive_definitive_contract:
     maximum_pattern_rows_per_tranche: 4
   negative_fixtures:
     - input-change-digest-only
+    - input-contract-shrink
     - output-omission
     - output-relocation
     - proof-structure-shrink

@@ -330,7 +330,7 @@ func checkEvidenceDependencyAddition(root string) error {
 		return err
 	}
 	fixtures, _ := addition["negative_fixtures"].([]any)
-	if len(fixtures) != 7 {
+	if len(fixtures) != 8 {
 		return fmt.Errorf("Evidence Dependency negative fixture数が不正です: %d", len(fixtures))
 	}
 	for _, raw := range fixtures {

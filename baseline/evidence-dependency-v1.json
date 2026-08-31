@@ -302,10 +302,13 @@
       "id": "harness.gap-staging",
       "kind": "harness",
       "members": [
+        "fixtures/surface-inventory-gap/negative.fixture.json",
+        "schemas/surface-inventory-gap.schema.json",
         "scripts/generate_gap_staging.py",
+        "scripts/verify_surface_inventory_gap.py",
         "scripts/test_surface_inventory_gap.py"
       ],
-      "baseline_digest": "sha256:e5bb3f2dbb99547aaa3a6c4b1eaacc4f59cef809fcabbd72dcf8e5894491c4ad"
+      "baseline_digest": "sha256:2dbe1e87be9b98efd3384d3bc08fba65a966fef2b85db99d0c59511ee23c2e65"
     },
     {
       "id": "harness.tranche-004-contract",

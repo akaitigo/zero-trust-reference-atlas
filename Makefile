@@ -52,6 +52,7 @@ gap-staging:
 
 gap-staging-check:
 	python3 scripts/generate_gap_staging.py --check
+	python3 scripts/verify_surface_inventory_gap.py
 
 surface-inventory-gap-test:
 	python3 scripts/test_surface_inventory_gap.py

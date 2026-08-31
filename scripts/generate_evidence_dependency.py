@@ -167,7 +167,10 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "id": "harness.gap-staging",
         "kind": "harness",
         "members": [
+            "schemas/surface-inventory-gap.schema.json",
+            "fixtures/surface-inventory-gap/negative.fixture.json",
             "scripts/generate_gap_staging.py",
+            "scripts/verify_surface_inventory_gap.py",
             "scripts/test_surface_inventory_gap.py",
         ],
     },
@@ -1126,7 +1129,18 @@ def valid_rerun_entry(
     return actual_outputs == expected_outputs
 
 
-def ancestor_inputs(node_id: str, outputs: dict[str, dict[str, Any]], input_ids: set[str], visiting: set[str] | None = None) -> set[str]:
+def ancestor_inputs(
+    node_id: str,
+    outputs: dict[str, dict[str, Any]],
+    input_ids: set[str],
+    visiting: set[str] | None = None,
+    cache: dict[str, frozenset[str]] | None = None,
+) -> set[str]:
+    if cache is None:
+        cache = {}
+    cached = cache.get(node_id)
+    if cached is not None:
+        return set(cached)
     visiting = visiting or set()
     if node_id in visiting:
         raise RuntimeError(f"Evidence dependency cycle: {node_id}")
@@ -1136,8 +1150,9 @@ def ancestor_inputs(node_id: str, outputs: dict[str, dict[str, Any]], input_ids:
         if dep in input_ids:
             result.add(dep)
         else:
-            result.update(ancestor_inputs(dep, outputs, input_ids, visiting))
+            result.update(ancestor_inputs(dep, outputs, input_ids, visiting, cache))
     visiting.remove(node_id)
+    cache[node_id] = frozenset(result)
     return result
 
 
@@ -1189,7 +1204,11 @@ def validate_baseline(baseline: dict[str, Any], index: dict[str, Any], plan: dic
     baseline_inputs = {item["id"]: item for item in baseline["inputs"]}
     for group in INPUT_GROUPS:
         item = baseline_inputs.get(group["id"])
-        if item is None or item["kind"] != group["kind"] or item["members"] != group["members"]:
+        if item is None or item["kind"] != group["kind"]:
+            raise RuntimeError(f"Evidence dependency input contractが縮小・変更されました: {group['id']}")
+        baseline_members = set(item["members"])
+        current_members = set(group["members"])
+        if not baseline_members.issubset(current_members):
             raise RuntimeError(f"Evidence dependency input contractが縮小・変更されました: {group['id']}")
     missing = set(baseline["required_output_paths"]) - set(output_paths)
     if missing:
@@ -1221,6 +1240,7 @@ def validate_baseline(baseline: dict[str, Any], index: dict[str, Any], plan: dic
 
 def build_graph(baseline: dict[str, Any], output_paths: list[str]) -> dict[str, Any]:
     baseline_inputs = {item["id"]: item for item in baseline["inputs"]}
+    ancestor_cache: dict[str, frozenset[str]] = {}
     inputs = []
     changed_ids: set[str] = set()
     for group in INPUT_GROUPS:
@@ -1247,7 +1267,7 @@ def build_graph(baseline: dict[str, Any], output_paths: list[str]) -> dict[str, 
     ledger_entries = {entry["id"]: entry for entry in load_rerun_ledger()["runs"] if isinstance(entry, dict) and "id" in entry}
     valid_runs: dict[str, bool] = {}
     for output in outputs_by_id.values():
-        ancestors = ancestor_inputs(output["id"], outputs_by_id, input_ids)
+        ancestors = ancestor_inputs(output["id"], outputs_by_id, input_ids, cache=ancestor_cache)
         run_outputs[output["run_id"]].append(output["id"])
         run_inputs[output["run_id"]].update(ancestors)
     for run_id in RUNS:

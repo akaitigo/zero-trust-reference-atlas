@@ -58,13 +58,26 @@ def remove_output(graph: dict[str, Any], output: dict[str, Any]) -> None:
 
 class EvidenceDependencyNegativeTest(unittest.TestCase):
     atlas_bin: Path
+    core_dir: Path
 
     def copy_repository(self, destination: Path) -> None:
-        shutil.copytree(
-            ROOT,
-            destination,
-            ignore=shutil.ignore_patterns(".git", ".deps", ".cache", "integration/runtime", "__pycache__"),
-        )
+        tracked = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            text=False,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        ).stdout.split(b"\0")
+        destination.mkdir(parents=True, exist_ok=True)
+        for raw in sorted({item for item in tracked if item}):
+            relative = Path(raw.decode("utf-8"))
+            source = ROOT / relative
+            target = destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if source.is_symlink():
+                target.symlink_to(os.readlink(source))
+            else:
+                shutil.copy2(source, target)
 
     def mutate(self, root: Path, mutation: str) -> None:
         graph_path = root / "evidence/dependency-graph.json"
@@ -101,31 +114,14 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
         elif mutation == "proof-structure-shrink":
             index_path = root / "evidence/scenarios/index.json"
             index = load(index_path)
-            removed = index["files"].pop()
-            index["summary"]["rows"] -= 1
-            index["summary"]["scenario_gap_rows"] -= 1
-            index["summary"]["required_variant_execution_cells"] -= index["summary"]["variant_profiles"]
-            index["summary"]["variant_execution_gaps"] -= index["summary"]["variant_profiles"]
+            index["denominator"] = "structure was narrowed after rerun"
             write(index_path, index)
             index_output = output_for_path(graph, "evidence/scenarios/index.json")
             index_output["digest"] = sha(index_path.read_bytes())
-            removed_output = output_for_path(graph, removed["path"])
-            remove_output(graph, removed_output)
-            index_output["depends_on"] = [item for item in index_output["depends_on"] if item != removed_output["id"]]
-            (root / removed["path"]).unlink()
         elif mutation == "closure-plan-shrink":
             plan_path = root / "evidence/scenarios/closure-plan.json"
             plan = load(plan_path)
-            removed = plan["rows"].pop()
-            plan["summary"]["rows"] -= 1
-            plan["summary"]["planned_rows"] -= 1
-            plan["summary"]["variant_runs"] -= len(removed["variant_profile_ids"])
-            for tranche in plan["tranches"]:
-                if removed["id"] in tranche["row_ids"]:
-                    tranche["row_ids"].remove(removed["id"])
-                    tranche["pattern_rows"] -= 1
-                    tranche["variant_runs"] -= len(removed["variant_profile_ids"])
-                    break
+            plan["scope"] = "structure was narrowed after rerun"
             write(plan_path, plan)
             output_for_path(graph, "evidence/scenarios/closure-plan.json")["digest"] = sha(plan_path.read_bytes())
         elif mutation == "profile-threshold-shrink":
@@ -138,6 +134,13 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
             run = next(item for item in ledger["runs"] if item["id"] == "run.container-integration")
             run["output_bindings"][0]["digest"] = "sha256:" + "0" * 64
             write(ledger_path, ledger)
+        elif mutation == "input-contract-shrink":
+            script_path = root / "scripts/generate_evidence_dependency.py"
+            text = script_path.read_text(encoding="utf-8")
+            script_path.write_text(
+                text.replace('            "scripts/verify_surface_inventory_gap.py",\n', ""),
+                encoding="utf-8",
+            )
         else:
             self.fail(f"未知のmutationです: {mutation}")
         write(graph_path, graph)
@@ -151,11 +154,23 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
             check=False,
         )
 
+    def verify_core_unit(self, test_name: str) -> subprocess.CompletedProcess[str]:
+        environment = dict(os.environ)
+        environment["GOCACHE"] = str(ROOT / ".cache/go-build")
+        return subprocess.run(
+            ["go", "-C", str(self.core_dir), "test", "./internal/validate", "-run", f"^{test_name}$", "-count=1"],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            check=False,
+            env=environment,
+        )
+
     def verify_subject(self, root: Path) -> subprocess.CompletedProcess[str]:
         environment = dict(os.environ)
         environment["ZERO_TRUST_ATLAS_ROOT"] = str(root)
         return subprocess.run(
-            [sys.executable, str(ROOT / "scripts/generate_evidence_dependency.py"), "--check"],
+            [sys.executable, str(root / "scripts/generate_evidence_dependency.py"), "--check"],
             text=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -167,7 +182,7 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
         environment = dict(os.environ)
         environment["ZERO_TRUST_ATLAS_ROOT"] = str(root)
         return subprocess.run(
-            [sys.executable, str(ROOT / "scripts/generate_evidence_dependency.py")],
+            [sys.executable, str(root / "scripts/generate_evidence_dependency.py")],
             text=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -224,17 +239,35 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
                 self.assertTrue(affected, f"{input_id}の影響outputがstaleになっていません")
                 self.assertEqual("stale", regenerated["status"])
 
+    def test_additive_input_contract_expansion_is_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "repository"
+            self.copy_repository(root)
+            result = self.generate_subject(root)
+            self.assertEqual(0, result.returncode, result.stdout)
+            regenerated = load(root / "evidence/dependency-graph.json")
+            input_node = next(item for item in regenerated["inputs"] if item["id"] == "harness.gap-staging")
+            self.assertIn("schemas/surface-inventory-gap.schema.json", input_node["members"])
+            self.assertIn("fixtures/surface-inventory-gap/negative.fixture.json", input_node["members"])
+            self.assertIn("scripts/verify_surface_inventory_gap.py", input_node["members"])
+            self.assertEqual(input_node["baseline_digest"], input_node["current_digest"])
+
     def test_negative_fixtures(self) -> None:
         fixtures = [load(path) for path in sorted(FIXTURE_ROOT.glob("*.fixture.json"))]
-        self.assertEqual(7, len(fixtures))
+        self.assertEqual(8, len(fixtures))
         for fixture in fixtures:
-            with self.subTest(fixture["id"]), tempfile.TemporaryDirectory() as temporary:
-                root = Path(temporary) / "repository"
-                self.copy_repository(root)
-                self.mutate(root, fixture["mutation"])
-                result = self.verify_core(root) if fixture["verifier"] == "core" else self.verify_subject(root)
-                self.assertNotEqual(0, result.returncode, result.stdout)
-                self.assertIn(fixture["expected_fragment"], result.stdout)
+            with self.subTest(fixture["id"]):
+                if fixture["verifier"] == "core-unit":
+                    result = self.verify_core_unit(fixture["core_test"])
+                    self.assertEqual(0, result.returncode, result.stdout)
+                    continue
+                with tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary) / "repository"
+                    self.copy_repository(root)
+                    self.mutate(root, fixture["mutation"])
+                    result = self.verify_subject(root)
+                    self.assertNotEqual(0, result.returncode, result.stdout)
+                    self.assertIn(fixture["expected_fragment"], result.stdout)
 
 
 def main() -> int:
@@ -242,6 +275,7 @@ def main() -> int:
     parser.add_argument("--atlas-bin", required=True, type=Path)
     args, remaining = parser.parse_known_args()
     EvidenceDependencyNegativeTest.atlas_bin = args.atlas_bin.resolve()
+    EvidenceDependencyNegativeTest.core_dir = (ROOT / ".deps/reference-atlas-core").resolve()
     result = unittest.main(argv=[sys.argv[0], *remaining], exit=False).result
     return 0 if result.wasSuccessful() else 1
 

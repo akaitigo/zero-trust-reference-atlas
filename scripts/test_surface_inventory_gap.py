@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -10,6 +11,9 @@ from pathlib import Path
 import subprocess
 
 import yaml
+
+import generate_gap_staging as generator
+import verify_surface_inventory_gap as verifier
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +37,18 @@ def load_json(relative: str) -> dict:
     return json.loads((ROOT / relative).read_text(encoding="utf-8"))
 
 
+def assign(target: dict, field: str, value) -> None:
+    parts = field.split(".")
+    current = target
+    for part in parts[:-1]:
+        current = current[int(part)] if isinstance(current, list) else current[part]
+    final = parts[-1]
+    if isinstance(current, list):
+        current[int(final)] = value
+    else:
+        current[final] = value
+
+
 def assert_no_candidate_promotion(inventory: dict) -> None:
     artifact_paths = {
         item.get("path") for item in inventory.get("authority_artifacts", [])
@@ -50,6 +66,9 @@ def main() -> int:
     body = load_json("authority/body-inventory.snapshot.json")
     queue = load_json("authority/review-queue.snapshot.json")
     decisions = load_json("authority/reviews/decisions.json")
+    fixture = load_json("fixtures/surface-inventory-gap/negative.fixture.json")
+
+    verifier.verify_document(copy.deepcopy(gap))
 
     root_inventory = ROOT / gap["root_inventory"]["path"]
     depth_parity = yaml.safe_load((ROOT / "depth.parity.yaml").read_text(encoding="utf-8"))
@@ -78,15 +97,26 @@ def main() -> int:
     for relative, expected in expected_bindings.items():
         assert digest(ROOT / relative) == expected, f"Authority binding digest mismatch: {relative}"
 
-    for candidate_path in sorted(NON_PROMOTABLE_CANDIDATE_PATHS):
+    for promotion in fixture["false_promotions"]:
         false_promotion = dict(unpublished_inventory)
-        false_promotion["authority_artifacts"] = [{"path": candidate_path}]
+        false_promotion["authority_artifacts"] = [{"path": promotion["path"]}]
         try:
             assert_no_candidate_promotion(false_promotion)
-        except AssertionError:
+        except AssertionError as error:
+            assert promotion["expected_error"] in str(error)
             pass
         else:
-            raise AssertionError(f"偽昇格negative fixtureを拒否できない: {candidate_path}")
+            raise AssertionError(f"偽昇格negative fixtureを拒否できない: {promotion['id']}")
+
+    for mutation in fixture["mutations"]:
+        candidate = copy.deepcopy(gap)
+        assign(candidate, mutation["field"], mutation["value"])
+        try:
+            verifier.verify_document(candidate)
+        except RuntimeError as error:
+            assert mutation["expected_error"] in str(error)
+        else:
+            raise AssertionError(f"gap negative fixtureを拒否できない: {mutation['id']}")
 
     queue_summary = queue["summary"]
     denominator = gap["denominator"]
