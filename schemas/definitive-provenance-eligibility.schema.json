@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/zero-trust-reference-atlas/schemas/definitive-provenance-eligibility.schema.json",
+  "title": "Zero Trust definitive provenance eligibility projection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "atlas_id",
+    "status",
+    "artifact_kind",
+    "bindings",
+    "summary",
+    "rows",
+    "completion_effect"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "zero-trust-definitive-provenance-eligibility-v1"},
+    "atlas_id": {"const": "zero-trust-reference-atlas"},
+    "status": {"const": "incomplete-no-completion-eligible-rows"},
+    "artifact_kind": {"const": "non-promotable-row-provenance-projection"},
+    "bindings": {"type": "object"},
+    "summary": {"type": "object"},
+    "rows": {"type": "array", "minItems": 910, "maxItems": 910},
+    "completion_effect": {"const": "none"}
+  }
+}

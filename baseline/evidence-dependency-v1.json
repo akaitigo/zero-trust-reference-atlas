@@ -352,6 +352,18 @@
         "scripts/test_definitive_provenance_gap.py"
       ],
       "baseline_digest": "sha256:c31b790319ee19ef099a10398bc05aed87e257e3c778cca74b0b0c6429a826f9"
+    },
+    {
+      "id": "harness.definitive-provenance-eligibility",
+      "kind": "harness",
+      "members": [
+        "schemas/definitive-provenance-eligibility.schema.json",
+        "fixtures/definitive-provenance-eligibility/negative.fixture.json",
+        "scripts/generate_definitive_provenance_eligibility.py",
+        "scripts/verify_definitive_provenance_eligibility.py",
+        "scripts/test_definitive_provenance_eligibility.py"
+      ],
+      "baseline_digest": "sha256:9bf4bc54d84ef3b3b2b2db638a28f9db136e0413247ed3f8a0631988e739b496"
     }
   ],
   "required_output_paths": [
@@ -1929,6 +1941,7 @@
     "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-070/runtime-artifacts/authentication.oidc-code-pkce/recovery/keycloak-openfga-envoy-otel/trace.json",
     "evidence/scenarios/index.json",
     "inventory/core-v2-root-candidate.json",
+    "inventory/definitive-provenance-eligibility.json",
     "inventory/definitive-provenance-gap.json",
     "inventory/surface-inventory-gap.json",
     "inventory/tranche-005-runtime-plan.json",

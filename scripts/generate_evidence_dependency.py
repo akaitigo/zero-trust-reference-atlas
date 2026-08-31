@@ -214,6 +214,17 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "harness.definitive-provenance-eligibility",
+        "kind": "harness",
+        "members": [
+            "schemas/definitive-provenance-eligibility.schema.json",
+            "fixtures/definitive-provenance-eligibility/negative.fixture.json",
+            "scripts/generate_definitive_provenance_eligibility.py",
+            "scripts/verify_definitive_provenance_eligibility.py",
+            "scripts/test_definitive_provenance_eligibility.py",
+        ],
+    },
+    {
         "id": "harness.closure-progress-nonregression",
         "kind": "harness",
         "members": [
@@ -439,6 +450,18 @@ RUNS = {
         "runtime_identity": {
             "runtime": "python3",
             "profile": "local-bounded-provenance-gap",
+            "human_review_performed": False,
+            "runtime_execution_performed": False,
+        },
+    },
+    "run.definitive-provenance-eligibility": {
+        "execution_kind": "derived",
+        "command": "make definitive-provenance-eligibility definitive-provenance-eligibility-check",
+        "started_at": "2026-08-31T00:00:00Z",
+        "completed_at": "2026-08-31T00:00:00Z",
+        "runtime_identity": {
+            "runtime": "python3",
+            "profile": "local-row-provenance-projection",
             "human_review_performed": False,
             "runtime_execution_performed": False,
         },
@@ -820,7 +843,7 @@ def discover_output_paths() -> list[str]:
         for path in ROOT.glob(pattern):
             if path.is_file() and not path.is_symlink():
                 paths.add(str(path.relative_to(ROOT)))
-    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "inventory/core-v2-root-candidate.json", "inventory/definitive-provenance-gap.json", "inventory/surface-inventory-gap.json", "inventory/tranche-005-runtime-plan.json", "verification.matrix.yaml", "provenance.yaml"})
+    paths.update({"evidence/scenarios/index.json", "evidence/scenarios/closure-plan.json", "inventory/core-v2-root-candidate.json", "inventory/definitive-provenance-eligibility.json", "inventory/definitive-provenance-gap.json", "inventory/surface-inventory-gap.json", "inventory/tranche-005-runtime-plan.json", "verification.matrix.yaml", "provenance.yaml"})
     return sorted(paths)
 
 
@@ -909,6 +932,21 @@ def output_contract(path: str, path_to_id: dict[str, str], proof_ids: list[str])
             path_to_id["evidence/scenarios/closure-plan.json"],
             path_to_id["verification.matrix.yaml"],
         ], "run.definitive-provenance-gap"
+    if path == "inventory/definitive-provenance-eligibility.json":
+        return "derived-evidence", [
+            "source.authority-inventory",
+            "harness.definitive-provenance-eligibility",
+            "runtime.go-container-toolchain",
+            "profile.local",
+            path_to_id["provenance.yaml"],
+            path_to_id["inventory/definitive-provenance-gap.json"],
+            path_to_id["inventory/surface-inventory-gap.json"],
+            path_to_id["inventory/core-v2-root-candidate.json"],
+            path_to_id["inventory/tranche-005-runtime-plan.json"],
+            path_to_id["evidence/scenarios/index.json"],
+            path_to_id["evidence/scenarios/closure-plan.json"],
+            path_to_id["verification.matrix.yaml"],
+        ], "run.definitive-provenance-eligibility"
     if path.startswith("authority/") or path.endswith("authority-body-non-regression.json"):
         return "derived-evidence", authority, "run.authority-audit"
     if path.startswith("evidence/generated/") and not path.endswith("skill-eval.json"):
