@@ -12,11 +12,11 @@
   "bindings": {
     "schema": {
       "path": "schemas/tranche-runtime-plan.schema.json",
-      "digest": "sha256:c2cf83ae03e8d3496fdecdaaf5be921e4a43ec5a5bf9039296a4ba23b84f947e"
+      "digest": "sha256:3258b02beaf2b16eac0231604d1bf8f83698adf553c8f8a9b07d6458a5285a34"
     },
     "negative_fixture": {
       "path": "fixtures/tranche-005/plan-negative.fixture.json",
-      "digest": "sha256:13276ba84a66234d2642b9eb834e2f47240b7b40e77d1a964c6bbb753979a048"
+      "digest": "sha256:3e76caab1c6766745d2a6417f2340a11cade8e5e1a2c9cd0773e78e2697b373e"
     },
     "closure_plan": {
       "path": "evidence/scenarios/closure-plan.json",
@@ -138,9 +138,24 @@
     },
     "execution_prerequisites": {
       "heavy_runtime_allowed_now": false,
+      "preflight_status": "blocked",
       "compose_start_requires_explicit_slot": true,
       "compose_start_requires_capacity_report": true,
       "minimum_free_bytes": null,
+      "blocked_reasons": [
+        {
+          "id": "gap.tranche-005.preflight.heavy-slot",
+          "required": "専用heavy runtime slotが明示割当されるまでcomposeを開始しない"
+        },
+        {
+          "id": "gap.tranche-005.preflight.capacity-floor",
+          "required": "minimum_free_bytesを文書化するまで容量不足判定を解除しない"
+        },
+        {
+          "id": "gap.tranche-005.preflight.capacity-report",
+          "required": "free bytesとservice/command/evidence rootを同一preflight reportへ固定する"
+        }
+      ],
       "required_capacity_report_fields": [
         "observed_free_bytes_before_start",
         "compose_services",

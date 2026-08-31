@@ -133,9 +133,24 @@ def runtime_readiness() -> dict[str, Any]:
         },
         "execution_prerequisites": {
             "heavy_runtime_allowed_now": False,
+            "preflight_status": "blocked",
             "compose_start_requires_explicit_slot": True,
             "compose_start_requires_capacity_report": True,
             "minimum_free_bytes": None,
+            "blocked_reasons": [
+                {
+                    "id": "gap.tranche-005.preflight.heavy-slot",
+                    "required": "専用heavy runtime slotが明示割当されるまでcomposeを開始しない",
+                },
+                {
+                    "id": "gap.tranche-005.preflight.capacity-floor",
+                    "required": "minimum_free_bytesを文書化するまで容量不足判定を解除しない",
+                },
+                {
+                    "id": "gap.tranche-005.preflight.capacity-report",
+                    "required": "free bytesとservice/command/evidence rootを同一preflight reportへ固定する",
+                },
+            ],
             "required_capacity_report_fields": [
                 "observed_free_bytes_before_start",
                 "compose_services",

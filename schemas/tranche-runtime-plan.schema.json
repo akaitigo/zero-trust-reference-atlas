@@ -98,16 +98,33 @@
           "additionalProperties": false,
           "required": [
             "heavy_runtime_allowed_now",
+            "preflight_status",
             "compose_start_requires_explicit_slot",
             "compose_start_requires_capacity_report",
             "minimum_free_bytes",
+            "blocked_reasons",
             "required_capacity_report_fields"
           ],
           "properties": {
             "heavy_runtime_allowed_now": {"const": false},
+            "preflight_status": {"const": "blocked"},
             "compose_start_requires_explicit_slot": {"const": true},
             "compose_start_requires_capacity_report": {"const": true},
             "minimum_free_bytes": {"type": "null"},
+            "blocked_reasons": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "required"],
+                "properties": {
+                  "id": {"type": "string", "minLength": 1},
+                  "required": {"type": "string", "minLength": 1}
+                }
+              }
+            },
             "required_capacity_report_fields": {
               "type": "array",
               "minItems": 5,

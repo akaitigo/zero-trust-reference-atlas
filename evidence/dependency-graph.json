@@ -187,7 +187,7 @@
       ],
       "baseline_digest": "sha256:2dbe1e87be9b98efd3384d3bc08fba65a966fef2b85db99d0c59511ee23c2e65",
       "current_digest": "sha256:c79fb39077c98e25f82f6c35db9aeab2d25bbce7c8bff874064a78f4b82c4403",
-      "observed_at": "2026-08-31T11:23:09Z"
+      "observed_at": "2026-08-31T12:12:48Z"
     },
     {
       "id": "harness.core-v2-root-candidate",
@@ -226,8 +226,8 @@
         "scripts/test_tranche_005_plan.py"
       ],
       "baseline_digest": "sha256:a11b85f97228e8ee0a37a43aba2f714fed6f676b59c022e80c642677b9198177",
-      "current_digest": "sha256:f8596aaba2d742a8c84f04af1a9f6793ec964a26bd47505e2179984338e730e7",
-      "observed_at": "2026-08-31T11:23:09Z"
+      "current_digest": "sha256:752667aac01a2d455aaefb3e77005e35e550a603716ab5d0f2bef3385ece79dd",
+      "observed_at": "2026-08-31T12:12:48Z"
     },
     {
       "id": "harness.definitive-provenance-gap",
@@ -575955,7 +575955,7 @@
       "id": "output.65d4874fbe09a47efaac",
       "kind": "derived-evidence",
       "path": "inventory/definitive-provenance-eligibility.json",
-      "digest": "sha256:0a078a9903b411e13543180aad63b59a66dd107d64e86c2499675a39703e4550",
+      "digest": "sha256:616085403d4601da791840c8c84e875891a0937925e5ed5ff3b691aa184a4269",
       "depends_on": [
         "source.authority-inventory",
         "harness.definitive-provenance-eligibility",
@@ -575977,7 +575977,7 @@
       "id": "output.968cd3fea9e90c439c35",
       "kind": "derived-evidence",
       "path": "inventory/definitive-provenance-gap.json",
-      "digest": "sha256:f2090cb6c3dbf9d9e0e792850c6c989d539bac0eeb86b228e2c45f7dc4a79255",
+      "digest": "sha256:728314ff4e32b63e7db9fb5f8a8b808290d78dde9e226a381adfa2f5d7cf12d6",
       "depends_on": [
         "source.authority-inventory",
         "harness.definitive-provenance-gap",
@@ -575999,7 +575999,7 @@
       "id": "output.fe2e4c99d9465fe99a52",
       "kind": "derived-evidence",
       "path": "inventory/surface-inventory-gap.json",
-      "digest": "sha256:530525a2331c05ac0c95ab20dcb51741bf44af1f06e06cfda46055ffc3ada44c",
+      "digest": "sha256:82c2c21433941399a04389e37ad8c4ada2e71261e028ca0f51a2565a405f85ae",
       "depends_on": [
         "source.authority-inventory",
         "source.gap-staging-contract",
@@ -576024,7 +576024,7 @@
       "id": "output.b54fdac17b4cb6ee0ffe",
       "kind": "derived-evidence",
       "path": "inventory/tranche-005-runtime-plan.json",
-      "digest": "sha256:604e09d25b66a7603688de198b0402cc02fc5501d5d936ef00d5add6e4eb4fc6",
+      "digest": "sha256:4cc122f995cde8ef1b50b9f0a73280dd4593e430459e2d72a7a2ce29e77fde65",
       "depends_on": [
         "source.authority-inventory",
         "source.control-plane-config",
@@ -577677,8 +577677,8 @@
       "id": "run.definitive-provenance-eligibility",
       "execution_kind": "derived",
       "command": "make definitive-provenance-eligibility definitive-provenance-eligibility-check",
-      "started_at": "2026-08-31T11:23:09Z",
-      "completed_at": "2026-08-31T11:23:09Z",
+      "started_at": "2026-08-31T12:14:37Z",
+      "completed_at": "2026-08-31T12:14:37Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -577764,7 +577764,7 @@
         },
         {
           "input_id": "harness.tranche-005-plan",
-          "digest": "sha256:f8596aaba2d742a8c84f04af1a9f6793ec964a26bd47505e2179984338e730e7"
+          "digest": "sha256:752667aac01a2d455aaefb3e77005e35e550a603716ab5d0f2bef3385ece79dd"
         },
         {
           "input_id": "harness.verification-matrix",
@@ -577829,8 +577829,8 @@
       "id": "run.definitive-provenance-gap",
       "execution_kind": "derived",
       "command": "make definitive-provenance-gap definitive-provenance-gap-check",
-      "started_at": "2026-08-31T11:23:09Z",
-      "completed_at": "2026-08-31T11:23:09Z",
+      "started_at": "2026-08-31T12:13:51Z",
+      "completed_at": "2026-08-31T12:13:51Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -577912,7 +577912,7 @@
         },
         {
           "input_id": "harness.tranche-005-plan",
-          "digest": "sha256:f8596aaba2d742a8c84f04af1a9f6793ec964a26bd47505e2179984338e730e7"
+          "digest": "sha256:752667aac01a2d455aaefb3e77005e35e550a603716ab5d0f2bef3385ece79dd"
         },
         {
           "input_id": "harness.verification-matrix",
@@ -577977,8 +577977,8 @@
       "id": "run.gap-staging",
       "execution_kind": "derived",
       "command": "make gap-staging gap-staging-check surface-inventory-gap-test",
-      "started_at": "2026-08-31T11:23:09Z",
-      "completed_at": "2026-08-31T11:23:09Z",
+      "started_at": "2026-08-31T12:12:48Z",
+      "completed_at": "2026-08-31T12:12:48Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -578048,7 +578048,7 @@
         },
         {
           "input_id": "harness.tranche-005-plan",
-          "digest": "sha256:f8596aaba2d742a8c84f04af1a9f6793ec964a26bd47505e2179984338e730e7"
+          "digest": "sha256:752667aac01a2d455aaefb3e77005e35e550a603716ab5d0f2bef3385ece79dd"
         },
         {
           "input_id": "harness.verification-matrix",
@@ -579488,8 +579488,8 @@
       "id": "run.tranche-005-plan",
       "execution_kind": "derived",
       "command": "make tranche-005-plan tranche-005-plan-check",
-      "started_at": "2026-08-31T11:23:09Z",
-      "completed_at": "2026-08-31T11:23:09Z",
+      "started_at": "2026-08-31T12:12:48Z",
+      "completed_at": "2026-08-31T12:12:48Z",
       "result": "passed",
       "attempts": 1,
       "input_bindings": [
@@ -579555,7 +579555,7 @@
         },
         {
           "input_id": "harness.tranche-005-plan",
-          "digest": "sha256:f8596aaba2d742a8c84f04af1a9f6793ec964a26bd47505e2179984338e730e7"
+          "digest": "sha256:752667aac01a2d455aaefb3e77005e35e550a603716ab5d0f2bef3385ece79dd"
         },
         {
           "input_id": "harness.verification-matrix",
