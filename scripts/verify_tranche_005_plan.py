@@ -59,6 +59,8 @@ def verify_document(candidate: dict[str, Any]) -> None:
         raise RuntimeError("readiness blocker contract mismatch")
     if readiness.get("execution_route") != expected_readiness["execution_route"]:
         raise RuntimeError("execution route mismatch")
+    if readiness.get("execution_prerequisites") != expected_readiness["execution_prerequisites"]:
+        raise RuntimeError("execution prerequisite mismatch")
     if readiness != expected_readiness:
         raise RuntimeError("runtime readiness projection mismatch")
 

@@ -19,6 +19,8 @@
     {"id": "claim-handler-implemented", "field": "runtime_readiness.dedicated_surface_handlers.0.implemented", "value": true, "expected_error": "dedicated handler readiness mismatch"},
     {"id": "drop-readiness-blocker", "field": "runtime_readiness.blockers", "operation": "remove-last", "expected_error": "readiness blocker contract mismatch"},
     {"id": "shrink-compose-service-scope", "field": "runtime_readiness.execution_route.required_services", "operation": "remove-last", "expected_error": "execution route mismatch"},
-    {"id": "reuse-prior-evidence-root", "field": "runtime_readiness.execution_route.evidence_root", "value": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004", "expected_error": "execution route mismatch"}
+    {"id": "reuse-prior-evidence-root", "field": "runtime_readiness.execution_route.evidence_root", "value": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004", "expected_error": "execution route mismatch"},
+    {"id": "authorize-heavy-runtime-now", "field": "runtime_readiness.execution_prerequisites.heavy_runtime_allowed_now", "value": true, "expected_error": "execution prerequisite mismatch"},
+    {"id": "drop-capacity-report-field", "field": "runtime_readiness.execution_prerequisites.required_capacity_report_fields", "value": ["observed_free_bytes_before_start", "compose_services", "runner_command", "reporter_command"], "expected_error": "execution prerequisite mismatch"}
   ]
 }

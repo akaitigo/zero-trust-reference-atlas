@@ -131,6 +131,19 @@ def runtime_readiness() -> dict[str, Any]:
             "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
             "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005",
         },
+        "execution_prerequisites": {
+            "heavy_runtime_allowed_now": False,
+            "compose_start_requires_explicit_slot": True,
+            "compose_start_requires_capacity_report": True,
+            "minimum_free_bytes": None,
+            "required_capacity_report_fields": [
+                "observed_free_bytes_before_start",
+                "compose_services",
+                "runner_command",
+                "reporter_command",
+                "evidence_root",
+            ],
+        },
     }
 
 

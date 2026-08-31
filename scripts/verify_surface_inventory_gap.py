@@ -68,6 +68,10 @@ def verify_document(candidate: dict[str, Any]) -> None:
     if runtime_progress != expected["runtime_progress"]:
         raise RuntimeError("Runtime progress mismatch")
 
+    expected_failures = candidate.get("core_v2_expected_failures")
+    if expected_failures != expected["core_v2_expected_failures"]:
+        raise RuntimeError("Core v2 expected failure mismatch")
+
     depth_parity_gap = candidate.get("depth_parity_gap")
     if depth_parity_gap != expected["depth_parity_gap"]:
         raise RuntimeError("Depth parity gap mismatch")

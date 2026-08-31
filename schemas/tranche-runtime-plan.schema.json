@@ -41,7 +41,8 @@
         "harness_present",
         "dedicated_surface_handlers",
         "blockers",
-        "execution_route"
+        "execution_route",
+        "execution_prerequisites"
       ],
       "properties": {
         "ready": {"type": "boolean"},
@@ -90,6 +91,30 @@
             "runner_command": {"type": "string", "minLength": 1},
             "reporter_command": {"type": "string", "minLength": 1},
             "evidence_root": {"const": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"}
+          }
+        },
+        "execution_prerequisites": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "heavy_runtime_allowed_now",
+            "compose_start_requires_explicit_slot",
+            "compose_start_requires_capacity_report",
+            "minimum_free_bytes",
+            "required_capacity_report_fields"
+          ],
+          "properties": {
+            "heavy_runtime_allowed_now": {"const": false},
+            "compose_start_requires_explicit_slot": {"const": true},
+            "compose_start_requires_capacity_report": {"const": true},
+            "minimum_free_bytes": {"type": "null"},
+            "required_capacity_report_fields": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            }
           }
         }
       }

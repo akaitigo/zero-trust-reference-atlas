@@ -14,6 +14,7 @@
     "authority_bindings",
     "denominator",
     "verification_gap",
+    "core_v2_expected_failures",
     "runtime_progress",
     "depth_parity_gap",
     "completion_policy",
@@ -133,6 +134,29 @@
         "compose_started": {"const": false},
         "semantic_credit": {"const": 0},
         "completion_effect": {"const": "none"}
+      }
+    },
+    "core_v2_expected_failures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definitive_audit"],
+      "properties": {
+        "definitive_audit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "command",
+            "missing_required_root_artifact",
+            "pending_human",
+            "completion_effect"
+          ],
+          "properties": {
+            "command": {"const": "atlas audit <repo-root> --gate definitive"},
+            "missing_required_root_artifact": {"const": "surface.inventory.yaml"},
+            "pending_human": {"type": "integer", "minimum": 1},
+            "completion_effect": {"const": "none"}
+          }
+        }
       }
     },
     "depth_parity_gap": {

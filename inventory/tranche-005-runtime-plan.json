@@ -12,11 +12,11 @@
   "bindings": {
     "schema": {
       "path": "schemas/tranche-runtime-plan.schema.json",
-      "digest": "sha256:d5ea2cfd0a974b680e6357c9e3cf767feac3ee9fe36dbddb5a711faef9fe59f4"
+      "digest": "sha256:c2cf83ae03e8d3496fdecdaaf5be921e4a43ec5a5bf9039296a4ba23b84f947e"
     },
     "negative_fixture": {
       "path": "fixtures/tranche-005/plan-negative.fixture.json",
-      "digest": "sha256:9720a57b884a071898bd27e68884551332e33849e7b877b285b077a92bebb9c6"
+      "digest": "sha256:13276ba84a66234d2642b9eb834e2f47240b7b40e77d1a964c6bbb753979a048"
     },
     "closure_plan": {
       "path": "evidence/scenarios/closure-plan.json",
@@ -135,6 +135,19 @@
       "runner_command": "go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output <staging-directory>",
       "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
       "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"
+    },
+    "execution_prerequisites": {
+      "heavy_runtime_allowed_now": false,
+      "compose_start_requires_explicit_slot": true,
+      "compose_start_requires_capacity_report": true,
+      "minimum_free_bytes": null,
+      "required_capacity_report_fields": [
+        "observed_free_bytes_before_start",
+        "compose_services",
+        "runner_command",
+        "reporter_command",
+        "evidence_root"
+      ]
     }
   },
   "counts": {

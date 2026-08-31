@@ -141,6 +141,14 @@ def main() -> int:
     }
     assert gap["status"] == "incomplete-human-review-and-runtime-gaps"
     assert queue["status"] == decisions["status"] == "incomplete-human-review-required"
+    assert gap["core_v2_expected_failures"] == {
+        "definitive_audit": {
+            "command": "atlas audit <repo-root> --gate definitive",
+            "missing_required_root_artifact": "surface.inventory.yaml",
+            "pending_human": 2786,
+            "completion_effect": "none",
+        }
+    }
 
     verification_gap = gap["verification_gap"]
     for item in (
@@ -210,6 +218,8 @@ def main() -> int:
     assert audit.returncode != 0, "未発行root Surface InventoryでDefinitive auditが成功してはならない"
     assert "surface.inventory.yaml" in audit.stdout, audit.stdout
     assert "読み込めません" in audit.stdout, audit.stdout
+    expected_audit = gap["core_v2_expected_failures"]["definitive_audit"]
+    assert expected_audit["missing_required_root_artifact"] in audit.stdout, audit.stdout
     print(
         "Surface Inventory Gap検証済み: "
         f"root=unpublished pending-human={denominator['pending_human']} "

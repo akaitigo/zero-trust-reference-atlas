@@ -250,7 +250,12 @@ class EvidenceDependencyNegativeTest(unittest.TestCase):
             self.assertIn("schemas/surface-inventory-gap.schema.json", input_node["members"])
             self.assertIn("fixtures/surface-inventory-gap/negative.fixture.json", input_node["members"])
             self.assertIn("scripts/verify_surface_inventory_gap.py", input_node["members"])
-            self.assertEqual(input_node["baseline_digest"], input_node["current_digest"])
+            baseline = load(root / "baseline/evidence-dependency-v1.json")
+            baseline_node = next(item for item in baseline["inputs"] if item["id"] == "harness.gap-staging")
+            self.assertTrue(set(baseline_node["members"]).issubset(set(input_node["members"])))
+            self.assertEqual(baseline_node["baseline_digest"], input_node["baseline_digest"])
+            self.assertNotEqual(input_node["baseline_digest"], input_node["current_digest"])
+            self.assertEqual("current", regenerated["status"])
 
     def test_negative_fixtures(self) -> None:
         fixtures = [load(path) for path in sorted(FIXTURE_ROOT.glob("*.fixture.json"))]

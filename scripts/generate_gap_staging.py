@@ -85,6 +85,14 @@ def render() -> bytes:
             "planned_rows": plan["summary"]["planned_rows"],
             "completion_effect": "none",
         },
+        "core_v2_expected_failures": {
+            "definitive_audit": {
+                "command": "atlas audit <repo-root> --gate definitive",
+                "missing_required_root_artifact": "surface.inventory.yaml",
+                "pending_human": queue_summary["pending_human"],
+                "completion_effect": "none",
+            }
+        },
         "runtime_progress": {
             "latest_read_only_contract_id": "zero-trust-tranche-004-contract-v1",
             "next_tranche_id": "zt-tranche-005",

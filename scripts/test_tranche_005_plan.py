@@ -47,9 +47,25 @@ class Tranche005PlanTest(unittest.TestCase):
         self.assertEqual(4, len(readiness["dedicated_surface_handlers"]))
         self.assertTrue(all(not item["implemented"] for item in readiness["dedicated_surface_handlers"]))
         self.assertEqual(3, len(readiness["blockers"]))
+        self.assertEqual(
+            {
+                "heavy_runtime_allowed_now": False,
+                "compose_start_requires_explicit_slot": True,
+                "compose_start_requires_capacity_report": True,
+                "minimum_free_bytes": None,
+                "required_capacity_report_fields": [
+                    "observed_free_bytes_before_start",
+                    "compose_services",
+                    "runner_command",
+                    "reporter_command",
+                    "evidence_root",
+                ],
+            },
+            readiness["execution_prerequisites"],
+        )
 
     def test_negative_mutations_are_rejected(self) -> None:
-        self.assertEqual(18, len(self.fixture["mutations"]))
+        self.assertEqual(20, len(self.fixture["mutations"]))
         for mutation in self.fixture["mutations"]:
             with self.subTest(mutation=mutation["id"]):
                 candidate = copy.deepcopy(self.document)
