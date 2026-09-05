@@ -11,48 +11,48 @@
     },
     "negative_fixture": {
       "path": "fixtures/definitive-provenance-eligibility/negative.fixture.json",
-      "digest": "sha256:f8b6bfa9799fd72d4c96991359c7f97905c96c4c52c22275661acad3eae092f1"
+      "digest": "sha256:8cd813b16c2860a4f14c3622b63d6b091a8a09e5bada4399e5cd828ac075f7e4"
     },
     "bounded_provenance": {
       "path": "provenance.yaml",
-      "digest": "sha256:8d8540ed66bfa5ff256f548d490cc1f57f8d47b0c543714155a748d6bdf7f3a1"
+      "digest": "sha256:9f195aa87fb3c1001e3a1a9ab1dea043db6addc30f8fc6b21ce9454b9859703f"
     },
     "provenance_gap": {
       "path": "inventory/definitive-provenance-gap.json",
-      "digest": "sha256:cda78773ff6f9cad222d306878a6efbfcaf71ba9578bc6236a541754cd8a0d51"
+      "digest": "sha256:121fbbba82e522a2122545c62c99df925ba4b356a08338df4500830e53713cb3"
     },
     "surface_inventory_gap": {
       "path": "inventory/surface-inventory-gap.json",
-      "digest": "sha256:76359714715499df99b7655ecd3fbd430d3f0f7210842e1dae0e1f2896e33efd"
+      "digest": "sha256:4dfcc328cc35abc98606fbc332af19fcb51350b21a271498daf8835857fae029"
     },
     "root_candidate": {
       "path": "inventory/core-v2-root-candidate.json",
-      "digest": "sha256:8db1fe4e4960373112f3577b51a93334a0335196d7b804b74206294f27c66089"
+      "digest": "sha256:51719b5b92d8e909c149604cc076585cbbc827ccf7bb7d74844b695d56f4a54d"
     },
     "verification_matrix": {
       "path": "verification.matrix.yaml",
-      "digest": "sha256:5c2db72ecc9807ec3f82ec5ff0b6e3d453a485ef441d1d5419a6f6c42bb935e4"
+      "digest": "sha256:c0baa0d7d6df1c6b84d202dbd089fffbbb3345fdfa6c800463e07f55b4a47bd7"
     },
     "scenario_index": {
       "path": "evidence/scenarios/index.json",
-      "digest": "sha256:efe29b26e57557fff9ca9539cd1f72c153cbe33164393d3ca553fc9739ec917c"
+      "digest": "sha256:9d9b0e2a0b9bbfac207d2b20732e5666d429e793f634c2385e6b8ee38d1b8cd8"
     },
     "closure_plan": {
       "path": "evidence/scenarios/closure-plan.json",
-      "digest": "sha256:ac3083a6044b1596baca4af8f7608b3b59f13eaae18a7e0e9284437691a2a908"
+      "digest": "sha256:45bd04a6598b52d36326404b15dd67844b663555cccb1c4c3cc7ab28cdd592ce"
     },
     "next_tranche_plan": {
       "path": "inventory/tranche-005-runtime-plan.json",
-      "digest": "sha256:ad421e1a39d6f6f2f02a171bf745fc76d86d1a93c1d772e60144787c18aced59"
+      "digest": "sha256:b526ddb9ea8a27c157f7fa42e53a652f91206aed29b4c12f290772fa873db5be"
     }
   },
   "summary": {
     "rows": 910,
-    "runtime_closed_rows": 32,
-    "runtime_gap_rows": 878,
+    "runtime_closed_rows": 36,
+    "runtime_gap_rows": 874,
     "required_variant_execution_cells": 1820,
-    "closed_variant_execution_cells": 64,
-    "variant_execution_gaps": 1756,
+    "closed_variant_execution_cells": 72,
+    "variant_execution_gaps": 1748,
     "bounded_provenance_current_rows": 910,
     "row_specific_bounded_provenance_rows": 0,
     "authority_atomic_rows": 0,
@@ -532,9 +532,9 @@
         "keycloak-opa-envoy-otel",
         "keycloak-openfga-envoy-otel"
       ],
-      "runtime_status": "planned",
-      "runtime_variant_cells_closed": 0,
-      "runtime_proof_bound": false,
+      "runtime_status": "runtime-closed",
+      "runtime_variant_cells_closed": 2,
+      "runtime_proof_bound": true,
       "bounded_provenance": {
         "manifest_path": "provenance.yaml",
         "manifest_current": true,
@@ -561,9 +561,9 @@
         "keycloak-opa-envoy-otel",
         "keycloak-openfga-envoy-otel"
       ],
-      "runtime_status": "planned",
-      "runtime_variant_cells_closed": 0,
-      "runtime_proof_bound": false,
+      "runtime_status": "runtime-closed",
+      "runtime_variant_cells_closed": 2,
+      "runtime_proof_bound": true,
       "bounded_provenance": {
         "manifest_path": "provenance.yaml",
         "manifest_current": true,
@@ -590,9 +590,9 @@
         "keycloak-opa-envoy-otel",
         "keycloak-openfga-envoy-otel"
       ],
-      "runtime_status": "planned",
-      "runtime_variant_cells_closed": 0,
-      "runtime_proof_bound": false,
+      "runtime_status": "runtime-closed",
+      "runtime_variant_cells_closed": 2,
+      "runtime_proof_bound": true,
       "bounded_provenance": {
         "manifest_path": "provenance.yaml",
         "manifest_current": true,
@@ -618,9 +618,9 @@
         "keycloak-opa-envoy-otel",
         "keycloak-openfga-envoy-otel"
       ],
-      "runtime_status": "planned",
-      "runtime_variant_cells_closed": 0,
-      "runtime_proof_bound": false,
+      "runtime_status": "runtime-closed",
+      "runtime_variant_cells_closed": 2,
+      "runtime_proof_bound": true,
       "bounded_provenance": {
         "manifest_path": "provenance.yaml",
         "manifest_current": true,

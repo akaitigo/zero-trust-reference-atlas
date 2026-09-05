@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import copy
 import importlib.util
 import tempfile
 import unittest
@@ -136,6 +137,26 @@ class ScenarioClosureContractTest(unittest.TestCase):
         result = self.evaluate(self.record)
         self.assertEqual("gap", result["status"])
         self.assertFalse(result["closure_requirements"]["all_required_runtime_roles"])
+
+    def test_published_binding_digests_remain_valid_when_workspace_source_changes(self) -> None:
+        (proofs.ROOT / "src/surface.go").write_bytes(b"surface source changed after published run")
+        (proofs.ROOT / "harness/scenario.go").write_bytes(b"scenario harness changed after published run")
+        result = self.evaluate(self.record)
+        self.assertEqual("closed-by-dedicated-runtime", result["status"])
+        self.assertTrue(result["closure_requirements"]["source_digest_verified"])
+        self.assertTrue(result["closure_requirements"]["harness_digest_verified"])
+
+    def test_per_cell_captured_binding_tamper_is_rejected(self) -> None:
+        peer = copy.deepcopy(self.record)
+        peer["source_bindings"][0]["digest"] = proofs.digest(b"different captured source")
+        with self.assertRaisesRegex(RuntimeError, "source capture binding.*cell"):
+            proofs.verify_captured_binding_cohesion({"tests": [self.record, peer]}, "test report")
+
+    def test_per_cell_captured_aggregate_tamper_is_rejected(self) -> None:
+        peer = copy.deepcopy(self.record)
+        peer["harness_digest"] = proofs.digest(b"different captured aggregate")
+        with self.assertRaisesRegex(RuntimeError, "harness capture binding.*cell"):
+            proofs.verify_captured_binding_cohesion({"tests": [self.record, peer]}, "test report")
 
 
 if __name__ == "__main__":

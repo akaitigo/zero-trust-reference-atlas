@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "zero-trust-router.forward-agent-eval",
   "atlas_id": "zero-trust-reference-atlas",
-  "generated_at": "2026-08-28T00:00:00+09:00",
+  "generated_at": "2026-09-06T01:00:47+09:00",
   "status": "independent-agent-evaluated-not-completion-certificate",
   "reference": {
     "repository": "frontend-behavior-atlas",
@@ -10,7 +10,7 @@
   },
   "executor": {
     "kind": "independent-agent",
-    "task_id": "forward_skill_eval"
+    "task_id": "forward_eval_refresh"
   },
   "source_bindings": {
     "router": {
@@ -80,18 +80,18 @@
     },
     "scenario_index": {
       "path": "evidence/scenarios/index.json",
-      "digest": "sha256:efe29b26e57557fff9ca9539cd1f72c153cbe33164393d3ca553fc9739ec917c",
-      "bytes": 380610
+      "digest": "sha256:9d9b0e2a0b9bbfac207d2b20732e5666d429e793f634c2385e6b8ee38d1b8cd8",
+      "bytes": 380874
     },
     "verification_matrix": {
       "path": "verification.matrix.yaml",
-      "digest": "sha256:5c2db72ecc9807ec3f82ec5ff0b6e3d453a485ef441d1d5419a6f6c42bb935e4",
-      "bytes": 384432
+      "digest": "sha256:c0baa0d7d6df1c6b84d202dbd089fffbbb3345fdfa6c800463e07f55b4a47bd7",
+      "bytes": 384452
     },
     "closure_plan": {
       "path": "evidence/scenarios/closure-plan.json",
-      "digest": "sha256:ac3083a6044b1596baca4af8f7608b3b59f13eaae18a7e0e9284437691a2a908",
-      "bytes": 544264
+      "digest": "sha256:45bd04a6598b52d36326404b15dd67844b663555cccb1c4c3cc7ab28cdd592ce",
+      "bytes": 544321
     },
     "tranche_001_results": {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-001/results.json",
@@ -105,13 +105,13 @@
     },
     "tranche_002_results": {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-002/results.json",
-      "digest": "sha256:854fb85b21fd96740430d5d021d5b6e3289dd97b02a63aa4b65a9664c39d300d",
-      "bytes": 68019
+      "digest": "sha256:4fb422202ed4f3e076d54793f61e3bdb60374359cc7c268fca40e94f657c7f85",
+      "bytes": 80029
     },
     "tranche_002_manifest": {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-002/bundle-manifest.json",
-      "digest": "sha256:9482c4e5e9c32829891a12663e7d1d27110994263f0b2a75dd6e4db9cd6d6941",
-      "bytes": 17926
+      "digest": "sha256:477906d5e5a7aadb06b74dad954d2c3530a8a348664b3eea237faccb881fade3",
+      "bytes": 17932
     },
     "tranche_003_results": {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-003/results.json",
@@ -132,6 +132,16 @@
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004/bundle-manifest.json",
       "digest": "sha256:0fb8780bceb6db2ad7bfd75725f64903ddefd4b42c4fc1343d307ff0e4c5371f",
       "bytes": 17881
+    },
+    "tranche_005_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005/results.json",
+      "digest": "sha256:9d047db4b4e75382c2c83d20794d5b347b67386dac41044458dbf50e9de8ddea",
+      "bytes": 68157
+    },
+    "tranche_005_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005/bundle-manifest.json",
+      "digest": "sha256:070c0cc6ae7fdc58d12d2a80cfecee892067b92b9f9d260103c84ca6e174586c",
+      "bytes": 17444
     },
     "tranche_014_results": {
       "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/results.json",
@@ -185,13 +195,13 @@
     },
     "pdp_configuration": {
       "path": "integration/opa/zero_trust.rego",
-      "digest": "sha256:fdb6b34b79bc96babb72810cebda6927fe3ca356aff347b9518f998a0d82d5db",
-      "bytes": 2398
+      "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+      "bytes": 2751
     },
     "pep_configuration": {
       "path": "integration/envoy/envoy.yaml",
-      "digest": "sha256:dd0027044d915ee57836e2ac468d568242ad06316b6cb69282eecd7a9b385c23",
-      "bytes": 3842
+      "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+      "bytes": 4054
     },
     "telemetry_configuration": {
       "path": "integration/otel/collector.yaml",
@@ -200,22 +210,22 @@
     },
     "integration_evidence": {
       "path": "evidence/definitive/integration-scenarios.json",
-      "digest": "sha256:7b80148a6160c35973d29be6cd4294011a9300a390ef3fc6a48cb8e83385a786",
-      "bytes": 16288
+      "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+      "bytes": 16281
     },
     "telemetry_evidence": {
       "path": "evidence/definitive/runtime-metrics.json",
-      "digest": "sha256:d681923923c67d2f9ec80dafd9f5ef8562d6a5d5ef8074f2bec8e5866c880de2",
-      "bytes": 911
+      "digest": "sha256:acafa2f42e23cc34bca5ce0d29cbdaaae95d312c141ba097f0cb8fd921c868ed",
+      "bytes": 1024
     },
     "trace_evidence": {
       "path": "evidence/definitive/distributed-traces.json",
-      "digest": "sha256:cb8f9f33cbf680c79c76f16d929f3b002d93b4009b6b7d4e6c810b9bbba3d746",
-      "bytes": 1835
+      "digest": "sha256:6bb84fd12f0c9ae0aa92e52056a2f7bbcf77538f02a6fc95644cc4c256528ad2",
+      "bytes": 1809
     },
     "operations_evidence": {
       "path": "evidence/definitive/operations-exercise.json",
-      "digest": "sha256:28b783bfdd4d4e14d9e274683b31b0a1c5466c969ca8309c3403fa7d9f51beb9",
+      "digest": "sha256:99b6462938695649f1ff87d6bc1c001ab9d1683afc78f7b49883061d0e480abf",
       "bytes": 1302
     }
   },
@@ -729,9 +739,9 @@
       "published": false
     },
     "dedicated_runtime_closure": {
-      "closed": 64,
+      "closed": 72,
       "total": 1820,
-      "remaining": 1756
+      "remaining": 1748
     },
     "dedicated_runtime_tranches": {
       "zt-tranche-001": {
@@ -747,6 +757,10 @@
         "total": 8
       },
       "zt-tranche-004": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-005": {
         "passed": 8,
         "total": 8
       },
@@ -768,19 +782,19 @@
       }
     },
     "scenario_gap_closure": {
-      "closed": 32,
+      "closed": 36,
       "total": 910,
-      "remaining": 878
+      "remaining": 874
     },
     "reference_proofs": {
       "total": 910,
       "digest_valid": 910,
-      "scenario_gap_closed": 32
+      "scenario_gap_closed": 36
     },
     "evidence_graph": {
       "status": "current",
-      "inputs": 27,
-      "outputs": 1574,
+      "inputs": 34,
+      "outputs": 1654,
       "stale": 0
     },
     "completion_effect": "none"
@@ -792,10 +806,10 @@
     "Coverageは33 targetをcoveredとする一方、Definitive Inventoryは91件すべて未verifiedであり、planned 52、partial 24、bounded-only 15である。",
     "Authority queueの2786 anchorは全件pending-humanで、human reviewとdecisionは0、Authority promotionは0、authority semanticsはnon-exhaustive、Depth寄与は0である。",
     "Control Plane管理保護は一部partialへ進んだが、残るplanned項目と専用Runtime未閉鎖のためDefinitive Gapとして扱った。",
-    "Surface×Scenario×Variantの専用Runtime Closureは64/1,820で、未実行1,756 cellをGapとして維持し、集約Integration Evidenceを専用Closureへ流用していない。",
-    "zt-tranche-001、002、003、004、014、024、047、070は各8/8 first-attempt passかつretries 0で、Scenario gap closureは32/910、残Gapは878、Authority atomic rowは0であり、tranche成功をAtlas completionへ昇格していない。",
-    "910 Reference proofは全件digest一致するが878 rowはbehavior-specific gapであり、専用RuntimeまたはAuthority atomic closureの代替にしない。",
-    "Evidence Graphは全producer再実行後の27 inputs、1,574 outputs、stale 0のcurrent状態である。",
+    "Surface×Scenario×Variantの専用Runtime Closureは72/1,820で、未実行1,748 cellをGapとして維持し、集約Integration Evidenceを専用Closureへ流用していない。",
+    "zt-tranche-001、002、003、004、005、014、024、047、070は各8/8 first-attempt passかつretries 0で、Scenario gap closureは36/910、残Gapは874、Authority atomic rowは0であり、tranche成功をAtlas completionへ昇格していない。",
+    "910 Reference proofは全件digest一致するが874 rowはbehavior-specific gapであり、専用RuntimeまたはAuthority atomic closureの代替にしない。",
+    "Evidence Graphは全producer再実行後の34 inputs、1,654 outputs、stale 0のcurrent状態である。",
     "root depth.parity.yamlはcompletion_status incomplete、rows 0で、definitive.yamlから参照されるが、絶対件数を移植せずSubject固有Inventoryを要求する。",
     "definitive.yamlが要求するsurface.inventory.yamlは未発行であり、Subject Surface denominator未確立のGapとしてfail-closedで維持する。",
     "Evidence Graphの観測値はこのForward Eval更新時点のsource snapshotを記録し、Graph内のSkill Eval output件数やdigestをCompletion根拠へ循環利用しない。",

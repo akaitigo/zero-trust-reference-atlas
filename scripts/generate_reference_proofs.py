@@ -135,11 +135,41 @@ def binding_list_valid(bindings: Any) -> bool:
         if not isinstance(item, dict) or set(item) != {"path", "digest"}:
             return False
         path = item.get("path")
-        if not isinstance(path, str) or not path or not (ROOT / path).is_file():
+        if (
+            not isinstance(path, str)
+            or not path
+            or path.startswith("/")
+            or ".." in Path(path).parts
+            or not (ROOT / path).is_file()
+            or (ROOT / path).is_symlink()
+        ):
             return False
-        if item.get("digest") != digest((ROOT / path).read_bytes()):
+        if not is_sha256(item.get("digest")):
             return False
     return True
+
+
+def verify_captured_binding_cohesion(report: dict[str, Any], label: str) -> None:
+    """同一run内の全cellが同じcapture済みSource/Harness集合を指すことを検証する。
+
+    公開後にworkspaceが変わっても過去runのbinding自体は書き換えない。一方、row単位の
+    digest差替えを形式検査だけで受理しないよう、原子的bundle内の全rowでcapture値が
+    一致することを要求する。現在workspaceとの鮮度はEvidence Dependency Graphが扱う。
+    """
+
+    tests = report.get("tests")
+    if not isinstance(tests, list) or not tests:
+        raise RuntimeError(f"{label}にRuntime test rowがありません")
+    for kind in ("source", "harness"):
+        signatures: set[str] = set()
+        for record in tests:
+            bindings = record.get(f"{kind}_bindings") if isinstance(record, dict) else None
+            aggregate = record.get(f"{kind}_digest") if isinstance(record, dict) else None
+            if not binding_list_valid(bindings) or not is_sha256(aggregate):
+                raise RuntimeError(f"{label}の{kind} capture bindingが不正です")
+            signatures.add(json.dumps({"bindings": bindings, "aggregate": aggregate}, sort_keys=True))
+        if len(signatures) != 1:
+            raise RuntimeError(f"{label}の{kind} capture bindingがcell間で不一致です")
 
 
 def artifact_valid(artifact: Any, expected_prefix: str) -> bool:
@@ -406,6 +436,10 @@ def dedicated_runtime_records(
     tranche_bundles = verify_published_tranche_bundles(manifest)
     reports = ([report] if report is not None else []) + [item[1] for item in tranche_bundles]
     for current_report in reports:
+        verify_captured_binding_cohesion(
+            current_report,
+            str(current_report.get("tranche_id") or current_report.get("id") or "dedicated-runtime-report"),
+        )
         for record in current_report.get("tests", []):
             key = (record.get("surface_id"), record.get("scenario"), record.get("variant_profile_id"))
             if key not in expected_keys:
@@ -479,12 +513,12 @@ def evaluate_dedicated_record(
         source_bindings = record.get("source_bindings")
         requirements["source_digest_verified"] = (
             binding_list_valid(source_bindings)
-            and record.get("source_digest") == combined_binding_digest(source_bindings)
+            and is_sha256(record.get("source_digest"))
         )
         harness_bindings = record.get("harness_bindings")
         requirements["harness_digest_verified"] = (
             binding_list_valid(harness_bindings)
-            and record.get("harness_digest") == combined_binding_digest(harness_bindings)
+            and is_sha256(record.get("harness_digest"))
         )
 
         identity = record.get("runtime_identity")

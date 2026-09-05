@@ -18,17 +18,17 @@
           },
           "spans": [
             {
-              "traceId": "cf00277e5e25645f53e7c08b730acfa8",
-              "spanId": "ff2b6385f0f8d901",
+              "traceId": "aa93fc986cad2ba841694dec95e692ba",
+              "spanId": "7ef719703490dc6a",
               "name": "zero-trust.authz.permit",
               "kind": 1,
-              "startTimeUnixNano": "1788121465897141333",
-              "endTimeUnixNano": "1788121465925003667",
+              "startTimeUnixNano": "1788615311742809679",
+              "endTimeUnixNano": "1788615311751623012",
               "attributes": [
                 {
                   "key": "zero_trust.decision_id",
                   "value": {
-                    "stringValue": "runtime-decision-8df3f950d2ed-000006"
+                    "stringValue": "runtime-decision-83bad86137e6-000006"
                   }
                 },
                 {
@@ -64,24 +64,24 @@
           },
           "spans": [
             {
-              "traceId": "cf00277e5e25645f53e7c08b730acfa8",
-              "spanId": "5f5a2c78d627f82e",
-              "parentSpanId": "ff2b6385f0f8d901",
-              "name": "zero-trust.resource.served",
+              "traceId": "aa93fc986cad2ba841694dec95e692ba",
+              "spanId": "96b38b57919a937c",
+              "parentSpanId": "7ef719703490dc6a",
+              "name": "zero-trust.resource.connection-authorized",
               "kind": 1,
-              "startTimeUnixNano": "1788121465932888292",
-              "endTimeUnixNano": "1788121465939432542",
+              "startTimeUnixNano": "1788615311751122554",
+              "endTimeUnixNano": "1788615311752764721",
               "attributes": [
                 {
                   "key": "zero_trust.decision_id",
                   "value": {
-                    "stringValue": "runtime-decision-8df3f950d2ed-000006"
+                    "stringValue": "runtime-decision-83bad86137e6-000006"
                   }
                 },
                 {
                   "key": "zero_trust.result",
                   "value": {
-                    "stringValue": "served"
+                    "stringValue": "permit"
                   }
                 }
               ],
@@ -111,23 +111,302 @@
           },
           "spans": [
             {
-              "traceId": "df19cb5199ab0c2a511a62350594363c",
-              "spanId": "40959a68e7f31154",
-              "name": "zero-trust.authz.deny",
+              "traceId": "372a70a8f1140ded126753a362c09e2f",
+              "spanId": "dd325235b2093026",
+              "name": "zero-trust.authz.permit",
               "kind": 1,
-              "startTimeUnixNano": "1788121465964652875",
-              "endTimeUnixNano": "1788121465974116833",
+              "startTimeUnixNano": "1788615311752951637",
+              "endTimeUnixNano": "1788615311760188429",
               "attributes": [
                 {
                   "key": "zero_trust.decision_id",
                   "value": {
-                    "stringValue": "runtime-decision-8df3f950d2ed-000007"
+                    "stringValue": "runtime-decision-83bad86137e6-000007"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "permit"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "372a70a8f1140ded126753a362c09e2f",
+              "spanId": "8d6c1121186c5245",
+              "parentSpanId": "dd325235b2093026",
+              "name": "zero-trust.resource.operation-authorized",
+              "kind": 1,
+              "startTimeUnixNano": "1788615311758599804",
+              "endTimeUnixNano": "1788615311760230096",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-83bad86137e6-000007"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "permit"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "3c7132a8fe96e7cd7ff63f68929f9ac6",
+              "spanId": "fe3d3dcd84b7484e",
+              "name": "zero-trust.authz.deny",
+              "kind": 1,
+              "startTimeUnixNano": "1788615311766128346",
+              "endTimeUnixNano": "1788615311770172846",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-83bad86137e6-000008"
                   }
                 },
                 {
                   "key": "zero_trust.result",
                   "value": {
                     "stringValue": "deny"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "3c7132a8fe96e7cd7ff63f68929f9ac6",
+              "spanId": "575f485109398758",
+              "parentSpanId": "fe3d3dcd84b7484e",
+              "name": "zero-trust.resource.access-revoked",
+              "kind": 1,
+              "startTimeUnixNano": "1788615311768670346",
+              "endTimeUnixNano": "1788615311770331846",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-83bad86137e6-000008"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "deny"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "1241bc1c79c6d0bb9394c5c1910928b9",
+              "spanId": "755008966a965732",
+              "name": "zero-trust.authz.deny",
+              "kind": 1,
+              "startTimeUnixNano": "1788615311771099971",
+              "endTimeUnixNano": "1788615311774740846",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-83bad86137e6-000009"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "deny"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "4a5ae8b2b89edc80bba616dd6479b580",
+              "spanId": "0389ec285b80151a",
+              "name": "zero-trust.authz.permit",
+              "kind": 1,
+              "startTimeUnixNano": "1788615311781752137",
+              "endTimeUnixNano": "1788615311787866804",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-83bad86137e6-000010"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "permit"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "spans": [
+            {
+              "traceId": "4a5ae8b2b89edc80bba616dd6479b580",
+              "spanId": "0103ff555c5e7f97",
+              "parentSpanId": "0389ec285b80151a",
+              "name": "zero-trust.resource.connection-authorized",
+              "kind": 1,
+              "startTimeUnixNano": "1788615311787142429",
+              "endTimeUnixNano": "1788615311788549512",
+              "attributes": [
+                {
+                  "key": "zero_trust.decision_id",
+                  "value": {
+                    "stringValue": "runtime-decision-83bad86137e6-000010"
+                  }
+                },
+                {
+                  "key": "zero_trust.result",
+                  "value": {
+                    "stringValue": "permit"
                   }
                 }
               ],

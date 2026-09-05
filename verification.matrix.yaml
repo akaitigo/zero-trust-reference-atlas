@@ -149,7 +149,7 @@ rows:
 - behavior_id: data.in-transit
   scenario: failure
   applicability: required
-  rationale: 宣言済み2 Variant中0件のみ専用Runtime Proofで閉鎖。未閉鎖Variantは実行Gapとして維持する。
+  rationale: 宣言済み2 Variantを専用Runtime Proofで閉鎖済み。Authority atomic binding未完のためcompletion対象外。
   proof_obligation_id: proof.behavior.data.in-transit.failure
   evidence_ids:
   - proof.behavior.data.in-transit.failure
@@ -158,7 +158,7 @@ rows:
 - behavior_id: device.inventory-binding
   scenario: failure
   applicability: required
-  rationale: 宣言済み2 Variant中0件のみ専用Runtime Proofで閉鎖。未閉鎖Variantは実行Gapとして維持する。
+  rationale: 宣言済み2 Variantを専用Runtime Proofで閉鎖済み。Authority atomic binding未完のためcompletion対象外。
   proof_obligation_id: proof.behavior.device.inventory-binding.failure
   evidence_ids:
   - proof.behavior.device.inventory-binding.failure
@@ -167,7 +167,7 @@ rows:
 - behavior_id: device.posture-outage
   scenario: failure
   applicability: required
-  rationale: 宣言済み2 Variant中0件のみ専用Runtime Proofで閉鎖。未閉鎖Variantは実行Gapとして維持する。
+  rationale: 宣言済み2 Variantを専用Runtime Proofで閉鎖済み。Authority atomic binding未完のためcompletion対象外。
   proof_obligation_id: proof.behavior.device.posture-outage.failure
   evidence_ids:
   - proof.behavior.device.posture-outage.failure
@@ -176,7 +176,7 @@ rows:
 - behavior_id: device.quarantine-remediation
   scenario: failure
   applicability: required
-  rationale: 宣言済み2 Variant中0件のみ専用Runtime Proofで閉鎖。未閉鎖Variantは実行Gapとして維持する。
+  rationale: 宣言済み2 Variantを専用Runtime Proofで閉鎖済み。Authority atomic binding未完のためcompletion対象外。
   proof_obligation_id: proof.behavior.device.quarantine-remediation.failure
   evidence_ids:
   - proof.behavior.device.quarantine-remediation.failure

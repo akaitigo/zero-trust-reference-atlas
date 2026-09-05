@@ -37,7 +37,7 @@ class DefinitiveProvenanceGapTest(unittest.TestCase):
 
     def test_definitive_denominators_remain_open(self) -> None:
         denominator = self.document["definitive_denominator"]
-        self.assertEqual(64, denominator["closed_variant_execution_cells"])
+        self.assertEqual(72, denominator["closed_variant_execution_cells"])
         self.assertEqual(1820, denominator["required_variant_execution_cells"])
         self.assertEqual(0, denominator["authority_atomic_rows"])
         self.assertEqual(0, denominator["completion_eligible_rows"])

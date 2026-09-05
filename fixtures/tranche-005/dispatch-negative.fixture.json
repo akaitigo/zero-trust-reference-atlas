@@ -1,0 +1,70 @@
+{
+  "id": "zero-trust-tranche-005-dispatch-negative-v1",
+  "cases": [
+    {
+      "id": "missing-output",
+      "args": ["--tranche-id", "zt-tranche-005"],
+      "expected_error": "--output is required"
+    },
+    {
+      "id": "missing-tranche",
+      "args": ["--output", "tmp/tranche-005-staging"],
+      "expected_error": "--tranche-id is required"
+    },
+    {
+      "id": "duplicate-tranche-flag",
+      "args": ["--tranche-id", "zt-tranche-005", "--tranche-id", "zt-tranche-014", "--output", "tmp/tranche-005-staging"],
+      "expected_error": "duplicate flag: --tranche-id"
+    },
+    {
+      "id": "duplicate-output-flag",
+      "args": ["--tranche-id", "zt-tranche-005", "--output", "tmp/a", "--output", "tmp/b"],
+      "expected_error": "duplicate flag: --output"
+    },
+    {
+      "id": "unknown-flag",
+      "args": ["--tranche-id", "zt-tranche-005", "--output", "tmp/tranche-005-staging", "--dry-run"],
+      "expected_error": "unknown flag: --dry-run"
+    },
+    {
+      "id": "malformed-tranche",
+      "args": ["--tranche-id", "zt-tranche-five", "--output", "tmp/tranche-005-staging"],
+      "expected_error": "malformed tranche id: zt-tranche-five"
+    },
+    {
+      "id": "unsupported-tranche",
+      "args": ["--tranche-id", "zt-tranche-999", "--output", "tmp/tranche-005-staging"],
+      "expected_error": "unsupported tranche: zt-tranche-999"
+    },
+    {
+      "id": "empty-tranche",
+      "args": ["--tranche-id", "", "--output", "tmp/tranche-005-staging"],
+      "expected_error": "--tranche-id must not be empty"
+    },
+    {
+      "id": "empty-output",
+      "args": ["--tranche-id", "zt-tranche-005", "--output", ""],
+      "expected_error": "--output must not be empty"
+    },
+    {
+      "id": "positional-arg",
+      "args": ["--tranche-id", "zt-tranche-005", "--output", "tmp/tranche-005-staging", "extra"],
+      "expected_error": "unexpected positional argument: extra"
+    },
+    {
+      "id": "canonical-live-root-relative",
+      "args": ["--tranche-id", "zt-tranche-005", "--output", "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"],
+      "expected_error": "canonical live root"
+    },
+    {
+      "id": "canonical-live-root-absolute",
+      "args": ["--tranche-id", "zt-tranche-005", "--output", "__WORKDIR__/evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"],
+      "expected_error": "canonical live root"
+    },
+    {
+      "id": "print-contract-with-extra-flag",
+      "args": ["--print-dispatch-contract", "--output", "tmp/tranche-005-staging"],
+      "expected_error": "--print-dispatch-contract does not accept additional flags"
+    }
+  ]
+}

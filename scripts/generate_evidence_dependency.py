@@ -55,6 +55,7 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "kind": "source",
         "members": [
             "cmd/ztcomponent/main.go",
+            "cmd/ztcomponent/continuous_stream.go",
             "cmd/ztpki/main.go",
             "integration/keycloak/realm.json",
         ],
@@ -141,6 +142,7 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "kind": "harness",
         "members": [
             "cmd/ztcomponent/main_test.go",
+            "cmd/ztcomponent/continuous_stream_test.go",
             "reviews/control-plane-review.md",
         ],
     },
@@ -199,7 +201,10 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "kind": "harness",
         "members": [
             "schemas/tranche-runtime-plan.schema.json",
+            "fixtures/tranche-005/dispatch-negative.fixture.json",
             "fixtures/tranche-005/plan-negative.fixture.json",
+            "cmd/ztdedicated/main.go",
+            "cmd/ztdedicated/main_test.go",
             "scripts/generate_tranche_005_plan.py",
             "scripts/verify_tranche_005_plan.py",
             "scripts/test_tranche_005_plan.py",
@@ -268,6 +273,8 @@ INPUT_GROUPS: list[dict[str, Any]] = [
         "kind": "harness",
         "members": [
             "cmd/ztdedicated/main.go",
+            "cmd/ztdedicated/long_lived_stream.go",
+            "cmd/ztdedicated/long_lived_stream_test.go",
             "integration/scripts/tranche-004.sh",
             "integration/scripts/tranche-014.sh",
             "scripts/report_dedicated_tranche.py",
@@ -283,7 +290,10 @@ INPUT_GROUPS: list[dict[str, Any]] = [
     {
         "id": "harness.dedicated-runtime-mixed-failure",
         "kind": "harness",
-        "members": ["integration/scripts/tranche-002.sh"],
+        "members": [
+            "integration/scripts/tranche-002.sh",
+            "scripts/test_continuous_stream_config.py",
+        ],
     },
     {
         "id": "harness.dedicated-runtime-continuous-control-failure",

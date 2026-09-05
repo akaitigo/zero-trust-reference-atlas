@@ -40,6 +40,10 @@ def render() -> bytes:
 
     queue_summary = queue["summary"]
     index_summary = index["summary"]
+    next_tranche = next((item for item in plan["tranches"] if item["runtime_status"] != "runtime-closed"), None)
+    next_tranche_id = next_tranche["id"] if next_tranche else None
+    next_tranche_status = next_tranche["runtime_status"] if next_tranche else "none"
+    next_tranche_required_cells = next_tranche["variant_runs"] if next_tranche else 0
     value = {
         "schema_version": 1,
         "id": "zero-trust-surface-inventory-gap-v1",
@@ -95,9 +99,9 @@ def render() -> bytes:
         },
         "runtime_progress": {
             "latest_read_only_contract_id": "zero-trust-tranche-004-contract-v1",
-            "next_tranche_id": "zt-tranche-005",
-            "next_tranche_status": "planned-runtime-required",
-            "next_tranche_required_cells": 8,
+            "next_tranche_id": next_tranche_id,
+            "next_tranche_status": next_tranche_status,
+            "next_tranche_required_cells": next_tranche_required_cells,
             "runtime_execution_performed": False,
             "compose_started": False,
             "semantic_credit": 0,

@@ -54,6 +54,13 @@ class Tranche004ContractTest(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, mutation["expected_error"]):
                     contract.verify_report(candidate)
 
+    def test_recorded_source_digest_tamper_is_rejected_across_cells(self) -> None:
+        candidate = copy.deepcopy(self.report)
+        cell = next(item for item in candidate["tests"] if item["surface_id"] == "data.egress-obligation")
+        cell["source_bindings"][0]["digest"] = "sha256:" + ("0" * 64)
+        with self.assertRaisesRegex(RuntimeError, "source capture binding consistency"):
+            contract.verify_report(candidate)
+
     def test_matrix_and_closure_bindings_are_current(self) -> None:
         artifact = json.loads(contract.render_contract())
         self.assertEqual("none", artifact["completion_effect"])

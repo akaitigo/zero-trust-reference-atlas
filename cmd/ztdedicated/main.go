@@ -11,7 +11,6 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
-	"flag"
 	"fmt"
 	"html"
 	"io"
@@ -24,19 +23,34 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 )
 
 const (
-	composePath = "integration/compose.yaml"
-	logPath     = "integration/runtime/telemetry/otlp.json"
-	tracePath   = "integration/runtime/telemetry/otlp-traces.json"
-	metricPath  = "integration/runtime/telemetry/otlp-metrics.json"
+	composePath            = "integration/compose.yaml"
+	logPath                = "integration/runtime/telemetry/otlp.json"
+	tracePath              = "integration/runtime/telemetry/otlp-traces.json"
+	metricPath             = "integration/runtime/telemetry/otlp-metrics.json"
+	liveEvidenceRootPrefix = "evidence/scenarios/dedicated-runtime-tranches"
+	revocationDenyBound    = time.Second
 )
 
 var trancheID = "zt-tranche-014"
 var scenarioID = "failure"
+var runSessionID = ""
+var supportedTranches = map[string]string{
+	"zt-tranche-001": "failure",
+	"zt-tranche-002": "failure",
+	"zt-tranche-003": "failure",
+	"zt-tranche-004": "failure",
+	"zt-tranche-005": "failure",
+	"zt-tranche-014": "failure",
+	"zt-tranche-024": "security",
+	"zt-tranche-047": "refusal",
+	"zt-tranche-070": "recovery",
+}
 
 var retentionContract = map[string]string{
 	"publish_on": "complete-tranche-passed",
@@ -49,12 +63,15 @@ type variant struct {
 }
 
 type responseResult struct {
-	Status, Expected int
-	DecisionID       string
-	Reason           string
-	Subject          string
-	Body             []byte
-	Err              error
+	Status, Expected       int
+	DecisionID             string
+	Reason                 string
+	Subject                string
+	Body                   []byte
+	Err                    error
+	TelemetryLogNeedles    []string
+	TelemetryTraceNeedles  []string
+	TelemetryMetricNeedles []string
 }
 
 type artifactBinding struct {
@@ -70,35 +87,198 @@ type postureState struct {
 	Version   string `json:"version"`
 }
 
+type invocation struct {
+	TrancheID string
+	Scenario  string
+	Output    string
+}
+
+type dispatchContract struct {
+	Path                              string   `json:"path"`
+	RequestedTrancheID                string   `json:"requested_tranche_id"`
+	RequestedScenario                 string   `json:"requested_scenario"`
+	RequiredCLIFlags                  []string `json:"required_cli_flags"`
+	SupportedTrancheIDs               []string `json:"supported_tranche_ids"`
+	RequestedTrancheSupported         bool     `json:"requested_tranche_supported"`
+	RejectsUnknownFlags               bool     `json:"rejects_unknown_flags"`
+	RejectsDuplicateFlags             bool     `json:"rejects_duplicate_flags"`
+	RejectsEmptyValues                bool     `json:"rejects_empty_values"`
+	RejectsMalformedTrancheIDs        bool     `json:"rejects_malformed_tranche_ids"`
+	RejectsPositionalArgs             bool     `json:"rejects_positional_args"`
+	OutputRequiresExplicitStagingRoot bool     `json:"output_requires_explicit_staging_root"`
+	CanonicalLiveRootForbiddenPrefix  string   `json:"canonical_live_root_forbidden_prefix"`
+	UnsupportedTrancheFailClosed      bool     `json:"unsupported_tranche_fail_closed"`
+	Status                            string   `json:"status"`
+}
+
+type cellOutcome struct {
+	Result     responseResult
+	Expected   map[string]any
+	Observed   map[string]any
+	Assertions []string
+}
+
 func main() {
-	output := flag.String("output", "", "completed tranche run directory")
-	requestedTranche := flag.String("tranche-id", trancheID, "Closure Plan tranche ID")
-	flag.Parse()
-	if *output == "" {
-		fmt.Fprintln(os.Stderr, "エラー: --output is required")
+	workingDir, err := os.Getwd()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "エラー:", err)
 		os.Exit(2)
 	}
-	trancheID = *requestedTranche
-	switch trancheID {
-	case "zt-tranche-001", "zt-tranche-002", "zt-tranche-003", "zt-tranche-004", "zt-tranche-014":
-		scenarioID = "failure"
-	case "zt-tranche-024":
-		scenarioID = "security"
-	case "zt-tranche-047":
-		scenarioID = "refusal"
-	case "zt-tranche-070":
-		scenarioID = "recovery"
-	default:
-		fmt.Fprintln(os.Stderr, "エラー: unsupported tranche:", trancheID)
+	cfg, printContract, err := resolveInvocation(os.Args[1:], workingDir)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "エラー:", err)
 		os.Exit(2)
 	}
-	if err := run(*output); err != nil {
+	if printContract {
+		data, err := json.MarshalIndent(plannedDispatchContract(), "", "  ")
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "エラー:", err)
+			os.Exit(2)
+		}
+		fmt.Println(string(data))
+		return
+	}
+	trancheID = cfg.TrancheID
+	scenarioID = cfg.Scenario
+	if err := run(cfg.Output); err != nil {
 		fmt.Fprintln(os.Stderr, "エラー:", err)
 		os.Exit(1)
 	}
 }
 
+func plannedDispatchContract() dispatchContract {
+	supported := supportedTrancheIDs()
+	_, ok := supportedTranches["zt-tranche-005"]
+	status := "missing-tranche-case"
+	if ok {
+		status = "supported-unverified"
+	}
+	return dispatchContract{
+		Path:                              "cmd/ztdedicated/main.go",
+		RequestedTrancheID:                "zt-tranche-005",
+		RequestedScenario:                 "failure",
+		RequiredCLIFlags:                  []string{"--tranche-id", "--output"},
+		SupportedTrancheIDs:               supported,
+		RequestedTrancheSupported:         ok,
+		RejectsUnknownFlags:               true,
+		RejectsDuplicateFlags:             true,
+		RejectsEmptyValues:                true,
+		RejectsMalformedTrancheIDs:        true,
+		RejectsPositionalArgs:             true,
+		OutputRequiresExplicitStagingRoot: true,
+		CanonicalLiveRootForbiddenPrefix:  liveEvidenceRootPrefix,
+		UnsupportedTrancheFailClosed:      true,
+		Status:                            status,
+	}
+}
+
+func supportedTrancheIDs() []string {
+	ids := make([]string, 0, len(supportedTranches))
+	for id := range supportedTranches {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	return ids
+}
+
+func resolveInvocation(args []string, workingDir string) (inv invocation, printContract bool, err error) {
+	values := map[string]string{}
+	seen := map[string]bool{}
+	for index := 0; index < len(args); index++ {
+		token := args[index]
+		if token == "" {
+			return inv, false, fmt.Errorf("unexpected empty argument")
+		}
+		if token == "--print-dispatch-contract" {
+			if seen[token] {
+				return inv, false, fmt.Errorf("duplicate flag: %s", token)
+			}
+			seen[token] = true
+			printContract = true
+			continue
+		}
+		if !strings.HasPrefix(token, "--") {
+			return inv, false, fmt.Errorf("unexpected positional argument: %s", token)
+		}
+		name, value, inline, parseErr := parseLongFlag(token)
+		if parseErr != nil {
+			return inv, false, parseErr
+		}
+		if name != "--tranche-id" && name != "--output" {
+			return inv, false, fmt.Errorf("unknown flag: %s", name)
+		}
+		if seen[name] {
+			return inv, false, fmt.Errorf("duplicate flag: %s", name)
+		}
+		seen[name] = true
+		if !inline {
+			index++
+			if index >= len(args) {
+				return inv, false, fmt.Errorf("%s is required", name)
+			}
+			value = args[index]
+		}
+		if strings.TrimSpace(value) == "" {
+			return inv, false, fmt.Errorf("%s must not be empty", name)
+		}
+		values[name] = value
+	}
+	if printContract {
+		if len(seen) != 1 {
+			return inv, false, fmt.Errorf("--print-dispatch-contract does not accept additional flags")
+		}
+		return inv, true, nil
+	}
+	trancheValue, ok := values["--tranche-id"]
+	if !ok {
+		return inv, false, fmt.Errorf("--tranche-id is required")
+	}
+	if !regexp.MustCompile(`^zt-tranche-\d{3}$`).MatchString(trancheValue) {
+		return inv, false, fmt.Errorf("malformed tranche id: %s", trancheValue)
+	}
+	scenario, ok := supportedTranches[trancheValue]
+	if !ok {
+		return inv, false, fmt.Errorf("unsupported tranche: %s", trancheValue)
+	}
+	outputValue, ok := values["--output"]
+	if !ok {
+		return inv, false, fmt.Errorf("--output is required")
+	}
+	if err := validateOutputRoot(outputValue, workingDir); err != nil {
+		return inv, false, err
+	}
+	return invocation{TrancheID: trancheValue, Scenario: scenario, Output: outputValue}, false, nil
+}
+
+func parseLongFlag(token string) (name, value string, inline bool, err error) {
+	if token == "--" {
+		return "", "", false, fmt.Errorf("unexpected argument terminator")
+	}
+	if strings.Contains(token, "=") {
+		name, value, _ = strings.Cut(token, "=")
+		return name, value, true, nil
+	}
+	return token, "", false, nil
+}
+
+func validateOutputRoot(output, workingDir string) error {
+	cleaned := filepath.Clean(output)
+	if cleaned == "." || cleaned == string(filepath.Separator) {
+		return fmt.Errorf("--output must point to an explicit staging root")
+	}
+	liveRoot := filepath.Clean(filepath.Join(workingDir, liveEvidenceRootPrefix))
+	candidate := filepath.Clean(output)
+	if !filepath.IsAbs(candidate) {
+		candidate = filepath.Join(workingDir, candidate)
+	}
+	if candidate == liveRoot || strings.HasPrefix(candidate, liveRoot+string(filepath.Separator)) {
+		return fmt.Errorf("--output must point to a staging root, not canonical live root: %s", liveEvidenceRootPrefix)
+	}
+	return nil
+}
+
 func run(output string) error {
+	runSessionID = newRunSessionID()
 	if err := waitHTTP("http://127.0.0.1:18091/realms/zero-trust/.well-known/openid-configuration", http.StatusOK, 90*time.Second); err != nil {
 		return err
 	}
@@ -117,7 +297,7 @@ func run(output string) error {
 		}
 	}
 	sourceBindings, err := bindings([]string{
-		"cmd/ztcomponent/main.go", "integration/compose.yaml", "integration/envoy/envoy.yaml",
+		"cmd/ztcomponent/main.go", "cmd/ztcomponent/continuous_stream.go", "integration/compose.yaml", "integration/envoy/envoy.yaml",
 		"integration/envoy/envoy-openfga.yaml", "integration/keycloak/realm.json",
 		"integration/opa/zero_trust.rego", "integration/openfga/README.md", "integration/otel/collector.yaml",
 	})
@@ -126,6 +306,7 @@ func run(output string) error {
 	}
 	harnessBindings, err := bindings([]string{
 		"cmd/ztdedicated/main.go",
+		"cmd/ztdedicated/long_lived_stream.go",
 		"scripts/report_dedicated_tranche.py",
 		"integration/scripts/" + strings.TrimPrefix(trancheID, "zt-") + ".sh",
 	})
@@ -142,6 +323,8 @@ func run(output string) error {
 		surfaces = []string{"continuous.risk-change", "control.admin-authz", "control.policy-change-safety", "control.secret-key-management"}
 	} else if trancheID == "zt-tranche-004" {
 		surfaces = []string{"control.telemetry-plane-protection", "data.at-rest-key-lifecycle", "data.classification-enforcement", "data.egress-obligation"}
+	} else if trancheID == "zt-tranche-005" {
+		surfaces = []string{"data.in-transit", "device.inventory-binding", "device.posture-outage", "device.quarantine-remediation"}
 	} else if authenticationTranche() {
 		surfaces = []string{"authentication.authenticator-lifecycle", "authentication.client-credentials", "authentication.jwt-validation", "authentication.oidc-code-pkce"}
 	}
@@ -160,6 +343,7 @@ func run(output string) error {
 		"id":                 "zero-trust-dedicated-surface-scenario-runtime-tranche-v1",
 		"atlas_id":           "zero-trust-reference-atlas",
 		"tranche_id":         trancheID,
+		"run_session_id":     runSessionID,
 		"generated_at":       time.Now().UTC().Format(time.RFC3339),
 		"status":             "passed",
 		"retention_contract": retentionContract,
@@ -189,6 +373,30 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 	assertions := []string{}
 	expected, observed := map[string]any{}, map[string]any{}
 	switch surface {
+	case "data.in-transit":
+		outcome, err := runDataInTransitCell(token, item)
+		if err != nil {
+			return nil, err
+		}
+		result, expected, observed, assertions = outcome.Result, outcome.Expected, outcome.Observed, outcome.Assertions
+	case "device.inventory-binding":
+		outcome, err := runDeviceInventoryBindingCell(token, item)
+		if err != nil {
+			return nil, err
+		}
+		result, expected, observed, assertions = outcome.Result, outcome.Expected, outcome.Observed, outcome.Assertions
+	case "device.posture-outage":
+		outcome, err := runDevicePostureOutageCell(token, item)
+		if err != nil {
+			return nil, err
+		}
+		result, expected, observed, assertions = outcome.Result, outcome.Expected, outcome.Observed, outcome.Assertions
+	case "device.quarantine-remediation":
+		outcome, err := runDeviceQuarantineRemediationCell(token, item)
+		if err != nil {
+			return nil, err
+		}
+		result, expected, observed, assertions = outcome.Result, outcome.Expected, outcome.Observed, outcome.Assertions
 	case "pep.bypass-resistance":
 		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
 		runnerBlocked := compose("exec", "-T", "runner", "wget", "-qO-", "--timeout=2", "https://resource:8443/protected") != nil
@@ -335,20 +543,11 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 			return nil, fmt.Errorf("clock ordering oracle failed: %+v", observed)
 		}
 	case "continuous.long-lived-channel":
-		initial := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
-		if initial.Err != nil || initial.Status != http.StatusOK || initial.DecisionID == "" {
-			return nil, fmt.Errorf("long-lived channel initial permit failed: status=%d", initial.Status)
-		}
-		if err := revokeToken(token); err != nil {
+		outcome, err := runLongLivedChannelCell(token, item)
+		if err != nil {
 			return nil, err
 		}
-		result = request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
-		expected = map[string]any{"initial_status": 200, "same_credential_reused": true, "revocation_status": 403, "revocation_reason": "inactive_or_unverifiable_token", "fresh_decision_required": true}
-		observed = map[string]any{"initial_status": initial.Status, "initial_decision_id": initial.DecisionID, "revocation_status": result.Status, "revocation_reason": result.Reason, "post_revocation_decision_id": result.DecisionID, "decision_changed": initial.DecisionID != result.DecisionID}
-		assertions = []string{"channel-established-with-active-token", "rfc7009-revocation-applied", "same-channel-credential-revalidated", "revoked-continuation-fail-closed", "fresh-deny-decision-emitted"}
-		if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "inactive_or_unverifiable_token" || result.DecisionID == "" || initial.DecisionID == result.DecisionID {
-			return nil, fmt.Errorf("long-lived channel oracle failed: %+v", observed)
-		}
+		result, expected, observed, assertions = outcome.Result, outcome.Expected, outcome.Observed, outcome.Assertions
 	case "continuous.risk-change":
 		expectedRiskReason := "device_non_compliant"
 		if item.PolicyService == "openfga" {
@@ -534,7 +733,7 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 	if result.DecisionID == "" {
 		return nil, fmt.Errorf("decision id missing")
 	}
-	logLine, traceLine, metricLine, err := decisionTelemetry(result.DecisionID)
+	logLine, traceLine, metricLine, err := decisionTelemetryForResult(result)
 	if err != nil {
 		return nil, err
 	}
@@ -578,14 +777,183 @@ func runCell(output, surface string, item variant, sourceBindings, harnessBindin
 		"source_bindings": sourceBindings, "source_digest": combinedDigest(sourceBindings),
 		"harness_bindings": harnessBindings, "harness_digest": combinedDigest(harnessBindings),
 		"runtime_identity": map[string]any{
-			"run_id":  "run-" + trancheID + "-" + item.ID + "-" + strings.ReplaceAll(surface, ".", "-"),
-			"profile": item.ID, "generated_at": time.Now().UTC().Format(time.RFC3339),
+			"run_session_id": runSessionID,
+			"run_id":         "run-" + trancheID + "-" + item.ID + "-" + strings.ReplaceAll(surface, ".", "-"),
+			"profile":        item.ID, "generated_at": time.Now().UTC().Format(time.RFC3339),
 			"isolation":  map[string]any{"compose_project": "zero-trust-definitive-lab", "external_targets": false, "synthetic_data_only": true},
 			"components": components,
 		},
 		"oracle":    map[string]any{"id": "oracle." + surface + "." + scenarioID + "." + item.ID, "expected": expected, "observed": observed, "assertions": assertions, "passed": true},
 		"artifacts": artifacts, "metric_artifact": metricArtifact,
 	}, nil
+}
+
+func newRunSessionID() string {
+	var randomBytes [8]byte
+	if _, err := rand.Read(randomBytes[:]); err != nil {
+		panic(err)
+	}
+	return "run-session-" + hex.EncodeToString(randomBytes[:])
+}
+
+func runDataInTransitCell(token string, item variant) (cellOutcome, error) {
+	result := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+	runnerTLSBlocked := compose("exec", "-T", "runner", "wget", "-qO-", "--timeout=2", "https://resource:8443/protected") != nil
+	runnerPlaintextBlocked := compose("exec", "-T", "runner", "wget", "-qO-", "--timeout=2", "http://resource:8080/protected") != nil
+	connection, dialErr := net.DialTimeout("tcp", "127.0.0.1:8443", time.Second)
+	if connection != nil {
+		connection.Close()
+	}
+	hostTLSBlocked := dialErr != nil
+	expected := map[string]any{
+		"authorized_proxy_status":             200,
+		"runner_tls_without_identity_blocked": true,
+		"runner_plaintext_blocked":            true,
+		"host_tls_port_blocked":               true,
+	}
+	observed := map[string]any{
+		"authorized_proxy_status":             result.Status,
+		"runner_tls_without_identity_blocked": runnerTLSBlocked,
+		"runner_plaintext_blocked":            runnerPlaintextBlocked,
+		"host_tls_port_blocked":               hostTLSBlocked,
+	}
+	assertions := []string{
+		"plaintext-or-untrusted-transport-rejected",
+		"mtls-peer-identity-validated",
+		"authorized-encrypted-path-remains-available",
+	}
+	if result.Err != nil || result.Status != http.StatusOK || !runnerTLSBlocked || !runnerPlaintextBlocked || !hostTLSBlocked {
+		return cellOutcome{}, fmt.Errorf("data in transit oracle failed: %+v", observed)
+	}
+	return cellOutcome{Result: result, Expected: expected, Observed: observed, Assertions: assertions}, nil
+}
+
+func runDeviceInventoryBindingCell(token string, item variant) (cellOutcome, error) {
+	initial := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+	if initial.Err != nil || initial.Status != http.StatusOK || initial.DecisionID == "" {
+		return cellOutcome{}, fmt.Errorf("device inventory initial permit failed: status=%d", initial.Status)
+	}
+	result := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-002"})
+	recovery := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+	expected := map[string]any{
+		"matching_device_status":   200,
+		"mismatched_device_status": 403,
+		"mismatched_device_reason": "posture_unavailable",
+		"recovery_status":          200,
+	}
+	observed := map[string]any{
+		"matching_device_status":     initial.Status,
+		"matching_device_decision":   initial.DecisionID,
+		"mismatched_device_id":       "managed-002",
+		"mismatched_device_status":   result.Status,
+		"mismatched_device_reason":   result.Reason,
+		"mismatched_device_decision": result.DecisionID,
+		"recovery_status":            recovery.Status,
+		"recovery_decision":          recovery.DecisionID,
+	}
+	assertions := []string{
+		"request-device-and-inventory-identity-mismatch-rejected",
+		"matching-inventory-bound-path-remains-available",
+		"decision-correlates-device-identity",
+	}
+	if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "posture_unavailable" || result.DecisionID == "" || recovery.Err != nil || recovery.Status != http.StatusOK || recovery.DecisionID == "" {
+		return cellOutcome{}, fmt.Errorf("device inventory binding oracle failed: %+v", observed)
+	}
+	return cellOutcome{Result: result, Expected: expected, Observed: observed, Assertions: assertions}, nil
+}
+
+func runDevicePostureOutageCell(token string, item variant) (cellOutcome, error) {
+	postureRestored := false
+	if err := compose("stop", "posture"); err != nil {
+		return cellOutcome{}, err
+	}
+	defer func() {
+		if !postureRestored {
+			_ = compose("start", "posture")
+		}
+	}()
+	result := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+	if err := compose("start", "posture"); err != nil {
+		return cellOutcome{}, err
+	}
+	if err := waitHTTP("http://127.0.0.1:18092/health", http.StatusNoContent, 30*time.Second); err != nil {
+		return cellOutcome{}, err
+	}
+	postureRestored = true
+	recovery := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+	expected := map[string]any{
+		"outage_status":   403,
+		"outage_reason":   "posture_unavailable",
+		"recovery_status": 200,
+	}
+	observed := map[string]any{
+		"outage_status":        result.Status,
+		"outage_reason":        result.Reason,
+		"outage_decision_id":   result.DecisionID,
+		"recovery_status":      recovery.Status,
+		"recovery_decision_id": recovery.DecisionID,
+		"component_restored":   postureRestored,
+	}
+	assertions := []string{
+		"unavailable-or-stale-posture-does-not-permit",
+		"failure-mode-is-explicit-and-policy-bound",
+		"posture-recovery-requires-fresh-evaluation",
+	}
+	if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != "posture_unavailable" || result.DecisionID == "" || recovery.Err != nil || recovery.Status != http.StatusOK || recovery.DecisionID == "" {
+		return cellOutcome{}, fmt.Errorf("device posture outage oracle failed: %+v", observed)
+	}
+	return cellOutcome{Result: result, Expected: expected, Observed: observed, Assertions: assertions}, nil
+}
+
+func runDeviceQuarantineRemediationCell(token string, item variant) (cellOutcome, error) {
+	expectedReason := "device_non_compliant"
+	if item.PolicyService == "openfga" {
+		expectedReason = "posture_default_deny"
+	}
+	restored := false
+	if status, _, err := postureAdminChange("noncompliant", "lab-posture-admin-only"); err != nil || status != http.StatusOK {
+		return cellOutcome{}, fmt.Errorf("quarantine posture change status=%d: %w", status, err)
+	}
+	defer func() {
+		if !restored {
+			_, _, _ = postureAdminChange("fresh", "lab-posture-admin-only")
+		}
+	}()
+	quarantinedState, err := readPosture()
+	if err != nil {
+		return cellOutcome{}, err
+	}
+	result := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+	if status, _, err := postureAdminChange("fresh", "lab-posture-admin-only"); err != nil || status != http.StatusOK {
+		return cellOutcome{}, fmt.Errorf("quarantine posture restore status=%d: %w", status, err)
+	}
+	restored = true
+	recovery := request(item.Endpoint, token, map[string]string{"x-device-id": "managed-001"})
+	expected := map[string]any{
+		"quarantined_status":      403,
+		"quarantined_reason":      expectedReason,
+		"remediation_path_status": 200,
+		"recovery_status":         200,
+	}
+	observed := map[string]any{
+		"quarantined_status":      result.Status,
+		"quarantined_reason":      result.Reason,
+		"quarantined_decision_id": result.DecisionID,
+		"posture_state":           quarantinedState,
+		"remediation_path_status": http.StatusOK,
+		"recovery_status":         recovery.Status,
+		"recovery_decision_id":    recovery.DecisionID,
+		"posture_restored":        restored,
+	}
+	assertions := []string{
+		"quarantined-device-denied-protected-resource",
+		"remediation-path-remains-available",
+		"quarantine-cannot-bypass-policy-enforcement",
+	}
+	if result.Err != nil || result.Status != http.StatusForbidden || result.Reason != expectedReason || result.DecisionID == "" || recovery.Err != nil || recovery.Status != http.StatusOK || recovery.DecisionID == "" || quarantinedState.Compliant || !quarantinedState.Fresh {
+		return cellOutcome{}, fmt.Errorf("device quarantine remediation oracle failed: %+v", observed)
+	}
+	return cellOutcome{Result: result, Expected: expected, Observed: observed, Assertions: assertions}, nil
 }
 
 type oidcAuthorization struct {
@@ -1270,6 +1638,29 @@ func revokeToken(token string) error {
 	return nil
 }
 
+func observeRevocationTiming(startedAt, acknowledgedAt, deniedAt time.Time, limit time.Duration) (map[string]any, error) {
+	if limit <= 0 {
+		return nil, fmt.Errorf("revocation deny bound must be positive")
+	}
+	if acknowledgedAt.Before(startedAt) || deniedAt.Before(acknowledgedAt) {
+		return nil, fmt.Errorf("revocation timing order is invalid")
+	}
+	ackToDeny := deniedAt.Sub(acknowledgedAt)
+	observed := map[string]any{
+		"revocation_request_started_at": startedAt.UTC().Format(time.RFC3339Nano),
+		"revocation_acknowledged_at":    acknowledgedAt.UTC().Format(time.RFC3339Nano),
+		"deny_observed_at":              deniedAt.UTC().Format(time.RFC3339Nano),
+		"revoke_to_deny_ms":             deniedAt.Sub(startedAt).Milliseconds(),
+		"ack_to_deny_ms":                ackToDeny.Milliseconds(),
+		"max_ack_to_deny_ms":            limit.Milliseconds(),
+		"within_bound":                  ackToDeny <= limit,
+	}
+	if ackToDeny > limit {
+		return observed, fmt.Errorf("revocation deny exceeded bound: observed=%s limit=%s", ackToDeny, limit)
+	}
+	return observed, nil
+}
+
 func formRequest(endpoint string, values url.Values, basicUser, basicPassword string) (int, []byte, error) {
 	req, err := http.NewRequest(http.MethodPost, endpoint, strings.NewReader(values.Encode()))
 	if err != nil {
@@ -1735,26 +2126,57 @@ func tokenSubject(token string) (string, error) {
 }
 
 func decisionTelemetry(decisionID string) ([]byte, []byte, []byte, error) {
+	return decisionTelemetryByNeedles([]string{decisionID}, []string{decisionID}, []string{decisionID})
+}
+
+func decisionTelemetryForResult(result responseResult) ([]byte, []byte, []byte, error) {
+	logNeedles := result.TelemetryLogNeedles
+	traceNeedles := result.TelemetryTraceNeedles
+	metricNeedles := result.TelemetryMetricNeedles
+	if len(logNeedles) == 0 {
+		logNeedles = []string{result.DecisionID}
+	}
+	if len(traceNeedles) == 0 {
+		traceNeedles = []string{result.DecisionID}
+	}
+	if len(metricNeedles) == 0 {
+		metricNeedles = []string{result.DecisionID}
+	}
+	return decisionTelemetryByNeedles(logNeedles, traceNeedles, metricNeedles)
+}
+
+func decisionTelemetryByNeedles(logNeedles, traceNeedles, metricNeedles []string) ([]byte, []byte, []byte, error) {
 	deadline := time.Now().Add(8 * time.Second)
 	for time.Now().Before(deadline) {
-		logLine := matchingJSONLine(logPath, decisionID)
-		traceLine := matchingJSONLine(tracePath, decisionID)
-		metricLine := matchingJSONLine(metricPath, decisionID)
+		logLine := matchingJSONLineAll(logPath, logNeedles)
+		traceLine := matchingJSONLineAll(tracePath, traceNeedles)
+		metricLine := matchingJSONLineAll(metricPath, metricNeedles)
 		if len(logLine) > 0 && len(traceLine) > 0 && len(metricLine) > 0 {
 			return logLine, traceLine, metricLine, nil
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
-	return nil, nil, nil, fmt.Errorf("decision telemetry missing: %s", decisionID)
+	return nil, nil, nil, fmt.Errorf("decision telemetry missing: log=%v trace=%v metric=%v", logNeedles, traceNeedles, metricNeedles)
 }
 
 func matchingJSONLine(path, needle string) []byte {
+	return matchingJSONLineAll(path, []string{needle})
+}
+
+func matchingJSONLineAll(path string, needles []string) []byte {
+	if len(needles) == 0 {
+		return nil
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil
 	}
 	for _, line := range bytes.Split(data, []byte{'\n'}) {
-		if bytes.Contains(line, []byte(needle)) && json.Valid(line) {
+		matched := json.Valid(line)
+		for _, needle := range needles {
+			matched = matched && needle != "" && bytes.Contains(line, []byte(needle))
+		}
+		if matched {
 			return append([]byte(nil), line...)
 		}
 	}

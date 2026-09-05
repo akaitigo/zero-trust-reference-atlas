@@ -7,7 +7,7 @@
     {"id": "shrink-row-denominator", "field": "rows", "operation": "remove-last", "expected_error": "eligibility row denominator mismatch"},
     {"id": "duplicate-row-identity", "field": "rows.1.id", "value_from": "rows.0.id", "expected_error": "eligibility row identity mismatch"},
     {"id": "inflate-runtime-closed-summary", "field": "summary.runtime_closed_rows", "value": 33, "expected_error": "eligibility summary mismatch"},
-    {"id": "close-planned-runtime-row", "field": "rows.16.runtime_status", "value": "runtime-closed", "expected_error": "runtime provenance mismatch"},
+    {"id": "close-planned-runtime-row", "field": "rows.20.runtime_status", "value": "runtime-closed", "expected_error": "runtime provenance mismatch"},
     {"id": "alter-proof-binding", "field": "rows.0.proof_path", "value": "evidence/scenarios/behaviors/invented/failure.proof.json", "expected_error": "proof binding mismatch"},
     {"id": "promote-bounded-provenance", "field": "rows.0.bounded_provenance.definitive_credit", "value": true, "expected_error": "bounded provenance must not receive definitive credit"},
     {"id": "claim-row-specific-bounded-provenance", "field": "rows.0.bounded_provenance.row_specific", "value": true, "expected_error": "bounded provenance must remain non-row-specific"},

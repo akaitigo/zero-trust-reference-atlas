@@ -17,6 +17,12 @@ import verify_surface_inventory_gap as verifier
 
 
 ROOT = Path(__file__).resolve().parents[1]
+GO_ENV = {
+    **os.environ,
+    "GOCACHE": str(ROOT / ".cache/go-build"),
+    "GOMODCACHE": str(ROOT / ".cache/go-mod"),
+}
+ATLAS_BIN = ROOT / ".cache/atlas-core-evidence-dependency"
 AUTHORITY_METADATA_PATHS = {
     "authority/body-inventory.snapshot.json",
     "authority/review-queue.snapshot.json",
@@ -35,6 +41,31 @@ def digest(path: Path) -> str:
 
 def load_json(relative: str) -> dict:
     return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+
+def ensure_atlas_bin() -> Path:
+    if ATLAS_BIN.is_file() and os.access(ATLAS_BIN, os.X_OK):
+        return ATLAS_BIN
+    build = subprocess.run(
+        [
+            "go",
+            "-C",
+            str(ROOT / ".deps/reference-atlas-core"),
+            "build",
+            "-o",
+            str(ATLAS_BIN),
+            "./cmd/atlas",
+        ],
+        cwd=ROOT,
+        env=GO_ENV,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    if build.returncode != 0:
+        raise AssertionError(f"Core atlas binary build failed: {build.stdout}")
+    return ATLAS_BIN
 
 
 def assign(target: dict, field: str, value) -> None:
@@ -172,21 +203,21 @@ def main() -> int:
         "closure_plan": verification_gap["closure_plan"],
         "matrix_rows": 910,
         "required_rows": 910,
-        "runtime_closed_rows": 32,
-        "runtime_gap_rows": 878,
+        "runtime_closed_rows": 36,
+        "runtime_gap_rows": 874,
         "required_variant_execution_cells": 1820,
-        "closed_variant_execution_cells": 64,
-        "variant_execution_gaps": 1756,
+        "closed_variant_execution_cells": 72,
+        "variant_execution_gaps": 1748,
         "authority_atomic_rows": 0,
         "completion_eligible_rows": 0,
-        "planned_rows": 878,
+        "planned_rows": 874,
         "completion_effect": "none",
     }
     runtime_progress = gap["runtime_progress"]
     assert runtime_progress == {
         "latest_read_only_contract_id": "zero-trust-tranche-004-contract-v1",
-        "next_tranche_id": "zt-tranche-005",
-        "next_tranche_status": "planned-runtime-required",
+        "next_tranche_id": "zt-tranche-006",
+        "next_tranche_status": "planned",
         "next_tranche_required_cells": 8,
         "runtime_execution_performed": False,
         "compose_started": False,
@@ -199,20 +230,16 @@ def main() -> int:
     assert depth_gap["rows"] == 0
     assert depth_gap["completion_effect"] == "none"
 
+    atlas_bin = ensure_atlas_bin()
     audit = subprocess.run(
         [
-            "go",
-            "-C",
-            str(ROOT / ".deps/reference-atlas-core"),
-            "run",
-            "./cmd/atlas",
+            str(atlas_bin),
             "audit",
             str(ROOT),
             "--gate",
             "definitive",
         ],
         cwd=ROOT,
-        env={**os.environ, "GOCACHE": str(ROOT / ".cache/go-build")},
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -226,7 +253,7 @@ def main() -> int:
     print(
         "Surface Inventory Gap検証済み: "
         f"root=unpublished pending-human={denominator['pending_human']} "
-        "promoted=0 runtime-closed=32/910 eligible=0 completion-effect=none"
+        "promoted=0 runtime-closed=36/910 eligible=0 completion-effect=none"
     )
     return 0
 

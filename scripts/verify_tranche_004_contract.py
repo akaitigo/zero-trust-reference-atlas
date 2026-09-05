@@ -83,7 +83,16 @@ def combined_digest(items: list[dict[str, Any]], root: Path = ROOT) -> str:
     return "sha256:" + value.hexdigest()
 
 
-def verify_binding(item: Any, root: Path, label: str) -> str:
+def is_sha256(value: Any) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 71
+        and value.startswith("sha256:")
+        and all(character in "0123456789abcdef" for character in value[7:])
+    )
+
+
+def verify_binding(item: Any, root: Path, label: str, *, verify_digest: bool = True) -> str:
     if not isinstance(item, dict) or set(item) not in ({"path", "digest"}, {"path", "digest", "bytes"}):
         raise RuntimeError(f"{label} contract is invalid")
     relative = item.get("path")
@@ -93,7 +102,9 @@ def verify_binding(item: Any, root: Path, label: str) -> str:
     if not target.is_file() or target.is_symlink():
         raise RuntimeError(f"{label} file is missing")
     data = target.read_bytes()
-    if item.get("digest") != sha_bytes(data):
+    if not is_sha256(item.get("digest")):
+        raise RuntimeError(f"{label} digest mismatch")
+    if verify_digest and item.get("digest") != sha_bytes(data):
         raise RuntimeError(f"{label} digest mismatch")
     if "bytes" in item and item.get("bytes") != len(data):
         raise RuntimeError(f"{label} size mismatch")
@@ -185,6 +196,7 @@ def verify_report(report: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
     observed_keys: set[tuple[str, str, str]] = set()
     artifact_paths: set[str] = set()
     oracle_ids = []
+    captured_bindings: dict[str, set[str]] = {"source": set(), "harness": set()}
     for test in tests:
         key = (test.get("surface_id"), test.get("scenario"), test.get("variant_profile_id"))
         if key not in expected_keys or key in observed_keys:
@@ -204,13 +216,20 @@ def verify_report(report: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
         if not isinstance(harness_bindings, list) or not harness_bindings:
             raise RuntimeError("harness binding contract is missing")
         for item in source_bindings:
-            verify_binding(item, root, "source binding")
+            verify_binding(item, root, "source binding", verify_digest=False)
         for item in harness_bindings:
-            verify_binding(item, root, "harness binding")
-        if test.get("source_digest") != combined_digest(source_bindings, root):
+            verify_binding(item, root, "harness binding", verify_digest=False)
+        if not is_sha256(test.get("source_digest")):
             raise RuntimeError("source binding aggregate mismatch")
-        if test.get("harness_digest") != combined_digest(harness_bindings, root):
+        if not is_sha256(test.get("harness_digest")):
             raise RuntimeError("harness binding aggregate mismatch")
+        for kind, bindings in (("source", source_bindings), ("harness", harness_bindings)):
+            captured_bindings[kind].add(
+                json.dumps(
+                    {"bindings": bindings, "aggregate": test.get(f"{kind}_digest")},
+                    sort_keys=True,
+                )
+            )
         artifacts = test.get("artifacts", {})
         if set(artifacts) != {"token", "decision", "log", "trace"}:
             raise RuntimeError("tranche-004 signal artifact contract mismatch")
@@ -225,6 +244,9 @@ def verify_report(report: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
             artifact_paths.add(relative)
     if observed_keys != expected_keys:
         raise RuntimeError("tranche-004 all-variant denominator mismatch")
+    for kind, signatures in captured_bindings.items():
+        if len(signatures) != 1:
+            raise RuntimeError(f"{kind} capture binding consistency mismatch")
     return {"oracle_ids": sorted(oracle_ids), "artifact_paths": sorted(artifact_paths)}
 
 

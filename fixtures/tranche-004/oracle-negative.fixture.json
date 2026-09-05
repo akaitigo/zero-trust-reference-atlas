@@ -31,11 +31,11 @@
       "expected_error": "egress obligation oracle"
     },
     {
-      "id": "source-binding-digest-only-tamper",
+      "id": "source-binding-aggregate-tamper",
       "surface_id": "data.egress-obligation",
-      "field": "source_bindings.0.digest",
-      "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
-      "expected_error": "source binding"
+      "field": "source_digest",
+      "value": "not-a-sha256",
+      "expected_error": "source binding aggregate"
     }
   ]
 }

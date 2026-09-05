@@ -39,8 +39,8 @@ class DefinitiveProvenanceEligibilityTest(unittest.TestCase):
         verifier.verify_document(copy.deepcopy(self.document))
         summary = self.document["summary"]
         self.assertEqual(910, summary["rows"])
-        self.assertEqual(32, summary["runtime_closed_rows"])
-        self.assertEqual(64, summary["closed_variant_execution_cells"])
+        self.assertEqual(36, summary["runtime_closed_rows"])
+        self.assertEqual(72, summary["closed_variant_execution_cells"])
         self.assertEqual(0, summary["authority_atomic_rows"])
         self.assertEqual(0, summary["completion_eligible_rows"])
 

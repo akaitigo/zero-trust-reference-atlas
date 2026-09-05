@@ -33,11 +33,11 @@
                       {
                         "key": "zero_trust.decision_id",
                         "value": {
-                          "stringValue": "runtime-decision-8df3f950d2ed-000006"
+                          "stringValue": "runtime-decision-83bad86137e6-000006"
                         }
                       }
                     ],
-                    "timeUnixNano": "1788121465923221500",
+                    "timeUnixNano": "1788615311750801387",
                     "asInt": "2"
                   }
                 ],
@@ -67,7 +67,7 @@
           },
           "metrics": [
             {
-              "name": "zero_trust.resource.requests",
+              "name": "zero_trust.resource.continuous_access",
               "unit": "1",
               "sum": {
                 "dataPoints": [
@@ -76,18 +76,116 @@
                       {
                         "key": "zero_trust.result",
                         "value": {
-                          "stringValue": "served"
+                          "stringValue": "permit"
                         }
                       },
                       {
                         "key": "zero_trust.decision_id",
                         "value": {
-                          "stringValue": "runtime-decision-8df3f950d2ed-000006"
+                          "stringValue": "runtime-decision-83bad86137e6-000006"
                         }
                       }
                     ],
-                    "timeUnixNano": "1788121465937590083",
+                    "timeUnixNano": "1788615311752191721",
                     "asInt": "2"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.authz.decisions",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "permit"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-83bad86137e6-000007"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788615311759633887",
+                    "asInt": "3"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.resource.continuous_access",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "permit"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-83bad86137e6-000007"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788615311759618762",
+                    "asInt": "3"
                   }
                 ],
                 "aggregationTemporality": 2,
@@ -131,11 +229,207 @@
                       {
                         "key": "zero_trust.decision_id",
                         "value": {
-                          "stringValue": "runtime-decision-8df3f950d2ed-000007"
+                          "stringValue": "runtime-decision-83bad86137e6-000008"
                         }
                       }
                     ],
-                    "timeUnixNano": "1788121465973053667",
+                    "timeUnixNano": "1788615311769564221",
+                    "asInt": "5"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.resource.continuous_access",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "deny"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-83bad86137e6-000008"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788615311769583137",
+                    "asInt": "4"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.authz.decisions",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "deny"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-83bad86137e6-000009"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788615311774366471",
+                    "asInt": "6"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.authz.decisions",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "permit"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-83bad86137e6-000010"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788615311787150471",
+                    "asInt": "4"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.resource.continuous_access",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "permit"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-83bad86137e6-000010"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788615311787799304",
                     "asInt": "5"
                   }
                 ],

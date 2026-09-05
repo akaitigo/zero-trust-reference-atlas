@@ -1,0 +1,32 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1788190115980963923",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "{\"component\":\"authz\",\"decision_id\":\"runtime-decision-e6ddd35201d2-000006\",\"error_class\":\"*url.Error\",\"event\":\"decision\",\"reason\":\"posture_unavailable\",\"result\":\"deny\"}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -117,11 +117,14 @@ services:
       TLS_KEY: /runtime/pki/resource.key
       TLS_CA: /runtime/pki/ca.crt
       REQUIRED_CLIENT_SPIFFE_ID: spiffe://zero-trust.test/envoy
+      CONTINUOUS_AUTHZ_OPA_URL: http://authz:8080
+      CONTINUOUS_AUTHZ_OPENFGA_URL: http://authz-openfga:8080
       OTEL_HTTP_ENDPOINT: http://otel:4318/v1/logs
       OTEL_BASIC_AUTH_USER: telemetry-writer
       OTEL_BASIC_AUTH_PASSWORD: lab-otel-only
     volumes:
       - ./runtime/pki:/runtime/pki:ro
+    depends_on: [authz, authz-openfga]
     networks: [protected, control]
 
   envoy:

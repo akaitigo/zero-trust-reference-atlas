@@ -1,0 +1,23 @@
+{
+  "assertions": [
+    "unavailable-or-stale-posture-does-not-permit",
+    "failure-mode-is-explicit-and-policy-bound",
+    "posture-recovery-requires-fresh-evaluation"
+  ],
+  "decision_id": "runtime-decision-e6ddd35201d2-000006",
+  "expected": {
+    "outage_reason": "posture_unavailable",
+    "outage_status": 403,
+    "recovery_status": 200
+  },
+  "observed": {
+    "component_restored": true,
+    "outage_decision_id": "runtime-decision-e6ddd35201d2-000006",
+    "outage_reason": "posture_unavailable",
+    "outage_status": 403,
+    "recovery_decision_id": "runtime-decision-e6ddd35201d2-000007",
+    "recovery_status": 200
+  },
+  "passed": true,
+  "reason": "posture_unavailable"
+}

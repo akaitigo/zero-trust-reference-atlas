@@ -48,7 +48,8 @@ def build_document() -> dict[str, Any]:
     provenance = load_yaml("provenance.yaml")
     gap = load_json("inventory/surface-inventory-gap.json")
     root_candidate = load_json("inventory/core-v2-root-candidate.json")
-    tranche = load_json("inventory/tranche-005-runtime-plan.json")
+    plan = load_json("evidence/scenarios/closure-plan.json")
+    next_tranche = next((item for item in plan["tranches"] if item["runtime_status"] != "runtime-closed"), None)
     declared = len(provenance["artifacts"])
     current = current_provenance_count(provenance)
     denominator = gap["denominator"]
@@ -92,9 +93,9 @@ def build_document() -> dict[str, Any]:
             "promoted_inventory_items": denominator["promoted_inventory_items"],
             "authority_atomic_rows": verification["authority_atomic_rows"],
             "completion_eligible_rows": verification["completion_eligible_rows"],
-            "next_tranche_id": tranche["tranche_id"],
-            "next_tranche_required_cells": tranche["counts"]["required_cells"],
-            "next_tranche_runtime_executed": tranche["runtime_execution_performed"],
+            "next_tranche_id": next_tranche["id"] if next_tranche else None,
+            "next_tranche_required_cells": next_tranche["variant_runs"] if next_tranche else 0,
+            "next_tranche_runtime_executed": False,
         },
         "gaps": [
             {"id": "gap.provenance.authority-human-review", "status": "open", "required": "human-reviewed final Authority Surface artifacts and atomic decisions"},
@@ -102,7 +103,15 @@ def build_document() -> dict[str, Any]:
             {"id": "gap.provenance.runtime-cells", "status": "open", "required": "all 1820 dedicated Runtime cells with first-attempt artifact bindings"},
             {"id": "gap.provenance.authority-atomic-binding", "status": "open", "required": "each eligible Behavior row bound to a human Authority decision"},
             {"id": "gap.provenance.completion-eligible-rows", "status": "open", "required": "all 910 rows satisfy Runtime and Authority atomic contracts"},
-            {"id": "gap.provenance.next-runtime-tranche", "status": "open", "required": "zt-tranche-005 executes all eight planned dedicated Runtime cells"},
+            {
+                "id": "gap.provenance.next-runtime-tranche",
+                "status": "open",
+                "required": (
+                    f"{next_tranche['id']} executes all {next_tranche['variant_runs']} planned dedicated Runtime cells"
+                    if next_tranche is not None
+                    else "all planned dedicated Runtime cells are executed"
+                ),
+            },
         ],
         "promotion": {
             "eligible": False,

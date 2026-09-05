@@ -5,16 +5,18 @@
     "zero_trust.authz.decisions:permit": true,
     "zero_trust.resource.requests:served": true
   },
-  "generated_at": "2026-08-30T20:32:15Z",
+  "generated_at": "2026-09-05T15:50:03Z",
   "limitations": [
     "process-local counters reset on component restart",
     "single-host profile; no SLO, error budget, cost or backend query proof"
   ],
   "observations": {
-    "export_records": 1197,
+    "export_records": 1242,
     "latest_monotonic_sums": {
       "zero_trust.authz.decisions:deny": 134,
       "zero_trust.authz.decisions:permit": 543,
+      "zero_trust.resource.continuous_access:deny": 9,
+      "zero_trust.resource.continuous_access:permit": 10,
       "zero_trust.resource.key_operations:restored": 12,
       "zero_trust.resource.key_operations:rotated": 10,
       "zero_trust.resource.requests:served": 527

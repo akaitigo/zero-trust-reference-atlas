@@ -16,7 +16,10 @@ static_resources:
                       domains: ["*"]
                       routes:
                         - match: {prefix: "/"}
-                          route: {cluster: resource}
+                          route: {cluster: resource, timeout: 0s}
+                          request_headers_to_add:
+                            - header: {key: x-zt-policy-profile, value: openfga}
+                              append_action: OVERWRITE_IF_EXISTS_OR_ADD
                 http_filters:
                   - name: envoy.filters.http.ext_authz
                     typed_config:

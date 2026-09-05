@@ -1,30 +1,33 @@
 CORE_COMMIT := 072d7ca77981f51754e824d70c6d4ecd55ea67e5
 ATLAS_CORE_DIR ?= .deps/reference-atlas-core
 GO_CACHE_DIR := $(CURDIR)/.cache/go-build
+GO_MOD_CACHE_DIR := $(CURDIR)/.cache/go-mod
+GO_ENV := GOCACHE="$(GO_CACHE_DIR)" GOMODCACHE="$(GO_MOD_CACHE_DIR)"
+ATLAS_CORE_BIN := $(CURDIR)/.cache/atlas-core-evidence-dependency
 CERTIFICATE_ISSUED_AT := 2026-08-28T00:00:00+09:00
 
-.PHONY: fmt-check vet test evidence evidence-check verification-matrix verification-matrix-check core-v2-root-candidate core-v2-root-candidate-check gap-staging gap-staging-check surface-inventory-gap-test definitive-provenance-gap definitive-provenance-gap-check definitive-provenance-eligibility definitive-provenance-eligibility-check tranche-004-contract tranche-004-contract-check tranche-005-plan tranche-005-plan-check reference-proofs reference-proofs-check reference-proof-contract-test closure-progress-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-003 dedicated-tranche-004 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070 evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test ci-action-pins ci-action-pins-test neutral-language legal certificate certificate-verify dco dco-test check release-check
+.PHONY: fmt-check vet test evidence evidence-check verification-matrix verification-matrix-check core-v2-root-candidate core-v2-root-candidate-check gap-staging gap-staging-check surface-inventory-gap-test definitive-provenance-gap definitive-provenance-gap-check definitive-provenance-eligibility definitive-provenance-eligibility-check tranche-004-contract tranche-004-contract-check tranche-005-plan tranche-005-plan-check reference-proofs reference-proofs-check reference-proof-contract-test closure-progress-test atomic-evidence-test dedicated-runtime-report dedicated-tranche-001 dedicated-tranche-002 dedicated-tranche-003 dedicated-tranche-004 dedicated-tranche-014 dedicated-tranche-024 dedicated-tranche-047 dedicated-tranche-070 atlas-core-bin evidence-dependency evidence-dependency-check evidence-dependency-negative-test authority-extraction release-assets release-assets-check manifest-validate audit closure non-regression definitive-status definitive-release-gate container-config integration-derived integration-benchmark integration-comparison integration-trace integration-metric operations-exercise skill-eval skill-validate scanner-test ci-action-pins ci-action-pins-test neutral-language legal certificate certificate-verify dco dco-test check release-check
 
 fmt-check:
 	test -z "$$(gofmt -l cmd internal)"
 
 vet:
-	GOCACHE="$(GO_CACHE_DIR)" go vet ./...
+	$(GO_ENV) go vet ./...
 
 test:
-	GOCACHE="$(GO_CACHE_DIR)" go test ./...
+	$(GO_ENV) go test ./...
 
 evidence:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --profile local --output evidence/generated
+	$(GO_ENV) go run ./cmd/ztlab verify --profile local --output evidence/generated
 	python3 scripts/generate_skill_evidence.py
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
+	$(GO_ENV) go run ./cmd/releaseassets
 	python3 scripts/generate_reference_proofs.py
 	python3 scripts/generate_evidence_dependency.py --record-rerun run.local-labs --record-rerun run.reference-proofs --record-rerun run.release-assets --record-rerun run.skill-eval --record-rerun run.closure-plan
 
 evidence-check:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztlab verify --check --profile local --output evidence/generated
+	$(GO_ENV) go run ./cmd/ztlab verify --check --profile local --output evidence/generated
 	python3 scripts/generate_skill_evidence.py --check
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets --check
+	$(GO_ENV) go run ./cmd/releaseassets --check
 	python3 scripts/generate_reference_proofs.py --check
 	python3 scripts/test_reference_proof_contract.py
 	python3 scripts/test_closure_progress_nonregression.py
@@ -133,68 +136,71 @@ dedicated-tranche-047:
 dedicated-tranche-070:
 	integration/scripts/tranche-070.sh
 
+atlas-core-bin:
+	test -x "$(ATLAS_CORE_BIN)" || $(GO_ENV) go -C "$(ATLAS_CORE_DIR)" build -o "$(ATLAS_CORE_BIN)" ./cmd/atlas
+
 evidence-dependency:
 	python3 scripts/generate_evidence_dependency.py
 
-evidence-dependency-check:
+evidence-dependency-check: atlas-core-bin
 	python3 scripts/generate_evidence_dependency.py --check
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas audit "$(CURDIR)" --gate evidence-dependency
+	"$(ATLAS_CORE_BIN)" audit "$(CURDIR)" --gate evidence-dependency
 
-evidence-dependency-negative-test:
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" build -o "$(CURDIR)/.cache/atlas-core-evidence-dependency" ./cmd/atlas
+evidence-dependency-negative-test: atlas-core-bin
 	python3 scripts/test_evidence_dependency.py --atlas-bin "$(CURDIR)/.cache/atlas-core-evidence-dependency"
 
 authority-extraction:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritycheck --check
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authoritybody
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/authorityqueue
+	$(GO_ENV) go run ./cmd/authoritycheck --check
+	$(GO_ENV) go run ./cmd/authoritybody
+	$(GO_ENV) go run ./cmd/authorityqueue
 	python3 scripts/generate_evidence_dependency.py --record-rerun run.authority-audit --record-rerun run.closure-plan
 
 release-assets:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets
+	$(GO_ENV) go run ./cmd/releaseassets
 
 release-assets-check:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/releaseassets --check
+	$(GO_ENV) go run ./cmd/releaseassets --check
 
-manifest-validate:
+manifest-validate: atlas-core-bin
 	test "$$(git -C "$(ATLAS_CORE_DIR)" rev-parse HEAD)" = "$(CORE_COMMIT)"
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas validate "$(CURDIR)/atlas.yaml" "$(CURDIR)/mastery.yaml" "$(CURDIR)/sources.lock.yaml" "$(CURDIR)/coverage.yaml" "$(CURDIR)/skill.package.yaml" "$(CURDIR)/provenance.yaml" "$(CURDIR)/definitive.yaml" "$(CURDIR)/depth.parity.yaml" "$(CURDIR)/verification.matrix.yaml" "$(CURDIR)/migrations/core-v1.yaml" "$(CURDIR)/migrations/definitive-v2.yaml" "$(CURDIR)/third_party/manifest.yaml" "$(CURDIR)"/claims/*.claim.json "$(CURDIR)"/evidence/records/*.evidence.json "$(CURDIR)"/evals/*.skill-eval.json "$(CURDIR)"/evals/*.definitive-skill-eval.json "$(CURDIR)/evidence/completion-certificate.json"
+	"$(ATLAS_CORE_BIN)" validate "$(CURDIR)/atlas.yaml" "$(CURDIR)/mastery.yaml" "$(CURDIR)/sources.lock.yaml" "$(CURDIR)/coverage.yaml" "$(CURDIR)/skill.package.yaml" "$(CURDIR)/provenance.yaml" "$(CURDIR)/definitive.yaml" "$(CURDIR)/depth.parity.yaml" "$(CURDIR)/verification.matrix.yaml" "$(CURDIR)/migrations/core-v1.yaml" "$(CURDIR)/migrations/definitive-v2.yaml" "$(CURDIR)/third_party/manifest.yaml" "$(CURDIR)"/claims/*.claim.json "$(CURDIR)"/evidence/records/*.evidence.json "$(CURDIR)"/evals/*.skill-eval.json "$(CURDIR)"/evals/*.definitive-skill-eval.json "$(CURDIR)/evidence/completion-certificate.json"
 
-audit:
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas audit "$(CURDIR)"
+audit: atlas-core-bin
+	"$(ATLAS_CORE_BIN)" audit "$(CURDIR)"
 
 closure:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/atlascheck .
+	$(GO_ENV) go run ./cmd/atlascheck .
 
 non-regression:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/nonregression --root .
+	$(GO_ENV) go run ./cmd/nonregression --root .
 
 definitive-status:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/atlascheck .
+	$(GO_ENV) go run ./cmd/atlascheck .
 
 definitive-release-gate:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/atlascheck --require-definitive .
+	$(GO_ENV) go run ./cmd/atlascheck --require-definitive .
 
 container-config:
 	docker compose -f integration/compose.yaml config --quiet
+	python3 scripts/test_continuous_stream_config.py
 
 integration-derived: integration-benchmark integration-comparison integration-trace integration-metric operations-exercise
 	python3 scripts/generate_evidence_dependency.py --record-rerun run.integration-derived --record-rerun run.closure-plan
 
 integration-benchmark:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztbenchmark --output evidence/definitive/performance.json
+	$(GO_ENV) go run ./cmd/ztbenchmark --output evidence/definitive/performance.json
 
 integration-comparison:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztcomparison --output evidence/definitive/policy-comparison.json
+	$(GO_ENV) go run ./cmd/ztcomparison --output evidence/definitive/policy-comparison.json
 
 integration-trace:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/zttrace --output evidence/definitive/distributed-traces.json
+	$(GO_ENV) go run ./cmd/zttrace --output evidence/definitive/distributed-traces.json
 
 integration-metric:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztmetric --output evidence/definitive/runtime-metrics.json
+	$(GO_ENV) go run ./cmd/ztmetric --output evidence/definitive/runtime-metrics.json
 
 operations-exercise:
-	GOCACHE="$(GO_CACHE_DIR)" go run ./cmd/ztops --output evidence/definitive/operations-exercise.json
+	$(GO_ENV) go run ./cmd/ztops --output evidence/definitive/operations-exercise.json
 
 skill-eval:
 	python3 .agents/skills/zero-trust-router/scripts/eval_skill.py
@@ -225,12 +231,12 @@ legal:
 	test -s third_party/sbom.cdx.json
 	python3 scripts/scan_repository.py --root . --profile secrets
 
-certificate:
+certificate: atlas-core-bin
 	test -n "$(SOURCE_COMMIT)"
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas certificate generate "$(CURDIR)" --issued-at "$(CERTIFICATE_ISSUED_AT)" --commit "$(SOURCE_COMMIT)"
+	"$(ATLAS_CORE_BIN)" certificate generate "$(CURDIR)" --issued-at "$(CERTIFICATE_ISSUED_AT)" --commit "$(SOURCE_COMMIT)"
 
-certificate-verify:
-	GOCACHE="$(GO_CACHE_DIR)" go -C "$(ATLAS_CORE_DIR)" run ./cmd/atlas certificate verify "$(CURDIR)"
+certificate-verify: atlas-core-bin
+	"$(ATLAS_CORE_BIN)" certificate verify "$(CURDIR)"
 
 dco:
 	python3 scripts/check_dco.py --repository .

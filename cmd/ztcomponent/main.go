@@ -283,7 +283,11 @@ func authorize(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("x-zt-reason", decision.Reason)
 	w.Header().Set("x-zt-trace-id", traceID)
 	w.Header().Set("x-zt-authz-span-id", authzSpanID)
+	w.Header().Set("Content-Length", "0")
 	w.WriteHeader(http.StatusOK)
+	if flusher, ok := w.(http.Flusher); ok {
+		flusher.Flush()
+	}
 	emit("authz", "decision", map[string]any{"decision_id": decisionID, "result": "permit", "reason": decision.Reason, "client_id": identity.ClientID, "device": device.DeviceID, "path": path})
 	emitMetric("authz", "zero_trust.authz.decisions", "permit", decisionID, authzPermitCounter.Add(1))
 	emitSpan("authz", "zero-trust.authz.permit", traceID, authzSpanID, "", decisionID, "permit", started)
@@ -382,7 +386,8 @@ func evaluateOpenFGA(identity introspection, device posture, method, path, class
 		return policyDecision{Reason: "egress_obligation_unsatisfied"}, nil
 	}
 	dataAdmin := method == http.MethodPost && identity.ClientID == "zt-client" && (path == "/admin/key/rotate" || path == "/admin/key/restore")
-	if !dataAdmin && (method != http.MethodGet || (path != "/protected" && path != "/phishing-resistant")) {
+	continuousStream := method == http.MethodPost && path == "/protected/stream"
+	if !dataAdmin && !continuousStream && (method != http.MethodGet || (path != "/protected" && path != "/phishing-resistant")) {
 		return policyDecision{Reason: "request_default_deny"}, nil
 	}
 	if path == "/phishing-resistant" && identity.ACR != "urn:zero-trust:acr:phishing-resistant" {
@@ -468,7 +473,12 @@ func postJSON(endpoint string, requestBody, responseBody any) error {
 func deny(w http.ResponseWriter, decisionID, reason string, cause error, traceID, spanID string, started time.Time) {
 	w.Header().Set("x-zt-decision-id", decisionID)
 	w.Header().Set("x-zt-reason", reason)
+	w.Header().Set("x-zt-trace-id", traceID)
+	w.Header().Set("x-zt-authz-span-id", spanID)
 	http.Error(w, reason, http.StatusForbidden)
+	if flusher, ok := w.(http.Flusher); ok {
+		flusher.Flush()
+	}
 	fields := map[string]any{"decision_id": decisionID, "result": "deny", "reason": reason}
 	if cause != nil {
 		fields["error_class"] = fmt.Sprintf("%T", cause)
@@ -525,6 +535,7 @@ func runResource() error {
 		return decisionID, decisionReason, traceID, parentSpanID, true
 	}
 	mux := http.NewServeMux()
+	mux.HandleFunc("POST /protected/stream", continuousStreamHandler(productionContinuousStreamDependencies(), continuousReevaluationInterval))
 	mux.HandleFunc("GET /protected", func(w http.ResponseWriter, r *http.Request) {
 		started := time.Now()
 		decisionID, decisionReason, traceID, parentSpanID, ok := verifiedContext(w, r)

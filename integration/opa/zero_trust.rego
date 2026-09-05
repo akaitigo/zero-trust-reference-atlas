@@ -32,6 +32,17 @@ decision := {"allow": true, "reason": "policy_satisfied"} if {
   egress_satisfied
 }
 
+decision := {"allow": true, "reason": "continuous_stream_policy_satisfied"} if {
+  input.token.active == true
+  input.token.client_id in {"zt-client", "zt-browser"}
+  input.device.compliant == true
+  input.device.fresh == true
+  input.request.method == "POST"
+  input.request.path == "/protected/stream"
+  classification_satisfied
+  egress_satisfied
+}
+
 decision := {"allow": true, "reason": "data_key_operation_authorized"} if {
   input.token.active == true
   input.token.client_id == "zt-client"

@@ -7,8 +7,8 @@ import argparse
 import hashlib
 import json
 import os
-import re
 from pathlib import Path
+import subprocess
 from typing import Any
 
 import yaml
@@ -29,6 +29,33 @@ BEHAVIORS = [
 RUNNER = "cmd/ztdedicated/main.go"
 REPORTER = "scripts/report_dedicated_tranche.py"
 HARNESS = "integration/scripts/tranche-005.sh"
+HARNESS_PARENT_ENTRYPOINT = "integration/scripts/up.sh"
+EXCLUSIVE_SLOT_ENV = "ZERO_TRUST_TRANCHE_005_EXCLUSIVE_SLOT"
+EXCLUSIVE_SLOT_REQUIRED_VALUE = "granted"
+MINIMUM_FREE_BYTES = 6 * 1024 * 1024 * 1024
+OBSERVED_FREE_BYTES_COMMAND = "df -Pk / | awk 'NR==2 {print $4 * 1024}'"
+REFERENCE_HARNESS_SCRIPTS = [
+    "integration/scripts/tranche-001.sh",
+    "integration/scripts/tranche-002.sh",
+    "integration/scripts/tranche-003.sh",
+    "integration/scripts/tranche-004.sh",
+    "integration/scripts/tranche-014.sh",
+    "integration/scripts/tranche-024.sh",
+    "integration/scripts/tranche-047.sh",
+    "integration/scripts/tranche-070.sh",
+]
+POST_RUN_REFRESH_RUN_IDS = [
+    "run.dedicated-tranches",
+    "run.reference-proofs",
+    "run.closure-plan",
+]
+POST_RUN_REQUIRED_OUTPUTS = [
+    "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005/results.json",
+    "evidence/scenarios/index.json",
+    "evidence/scenarios/closure-plan.json",
+    "evidence/dependency-graph.json",
+    "evidence/rerun-ledger.json",
+]
 ORACLES = {
     "data.in-transit": {
         "assertions": [
@@ -63,6 +90,20 @@ ORACLES = {
         "failure_stimulus": "request a protected resource from a quarantined device while probing the remediation path",
     },
 }
+HANDLER_FUNCTIONS = {
+    "data.in-transit": "runDataInTransitCell",
+    "device.inventory-binding": "runDeviceInventoryBindingCell",
+    "device.posture-outage": "runDevicePostureOutageCell",
+    "device.quarantine-remediation": "runDeviceQuarantineRemediationCell",
+}
+
+
+def go_env() -> dict[str, str]:
+    return {
+        **os.environ,
+        "GOCACHE": str(ROOT / ".cache/go-build"),
+        "GOMODCACHE": str(ROOT / ".cache/go-mod"),
+    }
 
 
 def sha(path: Path) -> str:
@@ -77,17 +118,41 @@ def load_json(relative: str) -> dict[str, Any]:
     return json.loads((ROOT / relative).read_text(encoding="utf-8"))
 
 
+def load_runner_selection_contract() -> dict[str, Any]:
+    result = subprocess.run(
+        ["go", "run", "./cmd/ztdedicated", "--print-dispatch-contract"],
+        cwd=ROOT,
+        env=go_env(),
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"runner dispatch contract introspection failed: {result.stderr.strip() or result.stdout.strip()}")
+    return json.loads(result.stdout)
+
+
 def runtime_readiness() -> dict[str, Any]:
     runner = (ROOT / RUNNER).read_text(encoding="utf-8")
-    runner_accepts = re.search(r'case\s+[^\n]*"zt-tranche-005"', runner) is not None
-    supported_tranches = sorted(set(re.findall(r'"(zt-tranche-\d+)"', runner)))
-    fail_closed = (
-        'fmt.Fprintln(os.Stderr, "エラー: unsupported tranche:", trancheID)' in runner
-        and "os.Exit(2)" in runner
-    )
-    harness_present = (ROOT / HARNESS).is_file() and not (ROOT / HARNESS).is_symlink()
+    runner_contract = load_runner_selection_contract()
+    runner_accepts = runner_contract["requested_tranche_supported"]
+    harness_file = ROOT / HARNESS
+    harness_exists = harness_file.is_file() and not harness_file.is_symlink()
+    harness_script = harness_file.read_text(encoding="utf-8") if harness_exists else ""
     handlers = [
-        {"behavior_id": behavior_id, "implemented": f'case "{behavior_id}":' in runner}
+        {
+            "behavior_id": behavior_id,
+            "path": RUNNER,
+            "source_digest": sha(ROOT / RUNNER),
+            "dispatch_case": f'case "{behavior_id}":',
+            "handler_function": HANDLER_FUNCTIONS[behavior_id],
+            "required_assertions": ORACLES[behavior_id]["assertions"],
+            "implemented": (
+                f'case "{behavior_id}":' in runner
+                and f"func {HANDLER_FUNCTIONS[behavior_id]}(" in runner
+            ),
+        }
         for behavior_id in BEHAVIORS
     ]
     blockers = []
@@ -99,6 +164,47 @@ def runtime_readiness() -> dict[str, Any]:
                 "required": "zt-tranche-005をfailure Scenarioとして明示受理するrunner選択",
             }
         )
+    compose = yaml.safe_load((ROOT / "integration/compose.yaml").read_text(encoding="utf-8"))
+    required_services = list(compose["services"])
+    harness_service_scope_bound = all(service in harness_script for service in required_services)
+    harness_staging_root_confined = "/private/tmp/zero-trust-tranche-005.XXXXXX" in harness_script and 'mktemp -d /private/tmp/zero-trust-tranche-005.XXXXXX' in harness_script
+    harness_live_root_write_forbidden = '--output "$run_input"' in harness_script and "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005" not in harness_script.partition("--output")[2]
+    harness_cleanup_declared = "docker compose -f integration/compose.yaml down" in harness_script and "trap cleanup EXIT INT TERM" in harness_script
+    harness_runner_declared = 'go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output "$run_input"' in harness_script
+    harness_reporter_declared = 'python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input "$run_input"' in harness_script
+    harness_exclusive_slot_gate_declared = (
+        f'exclusive_slot_grant=${{{EXCLUSIVE_SLOT_ENV}:-}}' in harness_script
+        and 'if [ "$exclusive_slot_grant" != "granted" ]; then' in harness_script
+        and "exclusive heavy runtime slot not granted for zt-tranche-005" in harness_script
+    )
+    harness_minimum_free_bytes_declared = (
+        f"minimum_free_bytes={MINIMUM_FREE_BYTES}" in harness_script
+    )
+    harness_capacity_check_declared = (
+        f"observed_free_bytes_before_start=$({OBSERVED_FREE_BYTES_COMMAND})" in harness_script
+        and 'if [ "$observed_free_bytes_before_start" -lt "$minimum_free_bytes" ]; then' in harness_script
+        and "insufficient free bytes for zt-tranche-005" in harness_script
+    )
+    harness_preflight_report_declared = (
+        "preflight-capacity-report " in harness_script
+        and "exclusive_slot_grant=${exclusive_slot_grant}" in harness_script
+        and "minimum_free_bytes=${minimum_free_bytes}" in harness_script
+        and "free_bytes=${observed_free_bytes_before_start}" in harness_script
+    )
+    harness_present = harness_exists and all(
+        [
+            harness_service_scope_bound,
+            harness_staging_root_confined,
+            harness_live_root_write_forbidden,
+            harness_cleanup_declared,
+            harness_runner_declared,
+            harness_reporter_declared,
+            harness_exclusive_slot_gate_declared,
+            harness_minimum_free_bytes_declared,
+            harness_capacity_check_declared,
+            harness_preflight_report_declared,
+        ]
+    )
     if not harness_present:
         blockers.append(
             {
@@ -117,10 +223,39 @@ def runtime_readiness() -> dict[str, Any]:
                 "behavior_ids": missing_handlers,
             }
         )
-    ready = runner_accepts and harness_present and not missing_handlers
-    compose = yaml.safe_load((ROOT / "integration/compose.yaml").read_text(encoding="utf-8"))
+    implementation_ready = runner_accepts and harness_present and not missing_handlers
+    execution_prerequisites = {
+        "heavy_runtime_allowed_now": False,
+        "preflight_status": "blocked",
+        "compose_start_requires_explicit_slot": True,
+        "compose_start_requires_capacity_report": True,
+        "minimum_free_bytes": MINIMUM_FREE_BYTES,
+        "blocked_reasons": [
+            {
+                "id": "gap.tranche-005.preflight.heavy-slot",
+                "required": f"{EXCLUSIVE_SLOT_ENV}={EXCLUSIVE_SLOT_REQUIRED_VALUE} のsame-run grantが得られるまでcomposeを開始しない",
+            },
+            {
+                "id": "gap.tranche-005.preflight.capacity-check",
+                "required": f"same-run preflightで observed_free_bytes_before_start >= {MINIMUM_FREE_BYTES} を確認するまでcomposeを開始しない",
+            },
+            {
+                "id": "gap.tranche-005.preflight.capacity-report",
+                "required": "exclusive slot / minimum_free_bytes / free bytes / service / command / evidence root を同一preflight reportへ固定する",
+            },
+        ],
+        "required_capacity_report_fields": [
+            "exclusive_slot_grant",
+            "minimum_free_bytes",
+            "observed_free_bytes_before_start",
+            "compose_services",
+            "runner_command",
+            "reporter_command",
+            "evidence_root",
+        ],
+    }
     return {
-        "ready": ready,
+        "ready": implementation_ready and execution_prerequisites["preflight_status"] == "ready",
         "runner_accepts_tranche": runner_accepts,
         "harness_present": harness_present,
         "dedicated_surface_handlers": handlers,
@@ -136,20 +271,69 @@ def runtime_readiness() -> dict[str, Any]:
             "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
             "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005",
         },
-        "planned_runner_selection_contract": {
-            "path": RUNNER,
-            "requested_tranche_id": TRANCHE_ID,
-            "requested_scenario": "failure",
-            "required_cli_flags": ["--tranche-id", "--output"],
-            "supported_tranche_ids": supported_tranches,
-            "requested_tranche_supported": runner_accepts,
-            "unsupported_tranche_fail_closed": fail_closed,
-            "status": "supported-unverified" if runner_accepts else "missing-tranche-case",
-        },
+        "planned_runner_selection_contract": runner_contract,
         "planned_harness_contract": {
             "path": HARNESS,
-            "present": harness_present,
-            "status": "missing" if not harness_present else "present-unverified",
+            "present": harness_exists,
+            "status": (
+                "missing" if not harness_exists else "present-unverified" if harness_present else "present-invalid"
+            ),
+            "script_digest": sha(ROOT / HARNESS) if harness_exists else None,
+            "directory_binding": binding(HARNESS_PARENT_ENTRYPOINT),
+            "reference_entrypoints": [binding(path) for path in REFERENCE_HARNESS_SCRIPTS],
+            "required_services": required_services,
+            "staging_root_template": "/private/tmp/zero-trust-tranche-005.XXXXXX",
+            "forbidden_output_prefix": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005",
+            "service_scope_bound": harness_service_scope_bound,
+            "staging_root_confined": harness_staging_root_confined,
+            "live_root_write_forbidden": harness_live_root_write_forbidden,
+            "compose_cleanup_declared": harness_cleanup_declared,
+            "runner_command_declared": harness_runner_declared,
+            "reporter_command_declared": harness_reporter_declared,
+            "exclusive_slot_gate_declared": harness_exclusive_slot_gate_declared,
+            "minimum_free_bytes_declared": harness_minimum_free_bytes_declared,
+            "capacity_check_declared": harness_capacity_check_declared,
+            "preflight_report_declared": harness_preflight_report_declared,
+            "preflight_contract": {
+                "exclusive_slot_env": EXCLUSIVE_SLOT_ENV,
+                "exclusive_slot_required_value": EXCLUSIVE_SLOT_REQUIRED_VALUE,
+                "minimum_free_bytes": MINIMUM_FREE_BYTES,
+                "observed_free_bytes_command": OBSERVED_FREE_BYTES_COMMAND,
+                "required_report_fields": [
+                    "exclusive_slot_grant",
+                    "minimum_free_bytes",
+                    "observed_free_bytes_before_start",
+                    "compose_services",
+                    "runner_command",
+                    "reporter_command",
+                    "evidence_root",
+                ],
+                "fail_closed_on_missing_slot": True,
+                "fail_closed_on_slot_mismatch": True,
+                "fail_closed_on_capacity_below_minimum": True,
+                "same_run_capacity_binding_required": True,
+            },
+            "single_run_contract": {
+                "runner_invocations": 1,
+                "reporter_invocations": 1,
+                "exact_cells": 8,
+                "attempts_per_cell": 1,
+                "retries": 0,
+                "same_run_identity_field": "run_session_id",
+                "shared_tranche_id": TRANCHE_ID,
+                "required_variant_profiles": PROFILES,
+                "required_behavior_ids": BEHAVIORS,
+                "runner_command": "go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output <staging-directory>",
+                "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
+            },
+            "post_run_refresh_contract": {
+                "commands": [
+                    "python3 scripts/generate_reference_proofs.py",
+                    "python3 scripts/generate_evidence_dependency.py --record-rerun run.dedicated-tranches --record-rerun run.reference-proofs --record-rerun run.closure-plan",
+                ],
+                "run_ids": POST_RUN_REFRESH_RUN_IDS,
+                "required_outputs": POST_RUN_REQUIRED_OUTPUTS,
+            },
             "required_phases": [
                 "preflight-capacity-report",
                 "compose-up",
@@ -160,38 +344,13 @@ def runtime_readiness() -> dict[str, Any]:
             ],
             "publish_contract": {
                 "atomic_publish_required": True,
+                "publish_on_full_pass_only": True,
                 "retain_prior_success_on_failure": True,
                 "mixed-generation_forbidden": True,
+                "same_run_identity_required": True,
             },
         },
-        "execution_prerequisites": {
-            "heavy_runtime_allowed_now": False,
-            "preflight_status": "blocked",
-            "compose_start_requires_explicit_slot": True,
-            "compose_start_requires_capacity_report": True,
-            "minimum_free_bytes": None,
-            "blocked_reasons": [
-                {
-                    "id": "gap.tranche-005.preflight.heavy-slot",
-                    "required": "専用heavy runtime slotが明示割当されるまでcomposeを開始しない",
-                },
-                {
-                    "id": "gap.tranche-005.preflight.capacity-floor",
-                    "required": "minimum_free_bytesを文書化するまで容量不足判定を解除しない",
-                },
-                {
-                    "id": "gap.tranche-005.preflight.capacity-report",
-                    "required": "free bytesとservice/command/evidence rootを同一preflight reportへ固定する",
-                },
-            ],
-            "required_capacity_report_fields": [
-                "observed_free_bytes_before_start",
-                "compose_services",
-                "runner_command",
-                "reporter_command",
-                "evidence_root",
-            ],
-        },
+        "execution_prerequisites": execution_prerequisites,
     }
 
 
