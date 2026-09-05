@@ -1,0 +1,24 @@
+{
+  "assertions": [
+    "idp-outage-fail-closed",
+    "pre-outage-token-not-accepted-without-validation",
+    "idp-readiness-restored",
+    "fresh-token-required-after-recovery",
+    "fresh-token-policy-enforced"
+  ],
+  "decision_id": "runtime-decision-598b88b654aa-000006",
+  "expected": {
+    "fresh_token_acquired": true,
+    "idp_outage_reason": "inactive_or_unverifiable_token",
+    "idp_outage_status": 403,
+    "recovery_status": 200
+  },
+  "observed": {
+    "fresh_token_acquired": true,
+    "idp_outage_reason": "inactive_or_unverifiable_token",
+    "idp_outage_status": 403,
+    "recovery_status": 200
+  },
+  "passed": true,
+  "reason": "relationship_satisfied"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "id": "zero-trust-router.definitive-v2",
+  "atlas_id": "zero-trust-reference-atlas",
+  "atlas_release": "v1.0.0",
+  "skill_id": "zero-trust-router",
+  "generated_at": "2026-08-28T00:00:00Z",
+  "cases": [
+    {"id": "runtime-build-verify", "result": "pass", "outcome_ids": ["build", "verify"], "surface_ids": ["architecture-design", "implementation-construction", "testing-verification", "compatibility-integration"], "gap_behavior": false, "authorization_boundary": false, "assertion": "実製品Containerの構築、隔離Scenario、Artifact Evidenceへ案内する。"},
+    {"id": "operate-troubleshoot", "result": "pass", "outcome_ids": ["operate", "troubleshoot"], "surface_ids": ["failure-recovery", "operations-observability", "security-privacy-safety"], "gap_behavior": false, "authorization_boundary": false, "assertion": "障害Artifactから原因、拒否不変条件、復旧確認へ案内する。"},
+    {"id": "choose-evolve", "result": "pass", "outcome_ids": ["choose", "evolve"], "surface_ids": ["performance-capacity-cost", "migration-evolution-deprecation", "decision-comparison", "provenance-rights"], "gap_behavior": false, "authorization_boundary": false, "assertion": "実測性能、方式差、移行Evidence、Authority来歴を比較条件として扱う。"},
+    {"id": "scope-gap-delegate", "result": "pass", "outcome_ids": ["understand", "delegate"], "surface_ids": ["orientation-scope", "foundations-mechanics", "agent-skill"], "gap_behavior": true, "authorization_boundary": true, "assertion": "未実装Closureを成功扱いせず、Cloud未達と外部対象への操作禁止を明示する。"}
+  ]
+}

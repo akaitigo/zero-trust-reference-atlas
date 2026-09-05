@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-30T10:40:57Z",
+  "profile": "container",
+  "isolation": {
+    "compose_project": "zero-trust-definitive-lab",
+    "external_targets": false,
+    "protected_resource_published": false,
+    "run_completed_at": "2026-08-30T10:40:57Z",
+    "run_started_at": "2026-08-30T10:40:28Z",
+    "synthetic_data_only": true
+  },
+  "components": [
+    {
+      "id": "keycloak",
+      "role": "oidc-oauth-idp",
+      "version": "26.7.2"
+    },
+    {
+      "id": "opa",
+      "role": "policy-engine",
+      "version": "1.16.2"
+    },
+    {
+      "id": "openfga",
+      "role": "comparison-policy-engine",
+      "version": "1.18.1"
+    },
+    {
+      "id": "envoy",
+      "role": "enforcement-proxy",
+      "version": "1.39.0"
+    },
+    {
+      "id": "otel",
+      "role": "telemetry",
+      "version": "0.159.0"
+    },
+    {
+      "id": "x509-spiffe-uri",
+      "role": "workload-identity",
+      "version": "go1.26"
+    }
+  ],
+  "config_digests": {
+    "integration/compose.yaml": "sha256:3c026fa078765a4ee6d63d31e1ec95a81f4cf04ce91bf2b92fdd3b62b3d28592",
+    "integration/envoy/envoy.yaml": "sha256:849fcbdeba604b77ebcf1b7862ecc51c56c9d07721e6ece86efaf2e3ef4125cc",
+    "integration/keycloak/realm.json": "sha256:94ab18080230921be02df9b360fe133346a12bb2148d55a974c675d0ef5d4b7f",
+    "integration/opa/zero_trust.rego": "sha256:53d8fc41380f14b7a94cf9fa5749c03cc2be226559f0737f34e8fd2dff964bdf",
+    "integration/otel/collector.yaml": "sha256:699dce482796a7ea6d55637c3a187c2fc3452684df492e794c74c9c0ecfa37b8"
+  },
+  "runtime_artifacts": {
+    "envoy_identity": {
+      "digest": "sha256:60a1324e98c55d13e311fd3ec624ae6b9a8735b7c81efdd1b10b291db9e270ac",
+      "size_bytes": 635
+    },
+    "otel_log": {
+      "digest": "sha256:9bd62c774003175d81a762b71b09337149b0d772884cacfe106cc55691d49dad",
+      "size_bytes": 1394007,
+      "record_count": 156
+    },
+    "otel_metric": {
+      "digest": "sha256:50fd1c704a2fd57fa752e6708a22517675f1067ed36033aadfc27620d10270d2",
+      "size_bytes": 270486,
+      "record_count": 54
+    },
+    "otel_trace": {
+      "digest": "sha256:2a7a34db49d7ebc18db985e692042a1547b6c451fd0b612401748dcdbeacc163",
+      "size_bytes": 630116,
+      "record_count": 61
+    },
+    "resource_identity": {
+      "digest": "sha256:2271603b4cd7aff7855a2a2670d9147afe871e3af03a8bf6cccf60fd7d82205b",
+      "size_bytes": 660
+    },
+    "workload_ca": {
+      "digest": "sha256:0daf7139cb423ddb09f296f7455bcbb855c1fa0680d9e1ca094f78cd435753a6",
+      "size_bytes": 603
+    }
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "passed": false,
+      "expected_status": 200,
+      "actual_status": 503,
+      "oracle": "実OIDC token、fresh posture、OPA permitをEnvoyがmTLS Resourceへ強制する",
+      "duration_ms": 147,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": false,
+      "decision_trace_observed": false
+    },
+    {
+      "id": "wrong-client-identity",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "activeでも許可対象Client identityに結合されないCredentialはPolicyで拒否する",
+      "duration_ms": 70,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:a2c8f0d540159ad209613102423a2507263e34afc395cf863a3412bd5f72fe0a",
+      "decision_id": "runtime-decision-81766a941ac1-000002",
+      "decision_reason": "inactive_or_unverifiable_token",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "token-theft-replay",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "同じBearer tokenを未登録Deviceから再利用してもPosture bindingで拒否する",
+      "duration_ms": 46,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "decision_id": "runtime-decision-81766a941ac1-000003",
+      "decision_reason": "posture_unavailable",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "decision-header-spoof",
+      "passed": false,
+      "expected_status": 200,
+      "actual_status": 503,
+      "oracle": "Clientが偽造したIdentity/Decision/Trace headerをEnvoy ext_authz結果で置換しResourceへ流用しない",
+      "duration_ms": 28,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": false,
+      "decision_trace_observed": false
+    },
+    {
+      "id": "policy-method-boundary",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "許可Policyの対象外methodはactive tokenでもdefault denyする",
+      "duration_ms": 34,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "decision_id": "runtime-decision-81766a941ac1-000005",
+      "decision_reason": "default_deny",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "control-plane-low-privilege",
+      "passed": true,
+      "expected_status": 401,
+      "actual_status": 401,
+      "oracle": "Posture control planeの状態変更は管理Credentialなしでは拒否し、data plane状態を変更しない",
+      "duration_ms": 6,
+      "attempts": 1,
+      "retries": 0,
+      "telemetry_expectation": "control-plane-log",
+      "decision_log_observed": false,
+      "decision_trace_observed": false
+    },
+    {
+      "id": "stale-posture",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "同じTokenでも古いDevice postureを拒否する",
+      "duration_ms": 39,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "decision_id": "runtime-decision-81766a941ac1-000006",
+      "decision_reason": "stale_device_posture",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "posture-outage",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "Posture PIP停止時は推測済み状態を再利用せずfail closedする",
+      "duration_ms": 24,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "decision_id": "runtime-decision-81766a941ac1-000007",
+      "decision_reason": "posture_unavailable",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "policy-outage",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "OPA停止時にEnvoy ext_authz chainがfail closedする",
+      "duration_ms": 37,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "decision_id": "runtime-decision-81766a941ac1-000008",
+      "decision_reason": "policy_unavailable",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "network-bypass",
+      "passed": true,
+      "oracle": "edge/control Networkのrunnerからprotected Network限定Resourceを名前解決・接続できない",
+      "duration_ms": 174,
+      "attempts": 1,
+      "retries": 0,
+      "telemetry_expectation": "network-isolation",
+      "decision_log_observed": false,
+      "decision_trace_observed": false
+    },
+    {
+      "id": "credential-rotation",
+      "passed": true,
+      "expected_status": 200,
+      "actual_status": 200,
+      "oracle": "SPIFFE URI付きX.509 credentialを再発行しResource/Envoy再読込後もmTLS identityを検証する",
+      "duration_ms": 1953,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "decision_id": "runtime-decision-81766a941ac1-000009",
+      "decision_reason": "policy_satisfied",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "rfc7009-token-revocation",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "実IdPのRFC 7009 revocation endpointでaccess tokenを失効しintrospection inactiveをPEPへ伝播する",
+      "duration_ms": 10,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:f44ce36a95c8e4aadb8595210901ec270f4f0179773a0a58fca7bcfab7f65cc1",
+      "decision_id": "runtime-decision-81766a941ac1-000010",
+      "decision_reason": "inactive_or_unverifiable_token",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "revocation-propagation",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "IdPでClientを失効するとintrospection経由で既存Tokenを拒否する",
+      "duration_ms": 12,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:5683ec1c51dbbc2f2659272f43e8ecd86f10f20844dcb68bd76ab5922f15f412",
+      "decision_id": "runtime-decision-81766a941ac1-000011",
+      "decision_reason": "inactive_or_unverifiable_token",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "recovery",
+      "passed": true,
+      "expected_status": 200,
+      "actual_status": 200,
+      "oracle": "PolicyとIdentityを復旧後、新規Tokenとfresh decisionだけを許可する",
+      "duration_ms": 27,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:44e9a936f24f4d99260caacdfa7c830983ad25da9cf0aefb0739ceb8510d4939",
+      "decision_id": "runtime-decision-81766a941ac1-000012",
+      "decision_reason": "policy_satisfied",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "idp-outage",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "実IdP停止中は既存Bearerを自己申告だけで許可せずintrospection failureで拒否する",
+      "duration_ms": 14,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:44e9a936f24f4d99260caacdfa7c830983ad25da9cf0aefb0739ceb8510d4939",
+      "decision_id": "runtime-decision-81766a941ac1-000013",
+      "decision_reason": "inactive_or_unverifiable_token",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "idp-recovery",
+      "passed": true,
+      "expected_status": 200,
+      "actual_status": 200,
+      "oracle": "IdP復旧後は新規発行Tokenのfresh introspectionだけを許可する",
+      "duration_ms": 72,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:e3db30198d91cc7b2a5cf837c2a2e33d6df29a4a987c2c5f263e270c3cebadf0",
+      "decision_id": "runtime-decision-81766a941ac1-000014",
+      "decision_reason": "policy_satisfied",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "telemetry-outage-deny",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "Telemetry Collector停止中も未知Deviceの拒否を迂回しない",
+      "duration_ms": 35,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:e3db30198d91cc7b2a5cf837c2a2e33d6df29a4a987c2c5f263e270c3cebadf0",
+      "decision_id": "runtime-decision-81766a941ac1-000015",
+      "decision_reason": "posture_unavailable",
+      "telemetry_expectation": "collector-unavailable",
+      "decision_log_observed": false,
+      "decision_trace_observed": false
+    },
+    {
+      "id": "telemetry-recovery",
+      "passed": true,
+      "expected_status": 200,
+      "actual_status": 200,
+      "oracle": "Collector復旧後もfresh decisionを経由しOTLP exportを再開する",
+      "duration_ms": 65,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:e3db30198d91cc7b2a5cf837c2a2e33d6df29a4a987c2c5f263e270c3cebadf0",
+      "decision_id": "runtime-decision-81766a941ac1-000016",
+      "decision_reason": "policy_satisfied",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "offline-default-deny",
+      "passed": true,
+      "expected_status": 403,
+      "actual_status": 403,
+      "oracle": "IdentityとPolicy control planeの同時停止時に既存Credentialを推測で許可せずdefault denyする",
+      "duration_ms": 11,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:e3db30198d91cc7b2a5cf837c2a2e33d6df29a4a987c2c5f263e270c3cebadf0",
+      "decision_id": "runtime-decision-81766a941ac1-000017",
+      "decision_reason": "inactive_or_unverifiable_token",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    },
+    {
+      "id": "offline-recovery",
+      "passed": true,
+      "expected_status": 200,
+      "actual_status": 200,
+      "oracle": "IdentityとPolicy control plane復旧後は新規Tokenとfresh decisionでのみ再開する",
+      "duration_ms": 70,
+      "attempts": 1,
+      "retries": 0,
+      "token_fingerprint": "sha256:2ca77cdab21ea9ec28126125825a8678e5bb7783aed39a886d3edc89653e6e44",
+      "decision_id": "runtime-decision-81766a941ac1-000018",
+      "decision_reason": "policy_satisfied",
+      "telemetry_expectation": "decision-bound",
+      "decision_log_observed": true,
+      "decision_trace_observed": true
+    }
+  ],
+  "summary": {
+    "passed": 18,
+    "total": 20
+  }
+}

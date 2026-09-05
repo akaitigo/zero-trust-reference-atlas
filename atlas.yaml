@@ -9,7 +9,7 @@ repository:
   default_branch: main
 archetypes: [field]
 stage: 1
-status: complete
+status: incomplete
 language:
   primary: ja
   identifiers: en
@@ -23,7 +23,7 @@ mastery:
   manifest: mastery.yaml
   contract_version: 1.0.0
 scope:
-  statement: Resource、Subject、Policy Information/Decision/Enforcement、Identity、Device Posture、Workload、Network、Data、Continuous Evaluation、Telemetry、Revocation、Failure/Recovery、Migration、Operations、Threat/Abuse Case、Skillの有限な制御連鎖を、ローカルの再現可能なLabと証拠で実証する。
+  statement: Resource、Subject、Policy Information/Decision/Enforcement、Identity、Device Posture、Workload、Network、Data、Continuous Evaluation、Telemetry、Revocation、Failure/Recovery、Migration、Operations、Threat/Abuse Case、Skillを、概念Oracleだけでなく複数製品を接続した隔離Reference環境とArtifact Evidenceで実証する。
   exclusions:
     - 特定製品の導入だけをゼロトラスト達成の証拠とすること
     - 実在する第三者環境を対象にした探索、侵入、回避、権限取得
@@ -39,9 +39,12 @@ skills:
   package_manifest: skill.package.yaml
   evals: evals/
 completion:
-  policy_version: 1.0.0
-  required_profiles: [local]
+  policy_version: 2.0.0
+  required_profiles: [local, container]
   certificate: evidence/completion-certificate.json
+  definitive:
+    manifest: definitive.yaml
+    contract_version: 2.0.0
 license:
   default: Apache-2.0
   notice: NOTICE

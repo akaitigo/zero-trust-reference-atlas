@@ -1,5 +1,12 @@
 schema_version: 1
 artifacts:
+  - id: reference-atlas-core-fe-depth-reference
+    name: reference-atlas-core FE Depth Reference profile
+    kind: asset
+    version: 072d7ca77981f51754e824d70c6d4ecd55ea67e5
+    source: https://github.com/akaitigo/reference-atlas-core
+    license: Apache-2.0
+    redistribution: allowed
   - id: yaml-v3
     name: gopkg.in/yaml.v3
     kind: go-module
@@ -20,4 +27,53 @@ artifacts:
     version: v5
     source: https://github.com/actions/setup-go
     license: MIT
+    redistribution: link-only
+  - id: keycloak
+    name: Keycloak container image
+    kind: asset
+    version: 26.7.2
+    source: https://quay.io/repository/keycloak/keycloak
+    license: Apache-2.0
+    redistribution: link-only
+  - id: open-policy-agent
+    name: Open Policy Agent container image
+    kind: asset
+    version: 1.16.2
+    source: https://github.com/open-policy-agent/opa
+    license: Apache-2.0
+    redistribution: link-only
+  - id: openfga
+    name: OpenFGA container image
+    kind: asset
+    version: 1.18.1
+    source: https://github.com/openfga/openfga
+    license: Apache-2.0
+    redistribution: link-only
+  - id: envoy
+    name: Envoy container image
+    kind: asset
+    version: 1.39.0
+    source: https://github.com/envoyproxy/envoy
+    license: Apache-2.0
+    redistribution: link-only
+  - id: opentelemetry-collector
+    name: OpenTelemetry Collector Contrib container image
+    kind: asset
+    version: 0.159.0
+    source: https://github.com/open-telemetry/opentelemetry-collector-contrib
+    license: Apache-2.0
+    redistribution: link-only
+  - id: alpine
+    name: Alpine Linux container image
+    kind: asset
+    version: 3.23.5
+    source: https://hub.docker.com/_/alpine
+    license: Various open-source licenses
+    redistribution: link-only
+  - id: golang-container
+    name: Go container image
+    kind: asset
+    version: 1.26-alpine
+    source: https://hub.docker.com/_/golang
+    license: BSD-3-Clause
     redistribution: link-only

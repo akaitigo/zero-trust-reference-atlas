@@ -10,19 +10,30 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    env:
+      DCO_EVENT_NAME: ${{ github.event_name }}
+      DCO_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      DCO_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Subject Atlasを取得
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Subject head commitを検証
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
       - name: Goを設定
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
           go-version: "1.26.x"
           cache: true
-      - name: Core v1正本を固定commitで取得
-        uses: actions/checkout@v4
+      - name: Core Definitive Gate v2正本を固定commitで取得
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: akaitigo/reference-atlas-core
-          ref: cf9e6e2d981305c83f970c1f21a1ddc9c1109263
+          ref: 072d7ca77981f51754e824d70c6d4ecd55ea67e5
           path: .deps/reference-atlas-core
-      - name: Completion Certificateを含む全Release Gateを実行
-        run: make release-check ATLAS_CORE_DIR=.deps/reference-atlas-core
+      - name: Incomplete branchの回帰・Inventory・Container構成を検証
+        run: make check ATLAS_CORE_DIR=.deps/reference-atlas-core
+      - name: Definitive完成主張がまだ拒否されることを検証
+        run: '! make definitive-release-gate ATLAS_CORE_DIR=.deps/reference-atlas-core'

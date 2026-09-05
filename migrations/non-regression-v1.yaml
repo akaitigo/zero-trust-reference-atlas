@@ -1,0 +1,54 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+baseline:
+  source_commit: fef700605d4aecb7d8f7975a6a4067bfe390ac86
+  artifact: baseline/published-main-v1.json
+  completion_class: bounded-complete
+  counts:
+    target_sets: 18
+    targets: 33
+    claims: 33
+    proof_obligations: 33
+    evidence_records: 23
+    source_locks: 5
+    lab_artifacts: 23
+    skill_eval_cases: 30
+    ci_jobs: 1
+rules:
+  preserve_ids: true
+  preserve_required_state: true
+  preserve_assertions_and_thresholds: true
+  preserve_runtime_profile: true
+  preserve_failure_evidence: true
+  additions_allowed: true
+replacement_contract:
+  required_fields: [old_id, new_id, reason, equivalent_or_stronger_proof_ids, migration_evidence_ids]
+  replacements: []
+verification:
+  command: make non-regression
+  implementation: cmd/nonregression/main.go
+additive_definitive_contract:
+  core_main_commit: 072d7ca77981f51754e824d70c6d4ecd55ea67e5
+  evidence_dependency_graph: evidence/dependency-graph.json
+  evidence_dependency_baseline:
+    path: baseline/evidence-dependency-v1.json
+    digest: sha256:ac8fd716000640d06952cde52a91543915adc11ce622353c1995af47ef290373
+  closure_progress_baseline:
+    path: baseline/scenario-closure-progress-v1.json
+    digest: sha256:37d76d0590a12a2fd8bedbb54bd108eed15b9024d6dbf3a63c18be15bc34d6f3
+  preserved_denominator:
+    scenario_proof_rows: 910
+    variant_profiles: 2
+    required_variant_execution_cells: 1820
+    required_profiles: [local, container]
+    minimum_skill_pass_rate: 1.0
+    maximum_pattern_rows_per_tranche: 4
+  negative_fixtures:
+    - input-change-digest-only
+    - input-contract-shrink
+    - output-omission
+    - output-relocation
+    - proof-structure-shrink
+    - closure-plan-shrink
+    - profile-threshold-shrink
+    - rerun-ledger-digest-mismatch

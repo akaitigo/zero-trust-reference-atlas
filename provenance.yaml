@@ -41,6 +41,66 @@
       ]
     },
     {
+      "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+      "generated_by": "integration/scripts/scenarios.sh",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/definitive/integration-scenarios.json",
+      "source_ids": [
+        "nist-sp-800-207"
+      ]
+    },
+    {
+      "digest": "sha256:acafa2f42e23cc34bca5ce0d29cbdaaae95d312c141ba097f0cb8fd921c868ed",
+      "generated_by": "make integration-metric",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/definitive/runtime-metrics.json",
+      "source_ids": [
+        "nist-sp-800-207"
+      ]
+    },
+    {
+      "digest": "sha256:99b6462938695649f1ff87d6bc1c001ab9d1683afc78f7b49883061d0e480abf",
+      "generated_by": "make operations-exercise",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/definitive/operations-exercise.json",
+      "source_ids": [
+        "nist-sp-800-207"
+      ]
+    },
+    {
+      "digest": "sha256:04ef05b9cd4f56c107476262d9f5d1200c768218ee3a8b570d14da8682a8da92",
+      "generated_by": "make integration-benchmark",
+      "kind": "benchmark",
+      "license": "Apache-2.0",
+      "path": "evidence/definitive/performance.json",
+      "source_ids": [
+        "nist-sp-800-207"
+      ]
+    },
+    {
+      "digest": "sha256:289a48503b23043b213921666bd44432adc7f9d13a79493f599c98dd73fae015",
+      "generated_by": "make integration-comparison",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/definitive/policy-comparison.json",
+      "source_ids": [
+        "nist-sp-800-207"
+      ]
+    },
+    {
+      "digest": "sha256:6bb84fd12f0c9ae0aa92e52056a2f7bbcf77538f02a6fc95644cc4c256528ad2",
+      "generated_by": "make integration-trace",
+      "kind": "test-report",
+      "license": "Apache-2.0",
+      "path": "evidence/definitive/distributed-traces.json",
+      "source_ids": [
+        "nist-sp-800-207"
+      ]
+    },
+    {
       "digest": "sha256:6d263f1f4035f4f80e38e0ce06892969a473ceb6128dbfcb2001ebbee3cc0590",
       "generated_by": "go run ./cmd/ztlab run deny",
       "kind": "test-report",
@@ -191,7 +251,7 @@
       ]
     },
     {
-      "digest": "sha256:74640ebcd8ee495971a01e131578988c5a760507bef4b5dd677c979261236670",
+      "digest": "sha256:a3a627d70e7bee6b12d3749ad7ddeaa1f6ee510a2d4e22429f481d402027f34c",
       "generated_by": "python3 scripts/generate_skill_evidence.py",
       "kind": "skill-eval",
       "license": "Apache-2.0",
@@ -231,7 +291,7 @@
       ]
     },
     {
-      "digest": "sha256:f43b8b4c47395ed7e23d97ad17cbd19eac4d4f5b4689631de123546869c8e8c0",
+      "digest": "sha256:529481ae6c1b1bcd2b432089f1e62aa04e3167fa3da9f42aa0819fbb97aecae1",
       "generated_by": "go run ./cmd/releaseassets",
       "kind": "skill-eval",
       "license": "Apache-2.0",
@@ -239,7 +299,7 @@
       "source_ids": []
     },
     {
-      "digest": "sha256:b755a8813457ce7c3c94c5ee392c30e1905a767bc332cdee70c0421d125dff3c",
+      "digest": "sha256:c92e9ca3cf9cb161b7aac8c4cd06c23ea295fca34f930c993929fa46e8204568",
       "generated_by": "release metadata",
       "kind": "sbom",
       "license": "CC0-1.0",

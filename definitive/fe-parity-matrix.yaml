@@ -1,0 +1,42 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+reference:
+  atlas_id: frontend-behavior-atlas
+  commit: 4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45
+  scenario_gap_closure_commit: f2e4c4b19156f8e993f48cdcbce23679ad881924
+  atomic_evidence_commit: 7175de4305afb308722d5b83475e91c18da64957
+  depth_reference: definitive/zero-trust-depth-parity.json
+  parity_basis: Authority本文から細粒度Target/Pattern/Variantを導出し、実Runtime、複数状態、失敗・回復、性能、互換性、Evidence、Skill、非後退Gateまで接続する。
+status: incomplete
+completion_rule: 全Axisがverified、gapが空、Inventory open_required=0、Core v2 definitive audit成功でなければならない。
+axes:
+  - {id: authority-body-lock, state: partial, evidence_paths: [sources.lock.yaml, authority/extraction.snapshot.json, authority/body-inventory.snapshot.json, authority/review-queue.snapshot.json, authority/reviews/decisions.json, baseline/authority-body-inventory-v1.json, evidence/definitive/authority-body-non-regression.json], gap: 16 unique documentの2,786 raw anchorをstable IDで完全Queue化したが全件pending-human、human decision 0、Semantic Surface昇格0、PDFはdocument-rootのみで、Authority本文全体の意味的exhaustive判定が未完}
+  - {id: control-behavior-granularity, state: partial, evidence_paths: [inventory/definitive-v2.yaml, evidence/scenarios/index.json, verification.matrix.yaml], gap: 91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定し、32 row・64 cellを専用Runtimeで閉じたが、Scenario gapは878、Authority atomic bindingは0でCore v2専用Target・Claim・Verification closureは未完}
+  - {id: implementation-variants, state: planned, evidence_paths: [integration/reference-system.yaml, evidence/scenarios/index.json], gap: OPA/OpenFGAの2宣言Runtime profileはE2E接続したが、第二IdP・PEP・Telemetryを含む製品横断Variant Inventoryはpartial}
+  - {id: integrated-reference-system, state: partial, evidence_paths: [integration/reference-system.yaml, integration/compose.yaml, evidence/definitive/reference-system-scenarios.json, evidence/scenarios/index.json, verification.matrix.yaml, scripts/report_dedicated_runtime.py, scripts/test_atomic_evidence_reporter.py], gap: 10 Scenarioの統合実行と原子的Evidence Reporter、8 dedicated trancheを固定したがfull dedicated runtime bundleはなく、Scenario Closure 32/910、Variant cell Closure 64/1,820、Authority atomic binding 0、第二IdP・PEP・TelemetryとCloud/Hybrid Laneも未実装}
+  - {id: identity-lifecycle, state: partial, evidence_paths: [integration/keycloak/realm.json, evidence/definitive/integration-scenarios.json, evidence/scenarios/dedicated-runtime-tranches/zt-tranche-002/results.json, evidence/scenarios/dedicated-runtime-tranches/zt-tranche-070/results.json], gap: password ACRのphishing-resistant要求拒否、Authenticator recovery、Client secret rotation/restoreは実行したが、Identity Proofingと実WebAuthn ceremonyは未実装}
+  - {id: device-posture, state: partial, evidence_paths: [cmd/ztcomponent/main.go, evidence/definitive/integration-scenarios.json], gap: 実MDM/EDR attestationと署名済みPostureがない}
+  - {id: workload-identity, state: partial, evidence_paths: [cmd/ztpki/main.go, evidence/definitive/integration-scenarios.json], gap: SPIFFE Workload API・attestation・federationが未実装}
+  - {id: policy-decision, state: verified, evidence_paths: [integration/opa/zero_trust.rego, evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: policy-enforcement, state: verified, evidence_paths: [integration/envoy/envoy.yaml, evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: network-segmentation, state: verified, evidence_paths: [integration/compose.yaml, evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: data-protection, state: partial, evidence_paths: [evidence/generated/data-protection.json], gap: 実Resourceでのfield masking・DLP・key lifecycleがない}
+  - {id: continuous-evaluation, state: partial, evidence_paths: [evidence/generated/continuous-evaluation.json, evidence/definitive/integration-scenarios.json, evidence/scenarios/dedicated-runtime-tranches/zt-tranche-002/results.json, evidence/scenarios/dedicated-runtime-tranches/zt-tranche-003/results.json], gap: 期限順序違反、失効後Channel継続、Posture risk変化は専用Runtimeで再評価・拒否したが、正常長期Channel、分散Clock skew、Event ordering全Variantは未完}
+  - {id: revocation, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: RFC 7009 access token revokeとintrospection inactiveは実行したが、refresh revocation・back-channel logout・SVID失効がない}
+  - {id: token-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: decision-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: log-artifact, state: verified, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: ""}
+  - {id: trace-artifact, state: partial, evidence_paths: [evidence/definitive/distributed-traces.json], gap: Authz→Resourceのparent/child Spanは実証したがEnvoy・IdP・Posture・PDP Spanと拒否系Traceがない}
+  - {id: metric-artifact, state: partial, evidence_paths: [evidence/definitive/performance.json, evidence/definitive/runtime-metrics.json], gap: OTLP monotonic Sumはあるがcounter restart continuity・error budget・SLO・costがない}
+  - {id: threat-refusal-bypass, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json, reviews/control-plane-review.md], gap: header/decision spoofとPosture管理APIの低権限拒否は実行したが、DPoP replay・Policy bundle改ざん・全Control Plane role separationが未実装}
+  - {id: failure-recovery, state: partial, evidence_paths: [evidence/definitive/integration-scenarios.json], gap: IdP+PDP同時offlineのdefault denyとfresh recoveryは実行したが、Network partition・明示的emergency degraded allow・backup restoreが未実装}
+  - {id: operations-exercise, state: partial, evidence_paths: [evidence/definitive/operations-exercise.json], gap: 自動Decision再構成はあるが時間制限付き人手handoffと欠落Signal演習がない}
+  - {id: performance-capacity, state: partial, evidence_paths: [evidence/definitive/performance.json], gap: cache比較・saturation・soak・可用性SLOがない}
+  - {id: migration-evolution, state: partial, evidence_paths: [evidence/generated/migration-shadow-cutover.json], gap: 実Proxy/IdP/Policy Engine間のshadow cutoverとupgrade rollbackがない}
+  - {id: product-comparison, state: partial, evidence_paths: [evidence/definitive/policy-comparison.json], gap: OPA/OpenFGA比較はあるがIdP・Workload・Telemetryの第二実装比較がない}
+  - {id: cloud-live, state: planned, evidence_paths: [docs/CLOUD_INTEGRATION.md], gap: 認可済みCloud accountとcloud-live Evidenceがない}
+  - {id: hybrid-compatibility, state: planned, evidence_paths: [], gap: Local/Cloud間Federation・Network・Policy・Telemetry互換性Evidenceがない}
+  - {id: privacy-safety-review, state: planned, evidence_paths: [], gap: field inventory・retention・deletion・redress演習がない}
+  - {id: skill-eval, state: partial, evidence_paths: [evals/zero-trust-router.definitive-skill-eval.json, evals/zero-trust-router.mastery-routing-eval.json, evals/zero-trust-router.forward-agent-eval.json], gap: 8 Outcome×14 Surfaceと独立Agent Forward Evalは機械記録したが、91 Definitive Targetはopenであり、実Artifact変更・運用Closureをmatrix passで代替しない}
+  - {id: non-regression, state: verified, evidence_paths: [baseline/published-main-v1.json, baseline/evidence-dependency-v1.json, migrations/non-regression-v1.yaml, evidence/dependency-graph.json, fixtures/evidence-dependency/input-change-digest-only.fixture.json], gap: ""}
+  - {id: core-v2-definitive-gate, state: planned, evidence_paths: [definitive.yaml, verification.matrix.yaml], gap: Verification Matrixは910 required rowを列挙したが、Authority-reviewed Surface Inventory・Behavior専用Evidence Record・Certificateが未完でaudit未通過}

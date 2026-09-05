@@ -1,0 +1,28 @@
+{
+  "artifact": {
+    "digest": "sha256:04ef05b9cd4f56c107476262d9f5d1200c768218ee3a8b570d14da8682a8da92",
+    "media_type": "application/json",
+    "size_bytes": 1669,
+    "uri": "evidence/definitive/performance.json"
+  },
+  "atlas_id": "zero-trust-reference-atlas",
+  "claim_ids": [
+    "claim.performance.deterministic-capacity"
+  ],
+  "command": "make integration-benchmark",
+  "created_at": "2026-09-05T15:50:00Z",
+  "environment": {
+    "isolation": "repository-dedicated-container-networks",
+    "manifest_digest": "sha256:f1aec317f144f3b093504523c2c68e304389f1455390f066422f4c8bc1b06e2a",
+    "profile": "container"
+  },
+  "harness_digest": "sha256:cf96b14c4484c89ba79f38939ca1f902620bc052a01e125ff371c7df34b5909d",
+  "harness_path": "cmd/ztbenchmark/main.go",
+  "id": "evidence.definitive-performance",
+  "kind": "benchmark",
+  "producer": "ztbenchmark v0.1.0",
+  "retention": "git",
+  "schema_version": 1,
+  "source_digest": "sha256:bc500ac7b01df58edf7c0d561136146cc27b6c3d5636578087dbca429607a419",
+  "verdict": "pass"
+}

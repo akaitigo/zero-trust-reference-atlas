@@ -1,0 +1,60 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1788121727951297885",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "{\"client_id\":\"zt-browser\",\"component\":\"authz\",\"decision_id\":\"runtime-decision-519d34a92860-000002\",\"device\":\"managed-001\",\"event\":\"decision\",\"path\":\"/protected\",\"reason\":\"relationship_satisfied\",\"result\":\"permit\"}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1788121727957488052",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "{\"component\":\"resource\",\"decision_id\":\"runtime-decision-519d34a92860-000002\",\"event\":\"access\",\"result\":\"served\"}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

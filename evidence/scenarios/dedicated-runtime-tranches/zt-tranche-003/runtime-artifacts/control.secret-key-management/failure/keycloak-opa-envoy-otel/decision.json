@@ -1,0 +1,27 @@
+{
+  "assertions": [
+    "keycloak-secret-rotation-executed",
+    "old-secret-rejected",
+    "new-secret-token-enforced",
+    "original-secret-restored",
+    "evidence-stores-fingerprint-only"
+  ],
+  "decision_id": "runtime-decision-bd9c5a99ca36-000007",
+  "expected": {
+    "new_secret_status": 200,
+    "old_secret_status": 401,
+    "restored_secret_status": 200,
+    "rotated_token_pep_status": 200,
+    "secret_material_stored": false
+  },
+  "observed": {
+    "new_secret_status": 200,
+    "old_secret_status": 401,
+    "restored": true,
+    "restored_secret_status": 200,
+    "rotated_token_pep_status": 200,
+    "secret_material_stored": false
+  },
+  "passed": true,
+  "reason": "policy_satisfied"
+}

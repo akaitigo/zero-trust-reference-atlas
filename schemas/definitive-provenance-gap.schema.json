@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/akaitigo/zero-trust-reference-atlas/schemas/definitive-provenance-gap.schema.json",
+  "title": "Zero Trust definitive provenance gap",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "atlas_id",
+    "status",
+    "artifact_kind",
+    "bindings",
+    "bounded_artifact_provenance",
+    "definitive_denominator",
+    "gaps",
+    "promotion",
+    "completion_effect"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "zero-trust-definitive-provenance-gap-v1"},
+    "atlas_id": {"const": "zero-trust-reference-atlas"},
+    "status": {"const": "incomplete-definitive-provenance-gaps"},
+    "artifact_kind": {"const": "non-promotable-definitive-provenance-gap"},
+    "bindings": {"type": "object"},
+    "bounded_artifact_provenance": {"type": "object"},
+    "definitive_denominator": {"type": "object"},
+    "gaps": {"type": "array", "minItems": 6, "maxItems": 6},
+    "promotion": {"type": "object"},
+    "completion_effect": {"const": "none"}
+  }
+}

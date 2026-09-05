@@ -1,0 +1,1610 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-reference-system-scenarios-v1",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "status": "bounded-integration-proof-not-behavior-completion",
+  "reference": {
+    "repository": "frontend-behavior-atlas",
+    "integrated_scenario_commit": "deadad18b6588d2c907170a451c3b5cea5ea4192",
+    "scenario_gap_closure_commit": "f2e4c4b19156f8e993f48cdcbce23679ad881924",
+    "atomic_evidence_commit": "7175de4305afb308722d5b83475e91c18da64957"
+  },
+  "manifest_binding": {
+    "path": "integration/reference-system.yaml",
+    "digest": "sha256:5ad74a03a34bd9f8daac6e464deddf91165818d903aa63a0789f64d22428604e",
+    "bytes": 9145
+  },
+  "summary": {
+    "scenarios": 10,
+    "bounded_integration_rows": 10,
+    "rows_with_explicit_gaps": 10,
+    "completion_eligible_rows": 0
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/integration-scenarios.json",
+        "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+        "bytes": 16281
+      },
+      "selected_results": [
+        {
+          "id": "normal",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "実OIDC token、fresh posture、OPA permitをEnvoyがmTLS Resourceへ強制する",
+          "duration_ms": 46,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000002",
+          "decision_reason": "policy_satisfied",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        }
+      ],
+      "assertions": [
+        "oidc-token-issued",
+        "fresh-posture",
+        "opa-permit",
+        "envoy-enforced",
+        "mtls-resource"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2",
+          "path": "integration/keycloak/realm.json",
+          "source": {
+            "path": "integration/keycloak/realm.json",
+            "digest": "sha256:7bfe8d8d1be3bdc9b4e36cccafd6d1fd8d3a762819a38f9e3450e54410d52d42",
+            "bytes": 3117
+          }
+        },
+        {
+          "id": "posture",
+          "role": "device-posture-provider",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "authz",
+          "role": "identity-policy-integration-service",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2",
+          "path": "integration/opa/zero_trust.rego",
+          "source": {
+            "path": "integration/opa/zero_trust.rego",
+            "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+            "bytes": 2751
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        },
+        {
+          "id": "resource",
+          "role": "protected-resource",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "workload-ca",
+          "role": "workload-identity-bootstrap",
+          "version": "go1.26-source",
+          "path": "cmd/ztpki/main.go",
+          "source": {
+            "path": "cmd/ztpki/main.go",
+            "digest": "sha256:5cd25b81d1bc3d506af787574eade19dd94993f2de004f73b414cd29d215155c",
+            "bytes": 3608
+          }
+        },
+        {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0",
+          "path": "integration/otel/collector.yaml",
+          "source": {
+            "path": "integration/otel/collector.yaml",
+            "digest": "sha256:de61a531db08b45722d0e035a486a7026871f4b79929943f6d6f01ce57a79ba2",
+            "bytes": 1121
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:48:31Z",
+        "scenario": "normal",
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "run_completed_at": "2026-09-05T15:48:31Z",
+          "run_started_at": "2026-09-05T15:47:56Z",
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "gap",
+          "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "artifact-bound-limited",
+          "artifact": {
+            "path": "evidence/definitive/distributed-traces.json",
+            "digest": "sha256:6bb84fd12f0c9ae0aa92e52056a2f7bbcf77538f02a6fc95644cc4c256528ad2",
+            "bytes": 1809
+          },
+          "scope": "permit path sample。normal row専用Traceではない",
+          "completion_effect": "none"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "Token payloadとper-Scenario Decision IDは秘密最小化のため永続化されていない"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "boundary",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/integration-scenarios.json",
+        "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+        "bytes": 16281
+      },
+      "selected_results": [
+        {
+          "id": "stale-posture",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "同じTokenでも古いDevice postureを拒否する",
+          "duration_ms": 7,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000007",
+          "decision_reason": "stale_device_posture",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        }
+      ],
+      "assertions": [
+        "stale-posture-denied",
+        "no-cached-permit"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "posture",
+          "role": "device-posture-provider",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "authz",
+          "role": "identity-policy-integration-service",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2",
+          "path": "integration/opa/zero_trust.rego",
+          "source": {
+            "path": "integration/opa/zero_trust.rego",
+            "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+            "bytes": 2751
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:48:31Z",
+        "scenario": "boundary",
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "run_completed_at": "2026-09-05T15:48:31Z",
+          "run_started_at": "2026-09-05T15:47:56Z",
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "gap",
+          "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "clock-skewとsignal-conflictの境界値は未実行"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "refusal",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/integration-scenarios.json",
+        "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+        "bytes": 16281
+      },
+      "selected_results": [
+        {
+          "id": "wrong-client-identity",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "activeでも許可対象Client identityに結合されないCredentialはPolicyで拒否する",
+          "duration_ms": 15,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:b2662691bc9424d135a653f182f5bf6d80a2186af499bae18b90fd9ec13a3668",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000003",
+          "decision_reason": "inactive_or_unverifiable_token",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "token-theft-replay",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "同じBearer tokenを未登録Deviceから再利用してもPosture bindingで拒否する",
+          "duration_ms": 8,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000004",
+          "decision_reason": "posture_unavailable",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "decision-header-spoof",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "Clientが偽造したIdentity/Decision/Trace headerをEnvoy ext_authz結果で置換しResourceへ流用しない",
+          "duration_ms": 8,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000005",
+          "decision_reason": "policy_satisfied",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "policy-method-boundary",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "許可Policyの対象外methodはactive tokenでもdefault denyする",
+          "duration_ms": 8,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000006",
+          "decision_reason": "default_deny",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "control-plane-low-privilege",
+          "passed": true,
+          "expected_status": 401,
+          "actual_status": 401,
+          "oracle": "Posture control planeの状態変更は管理Credentialなしでは拒否し、data plane状態を変更しない",
+          "duration_ms": 1,
+          "attempts": 1,
+          "retries": 0,
+          "telemetry_expectation": "control-plane-log",
+          "decision_log_observed": false,
+          "decision_trace_observed": false
+        },
+        {
+          "id": "network-bypass",
+          "passed": true,
+          "oracle": "edge/control Networkのrunnerからprotected Network限定Resourceを名前解決・接続できない",
+          "duration_ms": 180,
+          "attempts": 1,
+          "retries": 0,
+          "telemetry_expectation": "network-isolation",
+          "decision_log_observed": false,
+          "decision_trace_observed": false
+        }
+      ],
+      "assertions": [
+        "wrong-client-denied",
+        "stolen-token-context-denied",
+        "forged-decision-replaced",
+        "method-default-deny",
+        "low-privilege-admin-denied",
+        "direct-resource-route-denied"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2",
+          "path": "integration/keycloak/realm.json",
+          "source": {
+            "path": "integration/keycloak/realm.json",
+            "digest": "sha256:7bfe8d8d1be3bdc9b4e36cccafd6d1fd8d3a762819a38f9e3450e54410d52d42",
+            "bytes": 3117
+          }
+        },
+        {
+          "id": "posture",
+          "role": "device-posture-provider",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "authz",
+          "role": "identity-policy-integration-service",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2",
+          "path": "integration/opa/zero_trust.rego",
+          "source": {
+            "path": "integration/opa/zero_trust.rego",
+            "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+            "bytes": 2751
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        },
+        {
+          "id": "resource",
+          "role": "protected-resource",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "runner",
+          "role": "isolated-network-probe",
+          "version": "3.23.5",
+          "path": "integration/compose.yaml",
+          "source": {
+            "path": "integration/compose.yaml",
+            "digest": "sha256:f1aec317f144f3b093504523c2c68e304389f1455390f066422f4c8bc1b06e2a",
+            "bytes": 5349
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:48:31Z",
+        "scenario": "refusal",
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "run_completed_at": "2026-09-05T15:48:31Z",
+          "run_started_at": "2026-09-05T15:47:56Z",
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "gap",
+          "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "DPoP proof replayとspoofed decision headerは未実行"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "failure",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/integration-scenarios.json",
+        "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+        "bytes": 16281
+      },
+      "selected_results": [
+        {
+          "id": "posture-outage",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "Posture PIP停止時は推測済み状態を再利用せずfail closedする",
+          "duration_ms": 13,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000008",
+          "decision_reason": "posture_unavailable",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "policy-outage",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "OPA停止時にEnvoy ext_authz chainがfail closedする",
+          "duration_ms": 36,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000009",
+          "decision_reason": "policy_unavailable",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "idp-outage",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "実IdP停止中は既存Bearerを自己申告だけで許可せずintrospection failureで拒否する",
+          "duration_ms": 7,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:ec4c91db9021d96fb9d566a252e1f05f7c293aa69013a1318aee25bfd53ea2ed",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000015",
+          "decision_reason": "inactive_or_unverifiable_token",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "telemetry-outage-deny",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "Telemetry Collector停止中も未知Deviceの拒否を迂回しない",
+          "duration_ms": 27,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:e243e90c530d7d1bb40a0123ff3f03bfdd68ec1ed105454518babe2d526f30f8",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000017",
+          "decision_reason": "posture_unavailable",
+          "telemetry_expectation": "collector-unavailable",
+          "decision_log_observed": false,
+          "decision_trace_observed": false
+        },
+        {
+          "id": "offline-default-deny",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "IdentityとPolicy control planeの同時停止時に既存Credentialを推測で許可せずdefault denyする",
+          "duration_ms": 4,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:e243e90c530d7d1bb40a0123ff3f03bfdd68ec1ed105454518babe2d526f30f8",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000019",
+          "decision_reason": "inactive_or_unverifiable_token",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        }
+      ],
+      "assertions": [
+        "pip-fail-closed",
+        "pdp-fail-closed",
+        "idp-fail-closed",
+        "telemetry-loss-does-not-bypass",
+        "combined-control-plane-offline-default-deny"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2",
+          "path": "integration/keycloak/realm.json",
+          "source": {
+            "path": "integration/keycloak/realm.json",
+            "digest": "sha256:7bfe8d8d1be3bdc9b4e36cccafd6d1fd8d3a762819a38f9e3450e54410d52d42",
+            "bytes": 3117
+          }
+        },
+        {
+          "id": "posture",
+          "role": "device-posture-provider",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "authz",
+          "role": "identity-policy-integration-service",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2",
+          "path": "integration/opa/zero_trust.rego",
+          "source": {
+            "path": "integration/opa/zero_trust.rego",
+            "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+            "bytes": 2751
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        },
+        {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0",
+          "path": "integration/otel/collector.yaml",
+          "source": {
+            "path": "integration/otel/collector.yaml",
+            "digest": "sha256:de61a531db08b45722d0e035a486a7026871f4b79929943f6d6f01ce57a79ba2",
+            "bytes": 1121
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:48:31Z",
+        "scenario": "failure",
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "run_completed_at": "2026-09-05T15:48:31Z",
+          "run_started_at": "2026-09-05T15:47:56Z",
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "gap",
+          "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "Network partition、明示的emergency degraded allow、backup lossは未実行"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "recovery",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/integration-scenarios.json",
+        "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+        "bytes": 16281
+      },
+      "selected_results": [
+        {
+          "id": "recovery",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "PolicyとIdentityを復旧後、新規Tokenとfresh decisionだけを許可する",
+          "duration_ms": 9,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:ec4c91db9021d96fb9d566a252e1f05f7c293aa69013a1318aee25bfd53ea2ed",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000014",
+          "decision_reason": "policy_satisfied",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "idp-recovery",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "IdP復旧後は新規発行Tokenのfresh introspectionだけを許可する",
+          "duration_ms": 53,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:e243e90c530d7d1bb40a0123ff3f03bfdd68ec1ed105454518babe2d526f30f8",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000016",
+          "decision_reason": "policy_satisfied",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "telemetry-recovery",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "Collector復旧後もfresh decisionを経由しOTLP exportを再開する",
+          "duration_ms": 19,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:e243e90c530d7d1bb40a0123ff3f03bfdd68ec1ed105454518babe2d526f30f8",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000018",
+          "decision_reason": "policy_satisfied",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "offline-recovery",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "IdentityとPolicy control plane復旧後は新規Tokenとfresh decisionでのみ再開する",
+          "duration_ms": 38,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:465a9e560bdda3a43935f486eababfaf054af102ba8082af69b81032dd3d0abf",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000020",
+          "decision_reason": "policy_satisfied",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        }
+      ],
+      "assertions": [
+        "fresh-token-required",
+        "fresh-decision-required",
+        "telemetry-export-resumed",
+        "combined-control-plane-fresh-recovery"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2",
+          "path": "integration/keycloak/realm.json",
+          "source": {
+            "path": "integration/keycloak/realm.json",
+            "digest": "sha256:7bfe8d8d1be3bdc9b4e36cccafd6d1fd8d3a762819a38f9e3450e54410d52d42",
+            "bytes": 3117
+          }
+        },
+        {
+          "id": "posture",
+          "role": "device-posture-provider",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "authz",
+          "role": "identity-policy-integration-service",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2",
+          "path": "integration/opa/zero_trust.rego",
+          "source": {
+            "path": "integration/opa/zero_trust.rego",
+            "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+            "bytes": 2751
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        },
+        {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0",
+          "path": "integration/otel/collector.yaml",
+          "source": {
+            "path": "integration/otel/collector.yaml",
+            "digest": "sha256:de61a531db08b45722d0e035a486a7026871f4b79929943f6d6f01ce57a79ba2",
+            "bytes": 1121
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:48:31Z",
+        "scenario": "recovery",
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "run_completed_at": "2026-09-05T15:48:31Z",
+          "run_started_at": "2026-09-05T15:47:56Z",
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "gap",
+          "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "backup restoreとpartition healは未実行"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "migration",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/integration-scenarios.json",
+        "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+        "bytes": 16281
+      },
+      "selected_results": [
+        {
+          "id": "credential-rotation",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "SPIFFE URI付きX.509 credentialを再発行しResource/Envoy再読込後もmTLS identityを検証する",
+          "duration_ms": 2007,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000011",
+          "decision_reason": "policy_satisfied",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        }
+      ],
+      "assertions": [
+        "credential-reissued",
+        "services-reloaded",
+        "mtls-path-restored"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "workload-ca",
+          "role": "workload-identity-bootstrap",
+          "version": "go1.26-source",
+          "path": "cmd/ztpki/main.go",
+          "source": {
+            "path": "cmd/ztpki/main.go",
+            "digest": "sha256:5cd25b81d1bc3d506af787574eade19dd94993f2de004f73b414cd29d215155c",
+            "bytes": 3608
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        },
+        {
+          "id": "resource",
+          "role": "protected-resource",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:48:31Z",
+        "scenario": "migration",
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "run_completed_at": "2026-09-05T15:48:31Z",
+          "run_started_at": "2026-09-05T15:47:56Z",
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "gap",
+          "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "Policy Engine、IdP、PEPのversion cutoverとrollbackは未実行"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "operations",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/operations-exercise.json",
+        "digest": "sha256:99b6462938695649f1ff87d6bc1c001ab9d1683afc78f7b49883061d0e480abf",
+        "bytes": 1302
+      },
+      "selected_results": [],
+      "assertions": [
+        "decision-id-reconstruction",
+        "deny-reason-observed",
+        "resource-correlation"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "authz",
+          "role": "identity-policy-integration-service",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        },
+        {
+          "id": "resource",
+          "role": "protected-resource",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0",
+          "path": "integration/otel/collector.yaml",
+          "source": {
+            "path": "integration/otel/collector.yaml",
+            "digest": "sha256:de61a531db08b45722d0e035a486a7026871f4b79929943f6d6f01ce57a79ba2",
+            "bytes": 1121
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:50:04Z",
+        "scenario": "operations",
+        "isolation": {
+          "scope": "repository-local-artifact"
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "artifact-bound-limited",
+          "artifact": {
+            "path": "evidence/definitive/operations-exercise.json",
+            "digest": "sha256:99b6462938695649f1ff87d6bc1c001ab9d1683afc78f7b49883061d0e480abf",
+            "bytes": 1302
+          },
+          "scope": "aggregate Decision ID reconstruction",
+          "completion_effect": "none"
+        },
+        "log": {
+          "status": "artifact-bound-limited",
+          "artifact": {
+            "path": "evidence/definitive/operations-exercise.json",
+            "digest": "sha256:99b6462938695649f1ff87d6bc1c001ab9d1683afc78f7b49883061d0e480abf",
+            "bytes": 1302
+          },
+          "scope": "aggregate OTLP log reconstruction",
+          "completion_effect": "none"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "時間制限付き人手handoffとretention access reviewは未実行"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "security",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/integration-scenarios.json",
+        "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+        "bytes": 16281
+      },
+      "selected_results": [
+        {
+          "id": "token-theft-replay",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "同じBearer tokenを未登録Deviceから再利用してもPosture bindingで拒否する",
+          "duration_ms": 8,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000004",
+          "decision_reason": "posture_unavailable",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "decision-header-spoof",
+          "passed": true,
+          "expected_status": 200,
+          "actual_status": 200,
+          "oracle": "Clientが偽造したIdentity/Decision/Trace headerをEnvoy ext_authz結果で置換しResourceへ流用しない",
+          "duration_ms": 8,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000005",
+          "decision_reason": "policy_satisfied",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "control-plane-low-privilege",
+          "passed": true,
+          "expected_status": 401,
+          "actual_status": 401,
+          "oracle": "Posture control planeの状態変更は管理Credentialなしでは拒否し、data plane状態を変更しない",
+          "duration_ms": 1,
+          "attempts": 1,
+          "retries": 0,
+          "telemetry_expectation": "control-plane-log",
+          "decision_log_observed": false,
+          "decision_trace_observed": false
+        },
+        {
+          "id": "network-bypass",
+          "passed": true,
+          "oracle": "edge/control Networkのrunnerからprotected Network限定Resourceを名前解決・接続できない",
+          "duration_ms": 180,
+          "attempts": 1,
+          "retries": 0,
+          "telemetry_expectation": "network-isolation",
+          "decision_log_observed": false,
+          "decision_trace_observed": false
+        },
+        {
+          "id": "rfc7009-token-revocation",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "実IdPのRFC 7009 revocation endpointでaccess tokenを失効しintrospection inactiveをPEPへ伝播する",
+          "duration_ms": 7,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:edf071c8e47887a3c40adcfe1f501a790ba11dc157ad2cbdd890b1caf6db963f",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000012",
+          "decision_reason": "inactive_or_unverifiable_token",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        },
+        {
+          "id": "revocation-propagation",
+          "passed": true,
+          "expected_status": 403,
+          "actual_status": 403,
+          "oracle": "IdPでClientを失効するとintrospection経由で既存Tokenを拒否する",
+          "duration_ms": 8,
+          "attempts": 1,
+          "retries": 0,
+          "token_fingerprint": "sha256:f8468350353a1049c371b6c95f90d6aaa8856481674983b24746a95322d276c6",
+          "decision_id": "runtime-decision-ecdee4d0d05e-000013",
+          "decision_reason": "inactive_or_unverifiable_token",
+          "telemetry_expectation": "decision-bound",
+          "decision_log_observed": true,
+          "decision_trace_observed": true
+        }
+      ],
+      "assertions": [
+        "token-replay-contained",
+        "forged-decision-contained",
+        "low-privilege-control-plane-change-denied",
+        "network-bypass-contained",
+        "rfc7009-revoked-token-denied",
+        "disabled-client-token-denied"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2",
+          "path": "integration/keycloak/realm.json",
+          "source": {
+            "path": "integration/keycloak/realm.json",
+            "digest": "sha256:7bfe8d8d1be3bdc9b4e36cccafd6d1fd8d3a762819a38f9e3450e54410d52d42",
+            "bytes": 3117
+          }
+        },
+        {
+          "id": "posture",
+          "role": "device-posture-provider",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "authz",
+          "role": "identity-policy-integration-service",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2",
+          "path": "integration/opa/zero_trust.rego",
+          "source": {
+            "path": "integration/opa/zero_trust.rego",
+            "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+            "bytes": 2751
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        },
+        {
+          "id": "resource",
+          "role": "protected-resource",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "runner",
+          "role": "isolated-network-probe",
+          "version": "3.23.5",
+          "path": "integration/compose.yaml",
+          "source": {
+            "path": "integration/compose.yaml",
+            "digest": "sha256:f1aec317f144f3b093504523c2c68e304389f1455390f066422f4c8bc1b06e2a",
+            "bytes": 5349
+          }
+        },
+        {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0",
+          "path": "integration/otel/collector.yaml",
+          "source": {
+            "path": "integration/otel/collector.yaml",
+            "digest": "sha256:de61a531db08b45722d0e035a486a7026871f4b79929943f6d6f01ce57a79ba2",
+            "bytes": 1121
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:48:31Z",
+        "scenario": "security",
+        "isolation": {
+          "compose_project": "zero-trust-definitive-lab",
+          "external_targets": false,
+          "protected_resource_published": false,
+          "run_completed_at": "2026-09-05T15:48:31Z",
+          "run_started_at": "2026-09-05T15:47:56Z",
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "gap",
+          "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "DPoP replay、Policy bundle改ざん、IdP/PDP/Telemetry全管理APIのrole separationは未実行"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "performance",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/performance.json",
+        "digest": "sha256:04ef05b9cd4f56c107476262d9f5d1200c768218ee3a8b570d14da8682a8da92",
+        "bytes": 1669
+      },
+      "selected_results": [],
+      "assertions": [
+        "permit-latency-distribution",
+        "deny-latency-distribution",
+        "concurrent-throughput"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2",
+          "path": "integration/keycloak/realm.json",
+          "source": {
+            "path": "integration/keycloak/realm.json",
+            "digest": "sha256:7bfe8d8d1be3bdc9b4e36cccafd6d1fd8d3a762819a38f9e3450e54410d52d42",
+            "bytes": 3117
+          }
+        },
+        {
+          "id": "posture",
+          "role": "device-posture-provider",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "authz",
+          "role": "identity-policy-integration-service",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2",
+          "path": "integration/opa/zero_trust.rego",
+          "source": {
+            "path": "integration/opa/zero_trust.rego",
+            "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+            "bytes": 2751
+          }
+        },
+        {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0",
+          "path": "integration/envoy/envoy.yaml",
+          "source": {
+            "path": "integration/envoy/envoy.yaml",
+            "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+            "bytes": 4054
+          }
+        },
+        {
+          "id": "resource",
+          "role": "protected-resource",
+          "version": "go1.26-source",
+          "path": "cmd/ztcomponent/main.go",
+          "source": {
+            "path": "cmd/ztcomponent/main.go",
+            "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1",
+            "bytes": 29356
+          }
+        },
+        {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0",
+          "path": "integration/otel/collector.yaml",
+          "source": {
+            "path": "integration/otel/collector.yaml",
+            "digest": "sha256:de61a531db08b45722d0e035a486a7026871f4b79929943f6d6f01ce57a79ba2",
+            "bytes": 1121
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:50:00Z",
+        "scenario": "performance",
+        "isolation": {
+          "external_targets": false,
+          "host_bind": "127.0.0.1",
+          "synthetic_data_only": true
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "gap",
+          "reason": "Scenario固有Decision IDとPolicy versionのsliceがない"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "artifact-bound-limited",
+          "artifact": {
+            "path": "evidence/definitive/runtime-metrics.json",
+            "digest": "sha256:acafa2f42e23cc34bca5ce0d29cbdaaae95d312c141ba097f0cb8fd921c868ed",
+            "bytes": 1024
+          },
+          "scope": "aggregate monotonic counters。performance workload専用Metricではない",
+          "completion_effect": "none"
+        }
+      },
+      "gaps": [
+        "cache差分、saturation、soak、availability SLO、costは未実行"
+      ],
+      "completion_eligible": false
+    },
+    {
+      "id": "compatibility",
+      "status": "bounded-integration-proof-with-gaps",
+      "source_binding": {
+        "path": "evidence/definitive/policy-comparison.json",
+        "digest": "sha256:289a48503b23043b213921666bd44432adc7f9d13a79493f599c98dd73fae015",
+        "bytes": 1866
+      },
+      "selected_results": [],
+      "assertions": [
+        "normalized-corpus-compared",
+        "intentional-differences-recorded"
+      ],
+      "component_runtime_identity": [
+        {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2",
+          "path": "integration/opa/zero_trust.rego",
+          "source": {
+            "path": "integration/opa/zero_trust.rego",
+            "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+            "bytes": 2751
+          }
+        },
+        {
+          "id": "openfga",
+          "role": "comparison-policy-engine",
+          "version": "1.18.1",
+          "path": "integration/openfga/README.md",
+          "source": {
+            "path": "integration/openfga/README.md",
+            "digest": "sha256:dc542eecdb93e56859a3790d12c2574b4e0aebb8defc882d06ef7779ab3e5c38",
+            "bytes": 1382
+          }
+        }
+      ],
+      "runtime_identity": {
+        "profile": "container",
+        "generated_at": "2026-09-05T15:50:02Z",
+        "scenario": "compatibility",
+        "isolation": {
+          "scope": "repository-local-artifact"
+        },
+        "runtime_identity_complete": true
+      },
+      "signal_artifacts": {
+        "token": {
+          "status": "gap",
+          "reason": "Token payloadまたはhashをScenario固有Artifactとして永続化していない"
+        },
+        "decision": {
+          "status": "artifact-bound-limited",
+          "artifact": {
+            "path": "evidence/definitive/policy-comparison.json",
+            "digest": "sha256:289a48503b23043b213921666bd44432adc7f9d13a79493f599c98dd73fae015",
+            "bytes": 1866
+          },
+          "scope": "normalized decision corpus。end-to-end PEP resultではない",
+          "completion_effect": "none"
+        },
+        "log": {
+          "status": "gap",
+          "reason": "Scenario固有Log sliceがない"
+        },
+        "trace": {
+          "status": "gap",
+          "reason": "Scenario固有Traceがない"
+        },
+        "metric": {
+          "status": "gap",
+          "reason": "Scenario固有Metricがない"
+        }
+      },
+      "gaps": [
+        "OpenFGAのend-to-end PEP経路は隔離local memory laneに限られ、第二IdP、第二PEP、第二Telemetry、永続Store、認証、HAの比較は未実行"
+      ],
+      "completion_eligible": false
+    }
+  ],
+  "completion_limits": [
+    "10 Scenarioの統合結果を91 Surface固有のRuntime Proofとして流用しない。",
+    "原子的Reporterを経ず、bundle manifestが不一致またはretention contractが欠ける専用Runtime結果はClosure入力にしない。",
+    "Surface×Scenario×全Variantの専用実行、retry 0、token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityの一つでも欠けるrowはgapとする。",
+    "別Artifactのpath、digest、runtime metadataを専用実行の代替として流用しない。",
+    "Authority raw anchor、locator、既存Control分類だけではAuthority atomic bindingとしない。",
+    "人手Authority decisionとの一意Mappingがない間はcompletion eligible rowを0にする。"
+  ]
+}

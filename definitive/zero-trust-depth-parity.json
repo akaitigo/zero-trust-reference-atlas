@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-depth-parity-v1",
+  "atlas_id": "zero-trust-reference-atlas",
+  "status": "incomplete",
+  "reference": {
+    "repository": "frontend-behavior-atlas",
+    "commit": "4a0b2df8e2091a963bd0e0e1bbccef9c84b49a45",
+    "scenario_gap_closure_commit": "f2e4c4b19156f8e993f48cdcbce23679ad881924",
+    "atomic_evidence_commit": "7175de4305afb308722d5b83475e91c18da64957",
+    "frontend_status": "incomplete",
+    "frontend_summary": {"satisfied": 1, "partial": 17, "missing": 0},
+    "artifacts": [
+      {"path": "FE_DEPTH_REFERENCE.json", "digest": "sha256:2452696f9807b7d4a8ffb22b3ba37f079a25a34ac2370d78423445b96064582a"},
+      {"path": "docs/DEFINITIVE_GATE_V2_REFERENCE.md", "digest": "sha256:280a398ed1251438ad244e999c9c9cef9b0b6b78217db82e2b55ef882306d241"},
+      {"path": "fixtures/definitive-gate-v2/authority-surface-inventory.fixture.json", "digest": "sha256:01c29cdd29f61968b06791edf3d0d0674462d279422bd312d523ab7964e2a1e4"},
+      {"path": "fixtures/definitive-gate-v2/variant-comparison.fixture.json", "digest": "sha256:2964d596201033761c083d06dc705d21a428de043a91a0f1e71e7d5b841f59d3"},
+      {"path": "fixtures/definitive-gate-v2/profile-incompatibility.fixture.json", "digest": "sha256:95c07992da4b78db5c5551d7ed0c4425668dde9188c0acb53c3b76b17a91e364"},
+      {"path": "fixtures/definitive-gate-v2/evidence-granularity.fixture.json", "digest": "sha256:94506646f1e30429cb84a87927e1af7e1e890d401efd0335ebf911aed6f85126"},
+      {"path": "baselines/definitive-gate-v2.json", "digest": "sha256:b6685fac1e11429ed7c203e35aac55c7a82c276dc32aadb97f225af801c3bb67"}
+    ]
+  },
+  "denominator_policy": {
+    "source": "NIST/CISA/IETF/OIDC/WebAuthn/SPIFFE authority-derived Zero Trust inventory",
+    "inventory_path": "inventory/definitive-v2.yaml",
+    "required_atomic_items": 91,
+    "transplant_frontend_counts": false,
+    "rule": "Control数や文書数ではなく、Zero Trust固有item × scenario × runtime profile × implementation variantの専用Proofで判定する。"
+  },
+  "completion_rule": "18軸すべてがsatisfied、gapsが空、91 required Surface×10 Scenario×全Variantをretry 0の専用Runtimeで実行し、token/decision/log/trace、Oracle、Source/Harness digest、Runtime identityを一意に結合してCore v2専用Verificationが閉じるまでincompleteを維持する。",
+  "summary": {"satisfied": 1, "partial": 17, "missing": 0},
+  "axes": [
+    {
+      "id": "authority-body-digestion", "status": "partial",
+      "denominator": "locked authority sources and locator-level extracted Zero Trust surfaces",
+      "proof_granularity": "source response body digest × locator × atomic item × human review",
+      "evidence_paths": ["sources.lock.yaml", "inventory/definitive-v2.yaml", "authority/extraction.snapshot.json", "authority/body-inventory.snapshot.json", "authority/review-queue.snapshot.json", "authority/reviews/decisions.json", "baseline/authority-body-inventory-v1.json"],
+      "gaps": ["16 unique documentの2,786 raw anchorをstable IDで完全Queue化したが、priority/cluster/batchは提案のみ、全件pending-human、human decision 0、Semantic Surface昇格0、PDFはdocument-rootのみで、Authority本文全体の意味的exhaustive判定が未完了。"]
+    },
+    {
+      "id": "surface-atomic-behavior-variant", "status": "partial",
+      "denominator": "91 authority-derived required atomic Zero Trust items and applicable implementation variants",
+      "proof_granularity": "surface locator × one atomic item × Target × Claim × comparable real implementation variant",
+      "evidence_paths": ["inventory/definitive-v2.yaml", "coverage.yaml", "evidence/definitive/policy-comparison.json", "evidence/scenarios/index.json", "verification.matrix.yaml"],
+      "gaps": ["91 Surface×10 Scenarioを910個の専用Proofへ分割し2 Variant profileで1,820 execution cellを固定し、32 row・64 cellを専用Runtimeで閉じたが、Scenario gapは878、Authority atomic bindingは0である。", "第二IdP・PEP・Telemetryを含む製品横断Variant Inventory、Core v2専用Target/Claim/Verification closureが未完了である。"]
+    },
+    {
+      "id": "real-runtime-lab", "status": "partial",
+      "denominator": "required item × local/container/cloud-live/hybrid/device runtime profile",
+      "proof_granularity": "atomic item × runtime profile × exact component version × source/harness digest × artifact",
+      "evidence_paths": ["integration/compose.yaml", "evidence/definitive/integration-scenarios.json", "integration/reference-system.yaml", "evidence/scenarios/index.json", "scripts/report_dedicated_runtime.py"],
+      "gaps": ["集約OIDC/PDP/PEP/Telemetry container proofは専用Surface×Scenario×Variant実行へ流用せず、7 dedicated trancheで56/1,820 cellを閉じた。原子的Reporterは実装済みだが公開可能なfull dedicated runtime bundleはまだない。", "SPIFFE Workload API、実Device posture、cloud-live、hybrid profileもない。"]
+    },
+    {
+      "id": "scenario-normal", "status": "partial",
+      "denominator": "91 required Zero Trust items",
+      "proof_granularity": "one atomic item × normal scenario × dedicated oracle × runtime artifact",
+      "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/normal.json"],
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0である。"]
+    },
+    {
+      "id": "scenario-boundary", "status": "partial",
+      "denominator": "91 required Zero Trust items with applicable trust and data boundaries",
+      "proof_granularity": "one atomic item × boundary input × expected decision/enforcement × dedicated artifact",
+      "evidence_paths": ["evidence/generated/deny.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、clock-skew等も未実行である。"]
+    },
+    {
+      "id": "scenario-refusal", "status": "partial",
+      "denominator": "91 required Zero Trust items with deny/refusal behavior",
+      "proof_granularity": "one atomic item × refusal reason × deny decision × PEP outcome × artifact",
+      "evidence_paths": ["evidence/generated/deny.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
+      "gaps": ["91専用rowと182 Variant cellを固定し4 row・8 cellを全Variant専用Runtimeで閉じたが、残87 row・174 cell、Authority atomic binding 0である。"]
+    },
+    {
+      "id": "scenario-failure", "status": "partial",
+      "denominator": "91 required Zero Trust items × applicable component/control-plane failure modes",
+      "proof_granularity": "one atomic item × injected failure × fail-closed/degraded oracle × artifact",
+      "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/failure.json"],
+      "gaps": ["IdP+PDP同時offlineのdefault denyに加え、phishing-resistant要求、component outage、clock ordering、long-lived channel、risk change、Control Plane authorization、Policy change safety、secret key managementのfailureを実Containerで追加し、failureは16/91 row・32/182 cellを全Variant専用Runtimeで閉じたが、Authority atomic bindingは0で、Network partition、明示的emergency degraded allow、backup lossも未完了である。"]
+    },
+    {
+      "id": "scenario-recovery", "status": "partial",
+      "denominator": "91 required Zero Trust items × applicable recovery modes",
+      "proof_granularity": "one failure proof × fresh credential/decision/state recovery × bounded recovery artifact",
+      "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/recovery.json"],
+      "gaps": ["IdP+PDP復旧後のfresh token/fresh decisionを実Containerで追加し、authentication recoveryは4/91 row・8/182 cellを全Variant専用Runtimeで閉じたが、Authority atomic bindingは0で、backup restore、partition heal、SVID recoveryも未完了である。"]
+    },
+    {
+      "id": "scenario-migration", "status": "partial",
+      "denominator": "required item × supported source/target product or policy evolution path",
+      "proof_granularity": "one atomic item × shadow/cutover/rollback state × old/new decision comparison × artifact",
+      "evidence_paths": ["evidence/generated/migration-shadow-cutover.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/definitive/policy-comparison.json"],
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、実IdP/PDP/PEP upgradeのshadow cutoverとrollbackもない。"]
+    },
+    {
+      "id": "scenario-operations", "status": "partial",
+      "denominator": "required item × operational diagnosis/change/incident workflow",
+      "proof_granularity": "decision ID × token/posture/policy/PEP/resource/log correlation × operator outcome × artifact",
+      "evidence_paths": ["evidence/definitive/operations-exercise.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、時間制限付き人手handoff、retention、access-control演習もない。"]
+    },
+    {
+      "id": "scenario-security", "status": "partial",
+      "denominator": "required item × authority-derived threat/abuse/control-plane case",
+      "proof_granularity": "isolated abuse case × observable attack precondition × refusal/containment oracle × artifact",
+      "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/generated/threat-credential-abuse.json"],
+      "gaps": ["header/decision spoofとPosture管理API低権限拒否を実Containerで追加し、authentication securityは4/91 row・8/182 cellを全Variant専用Runtimeで閉じたが、Authority atomic bindingは0で、DPoP、Policy bundle改ざん、全Control Plane role separationは未完了である。"]
+    },
+    {
+      "id": "scenario-performance", "status": "partial",
+      "denominator": "required decision/enforcement item × implementation variant × workload/profile",
+      "proof_granularity": "component versions × workload × concurrency × latency distribution/throughput × budget × artifact",
+      "evidence_paths": ["evidence/definitive/performance.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json"],
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、cache、saturation、soak、availability SLO、cost profileもない。"]
+    },
+    {
+      "id": "scenario-compatibility", "status": "partial",
+      "denominator": "required item × IdP/PDP/PEP/workload/telemetry/network/cloud/hybrid product profile",
+      "proof_granularity": "one atomic item × exact cross-product/profile combination × supported/degraded/refused outcome × artifact",
+      "evidence_paths": ["evidence/definitive/policy-comparison.json", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "docs/CLOUD_INTEGRATION.md"],
+      "gaps": ["91専用rowと182 Variant cellを固定したが全Variant専用Runtime Closureは0/91、Authority atomic bindingは0で、IdP、Workload、Telemetry、cloud/hybrid互換性も未実証である。"]
+    },
+    {
+      "id": "artifact-trace", "status": "partial",
+      "denominator": "every required scenario row",
+      "proof_granularity": "one item × one scenario × one profile × one Proof × one uniquely bound token/decision/log/trace/metric/artifact",
+      "evidence_paths": ["evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "evidence/dependency-graph.json", "evidence/definitive/operations-exercise.json", "evidence/definitive/performance.json", "evidence/definitive/distributed-traces.json", "evidence/definitive/runtime-metrics.json", "docs/SCENARIO_GAP_CLOSURE.md", "docs/EVIDENCE_DEPENDENCY_GRAPH.md", "scripts/report_dedicated_runtime.py", "scripts/test_atomic_evidence_reporter.py"],
+      "gaps": ["910 row・1,820 Variant cellすべてにClosure predicateと推移stale契約を記録し、32 row・64 cellへ専用token/decision/log/trace/metric、Oracle、Source/Harness digest、Runtime identityを原子的保存したが、Scenario gapは878、Authority atomic bindingは0である。", "集約Trace/Log/Decision/Token metadataは残878 rowへ流用せず、秘密最小化と両立する専用Artifact生成も未完了である。"]
+    },
+    {
+      "id": "integrated-reference-system", "status": "partial",
+      "denominator": "authority-derived Identity/Policy/Enforcement/Resource/Telemetry architecture surfaces",
+      "proof_granularity": "reference system manifest × real responsibility boundaries × cross-component failure/recovery × artifact",
+      "evidence_paths": ["integration/reference-system.yaml", "integration/manifest.yaml", "integration/compose.yaml", "evidence/definitive/reference-system-scenarios.json", "evidence/scenarios/index.json", "scripts/report_dedicated_runtime.py"],
+      "gaps": ["10 Scenario統合実行は固定したがSurface×Scenario×Variant専用Runtimeへ流用せず、Scenario Closure 32/910、Variant cell Closure 64/1,820、completion eligible 0である。", "実Workload API、第二IdP、第二PEP、第二Telemetry、cloud/hybrid systemもない。"]
+    },
+    {
+      "id": "skill-eval", "status": "partial",
+      "denominator": "8 outcomes × 14 surfaces × ambiguity/gap/authority/implementation/diagnosis/migration/review classes",
+      "proof_granularity": "one user intent/surface/risk class × expected route/refusal × independent execution oracle × artifact",
+      "evidence_paths": ["evals/zero-trust-router.definitive-skill-eval.json", "evals/zero-trust-router.mastery-routing-eval.json", "evals/zero-trust-router.forward-agent-eval.json", "evidence/generated/skill-eval.json"],
+      "gaps": ["Router 34 case、8 Outcome×14 Surface、独立Agent Forward Evalを機械記録したが、91 Definitive Targetはopenであり、実Artifact変更・運用Closureをmatrix passで代替しない。"]
+    },
+    {
+      "id": "rights-provenance", "status": "partial",
+      "denominator": "repository code, dependencies, authority artifacts, images, licenses and publication obligations",
+      "proof_granularity": "artifact/package × exact version/source/license × SBOM/NOTICE obligation × human review when required",
+      "evidence_paths": ["third_party/manifest.yaml", "sbom.spdx.json", "third_party/sbom.cdx.json", "NOTICE"],
+      "gaps": ["自動Inventoryはあるが第三者義務と公開範囲の独立人手Reviewが未完了。"]
+    },
+    {
+      "id": "non-regression-gate", "status": "satisfied",
+      "denominator": "published-main Target/Claim/Proof/Evidence/Source/Skill/Lab/CI identities and contracts",
+      "proof_granularity": "baseline identity set × assertion/profile/CI preservation × explicit replacement mapping and migration proof",
+      "evidence_paths": ["baseline/published-main-v1.json", "baseline/evidence-dependency-v1.json", "migrations/non-regression-v1.yaml", "evidence/dependency-graph.json", "fixtures/evidence-dependency/input-change-digest-only.fixture.json"],
+      "gaps": []
+    }
+  ]
+}

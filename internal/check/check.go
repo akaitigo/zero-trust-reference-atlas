@@ -95,8 +95,8 @@ func Repository(root string) error {
 	if err := readYAML(filepath.Join(root, "atlas.yaml"), &atlas); err != nil {
 		return err
 	}
-	if atlas.Status != "complete" {
-		return fmt.Errorf("固定Epochの全Closure後はstatusをcompleteに維持する必要があります: %s", atlas.Status)
+	if atlas.Status != "complete" && atlas.Status != "incomplete" {
+		return fmt.Errorf("再監査中のAtlas statusはcompleteまたはincompleteである必要があります: %s", atlas.Status)
 	}
 
 	var coverage coverageDocument
@@ -292,6 +292,10 @@ func Repository(root string) error {
 		"evidence/harnesses/skill-eval-manifest.json",
 		"evidence/completion-certificate.json",
 		"reviews/completion-review.md",
+		"docs/DEFINITIVE_GATE_V2.md",
+		"inventory/definitive-v2.yaml",
+		"integration/manifest.yaml",
+		"evidence/historical-certificates.yaml",
 		"VERSION",
 		"CHANGELOG.md",
 	} {

@@ -1,0 +1,25 @@
+{
+  "assertions": [
+    "keycloak-introspection-alg-none-rejected",
+    "wrong-issuer-token-rejected",
+    "retired-kid-token-rejected",
+    "pep-fail-closed"
+  ],
+  "decision_id": "runtime-decision-84b124525b85-000006",
+  "expected": {
+    "algorithm_confusion_status": 403,
+    "reason": "inactive_or_unverifiable_token",
+    "stale_key_status": 403,
+    "wrong_issuer_status": 403
+  },
+  "observed": {
+    "algorithm_confusion_reason": "inactive_or_unverifiable_token",
+    "algorithm_confusion_status": 403,
+    "stale_key_reason": "inactive_or_unverifiable_token",
+    "stale_key_status": 403,
+    "wrong_issuer_reason": "inactive_or_unverifiable_token",
+    "wrong_issuer_status": 403
+  },
+  "passed": true,
+  "reason": "inactive_or_unverifiable_token"
+}

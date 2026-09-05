@@ -1,0 +1,69 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "cold_request_ms": 24.622,
+  "components": {
+    "envoy": "1.39.0",
+    "keycloak": "26.7.2",
+    "opa": "1.16.2",
+    "otel": "0.159.0"
+  },
+  "generated_at": "2026-09-05T15:50:00Z",
+  "isolation": {
+    "external_targets": false,
+    "host_bind": "127.0.0.1",
+    "synthetic_data_only": true
+  },
+  "limitations": [
+    "single-host Docker Desktop measurement",
+    "no token/introspection cache variant yet",
+    "not a production sizing claim"
+  ],
+  "measurements": [
+    {
+      "id": "permit-warm-sequential",
+      "requests": 100,
+      "concurrency": 1,
+      "expected_status": 200,
+      "passed": 100,
+      "errors": 0,
+      "p50_ms": 7.12,
+      "p95_ms": 9.614,
+      "p99_ms": 14.33,
+      "max_ms": 18.272,
+      "throughput_rps": 134.70179872053336
+    },
+    {
+      "id": "deny-warm-sequential",
+      "requests": 50,
+      "concurrency": 1,
+      "expected_status": 403,
+      "passed": 50,
+      "errors": 0,
+      "p50_ms": 6.399,
+      "p95_ms": 8.84,
+      "p99_ms": 9.608,
+      "max_ms": 10.992,
+      "throughput_rps": 148.73137697989645
+    },
+    {
+      "id": "permit-concurrent-8",
+      "requests": 160,
+      "concurrency": 8,
+      "expected_status": 200,
+      "passed": 160,
+      "errors": 0,
+      "p50_ms": 11.761,
+      "p95_ms": 21.363,
+      "p99_ms": 42.935,
+      "max_ms": 45.552,
+      "throughput_rps": 581.4593516231081
+    }
+  ],
+  "profile": "container",
+  "schema_version": 1,
+  "summary": {
+    "passed": true,
+    "total_requests": 310
+  },
+  "topology": "keycloak-introspection -\u003e posture -\u003e opa -\u003e envoy -\u003e tls13-mtls-resource -\u003e otlp"
+}

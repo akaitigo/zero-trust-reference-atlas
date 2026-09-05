@@ -1,0 +1,102 @@
+{
+  "resourceMetrics": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.authz.decisions",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "permit"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-84b124525b85-000007"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788121403251246846",
+                    "asInt": "3"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "resource"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.resource.requests",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "served"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-84b124525b85-000007"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788121403255241430",
+                    "asInt": "6"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

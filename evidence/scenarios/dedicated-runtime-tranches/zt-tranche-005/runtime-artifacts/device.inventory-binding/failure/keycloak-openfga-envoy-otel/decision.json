@@ -1,0 +1,26 @@
+{
+  "assertions": [
+    "request-device-and-inventory-identity-mismatch-rejected",
+    "matching-inventory-bound-path-remains-available",
+    "decision-correlates-device-identity"
+  ],
+  "decision_id": "runtime-decision-e6ddd35201d2-000004",
+  "expected": {
+    "matching_device_status": 200,
+    "mismatched_device_reason": "posture_unavailable",
+    "mismatched_device_status": 403,
+    "recovery_status": 200
+  },
+  "observed": {
+    "matching_device_decision": "runtime-decision-e6ddd35201d2-000003",
+    "matching_device_status": 200,
+    "mismatched_device_decision": "runtime-decision-e6ddd35201d2-000004",
+    "mismatched_device_id": "managed-002",
+    "mismatched_device_reason": "posture_unavailable",
+    "mismatched_device_status": 403,
+    "recovery_decision": "runtime-decision-e6ddd35201d2-000005",
+    "recovery_status": 200
+  },
+  "passed": true,
+  "reason": "posture_unavailable"
+}

@@ -1,0 +1,28 @@
+{
+  "assertions": [
+    "client-secret-rotation-boundary",
+    "stale-secret-rejected",
+    "rotated-secret-accepted",
+    "rotated-secret-retired-after-restore",
+    "restored-secret-token-policy-enforced"
+  ],
+  "decision_id": "runtime-decision-598b88b654aa-000004",
+  "expected": {
+    "original_status": 200,
+    "restored_pep_status": 200,
+    "restored_status": 200,
+    "retired_rotated_status": 401,
+    "rotated_status": 200,
+    "stale_secret_status": 401
+  },
+  "observed": {
+    "original_status": 200,
+    "restored_pep_status": 200,
+    "restored_status": 200,
+    "retired_rotated_status": 401,
+    "rotated_status": 200,
+    "stale_secret_status": 401
+  },
+  "passed": true,
+  "reason": "relationship_satisfied"
+}

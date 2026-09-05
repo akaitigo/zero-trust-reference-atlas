@@ -1,0 +1,22 @@
+{
+  "assertions": [
+    "plaintext-or-untrusted-transport-rejected",
+    "mtls-peer-identity-validated",
+    "authorized-encrypted-path-remains-available"
+  ],
+  "decision_id": "runtime-decision-e6ddd35201d2-000002",
+  "expected": {
+    "authorized_proxy_status": 200,
+    "host_tls_port_blocked": true,
+    "runner_plaintext_blocked": true,
+    "runner_tls_without_identity_blocked": true
+  },
+  "observed": {
+    "authorized_proxy_status": 200,
+    "host_tls_port_blocked": true,
+    "runner_plaintext_blocked": true,
+    "runner_tls_without_identity_blocked": true
+  },
+  "passed": true,
+  "reason": "relationship_satisfied"
+}

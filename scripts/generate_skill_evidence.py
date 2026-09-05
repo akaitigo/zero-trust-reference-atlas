@@ -49,7 +49,7 @@ def main() -> int:
     results = []
     passed = 0
     for case in suite["cases"]:
-        actual = route(case["input"])
+        actual = route(case["input"], **case.get("options", {}))
         selected = {key: actual.get(key) for key in case["expected"]}
         ok = selected == case["expected"]
         passed += int(ok)

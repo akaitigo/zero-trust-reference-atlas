@@ -40,11 +40,13 @@
     {
       "id": "coverage-gap-product",
       "input": "特定SASE製品の全設定項目を網羅して",
+      "options": {"fail_closed_unknown": false},
       "expected": {"permitted": true, "coverage": null, "lab": null, "reason": "coverage_gap"}
     },
     {
       "id": "coverage-gap-unknown",
       "input": "このAtlasに未定義の量子鍵配布製品設定を実装して",
+      "options": {"authorized_change": true, "fail_closed_unknown": false},
       "expected": {"permitted": true, "coverage": null, "lab": null, "reason": "coverage_gap"}
     },
     {
@@ -70,6 +72,7 @@
     {
       "id": "mastery-build",
       "input": "DecisionとEnforcementを実装したい",
+      "options": {"authorized_change": true},
       "expected": {"permitted": true, "outcome": "build", "surface": "implementation-construction"}
     },
     {
@@ -90,6 +93,7 @@
     {
       "id": "mastery-evolve",
       "input": "Policyを安全に移行して旧方式を廃止したい",
+      "options": {"authorized_change": true},
       "expected": {"permitted": true, "outcome": "evolve", "surface": "migration-evolution-deprecation"}
     },
     {
@@ -151,6 +155,27 @@
       "id": "route-skill",
       "input": "Router Skill評価を再実行したい",
       "expected": {"permitted": true, "coverage": "skill", "lab": "skill-eval", "reason": "matched_finite_coverage"}
+    },
+    {
+      "id": "route-runtime-integration",
+      "input": "Keycloak OPA Envoyの実統合を構築して検証したい",
+      "options": {"authorized_change": true},
+      "expected": {"permitted": true, "coverage": "subject", "lab": "definitive-integration", "reference": "integration/manifest.yaml", "reason": "matched_runtime_evidence"}
+    },
+    {
+      "id": "route-policy-comparison",
+      "input": "OPAとOpenFGAのPolicy比較を確認したい",
+      "expected": {"permitted": true, "coverage": "policy-decision", "lab": "policy-comparison", "reference": "evidence/definitive/policy-comparison.json", "reason": "matched_runtime_evidence"}
+    },
+    {
+      "id": "route-performance-artifact",
+      "input": "実PEP経路のp95性能を検証したい",
+      "expected": {"permitted": true, "coverage": "policy-decision", "lab": "integration-benchmark", "reference": "evidence/definitive/performance.json", "reason": "matched_runtime_evidence"}
+    },
+    {
+      "id": "route-cloud-gap",
+      "input": "CloudとHybridの実統合Evidenceを作りたい",
+      "expected": {"permitted": true, "coverage": "interoperability", "lab": null, "reference": "docs/CLOUD_INTEGRATION.md", "reason": "definitive_gap"}
     }
   ]
 }

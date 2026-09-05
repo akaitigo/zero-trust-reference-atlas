@@ -1,0 +1,57 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "checks": {
+    "authz-resource-parent-child": true,
+    "decision-id-bound": true
+  },
+  "generated_at": "2026-09-05T15:50:03Z",
+  "limitations": [
+    "Authz and Resource spans only; Envoy, IdP, Posture and PDP spans are not yet emitted",
+    "permit path sample; deny trace coverage is not yet complete"
+  ],
+  "observations": {
+    "correlated_traces": 4998,
+    "decision_bound_traces": 4998,
+    "samples": [
+      {
+        "authz_span_id": "876fba3fdb52db91",
+        "decision_id": "runtime-decision-5f3c7a876d66-000108",
+        "resource_span_id": "bcfe88027678c573",
+        "trace_id": "c4b726484476c4dbdd049207926ad24f"
+      },
+      {
+        "authz_span_id": "61fc7a5b86eefe78",
+        "decision_id": "runtime-decision-bc446f947668-000056",
+        "resource_span_id": "de530614f8ba9e5f",
+        "trace_id": "f9e893272b513f55c47ce831f5cf7bd4"
+      },
+      {
+        "authz_span_id": "1828658d8c09ea25",
+        "decision_id": "runtime-decision-000096",
+        "resource_span_id": "e246560c3f123645",
+        "trace_id": "f3c403e2c4ff48e633e285ff68805c05"
+      },
+      {
+        "authz_span_id": "ad2b33df1ae90c0a",
+        "decision_id": "runtime-decision-000228",
+        "resource_span_id": "4a83c80ba5fc62dc",
+        "trace_id": "3f91f72292b61c5f71ee5e5a8e232ea5"
+      },
+      {
+        "authz_span_id": "51c0829f5f9c7857",
+        "decision_id": "runtime-decision-5f3c7a876d66-000059",
+        "resource_span_id": "86c4da4b9a26fa4a",
+        "trace_id": "3ae3e8d86027196b06120173de91dc94"
+      }
+    ],
+    "spans": 11476,
+    "trace_ids": 6478
+  },
+  "profile": "container",
+  "schema_version": 1,
+  "source_trace": "integration/runtime/telemetry/otlp-traces.json",
+  "summary": {
+    "elapsed_ms": 45,
+    "passed": true
+  }
+}

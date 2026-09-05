@@ -1,0 +1,71 @@
+schema_version: 1
+atlas_id: zero-trust-reference-atlas
+status: partial
+isolation:
+  external_targets: forbidden
+  test_data: synthetic-only
+  host_bind: 127.0.0.1
+  protected_resource_published: false
+components:
+  - {id: keycloak, role: oidc-oauth-idp, product: Keycloak, version: 26.7.2, state: covered, path: integration/keycloak/realm.json}
+  - {id: workload-ca, role: workload-identity, product: Go-X509-SPIFFE-URI-bootstrap, version: go1.26, state: covered, path: cmd/ztpki/main.go}
+  - {id: opa, role: policy-engine, product: Open-Policy-Agent, version: 1.16.2, state: covered, path: integration/opa/zero_trust.rego}
+  - {id: openfga, role: policy-engine, product: OpenFGA, version: 1.18.1, state: partial, path: integration/openfga/README.md}
+  - {id: envoy, role: enforcement-proxy, product: Envoy, version: 1.39.0, state: covered, path: integration/envoy/envoy.yaml}
+  - {id: otel, role: telemetry, product: OpenTelemetry-Collector-Contrib, version: 0.159.0, state: covered, path: integration/otel/collector.yaml}
+  - {id: cloud-control-plane, role: cloud-integration, product: provider-not-authorized, version: pending, state: planned, path: docs/CLOUD_INTEGRATION.md}
+reference_environments:
+  - id: keycloak-opa-envoy
+    state: covered
+    path: integration/compose.yaml
+    component_ids: [keycloak, workload-ca, opa, envoy, otel]
+    closure: 実OIDC token、Posture、OPA Decision、Envoy Enforcement、mTLS upstream、OTLPを一つの隔離Networkで接続する。
+  - id: alternate-provider-policy
+    state: partial
+    path: integration/openfga/README.md
+    component_ids: [keycloak, openfga, envoy, otel]
+    closure: Keycloak introspection、Posture、OpenFGA Relationship Decision、専用Envoy PEP、OTLPを接続し、OPA laneとの同値範囲と表現GapをArtifact化する。memory datastore・認証・HAは対象外ではなく未実証Gapとして残す。
+  - id: cloud-live-reference
+    state: planned
+    path: docs/CLOUD_INTEGRATION.md
+    component_ids: [cloud-control-plane]
+    closure: 認可されたCloud accountでIdP、Workload、Policy、Enforcement、Private Network、Telemetryを接続しcloud-live Evidenceを採取する。
+required_scenarios:
+  - {id: wrong-client-identity, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: token-theft-replay, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: decision-header-spoof, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: policy-method-boundary, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: control-plane-low-privilege, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: stale-posture, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: policy-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: openfga-reference-path, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: openfga-policy-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: revocation-propagation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: rfc7009-token-revocation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: network-bypass, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: credential-rotation, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: recovery, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: posture-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: idp-outage, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: telemetry-outage-deny, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: offline-default-deny, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: offline-recovery, state: verified, harness: integration/scripts/scenarios.sh, artifact: evidence/definitive/integration-scenarios.json}
+  - {id: pep-failure-dedicated-runtime-tranche-014, state: verified, harness: integration/scripts/tranche-014.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/bundle-manifest.json}
+  - {id: mixed-failure-dedicated-runtime-tranche-002, state: verified, harness: integration/scripts/tranche-002.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-002/bundle-manifest.json}
+  - {id: continuous-control-failure-dedicated-runtime-tranche-003, state: verified, harness: integration/scripts/tranche-003.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-003/bundle-manifest.json}
+  - {id: data-control-security-dedicated-runtime-tranche-004, state: verified, harness: integration/scripts/tranche-004.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004/bundle-manifest.json}
+  - {id: authentication-security-dedicated-runtime-tranche-024, state: verified, harness: integration/scripts/tranche-024.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-024/bundle-manifest.json}
+  - {id: authentication-refusal-dedicated-runtime-tranche-047, state: verified, harness: integration/scripts/tranche-047.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-047/bundle-manifest.json}
+  - {id: authentication-recovery-dedicated-runtime-tranche-070, state: verified, harness: integration/scripts/tranche-070.sh, artifact: evidence/scenarios/dedicated-runtime-tranches/zt-tranche-070/bundle-manifest.json}
+assurance_artifacts:
+  product_comparison: {state: partial, path: evidence/definitive/policy-comparison.json}
+  performance: {state: partial, path: evidence/definitive/performance.json}
+  availability: {state: partial, path: evidence/definitive/integration-scenarios.json}
+  operations_exercise: {state: partial, path: evidence/definitive/operations-exercise.json}
+  distributed_trace: {state: partial, path: evidence/definitive/distributed-traces.json}
+  runtime_metric: {state: partial, path: evidence/definitive/runtime-metrics.json}
+  privacy_review: {state: planned, path: reviews/privacy-review.md}
+  control_plane_review: {state: partial, path: reviews/control-plane-review.md}
+  skill_eval: {state: planned, path: evals/zero-trust-router.definitive-skill-eval.json}
+  cloud_integration: {state: planned, path: docs/CLOUD_INTEGRATION.md}
+  fe_parity: {state: partial, path: definitive/zero-trust-depth-parity.json}

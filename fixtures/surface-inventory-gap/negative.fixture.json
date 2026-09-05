@@ -1,0 +1,97 @@
+{
+  "id": "zero-trust-surface-inventory-gap-negative-v1",
+  "mutations": [
+    {
+      "id": "publish-empty-root-inventory",
+      "field": "root_inventory.published",
+      "value": true,
+      "expected_error": "root Surface Inventory must remain unpublished"
+    },
+    {
+      "id": "rewrite-publication-condition",
+      "field": "root_inventory.publication_condition",
+      "value": "always-publish",
+      "expected_error": "root Surface Inventory must remain unpublished"
+    },
+    {
+      "id": "shrink-pending-human-denominator",
+      "field": "denominator.pending_human",
+      "value": 2785,
+      "expected_error": "Authority denominator mismatch"
+    },
+    {
+      "id": "invent-promoted-inventory-item",
+      "field": "denominator.promoted_inventory_items",
+      "value": 1,
+      "expected_error": "Authority denominator mismatch"
+    },
+    {
+      "id": "grant-completion-eligible-rows",
+      "field": "verification_gap.completion_eligible_rows",
+      "value": 1,
+      "expected_error": "Verification gap mismatch"
+    },
+    {
+      "id": "grant-runtime-executed",
+      "field": "runtime_progress.runtime_execution_performed",
+      "value": true,
+      "expected_error": "Runtime progress mismatch"
+    },
+    {
+      "id": "fake-core-audit-success",
+      "field": "core_v2_expected_failures.definitive_audit.missing_required_root_artifact",
+      "value": "verification.matrix.yaml",
+      "expected_error": "Core v2 expected failure mismatch"
+    },
+    {
+      "id": "invent-depth-parity-rows",
+      "field": "depth_parity_gap.rows",
+      "value": 1,
+      "expected_error": "Depth parity gap mismatch"
+    },
+    {
+      "id": "remove-human-review-requirement",
+      "field": "completion_policy.human_decision_required_for_promotion",
+      "value": false,
+      "expected_error": "Completion policy mismatch"
+    },
+    {
+      "id": "claim-root-schema-complete",
+      "field": "completion_policy.root_inventory_schema_complete",
+      "value": true,
+      "expected_error": "Completion policy mismatch"
+    }
+  ],
+  "false_promotions": [
+    {
+      "id": "promote-body-inventory",
+      "path": "authority/body-inventory.snapshot.json",
+      "expected_error": "未Review candidate/control metadataをAuthority Surface Artifactへ昇格してはならない"
+    },
+    {
+      "id": "promote-review-queue",
+      "path": "authority/review-queue.snapshot.json",
+      "expected_error": "未Review candidate/control metadataをAuthority Surface Artifactへ昇格してはならない"
+    },
+    {
+      "id": "promote-decisions",
+      "path": "authority/reviews/decisions.json",
+      "expected_error": "未Review candidate/control metadataをAuthority Surface Artifactへ昇格してはならない"
+    },
+    {
+      "id": "promote-root-candidate",
+      "path": "inventory/core-v2-root-candidate.json",
+      "expected_error": "未Review candidate/control metadataをAuthority Surface Artifactへ昇格してはならない"
+    },
+    {
+      "id": "promote-tranche-004-contract",
+      "path": "evidence/contracts/tranche-004.contract.json",
+      "expected_error": "未Review candidate/control metadataをAuthority Surface Artifactへ昇格してはならない"
+    },
+    {
+      "id": "promote-tranche-005-plan",
+      "path": "inventory/tranche-005-runtime-plan.json",
+      "expected_error": "未Review candidate/control metadataをAuthority Surface Artifactへ昇格してはならない"
+    }
+  ]
+}

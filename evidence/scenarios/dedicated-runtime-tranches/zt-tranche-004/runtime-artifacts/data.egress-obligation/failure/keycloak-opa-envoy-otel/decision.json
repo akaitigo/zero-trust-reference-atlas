@@ -1,0 +1,24 @@
+{
+  "assertions": [
+    "purpose-and-obligation-forwarded-to-pdp",
+    "unapproved-export-blocked",
+    "explicit-egress-obligation-required",
+    "approved-export-policy-path-remains-available",
+    "deny-telemetry-correlated"
+  ],
+  "decision_id": "runtime-decision-7122ccb75a99-000009",
+  "expected": {
+    "approved_export_status": 200,
+    "unapproved_export_reason": "egress_obligation_unsatisfied",
+    "unapproved_export_status": 403
+  },
+  "observed": {
+    "approved_decision_id": "runtime-decision-7122ccb75a99-000010",
+    "approved_export_status": 200,
+    "unapproved_decision_id": "runtime-decision-7122ccb75a99-000009",
+    "unapproved_export_reason": "egress_obligation_unsatisfied",
+    "unapproved_export_status": 403
+  },
+  "passed": true,
+  "reason": "egress_obligation_unsatisfied"
+}

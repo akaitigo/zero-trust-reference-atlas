@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/zero-trust-reference-atlas/tranche-runtime-plan.schema.json",
+  "title": "Zero Trust dedicated runtime tranche plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "atlas_id",
+    "tranche_id",
+    "status",
+    "runtime_execution_performed",
+    "compose_started",
+    "human_review_performed",
+    "semantic_credit",
+    "completion_effect",
+    "bindings",
+    "runtime_readiness",
+    "counts",
+    "cells"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"const": "zero-trust-tranche-005-runtime-plan-v1"},
+    "atlas_id": {"const": "zero-trust-reference-atlas"},
+    "tranche_id": {"const": "zt-tranche-005"},
+    "status": {"const": "planned-runtime-required"},
+    "runtime_execution_performed": {"const": false},
+    "compose_started": {"const": false},
+    "human_review_performed": {"const": false},
+    "semantic_credit": {"const": 0},
+    "completion_effect": {"const": "none"},
+    "bindings": {"type": "object"},
+    "runtime_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ready",
+        "runner_accepts_tranche",
+        "harness_present",
+        "dedicated_surface_handlers",
+        "blockers",
+        "execution_route",
+        "planned_runner_selection_contract",
+        "planned_harness_contract",
+        "execution_prerequisites"
+      ],
+      "properties": {
+        "ready": {"type": "boolean"},
+        "runner_accepts_tranche": {"type": "boolean"},
+        "harness_present": {"type": "boolean"},
+        "dedicated_surface_handlers": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["behavior_id", "path", "source_digest", "dispatch_case", "implemented"],
+            "properties": {
+              "behavior_id": {"type": "string"},
+              "path": {"const": "cmd/ztdedicated/main.go"},
+              "source_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+              "dispatch_case": {"type": "string", "minLength": 1},
+              "handler_function": {"type": "string", "minLength": 1},
+              "required_assertions": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}},
+              "implemented": {"type": "boolean"}
+            }
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "minItems": 0,
+          "items": {"type": "object"}
+        },
+        "execution_route": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "harness_path",
+            "runner_path",
+            "reporter_path",
+            "compose_path",
+            "compose_project",
+            "required_services",
+            "runner_command",
+            "reporter_command",
+            "evidence_root"
+          ],
+          "properties": {
+            "harness_path": {"const": "integration/scripts/tranche-005.sh"},
+            "runner_path": {"const": "cmd/ztdedicated/main.go"},
+            "reporter_path": {"const": "scripts/report_dedicated_tranche.py"},
+            "compose_path": {"const": "integration/compose.yaml"},
+            "compose_project": {"const": "zero-trust-definitive-lab"},
+            "required_services": {"type": "array", "minItems": 12, "uniqueItems": true, "items": {"type": "string"}},
+            "runner_command": {"type": "string", "minLength": 1},
+            "reporter_command": {"type": "string", "minLength": 1},
+            "evidence_root": {"const": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"}
+          }
+        },
+        "planned_harness_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "present", "status", "script_digest", "directory_binding", "reference_entrypoints", "required_services", "staging_root_template", "forbidden_output_prefix", "exclusive_slot_gate_declared", "minimum_free_bytes_declared", "capacity_check_declared", "preflight_report_declared", "preflight_contract", "single_run_contract", "post_run_refresh_contract", "required_phases", "publish_contract"],
+          "properties": {
+            "path": {"const": "integration/scripts/tranche-005.sh"},
+            "present": {"type": "boolean"},
+            "status": {"type": "string", "enum": ["missing", "present-invalid", "present-unverified"]},
+            "script_digest": {"oneOf": [{"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}, {"type": "null"}]},
+            "directory_binding": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "digest"],
+              "properties": {
+                "path": {"const": "integration/scripts/up.sh"},
+                "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+              }
+            },
+            "reference_entrypoints": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["path", "digest"],
+                "properties": {
+                  "path": {"type": "string", "pattern": "^integration/scripts/tranche-[0-9]{3}\\.sh$"},
+                  "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+                }
+              }
+            },
+            "required_services": {
+              "type": "array",
+              "minItems": 12,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            },
+            "staging_root_template": {"const": "/private/tmp/zero-trust-tranche-005.XXXXXX"},
+            "forbidden_output_prefix": {"const": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"},
+            "service_scope_bound": {"type": "boolean"},
+            "staging_root_confined": {"type": "boolean"},
+            "live_root_write_forbidden": {"type": "boolean"},
+            "compose_cleanup_declared": {"type": "boolean"},
+            "runner_command_declared": {"type": "boolean"},
+            "reporter_command_declared": {"type": "boolean"},
+            "exclusive_slot_gate_declared": {"const": true},
+            "minimum_free_bytes_declared": {"const": true},
+            "capacity_check_declared": {"const": true},
+            "preflight_report_declared": {"const": true},
+            "preflight_contract": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "exclusive_slot_env",
+                "exclusive_slot_required_value",
+                "minimum_free_bytes",
+                "observed_free_bytes_command",
+                "required_report_fields",
+                "fail_closed_on_missing_slot",
+                "fail_closed_on_slot_mismatch",
+                "fail_closed_on_capacity_below_minimum",
+                "same_run_capacity_binding_required"
+              ],
+              "properties": {
+                "exclusive_slot_env": {"const": "ZERO_TRUST_TRANCHE_005_EXCLUSIVE_SLOT"},
+                "exclusive_slot_required_value": {"const": "granted"},
+                "minimum_free_bytes": {"const": 6442450944},
+                "observed_free_bytes_command": {"const": "df -Pk / | awk 'NR==2 {print $4 * 1024}'"},
+                "required_report_fields": {
+                  "type": "array",
+                  "minItems": 7,
+                  "maxItems": 7,
+                  "uniqueItems": true,
+                  "items": {"type": "string", "minLength": 1}
+                },
+                "fail_closed_on_missing_slot": {"const": true},
+                "fail_closed_on_slot_mismatch": {"const": true},
+                "fail_closed_on_capacity_below_minimum": {"const": true},
+                "same_run_capacity_binding_required": {"const": true}
+              }
+            },
+            "single_run_contract": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "runner_invocations",
+                "reporter_invocations",
+                "exact_cells",
+                "attempts_per_cell",
+                "retries",
+                "same_run_identity_field",
+                "shared_tranche_id",
+                "required_variant_profiles",
+                "required_behavior_ids",
+                "runner_command",
+                "reporter_command"
+              ],
+              "properties": {
+                "runner_invocations": {"const": 1},
+                "reporter_invocations": {"const": 1},
+                "exact_cells": {"const": 8},
+                "attempts_per_cell": {"const": 1},
+                "retries": {"const": 0},
+                "same_run_identity_field": {"const": "run_session_id"},
+                "shared_tranche_id": {"const": "zt-tranche-005"},
+                "required_variant_profiles": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "uniqueItems": true,
+                  "items": {"type": "string"}
+                },
+                "required_behavior_ids": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "uniqueItems": true,
+                  "items": {"type": "string"}
+                },
+                "runner_command": {"type": "string", "minLength": 1},
+                "reporter_command": {"type": "string", "minLength": 1}
+              }
+            },
+            "post_run_refresh_contract": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["commands", "run_ids", "required_outputs"],
+              "properties": {
+                "commands": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {"type": "string", "minLength": 1}
+                },
+                "run_ids": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "uniqueItems": true,
+                  "items": {"type": "string", "minLength": 1}
+                },
+                "required_outputs": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "uniqueItems": true,
+                  "items": {"type": "string", "minLength": 1}
+                }
+              }
+            },
+            "required_phases": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            },
+            "publish_contract": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "atomic_publish_required",
+                "publish_on_full_pass_only",
+                "retain_prior_success_on_failure",
+                "mixed-generation_forbidden",
+                "same_run_identity_required"
+              ],
+              "properties": {
+                "atomic_publish_required": {"const": true},
+                "publish_on_full_pass_only": {"const": true},
+                "retain_prior_success_on_failure": {"const": true},
+                "mixed-generation_forbidden": {"const": true},
+                "same_run_identity_required": {"const": true}
+              }
+            }
+          }
+        },
+        "planned_runner_selection_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "requested_tranche_id",
+            "requested_scenario",
+            "required_cli_flags",
+            "supported_tranche_ids",
+            "requested_tranche_supported",
+            "rejects_unknown_flags",
+            "rejects_duplicate_flags",
+            "rejects_empty_values",
+            "rejects_malformed_tranche_ids",
+            "rejects_positional_args",
+            "output_requires_explicit_staging_root",
+            "canonical_live_root_forbidden_prefix",
+            "unsupported_tranche_fail_closed",
+            "status"
+          ],
+          "properties": {
+            "path": {"const": "cmd/ztdedicated/main.go"},
+            "requested_tranche_id": {"const": "zt-tranche-005"},
+            "requested_scenario": {"const": "failure"},
+            "required_cli_flags": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            },
+            "supported_tranche_ids": {
+              "type": "array",
+              "minItems": 9,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            },
+            "requested_tranche_supported": {"type": "boolean"},
+            "rejects_unknown_flags": {"const": true},
+            "rejects_duplicate_flags": {"const": true},
+            "rejects_empty_values": {"const": true},
+            "rejects_malformed_tranche_ids": {"const": true},
+            "rejects_positional_args": {"const": true},
+            "output_requires_explicit_staging_root": {"const": true},
+            "canonical_live_root_forbidden_prefix": {"const": "evidence/scenarios/dedicated-runtime-tranches"},
+            "unsupported_tranche_fail_closed": {"const": true},
+            "status": {"type": "string", "enum": ["missing-tranche-case", "supported-unverified"]}
+          }
+        },
+        "execution_prerequisites": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "heavy_runtime_allowed_now",
+            "preflight_status",
+            "compose_start_requires_explicit_slot",
+            "compose_start_requires_capacity_report",
+            "minimum_free_bytes",
+            "blocked_reasons",
+            "required_capacity_report_fields"
+          ],
+          "properties": {
+            "heavy_runtime_allowed_now": {"const": false},
+            "preflight_status": {"const": "blocked"},
+            "compose_start_requires_explicit_slot": {"const": true},
+            "compose_start_requires_capacity_report": {"const": true},
+            "minimum_free_bytes": {"const": 6442450944},
+            "blocked_reasons": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "required"],
+                "properties": {
+                  "id": {"type": "string", "minLength": 1},
+                  "required": {"type": "string", "minLength": 1}
+                }
+              }
+            },
+            "required_capacity_report_fields": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "uniqueItems": true,
+              "items": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "counts": {"type": "object"},
+    "cells": {"type": "array", "minItems": 8, "maxItems": 8}
+  }
+}

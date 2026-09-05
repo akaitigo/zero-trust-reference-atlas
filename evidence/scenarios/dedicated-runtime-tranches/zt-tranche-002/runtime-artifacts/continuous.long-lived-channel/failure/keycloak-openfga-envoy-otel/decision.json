@@ -1,0 +1,121 @@
+{
+  "assertions": [
+    "connection-established-with-active-token",
+    "pre-revocation-operation-authorized",
+    "every-existing-connection-operation-reevaluated",
+    "terminal-deny-at-or-before-one-second-after-rfc7009-ack",
+    "zero-successful-operations-after-revocation-ack",
+    "post-ack-operation-denied-or-preempted-by-idle-reevaluation",
+    "revocation-ack-to-deny-within-one-second",
+    "existing-connection-closed-after-deny",
+    "revoked-token-reconnect-denied",
+    "fresh-token-reconnect-authorized-as-new-connection"
+  ],
+  "decision_id": "runtime-decision-0fd38587f43c-000008",
+  "expected": {
+    "existing_connection_closed": true,
+    "fresh_connection_required": true,
+    "fresh_token_reconnect_status": 200,
+    "max_ack_to_deny_ms": 1000,
+    "post_ack_successful_operations": 0,
+    "pre_revocation_operation_minimum": 1,
+    "same_token_reconnect_status": 403,
+    "terminal_reason": "inactive_or_unverifiable_token",
+    "terminal_status": 403,
+    "terminal_trigger": "post-ack-operation-or-idle-reevaluation"
+  },
+  "observed": {
+    "connection_id": "stream-1057083bace53e59",
+    "events": [
+      {
+        "event": {
+          "connection_id": "stream-1057083bace53e59",
+          "sequence": 1,
+          "type": "connection-authorized",
+          "event_at": "2026-09-05T13:35:17.728853418Z",
+          "policy_profile": "openfga",
+          "decision_id": "runtime-decision-0fd38587f43c-000006",
+          "reason": "relationship_satisfied",
+          "status": 200,
+          "existing_connection": true,
+          "operation_succeeded": false,
+          "successful_operations": 0,
+          "operation_id": ""
+        },
+        "phase": "before-revocation-ack",
+        "received_at": "2026-09-05T13:35:17.730658Z"
+      },
+      {
+        "event": {
+          "connection_id": "stream-1057083bace53e59",
+          "sequence": 2,
+          "type": "operation-authorized",
+          "event_at": "2026-09-05T13:35:17.736355543Z",
+          "policy_profile": "openfga",
+          "decision_id": "runtime-decision-0fd38587f43c-000007",
+          "reason": "relationship_satisfied",
+          "status": 200,
+          "existing_connection": true,
+          "operation_succeeded": true,
+          "successful_operations": 1,
+          "operation_id": "pre-revocation-run-session-12fa9606075d00f1"
+        },
+        "phase": "before-revocation-ack",
+        "received_at": "2026-09-05T13:35:17.737884Z"
+      },
+      {
+        "event": {
+          "connection_id": "stream-1057083bace53e59",
+          "sequence": 3,
+          "type": "access-revoked",
+          "event_at": "2026-09-05T13:35:17.745220751Z",
+          "policy_profile": "openfga",
+          "decision_id": "runtime-decision-0fd38587f43c-000008",
+          "reason": "inactive_or_unverifiable_token",
+          "status": 403,
+          "existing_connection": true,
+          "operation_succeeded": false,
+          "successful_operations": 1,
+          "operation_id": "post-revocation-run-session-12fa9606075d00f1"
+        },
+        "phase": "at-or-after-revocation-ack",
+        "received_at": "2026-09-05T13:35:17.747141Z"
+      }
+    ],
+    "existing_connection_closed": true,
+    "fresh_connection_differs": true,
+    "fresh_connection_id": "stream-116d05d3d96e4fd6",
+    "fresh_token_reconnect_status": 200,
+    "implementation_responsibility": {
+      "enforcement": "envoy-initial-plus-resource-operation-pep",
+      "identity": "keycloak-rfc7009-and-introspection",
+      "policy": "openfga",
+      "telemetry": "otel-decision-and-stream-events"
+    },
+    "policy_profile": "openfga",
+    "post_ack_reevaluation_permits": 0,
+    "post_ack_successful_operations": 0,
+    "post_revocation_operation_id": "post-revocation-run-session-12fa9606075d00f1",
+    "post_revocation_operation_sent": true,
+    "pre_revocation_operation_id": "pre-revocation-run-session-12fa9606075d00f1",
+    "pre_revocation_successful_operations": 1,
+    "revocation_timing": {
+      "ack_to_deny_ms": 4,
+      "deny_observed_at": "2026-09-05T13:35:17.747141Z",
+      "deny_preceded_revocation_ack": false,
+      "max_ack_to_deny_ms": 1000,
+      "revocation_acknowledged_at": "2026-09-05T13:35:17.742828Z",
+      "revocation_request_started_at": "2026-09-05T13:35:17.737898Z",
+      "revoke_to_deny_ms": 9,
+      "within_bound": true
+    },
+    "same_token_reconnect_reason": "inactive_or_unverifiable_token",
+    "same_token_reconnect_status": 403,
+    "terminal_decision_id": "runtime-decision-0fd38587f43c-000008",
+    "terminal_reason": "inactive_or_unverifiable_token",
+    "terminal_status": 403,
+    "termination_trigger": "post-ack-operation"
+  },
+  "passed": true,
+  "reason": "inactive_or_unverifiable_token"
+}

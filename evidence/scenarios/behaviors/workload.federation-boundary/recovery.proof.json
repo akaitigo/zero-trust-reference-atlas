@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "id": "proof.behavior.workload.federation-boundary.recovery",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "behavior_scope": "definitive-inventory-item-not-human-reviewed-authority-atomic",
+  "behavior_id": "workload.federation-boundary",
+  "domain": "workload-identity",
+  "scenario": "recovery",
+  "status": "behavior-specific-gap",
+  "requirement": "required",
+  "inventory_state": "planned",
+  "implementation_requirement": "Trust Domain間Bundle配布と明示Policy",
+  "verification_requirements": [
+    "unknown domain rejection",
+    "bundle rotation",
+    "federation revocation"
+  ],
+  "authority_binding": {
+    "source_locks": [
+      {
+        "id": "spiffe-standard",
+        "url": "https://raw.githubusercontent.com/spiffe/spiffe/dc4e9d9b4eff8aa181a54cd330ff9f877186060e/standards/SPIFFE.md",
+        "digest": "sha256:eaeabf4075fe4e7b75e19c0819bf676fd3a6d7673d3b36750f53a766ef93495b",
+        "version": "git-dc4e9d9b4eff8aa181a54cd330ff9f877186060e"
+      },
+      {
+        "id": "nist-sp-800-207a",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf",
+        "digest": "sha256:bb1af3bab70d8589e71e9fce4a99d3e714a82dd7b2bc7a931c7458a6ab60bb52",
+        "version": "final-2023-09"
+      }
+    ],
+    "locators": [
+      "SPIFFE trust domain",
+      "SP 800-207A multi-cloud"
+    ],
+    "human_review_decision_ids": [],
+    "reviewed_atomic_bindings": [],
+    "authority_atomic_behavior": false
+  },
+  "required_surface_component_contract": [
+    {
+      "id": "workload-ca",
+      "role": "workload-identity-bootstrap",
+      "version": "go1.26-source",
+      "path": "cmd/ztpki/main.go"
+    },
+    {
+      "id": "envoy",
+      "role": "policy-enforcement-point",
+      "version": "1.39.0",
+      "path": "integration/envoy/envoy.yaml"
+    },
+    {
+      "id": "resource",
+      "role": "protected-resource",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go"
+    }
+  ],
+  "dedicated_variant_runtime": [
+    {
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "required_component_contract": {
+        "identity": {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2"
+        },
+        "policy": {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2"
+        },
+        "enforcement": {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0"
+        },
+        "telemetry": {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0"
+        }
+      },
+      "status": "gap",
+      "dedicated_runtime_record": null,
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": false,
+        "all_required_runtime_roles": false,
+        "retry_zero_first_attempt_pass": false,
+        "dedicated_token_decision_log_trace": false,
+        "artifact_paths_unique": false,
+        "dedicated_oracle": false,
+        "source_digest_verified": false,
+        "harness_digest_verified": false,
+        "runtime_identity_verified": false
+      },
+      "gap_reasons": [
+        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
+      ]
+    },
+    {
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "required_component_contract": {
+        "identity": {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2"
+        },
+        "policy": {
+          "id": "openfga",
+          "role": "comparison-policy-engine",
+          "version": "1.18.1"
+        },
+        "enforcement": {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0"
+        },
+        "telemetry": {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0"
+        }
+      },
+      "status": "gap",
+      "dedicated_runtime_record": null,
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": false,
+        "all_required_runtime_roles": false,
+        "retry_zero_first_attempt_pass": false,
+        "dedicated_token_decision_log_trace": false,
+        "artifact_paths_unique": false,
+        "dedicated_oracle": false,
+        "source_digest_verified": false,
+        "harness_digest_verified": false,
+        "runtime_identity_verified": false
+      },
+      "gap_reasons": [
+        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
+      ]
+    }
+  ],
+  "integrated_reference": {
+    "manifest": "integration/reference-system.yaml",
+    "result": "evidence/definitive/reference-system-scenarios.json",
+    "scenario": "recovery",
+    "reuse_policy": "context-only-not-surface-scenario-closure",
+    "artifact_metadata_reused": false
+  },
+  "closure": {
+    "dedicated_row": true,
+    "dedicated_artifact": true,
+    "atomic_evidence_bundle_verified": true,
+    "variant_inventory_complete": true,
+    "cross_product_variant_inventory_complete": false,
+    "all_declared_variants_closed": false,
+    "all_variants_retry_zero": false,
+    "all_variants_token_decision_log_trace": false,
+    "all_variants_oracle": false,
+    "all_variants_source_harness_digest": false,
+    "all_variants_runtime_identity": false,
+    "scenario_gap_closed": false,
+    "verification_requirements_closed": false,
+    "integrated_scenario_reused_as_closure": false,
+    "other_artifact_metadata_reused_as_closure": false,
+    "authority_atomic_behavior": false,
+    "completion_eligible": false
+  },
+  "gaps": [
+    "全Variant profileの専用Runtime Closure条件が揃っていない。",
+    "第二IdP、第二PEP、第二Telemetryを含む製品横断Variant Inventoryはpartial。",
+    "既存Evidenceは全verification requirementの閉鎖を証明しない。",
+    "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
+  ]
+}

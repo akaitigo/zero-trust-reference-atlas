@@ -14,6 +14,9 @@
 | 障害、回復、Control Plane保護 | `failure-recovery`, `threat-abuse` | `control-plane-failure`, `recovery`, `threat-decision-subversion` | `operations/FAILURE_CATALOG.md`, `operations/THREAT_MODEL.md` |
 | Brownfield移行とRollback | `migration` | `migration-shadow-cutover` | `migrations/BROWNFIELD.md` |
 | Decision監査、Evidence、Digest | `telemetry`, `operations` | `operations-reconstruction`, 全Lab | `evidence/records/`, `operations/RUNBOOK.md` |
+| Keycloak/OPA/Envoy/OpenFGA/OTel実統合 | `subject`, `policy-decision`, `policy-enforcement` | `definitive-integration`, `policy-comparison` | `integration/manifest.yaml`, `evidence/definitive/` |
+| 実測性能とPolicy実装比較 | `policy-decision`, `interoperability` | `integration-benchmark`, `policy-comparison` | `evidence/definitive/performance.json`, `evidence/definitive/policy-comparison.json` |
+| Cloud/Hybrid | `interoperability` | 未実装 | `docs/CLOUD_INTEGRATION.md` |
 | Routerと安全境界 | `skill` | `skill-eval` | `evidence/generated/skill-eval.json` |
 
-このAtlasが実装するProfileは`local`だけです。製品固有設定、Cloud Live、組織横断相互運用はCoverage Gapとして返します。
+現在は`local`のbounded回帰と`container`の部分統合を実装しています。Cloud Live、Identity Proofing、SPIFFE Workload API、組織横断相互運用はDefinitive Gapとして返します。

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-definitive-provenance-gap-v1",
+  "atlas_id": "zero-trust-reference-atlas",
+  "status": "incomplete-definitive-provenance-gaps",
+  "artifact_kind": "non-promotable-definitive-provenance-gap",
+  "bindings": {
+    "schema": {
+      "path": "schemas/definitive-provenance-gap.schema.json",
+      "digest": "sha256:bd540d911793b6ec8e3a70ab1bec3225748e46d141272bf8687f7e2b8e20dedb"
+    },
+    "negative_fixture": {
+      "path": "fixtures/definitive-provenance-gap/negative.fixture.json",
+      "digest": "sha256:2a94c8e8e25e86a8eda3dd0623be4b64d7bc1f7c9f196d0ad59065fceb26749d"
+    },
+    "bounded_provenance": {
+      "path": "provenance.yaml",
+      "digest": "sha256:9f195aa87fb3c1001e3a1a9ab1dea043db6addc30f8fc6b21ce9454b9859703f"
+    },
+    "surface_inventory_gap": {
+      "path": "inventory/surface-inventory-gap.json",
+      "digest": "sha256:4dfcc328cc35abc98606fbc332af19fcb51350b21a271498daf8835857fae029"
+    },
+    "root_candidate": {
+      "path": "inventory/core-v2-root-candidate.json",
+      "digest": "sha256:51719b5b92d8e909c149604cc076585cbbc827ccf7bb7d74844b695d56f4a54d"
+    },
+    "verification_matrix": {
+      "path": "verification.matrix.yaml",
+      "digest": "sha256:c0baa0d7d6df1c6b84d202dbd089fffbbb3345fdfa6c800463e07f55b4a47bd7"
+    },
+    "scenario_index": {
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:9d9b0e2a0b9bbfac207d2b20732e5666d429e793f634c2385e6b8ee38d1b8cd8"
+    },
+    "closure_plan": {
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:45bd04a6598b52d36326404b15dd67844b663555cccb1c4c3cc7ab28cdd592ce"
+    },
+    "tranche_004_contract": {
+      "path": "evidence/contracts/tranche-004.contract.json",
+      "digest": "sha256:b07eaacfe2aa68fe46eb3029155a3e82c49e26f1770c4c4a004b190b21380900"
+    },
+    "tranche_005_plan": {
+      "path": "inventory/tranche-005-runtime-plan.json",
+      "digest": "sha256:b526ddb9ea8a27c157f7fa42e53a652f91206aed29b4c12f290772fa873db5be"
+    }
+  },
+  "bounded_artifact_provenance": {
+    "declared_artifacts": 31,
+    "current_digest_bindings": 31,
+    "invalid_or_missing_bindings": 0,
+    "scope": "bounded-release-artifacts-only",
+    "provenance_entries_count_as_definitive_closure": false
+  },
+  "definitive_denominator": {
+    "root_surface_inventory_published": false,
+    "behavior_candidates": 91,
+    "matrix_rows": 910,
+    "runtime_closed_rows": 36,
+    "runtime_gap_rows": 874,
+    "required_variant_execution_cells": 1820,
+    "closed_variant_execution_cells": 72,
+    "variant_execution_gaps": 1748,
+    "pending_human": 2786,
+    "human_reviewed": 0,
+    "promoted_inventory_items": 0,
+    "authority_atomic_rows": 0,
+    "completion_eligible_rows": 0,
+    "next_tranche_id": "zt-tranche-006",
+    "next_tranche_required_cells": 8,
+    "next_tranche_runtime_executed": false
+  },
+  "gaps": [
+    {
+      "id": "gap.provenance.authority-human-review",
+      "status": "open",
+      "required": "human-reviewed final Authority Surface artifacts and atomic decisions"
+    },
+    {
+      "id": "gap.provenance.root-surface-inventory",
+      "status": "open",
+      "required": "schema-valid root Surface Inventory derived only from reviewed final artifacts"
+    },
+    {
+      "id": "gap.provenance.runtime-cells",
+      "status": "open",
+      "required": "all 1820 dedicated Runtime cells with first-attempt artifact bindings"
+    },
+    {
+      "id": "gap.provenance.authority-atomic-binding",
+      "status": "open",
+      "required": "each eligible Behavior row bound to a human Authority decision"
+    },
+    {
+      "id": "gap.provenance.completion-eligible-rows",
+      "status": "open",
+      "required": "all 910 rows satisfy Runtime and Authority atomic contracts"
+    },
+    {
+      "id": "gap.provenance.next-runtime-tranche",
+      "status": "open",
+      "required": "zt-tranche-006 executes all 8 planned dedicated Runtime cells"
+    }
+  ],
+  "promotion": {
+    "eligible": false,
+    "human_review_performed": false,
+    "runtime_execution_performed": false,
+    "semantic_credit": 0,
+    "reason": "Bounded artifact provenance is current, but Authority review, root Surface Inventory, atomic binding, and dedicated Runtime closure remain incomplete."
+  },
+  "completion_effect": "none"
+}

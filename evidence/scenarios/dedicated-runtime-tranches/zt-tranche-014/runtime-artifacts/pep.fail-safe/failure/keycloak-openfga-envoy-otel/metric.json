@@ -1,0 +1,53 @@
+{
+  "resourceMetrics": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "metrics": [
+            {
+              "name": "zero_trust.authz.decisions",
+              "unit": "1",
+              "sum": {
+                "dataPoints": [
+                  {
+                    "attributes": [
+                      {
+                        "key": "zero_trust.result",
+                        "value": {
+                          "stringValue": "deny"
+                        }
+                      },
+                      {
+                        "key": "zero_trust.decision_id",
+                        "value": {
+                          "stringValue": "runtime-decision-7ea72d5bee04-000003"
+                        }
+                      }
+                    ],
+                    "timeUnixNano": "1788121627088961880",
+                    "asInt": "2"
+                  }
+                ],
+                "aggregationTemporality": 2,
+                "isMonotonic": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

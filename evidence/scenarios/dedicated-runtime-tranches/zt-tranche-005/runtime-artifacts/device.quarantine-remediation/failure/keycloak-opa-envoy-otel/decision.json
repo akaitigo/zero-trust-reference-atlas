@@ -1,0 +1,31 @@
+{
+  "assertions": [
+    "quarantined-device-denied-protected-resource",
+    "remediation-path-remains-available",
+    "quarantine-cannot-bypass-policy-enforcement"
+  ],
+  "decision_id": "runtime-decision-291a74f3f703-000008",
+  "expected": {
+    "quarantined_reason": "device_non_compliant",
+    "quarantined_status": 403,
+    "recovery_status": 200,
+    "remediation_path_status": 200
+  },
+  "observed": {
+    "posture_restored": true,
+    "posture_state": {
+      "device_id": "managed-001",
+      "compliant": false,
+      "fresh": true,
+      "version": "posture-noncompliant"
+    },
+    "quarantined_decision_id": "runtime-decision-291a74f3f703-000008",
+    "quarantined_reason": "device_non_compliant",
+    "quarantined_status": 403,
+    "recovery_decision_id": "runtime-decision-291a74f3f703-000009",
+    "recovery_status": 200,
+    "remediation_path_status": 200
+  },
+  "passed": true,
+  "reason": "device_non_compliant"
+}

@@ -1,0 +1,45 @@
+{
+  "atlas_id": "zero-trust-reference-atlas",
+  "checks": {
+    "deny-present": true,
+    "permit-present": true,
+    "permit-resource-correlation": true,
+    "reason-inactive_or_unverifiable_token": true,
+    "reason-policy_unavailable": true,
+    "reason-posture_unavailable": true
+  },
+  "exercise": "OTLP Decision ID reconstruction",
+  "generated_at": "2026-09-05T15:50:04Z",
+  "limitations": [
+    "automated reconstruction; timed human handoff not yet executed",
+    "retention and access-control exercise not yet executed"
+  ],
+  "observations": {
+    "authz_denies": 1884,
+    "authz_permits": 6334,
+    "correlated_permit_resource": 4704,
+    "decision_ids": 6897,
+    "deny_reasons": [
+      "classification_default_deny",
+      "classification_mismatch",
+      "default_deny",
+      "device_non_compliant",
+      "egress_obligation_unsatisfied",
+      "inactive_or_unverifiable_token",
+      "missing_or_invalid_bearer",
+      "phishing_resistant_authentication_required",
+      "policy_unavailable",
+      "posture_default_deny",
+      "posture_unavailable",
+      "stale_device_posture"
+    ],
+    "events": 13482
+  },
+  "profile": "container",
+  "schema_version": 1,
+  "source_log": "integration/runtime/telemetry/otlp.json",
+  "summary": {
+    "elapsed_ms": 50,
+    "passed": true
+  }
+}

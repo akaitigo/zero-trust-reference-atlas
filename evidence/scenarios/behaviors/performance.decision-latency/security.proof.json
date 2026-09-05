@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "id": "proof.behavior.performance.decision-latency.security",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-08-28T00:00:00+09:00",
+  "behavior_scope": "definitive-inventory-item-not-human-reviewed-authority-atomic",
+  "behavior_id": "performance.decision-latency",
+  "domain": "performance-availability",
+  "scenario": "security",
+  "status": "behavior-specific-gap",
+  "requirement": "required",
+  "inventory_state": "partial",
+  "implementation_requirement": "実PDP/PEP pathのp50/p95/p99とcache差分",
+  "verification_requirements": [
+    "cold",
+    "warm",
+    "deny",
+    "overload"
+  ],
+  "authority_binding": {
+    "source_locks": [
+      {
+        "id": "nist-sp-800-207",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+        "digest": "sha256:0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+        "version": "final-2020-08"
+      },
+      {
+        "id": "ietf-rfc-7662",
+        "url": "https://www.rfc-editor.org/rfc/rfc7662.txt",
+        "digest": "sha256:2b7d688cb849f093e860557ac97e6cddac2556d69a4386561b22cdf97bf13657",
+        "version": "rfc7662-2015-10"
+      }
+    ],
+    "locators": [
+      "SP 800-207 policy engine",
+      "RFC 7662 cache tradeoff"
+    ],
+    "human_review_decision_ids": [],
+    "reviewed_atomic_bindings": [],
+    "authority_atomic_behavior": false
+  },
+  "required_surface_component_contract": [
+    {
+      "id": "keycloak",
+      "role": "oidc-oauth-idp",
+      "version": "26.7.2",
+      "path": "integration/keycloak/realm.json"
+    },
+    {
+      "id": "posture",
+      "role": "device-posture-provider",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go"
+    },
+    {
+      "id": "authz",
+      "role": "identity-policy-integration-service",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go"
+    },
+    {
+      "id": "opa",
+      "role": "policy-decision-point",
+      "version": "1.16.2",
+      "path": "integration/opa/zero_trust.rego"
+    },
+    {
+      "id": "envoy",
+      "role": "policy-enforcement-point",
+      "version": "1.39.0",
+      "path": "integration/envoy/envoy.yaml"
+    },
+    {
+      "id": "resource",
+      "role": "protected-resource",
+      "version": "go1.26-source",
+      "path": "cmd/ztcomponent/main.go"
+    },
+    {
+      "id": "otel",
+      "role": "telemetry-collector",
+      "version": "0.159.0",
+      "path": "integration/otel/collector.yaml"
+    }
+  ],
+  "dedicated_variant_runtime": [
+    {
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "required_component_contract": {
+        "identity": {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2"
+        },
+        "policy": {
+          "id": "opa",
+          "role": "policy-decision-point",
+          "version": "1.16.2"
+        },
+        "enforcement": {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0"
+        },
+        "telemetry": {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0"
+        }
+      },
+      "status": "gap",
+      "dedicated_runtime_record": null,
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": false,
+        "all_required_runtime_roles": false,
+        "retry_zero_first_attempt_pass": false,
+        "dedicated_token_decision_log_trace": false,
+        "artifact_paths_unique": false,
+        "dedicated_oracle": false,
+        "source_digest_verified": false,
+        "harness_digest_verified": false,
+        "runtime_identity_verified": false
+      },
+      "gap_reasons": [
+        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
+      ]
+    },
+    {
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "required_component_contract": {
+        "identity": {
+          "id": "keycloak",
+          "role": "oidc-oauth-idp",
+          "version": "26.7.2"
+        },
+        "policy": {
+          "id": "openfga",
+          "role": "comparison-policy-engine",
+          "version": "1.18.1"
+        },
+        "enforcement": {
+          "id": "envoy",
+          "role": "policy-enforcement-point",
+          "version": "1.39.0"
+        },
+        "telemetry": {
+          "id": "otel",
+          "role": "telemetry-collector",
+          "version": "0.159.0"
+        }
+      },
+      "status": "gap",
+      "dedicated_runtime_record": null,
+      "closure_requirements": {
+        "exact_surface_scenario_variant_binding": false,
+        "all_required_runtime_roles": false,
+        "retry_zero_first_attempt_pass": false,
+        "dedicated_token_decision_log_trace": false,
+        "artifact_paths_unique": false,
+        "dedicated_oracle": false,
+        "source_digest_verified": false,
+        "harness_digest_verified": false,
+        "runtime_identity_verified": false
+      },
+      "gap_reasons": [
+        "このSurface×Scenario×Variantを駆動した専用Runtime recordがない。"
+      ]
+    }
+  ],
+  "integrated_reference": {
+    "manifest": "integration/reference-system.yaml",
+    "result": "evidence/definitive/reference-system-scenarios.json",
+    "scenario": "security",
+    "reuse_policy": "context-only-not-surface-scenario-closure",
+    "artifact_metadata_reused": false
+  },
+  "closure": {
+    "dedicated_row": true,
+    "dedicated_artifact": true,
+    "atomic_evidence_bundle_verified": true,
+    "variant_inventory_complete": true,
+    "cross_product_variant_inventory_complete": false,
+    "all_declared_variants_closed": false,
+    "all_variants_retry_zero": false,
+    "all_variants_token_decision_log_trace": false,
+    "all_variants_oracle": false,
+    "all_variants_source_harness_digest": false,
+    "all_variants_runtime_identity": false,
+    "scenario_gap_closed": false,
+    "verification_requirements_closed": false,
+    "integrated_scenario_reused_as_closure": false,
+    "other_artifact_metadata_reused_as_closure": false,
+    "authority_atomic_behavior": false,
+    "completion_eligible": false
+  },
+  "gaps": [
+    "全Variant profileの専用Runtime Closure条件が揃っていない。",
+    "第二IdP、第二PEP、第二Telemetryを含む製品横断Variant Inventoryはpartial。",
+    "既存Evidenceは全verification requirementの閉鎖を証明しない。",
+    "Authority locatorとHuman review decisionの一意MappingがなくCompletion対象外。"
+  ]
+}

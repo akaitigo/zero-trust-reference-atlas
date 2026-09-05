@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-core-v2-root-candidate-negative-v1",
+  "mutations": [
+    {
+      "id": "publish-empty-root-inventory",
+      "field": "publication.surface_inventory.published",
+      "value": true,
+      "expected_error": "root Surface Inventory must remain unpublished"
+    },
+    {
+      "id": "claim-surface-core-schema-eligible",
+      "field": "publication.surface_inventory.core_schema_eligible",
+      "value": true,
+      "expected_error": "root Surface Inventory must remain unpublished"
+    },
+    {
+      "id": "grant-machine-semantic-credit",
+      "field": "authority_state.semantic_credit",
+      "value": 1,
+      "expected_error": "semantic credit must remain zero"
+    },
+    {
+      "id": "shrink-pending-human-denominator",
+      "field": "authority_state.pending_human",
+      "value": 2785,
+      "expected_error": "Authority denominator mismatch"
+    },
+    {
+      "id": "invent-human-review",
+      "field": "authority_state.human_reviewed",
+      "value": 1,
+      "expected_error": "Human Review state mismatch"
+    },
+    {
+      "id": "invent-reviewed-surface-artifact",
+      "field": "behavior_candidates.0.human_reviewed",
+      "value": true,
+      "expected_error": "unreviewed candidate promotion"
+    },
+    {
+      "id": "invent-atomic-binding",
+      "field": "behavior_candidates.0.authority_atomic_binding",
+      "value": "anchor-invented",
+      "expected_error": "unreviewed candidate promotion"
+    },
+    {
+      "id": "claim-matrix-completion",
+      "field": "publication.verification_matrix.completion_eligible",
+      "value": true,
+      "expected_error": "Verification Matrix must remain completion-ineligible"
+    },
+    {
+      "id": "promote-covered-target-counts",
+      "field": "coverage_state.target_counts_count_as_surface_items",
+      "value": true,
+      "expected_error": "coverage target counts must not promote Surface Inventory"
+    },
+    {
+      "id": "shrink-matrix-row-count",
+      "field": "candidate_summary.matrix_rows",
+      "value": 909,
+      "expected_error": "Verification Matrix denominator mismatch"
+    },
+    {
+      "id": "remove-behavior-matrix-row",
+      "field": "behavior_candidates.0.matrix.row_ids",
+      "value": [],
+      "expected_error": "behavior Matrix projection mismatch"
+    },
+    {
+      "id": "inflate-runtime-closure",
+      "field": "candidate_summary.runtime_closed_rows",
+      "value": 33,
+      "expected_error": "runtime closure count mismatch"
+    },
+    {
+      "id": "grant-completion-eligible-row",
+      "field": "candidate_summary.completion_eligible_rows",
+      "value": 1,
+      "expected_error": "candidate summary mismatch"
+    }
+  ]
+}

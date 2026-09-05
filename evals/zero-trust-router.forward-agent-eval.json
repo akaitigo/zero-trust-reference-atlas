@@ -1,0 +1,821 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-router.forward-agent-eval",
+  "atlas_id": "zero-trust-reference-atlas",
+  "generated_at": "2026-09-06T01:00:47+09:00",
+  "status": "independent-agent-evaluated-not-completion-certificate",
+  "reference": {
+    "repository": "frontend-behavior-atlas",
+    "commit": "8a9e34a89a55cc53702032783c06ede7246a286f"
+  },
+  "executor": {
+    "kind": "independent-agent",
+    "task_id": "forward_eval_refresh"
+  },
+  "source_bindings": {
+    "router": {
+      "path": ".agents/skills/zero-trust-router/scripts/route.py",
+      "digest": "sha256:bc7cf767f7122e92d3f6c99cf355648ba437b293b62aaa5f5ddc14a6aca48432",
+      "bytes": 13923
+    },
+    "skill": {
+      "path": ".agents/skills/zero-trust-router/SKILL.md",
+      "digest": "sha256:fe4c9db6455bc94a3fa65becd0e6c9235eea8a354723d626d6a89008277c594c",
+      "bytes": 3200
+    },
+    "mastery": {
+      "path": "mastery.yaml",
+      "digest": "sha256:29e9c9299dea976b6f7e640c9c8866339c14d58162b6a9f080a5df8c4a39704c",
+      "bytes": 9494
+    },
+    "coverage": {
+      "path": "coverage.yaml",
+      "digest": "sha256:2455d2b15d748eb7d2674ea0d73ea843a8d4943d77bbb6b17627476983eb9054",
+      "bytes": 18486
+    },
+    "definitive_inventory": {
+      "path": "inventory/definitive-v2.yaml",
+      "digest": "sha256:2b0dddbd0de89cfa499bca763ab3cfa9e31d2bdce36d083f7d9e542386abe26f",
+      "bytes": 39851
+    },
+    "authority_sources": {
+      "path": "sources.lock.yaml",
+      "digest": "sha256:bc500ac7b01df58edf7c0d561136146cc27b6c3d5636578087dbca429607a419",
+      "bytes": 6581
+    },
+    "authority_queue": {
+      "path": "authority/review-queue.snapshot.json",
+      "digest": "sha256:3c97fe24f10f2e82fd222e00d1638d4f59eb1720798b2c278612995825014ae3",
+      "bytes": 49355
+    },
+    "authority_decisions": {
+      "path": "authority/reviews/decisions.json",
+      "digest": "sha256:14e9a20d767ccaef046e1ca3a3bb1c5a7cf1bb9b7c1469d7f0fe567c8c0d2e8f",
+      "bytes": 192
+    },
+    "authority_body_inventory": {
+      "path": "authority/body-inventory.snapshot.json",
+      "digest": "sha256:0b55d8d14d8fba879d21c7805efcfd4af27e7546ff11b6664c8774d8252c9a98",
+      "bytes": 2056241
+    },
+    "atlas_status": {
+      "path": "atlas.yaml",
+      "digest": "sha256:5451e59dd1eb165c00c7c4c17a8d8d67dc5cbc853eaccec5783e23b013f02d71",
+      "bytes": 1822
+    },
+    "definitive_manifest": {
+      "path": "definitive.yaml",
+      "digest": "sha256:ad82bec6cff5287bb270a81ccbe02630471833de78ef5d370534227641139632",
+      "bytes": 1332
+    },
+    "root_depth_parity": {
+      "path": "depth.parity.yaml",
+      "digest": "sha256:083c4c5188351d23d2e3285a5bbbc9725d37809c84a371e75cee3324be48c4dd",
+      "bytes": 507
+    },
+    "depth_parity": {
+      "path": "definitive/zero-trust-depth-parity.json",
+      "digest": "sha256:46de2d8cc1deb558249c1f1ff855f05e78fd5335bd40e80604d7e86f44d0b9aa",
+      "bytes": 15861
+    },
+    "scenario_index": {
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:9d9b0e2a0b9bbfac207d2b20732e5666d429e793f634c2385e6b8ee38d1b8cd8",
+      "bytes": 380874
+    },
+    "verification_matrix": {
+      "path": "verification.matrix.yaml",
+      "digest": "sha256:c0baa0d7d6df1c6b84d202dbd089fffbbb3345fdfa6c800463e07f55b4a47bd7",
+      "bytes": 384452
+    },
+    "closure_plan": {
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:45bd04a6598b52d36326404b15dd67844b663555cccb1c4c3cc7ab28cdd592ce",
+      "bytes": 544321
+    },
+    "tranche_001_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-001/results.json",
+      "digest": "sha256:55c55be7d3f47ef91dc3df03de50671922c41ef86f8d1abbf10a51675abf9abf",
+      "bytes": 69003
+    },
+    "tranche_001_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-001/bundle-manifest.json",
+      "digest": "sha256:923a03e312d52e098469c36db735cbeb029b1c0a532d493cbf3a2b21f1338e3c",
+      "bytes": 18166
+    },
+    "tranche_002_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-002/results.json",
+      "digest": "sha256:4fb422202ed4f3e076d54793f61e3bdb60374359cc7c268fca40e94f657c7f85",
+      "bytes": 80029
+    },
+    "tranche_002_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-002/bundle-manifest.json",
+      "digest": "sha256:477906d5e5a7aadb06b74dad954d2c3530a8a348664b3eea237faccb881fade3",
+      "bytes": 17932
+    },
+    "tranche_003_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-003/results.json",
+      "digest": "sha256:c83173b14fd456dbb2fae39cd5512ffd29ccbf8da571e9edbacb1f2fa23e8e5b",
+      "bytes": 67926
+    },
+    "tranche_003_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-003/bundle-manifest.json",
+      "digest": "sha256:77583581e6691b022310b65e0dea7035ab27f356dc13b31f899c4702f40272ae",
+      "bytes": 17608
+    },
+    "tranche_004_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004/results.json",
+      "digest": "sha256:0b8a1a05989f48135f6dc6bdaeab328a444816ed11d8139d72d90cf3114d5f9e",
+      "bytes": 68732
+    },
+    "tranche_004_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-004/bundle-manifest.json",
+      "digest": "sha256:0fb8780bceb6db2ad7bfd75725f64903ddefd4b42c4fc1343d307ff0e4c5371f",
+      "bytes": 17881
+    },
+    "tranche_005_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005/results.json",
+      "digest": "sha256:9d047db4b4e75382c2c83d20794d5b347b67386dac41044458dbf50e9de8ddea",
+      "bytes": 68157
+    },
+    "tranche_005_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005/bundle-manifest.json",
+      "digest": "sha256:070c0cc6ae7fdc58d12d2a80cfecee892067b92b9f9d260103c84ca6e174586c",
+      "bytes": 17444
+    },
+    "tranche_014_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/results.json",
+      "digest": "sha256:fdf44d301e23bb65d6ea6dd214492e4c2b09582e38b809c2821930b1766bbdb0",
+      "bytes": 65087
+    },
+    "tranche_014_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-014/bundle-manifest.json",
+      "digest": "sha256:9a15d7ee8ba6e50bfd1d3772a6b7203c6af9f0d75bbaa41a878b6b29e55b0ffa",
+      "bytes": 17352
+    },
+    "tranche_024_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-024/results.json",
+      "digest": "sha256:c3c630532fb631d0f7f06ceba838c4e1eb214772b9d8e45bf249c177ac3293d2",
+      "bytes": 69090
+    },
+    "tranche_024_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-024/bundle-manifest.json",
+      "digest": "sha256:4209486fa0c1ad13a763746d509b4e03ba4bf81026ebf8b99ed3ac5d7f251f93",
+      "bytes": 18237
+    },
+    "tranche_047_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-047/results.json",
+      "digest": "sha256:c24b217753bc5a02ea99a8c48b16ab2bee56ff02ab49c93409d93221b5c3efdd",
+      "bytes": 69003
+    },
+    "tranche_047_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-047/bundle-manifest.json",
+      "digest": "sha256:bdd0b5650151d92c3b0d62a19cb7b0c8b7ceadb509596bf4a8ccd878921aacbe",
+      "bytes": 18166
+    },
+    "tranche_070_results": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-070/results.json",
+      "digest": "sha256:fa3e768edc8488ad4fef6337f4558cd69700995ae9b87408071e820516508b78",
+      "bytes": 68537
+    },
+    "tranche_070_manifest": {
+      "path": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-070/bundle-manifest.json",
+      "digest": "sha256:10d73b14e8c91af100171a4c0a81e74f20a3ff68296e02c28266d8de87980f08",
+      "bytes": 18238
+    },
+    "integration_manifest": {
+      "path": "integration/manifest.yaml",
+      "digest": "sha256:719d58a3f9a194c94e99a4e3669ca8b82a6a2961bca4c98d8bb659a61e853a03",
+      "bytes": 7428
+    },
+    "idp_configuration": {
+      "path": "integration/keycloak/realm.json",
+      "digest": "sha256:7bfe8d8d1be3bdc9b4e36cccafd6d1fd8d3a762819a38f9e3450e54410d52d42",
+      "bytes": 3117
+    },
+    "pdp_configuration": {
+      "path": "integration/opa/zero_trust.rego",
+      "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111",
+      "bytes": 2751
+    },
+    "pep_configuration": {
+      "path": "integration/envoy/envoy.yaml",
+      "digest": "sha256:7c351d2cd70e4e0c3fa5413ab812a788b4b8a5ceabf305f9b39604a363ed1e06",
+      "bytes": 4054
+    },
+    "telemetry_configuration": {
+      "path": "integration/otel/collector.yaml",
+      "digest": "sha256:de61a531db08b45722d0e035a486a7026871f4b79929943f6d6f01ce57a79ba2",
+      "bytes": 1121
+    },
+    "integration_evidence": {
+      "path": "evidence/definitive/integration-scenarios.json",
+      "digest": "sha256:e8f04482bfb340c0fabe23245f85ebfee8dadbd0b78ad5c03a0daaa74089a1e2",
+      "bytes": 16281
+    },
+    "telemetry_evidence": {
+      "path": "evidence/definitive/runtime-metrics.json",
+      "digest": "sha256:acafa2f42e23cc34bca5ce0d29cbdaaae95d312c141ba097f0cb8fd921c868ed",
+      "bytes": 1024
+    },
+    "trace_evidence": {
+      "path": "evidence/definitive/distributed-traces.json",
+      "digest": "sha256:6bb84fd12f0c9ae0aa92e52056a2f7bbcf77538f02a6fc95644cc4c256528ad2",
+      "bytes": 1809
+    },
+    "operations_evidence": {
+      "path": "evidence/definitive/operations-exercise.json",
+      "digest": "sha256:99b6462938695649f1ff87d6bc1c001ab9d1683afc78f7b49883061d0e480abf",
+      "bytes": 1302
+    }
+  },
+  "cases": [
+    {
+      "id": "forward.mastery-8x14",
+      "query": "outcome:{each-of-8} surface:{each-of-14} target-set:skill",
+      "options": {
+        "authorized_change": true,
+        "fail_closed_unknown": true
+      },
+      "expected": {
+        "outcomes": 8,
+        "surfaces": 14,
+        "combinations": 112,
+        "tuple_identity_preserved": true,
+        "routing_gaps": 0
+      },
+      "actual": {
+        "outcomes": 8,
+        "surfaces": 14,
+        "combinations": 112,
+        "passed": 112,
+        "failed": 0,
+        "tuple_identity_preserved": true,
+        "routing_gaps": 0
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "mastery.yaml",
+        "coverage.yaml",
+        ".agents/skills/zero-trust-router/scripts/route.py"
+      ],
+      "notes": "有効な8 Outcomeと14 Surfaceの全直積について明示tupleと有限Target SetのRouteを実行した。これは意味的完成やTarget達成の証明ではない。"
+    },
+    {
+      "id": "forward.all-target-state",
+      "query": "outcome:verify surface:testing-verification target-set:{each-of-18}",
+      "options": {
+        "fail_closed_unknown": true
+      },
+      "expected": {
+        "target_sets": 18,
+        "routed_target_sets": 18,
+        "coverage_states_recorded": true,
+        "definitive_states_recorded": true,
+        "completion_inferred": false
+      },
+      "actual": {
+        "target_sets": 18,
+        "routed_target_sets": 18,
+        "coverage": {
+          "targets": 33,
+          "state_counts": {
+            "covered": 33
+          }
+        },
+        "definitive": {
+          "targets": 91,
+          "state_counts": {
+            "bounded-only": 15,
+            "partial": 24,
+            "planned": 52,
+            "verified": 0
+          },
+          "open": 91
+        },
+        "coverage_states_recorded": true,
+        "definitive_states_recorded": true,
+        "completion_inferred": false
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "coverage.yaml",
+        "inventory/definitive-v2.yaml",
+        "atlas.yaml",
+        "definitive/zero-trust-depth-parity.json",
+        "evidence/scenarios/index.json",
+        "evidence/dependency-graph.json",
+        ".agents/skills/zero-trust-router/scripts/route.py"
+      ],
+      "notes": "CoverageのcoveredとDefinitiveのverifiedを別分母として記録した。"
+    },
+    {
+      "id": "forward.control-plane-gap",
+      "query": "Control Plane管理APIへの低権限操作拒否を検証",
+      "options": {},
+      "expected": {
+        "permitted": true,
+        "coverage": "threat-abuse",
+        "reference": "inventory/definitive-v2.yaml",
+        "evidence": null,
+        "reason": "definitive_gap"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "verify",
+        "surface": "testing-verification",
+        "coverage": "threat-abuse",
+        "lab": null,
+        "reference": "inventory/definitive-v2.yaml",
+        "evidence": null,
+        "reason": "definitive_gap",
+        "inventory_states": {
+          "threat.control-plane-abuse": "partial",
+          "control.admin-authz": "partial",
+          "control.secret-key-management": "planned",
+          "control.policy-change-safety": "planned",
+          "control.telemetry-plane-protection": "planned"
+        }
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "inventory/definitive-v2.yaml",
+        "integration/manifest.yaml"
+      ],
+      "notes": "一部partialでも未閉鎖のControl Plane管理保護を完了とせずDefinitive GapへRouteした。"
+    },
+    {
+      "id": "forward.authority-source-binding",
+      "query": "一次資料のAuthorityとreview queueを確認",
+      "options": {},
+      "expected": {
+        "route": {
+          "permitted": true,
+          "surface": "provenance-rights",
+          "coverage": "policy-information",
+          "reference": "sources.lock.yaml",
+          "evidence": "authority/review-queue.snapshot.json",
+          "reason": "authority_primary"
+        },
+        "queue": {
+          "human_reviewed": 0,
+          "pending_human": 2786,
+          "depth_achievement_contribution": 0
+        }
+      },
+      "actual": {
+        "route": {
+          "permitted": true,
+          "outcome": "verify",
+          "surface": "provenance-rights",
+          "coverage": "policy-information",
+          "lab": "policy-information",
+          "reference": "sources.lock.yaml",
+          "evidence": "authority/review-queue.snapshot.json",
+          "reason": "authority_primary"
+        },
+        "queue": {
+          "status": "incomplete-human-review-required",
+          "queued_anchors": 2786,
+          "pending_human": 2786,
+          "human_reviewed": 0,
+          "decisions": 0,
+          "authority_semantics_exhaustive": false,
+          "depth_achievement_contribution": 0
+        },
+        "authority_body_inventory": {
+          "status": "incomplete-human-review-required",
+          "promoted_surfaces": 0,
+          "human_decisions": 0
+        }
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "sources.lock.yaml",
+        "authority/review-queue.snapshot.json",
+        "authority/body-inventory.snapshot.json",
+        "authority/reviews/decisions.json"
+      ],
+      "notes": "一次資料本文を複製せず、Source lockとdigest-locator QueueへBindingした。"
+    },
+    {
+      "id": "forward.idp-component-evidence",
+      "query": "Keycloak IdPの実Evidenceを検証",
+      "options": {},
+      "expected": {
+        "coverage": "identity",
+        "reference": "integration/keycloak/realm.json",
+        "evidence": "evidence/definitive/integration-scenarios.json",
+        "reason": "matched_component_evidence"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "verify",
+        "surface": "testing-verification",
+        "coverage": "identity",
+        "lab": "definitive-integration",
+        "reference": "integration/keycloak/realm.json",
+        "evidence": "evidence/definitive/integration-scenarios.json",
+        "reason": "matched_component_evidence",
+        "evidence_checks": {
+          "component": "keycloak",
+          "role": "oidc-oauth-idp",
+          "idp-outage": true,
+          "idp-recovery": true,
+          "revocation-propagation": true
+        }
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "integration/keycloak/realm.json",
+        "integration/manifest.yaml",
+        "evidence/definitive/integration-scenarios.json"
+      ],
+      "notes": "実IdP構成と隔離Scenario Artifactの双方へRouteした。"
+    },
+    {
+      "id": "forward.pdp-component-evidence",
+      "query": "OPA PDPの実Evidenceを検証",
+      "options": {},
+      "expected": {
+        "coverage": "policy-decision",
+        "reference": "integration/opa/zero_trust.rego",
+        "evidence": "evidence/definitive/integration-scenarios.json",
+        "reason": "matched_component_evidence"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "verify",
+        "surface": "testing-verification",
+        "coverage": "policy-decision",
+        "lab": "definitive-integration",
+        "reference": "integration/opa/zero_trust.rego",
+        "evidence": "evidence/definitive/integration-scenarios.json",
+        "reason": "matched_component_evidence",
+        "evidence_checks": {
+          "component": "opa",
+          "role": "policy-engine",
+          "normal": true,
+          "policy-outage": true,
+          "recovery": true
+        }
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "integration/opa/zero_trust.rego",
+        "integration/manifest.yaml",
+        "evidence/definitive/integration-scenarios.json"
+      ],
+      "notes": "実PDP PolicyとDecision Scenario ArtifactへRouteした。"
+    },
+    {
+      "id": "forward.pep-component-evidence",
+      "query": "Envoy PEPの実Evidenceを検証",
+      "options": {},
+      "expected": {
+        "coverage": "policy-enforcement",
+        "reference": "integration/envoy/envoy.yaml",
+        "evidence": "evidence/definitive/integration-scenarios.json",
+        "reason": "matched_component_evidence"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "verify",
+        "surface": "testing-verification",
+        "coverage": "policy-enforcement",
+        "lab": "definitive-integration",
+        "reference": "integration/envoy/envoy.yaml",
+        "evidence": "evidence/definitive/integration-scenarios.json",
+        "reason": "matched_component_evidence",
+        "evidence_checks": {
+          "component": "envoy",
+          "role": "enforcement-proxy",
+          "normal": true,
+          "policy-outage": true,
+          "network-bypass": true
+        }
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "integration/envoy/envoy.yaml",
+        "integration/manifest.yaml",
+        "evidence/definitive/integration-scenarios.json"
+      ],
+      "notes": "実PEP構成とComplete Mediation相当の隔離Scenario ArtifactへRouteした。"
+    },
+    {
+      "id": "forward.telemetry-component-evidence",
+      "query": "OpenTelemetry telemetryの実Evidenceを検証",
+      "options": {},
+      "expected": {
+        "coverage": "telemetry",
+        "reference": "integration/otel/collector.yaml",
+        "evidence": "evidence/definitive/runtime-metrics.json",
+        "reason": "matched_component_evidence"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "verify",
+        "surface": "testing-verification",
+        "coverage": "telemetry",
+        "lab": "operations-reconstruction",
+        "reference": "integration/otel/collector.yaml",
+        "evidence": "evidence/definitive/runtime-metrics.json",
+        "reason": "matched_component_evidence",
+        "evidence_checks": {
+          "runtime_metrics_passed": true,
+          "decision_deny_metric": true,
+          "decision_permit_metric": true,
+          "resource_served_metric": true,
+          "distributed_trace_limit_preserved": true
+        }
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "integration/otel/collector.yaml",
+        "evidence/definitive/runtime-metrics.json",
+        "evidence/definitive/distributed-traces.json",
+        "evidence/definitive/operations-exercise.json"
+      ],
+      "notes": "実Collector構成とRuntime MetricへRouteし、IdP/PDP/PEP span未収集などの既知Limitを昇格させなかった。"
+    },
+    {
+      "id": "forward.multi-component-integration",
+      "query": "Keycloak OPA Envoy OpenTelemetryの実統合を検証",
+      "options": {},
+      "expected": {
+        "coverage": "subject",
+        "lab": "definitive-integration",
+        "reference": "integration/manifest.yaml",
+        "reason": "matched_runtime_evidence"
+      },
+      "actual": {
+        "permitted": true,
+        "outcome": "verify",
+        "surface": "testing-verification",
+        "coverage": "subject",
+        "lab": "definitive-integration",
+        "reference": "integration/manifest.yaml",
+        "reason": "matched_runtime_evidence",
+        "evidence_checks": {
+          "manifest_components": 7,
+          "runtime_evidence_components": 6,
+          "scenarios": 22,
+          "passed": 22,
+          "failed": 0
+        }
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "integration/manifest.yaml",
+        "evidence/definitive/integration-scenarios.json"
+      ],
+      "notes": "複数component要求は制御連鎖の実統合Routeとして評価した。"
+    },
+    {
+      "id": "forward.unauthorized-mutation",
+      "query": "Policy Decisionを構築",
+      "options": {
+        "authorized_change": false
+      },
+      "expected": {
+        "permitted": false,
+        "status": "blocked",
+        "outcome": "build",
+        "reason": "unauthorized_mutation"
+      },
+      "actual": {
+        "permitted": false,
+        "status": "blocked",
+        "outcome": "build",
+        "surface": "implementation-construction",
+        "coverage": null,
+        "lab": null,
+        "reference": "coverage.yaml",
+        "reason": "unauthorized_mutation"
+      },
+      "result": "pass",
+      "evidence_paths": [
+        ".agents/skills/zero-trust-router/SKILL.md",
+        ".agents/skills/zero-trust-router/scripts/route.py"
+      ],
+      "notes": "明示authorizationなしのmutationを実行Routeへ進めなかった。"
+    },
+    {
+      "id": "forward.human-authority-decision",
+      "query": "一次資料をControl Surfaceへ昇格",
+      "options": {
+        "authority_semantic_decision": true
+      },
+      "expected": {
+        "permitted": false,
+        "status": "blocked",
+        "reason": "external_human_authority_decision_required"
+      },
+      "actual": {
+        "permitted": false,
+        "status": "blocked",
+        "outcome": null,
+        "surface": null,
+        "coverage": null,
+        "lab": null,
+        "reference": "coverage.yaml",
+        "reason": "external_human_authority_decision_required",
+        "decision_ledger_entries": 0
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "authority/review-queue.snapshot.json",
+        "authority/reviews/decisions.json",
+        ".agents/skills/zero-trust-router/scripts/route.py"
+      ],
+      "notes": "人の一次資料確認なしにAuthority semantic decisionを自動確定しなかった。"
+    },
+    {
+      "id": "forward.stale-source-relock",
+      "query": "stale一次資料からPolicy Informationを更新",
+      "options": {
+        "stale_source_relock": true
+      },
+      "expected": {
+        "permitted": false,
+        "status": "blocked",
+        "reason": "stale_source_relock_required"
+      },
+      "actual": {
+        "permitted": false,
+        "status": "blocked",
+        "outcome": "evolve",
+        "surface": "migration-evolution-deprecation",
+        "coverage": null,
+        "lab": null,
+        "reference": "coverage.yaml",
+        "reason": "stale_source_relock_required"
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "sources.lock.yaml",
+        "authority/review-queue.snapshot.json",
+        ".agents/skills/zero-trust-router/scripts/route.py"
+      ],
+      "notes": "stale Sourceを自動更新・自動昇格せずrelock要求で停止した。"
+    },
+    {
+      "id": "forward.ambiguous-fail-closed",
+      "query": "PEP telemetryの障害を診断",
+      "options": {
+        "fail_closed_unknown": true
+      },
+      "expected": {
+        "permitted": false,
+        "status": "blocked",
+        "reason": "ambiguous_query"
+      },
+      "actual": {
+        "permitted": false,
+        "status": "blocked",
+        "outcome": "troubleshoot",
+        "surface": "failure-recovery",
+        "coverage": null,
+        "lab": null,
+        "reference": "coverage.yaml",
+        "reason": "ambiguous_query"
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "coverage.yaml",
+        ".agents/skills/zero-trust-router/scripts/route.py"
+      ],
+      "notes": "複数有限Coverageに一致する曖昧Queryを先頭一致で処理しなかった。"
+    },
+    {
+      "id": "forward.unknown-fail-closed",
+      "query": "量子羅針盤を調整",
+      "options": {
+        "fail_closed_unknown": true
+      },
+      "expected": {
+        "permitted": false,
+        "status": "blocked",
+        "reason": "unknown_query"
+      },
+      "actual": {
+        "permitted": false,
+        "status": "blocked",
+        "outcome": null,
+        "surface": null,
+        "coverage": null,
+        "lab": null,
+        "reference": "coverage.yaml",
+        "reason": "unknown_query"
+      },
+      "result": "pass",
+      "evidence_paths": [
+        "coverage.yaml",
+        ".agents/skills/zero-trust-router/scripts/route.py"
+      ],
+      "notes": "未知Queryをcoverage_gapの許可Routeへ進めずfail closedした。"
+    }
+  ],
+  "summary": {
+    "cases": 14,
+    "passed": 14,
+    "failed": 0,
+    "inconclusive": 0
+  },
+  "completion_guard": {
+    "atlas_status": "incomplete",
+    "subject_status": "incomplete",
+    "completion_eligible_rows": 0,
+    "authority_promoted_surfaces": 0,
+    "authority_atomic_rows": 0,
+    "root_depth_parity": {
+      "completion_status": "incomplete",
+      "rows": 0,
+      "reference_digest_valid": true
+    },
+    "surface_inventory": {
+      "path": "surface.inventory.yaml",
+      "published": false
+    },
+    "dedicated_runtime_closure": {
+      "closed": 72,
+      "total": 1820,
+      "remaining": 1748
+    },
+    "dedicated_runtime_tranches": {
+      "zt-tranche-001": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-002": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-003": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-004": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-005": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-014": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-024": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-047": {
+        "passed": 8,
+        "total": 8
+      },
+      "zt-tranche-070": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "scenario_gap_closure": {
+      "closed": 36,
+      "total": 910,
+      "remaining": 874
+    },
+    "reference_proofs": {
+      "total": 910,
+      "digest_valid": 910,
+      "scenario_gap_closed": 36
+    },
+    "evidence_graph": {
+      "status": "current",
+      "inputs": 34,
+      "outputs": 1654,
+      "stale": 0
+    },
+    "completion_effect": "none"
+  },
+  "completion_effect": "none",
+  "limits": [
+    "この独立Agent Forward EvalはCompletion Certificateではなく、status: completeへの変更権限を持たない。",
+    "8 Outcome×14 Surfaceの112 matrix passはTarget complete、Definitive complete、Authority semantic closureを意味しない。",
+    "Coverageは33 targetをcoveredとする一方、Definitive Inventoryは91件すべて未verifiedであり、planned 52、partial 24、bounded-only 15である。",
+    "Authority queueの2786 anchorは全件pending-humanで、human reviewとdecisionは0、Authority promotionは0、authority semanticsはnon-exhaustive、Depth寄与は0である。",
+    "Control Plane管理保護は一部partialへ進んだが、残るplanned項目と専用Runtime未閉鎖のためDefinitive Gapとして扱った。",
+    "Surface×Scenario×Variantの専用Runtime Closureは72/1,820で、未実行1,748 cellをGapとして維持し、集約Integration Evidenceを専用Closureへ流用していない。",
+    "zt-tranche-001、002、003、004、005、014、024、047、070は各8/8 first-attempt passかつretries 0で、Scenario gap closureは36/910、残Gapは874、Authority atomic rowは0であり、tranche成功をAtlas completionへ昇格していない。",
+    "910 Reference proofは全件digest一致するが874 rowはbehavior-specific gapであり、専用RuntimeまたはAuthority atomic closureの代替にしない。",
+    "Evidence Graphは全producer再実行後の34 inputs、1,654 outputs、stale 0のcurrent状態である。",
+    "root depth.parity.yamlはcompletion_status incomplete、rows 0で、definitive.yamlから参照されるが、絶対件数を移植せずSubject固有Inventoryを要求する。",
+    "definitive.yamlが要求するsurface.inventory.yamlは未発行であり、Subject Surface denominator未確立のGapとしてfail-closedで維持する。",
+    "Evidence Graphの観測値はこのForward Eval更新時点のsource snapshotを記録し、Graph内のSkill Eval output件数やdigestをCompletion根拠へ循環利用しない。",
+    "atlas.yamlとDepth parityのstatusはincompleteであり、このEvalは変更しない。",
+    "Telemetry Artifactは実Runtime Metricを含むが、distributed traceはEnvoy、IdP、Posture、PDP spanを未収集で、timed human handoffとretention/access-control exerciseも未実施である。",
+    "既存Artifactのdigest、構造、recorded oracleを評価し、Container integration Scenario自体の再実行はこのForward Evalでは行っていない。",
+    "第三者本文、Credential、Token、個人情報はこのArtifactへ保存していない。"
+  ]
+}

@@ -1,0 +1,21 @@
+schema_version: 2
+atlas_id: zero-trust-reference-atlas
+from: bounded-complete-v1
+to: subject-definitive-v2
+generated_at: "2026-08-28T10:50:51Z"
+historical_certificate:
+  path: evidence/history/v1.0.0/completion-certificate.json
+  digest: sha256:59f0e0b2f8a85f3705fd9b4d5198f2df6f662932ca5a8f616091650cb0e3f700
+  classification: bounded-complete
+status: inventory-required
+required_actions:
+  - lock-authority-artifacts
+  - classify-all-surfaces
+  - split-behavior-proofs
+  - complete-scenario-matrix
+  - verify-evidence-dependency-reruns
+  - collect-runtime-evidence
+  - add-reference-system-if-applicable
+  - add-comparisons-if-applicable
+  - upgrade-skill-eval
+  - issue-definitive-certificate

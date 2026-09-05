@@ -1,0 +1,29 @@
+{
+  "assertions": [
+    "authorization-code-state-bound",
+    "pkce-s256-enforced",
+    "issuer-audience-signature-validated",
+    "id-token-nonce-validated",
+    "code-replay-rejected",
+    "browser-token-policy-enforced"
+  ],
+  "decision_id": "runtime-decision-46a9e80acc12-000007",
+  "expected": {
+    "access_token_valid": true,
+    "code_replay_rejected": true,
+    "id_token_nonce_valid": true,
+    "pep_status": 200,
+    "state_valid": true,
+    "wrong_verifier_rejected": true
+  },
+  "observed": {
+    "access_token_valid": true,
+    "code_replay_status": 400,
+    "id_token_nonce_valid": true,
+    "pep_status": 200,
+    "state_valid": true,
+    "wrong_verifier_status": 400
+  },
+  "passed": true,
+  "reason": "policy_satisfied"
+}

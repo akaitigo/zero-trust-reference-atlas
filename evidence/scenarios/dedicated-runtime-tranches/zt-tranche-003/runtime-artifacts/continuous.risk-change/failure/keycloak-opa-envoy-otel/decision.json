@@ -1,0 +1,31 @@
+{
+  "assertions": [
+    "active-token-initially-permitted",
+    "authorized-posture-risk-change-applied",
+    "same-token-continuously-reevaluated",
+    "risk-change-fail-closed",
+    "posture-restored",
+    "fresh-recovery-decision"
+  ],
+  "decision_id": "runtime-decision-bd9c5a99ca36-000003",
+  "expected": {
+    "changed_reason": "device_non_compliant",
+    "changed_status": 403,
+    "initial_status": 200,
+    "posture_restored": true,
+    "recovery_status": 200,
+    "risk_change_applied": true
+  },
+  "observed": {
+    "changed_decision_id": "runtime-decision-bd9c5a99ca36-000003",
+    "changed_reason": "device_non_compliant",
+    "changed_status": 403,
+    "initial_decision_id": "runtime-decision-bd9c5a99ca36-000002",
+    "initial_status": 200,
+    "posture_restored": true,
+    "recovery_decision_id": "runtime-decision-bd9c5a99ca36-000004",
+    "recovery_status": 200
+  },
+  "passed": true,
+  "reason": "device_non_compliant"
+}

@@ -1,0 +1,36 @@
+{
+  "assertions": [
+    "resource-aes-gcm-at-rest",
+    "service-identity-key-operation",
+    "key-version-advanced",
+    "ciphertext-reencrypted",
+    "previous-key-disabled",
+    "restore-point-applied",
+    "key-material-not-emitted"
+  ],
+  "decision_id": "runtime-decision-8968897ec3cd-000006",
+  "expected": {
+    "ciphertext_changed": true,
+    "initial_status": 200,
+    "key_material_exposed": false,
+    "key_version_advanced": true,
+    "original_version_restored": true,
+    "previous_key_disabled": true,
+    "restore_status": 200,
+    "rotation_status": 200
+  },
+  "observed": {
+    "initial_ciphertext_digest": "4bb0d3e6cf3107841a48c397aad1a6702594a142c6c76ad72575c0eebe632a6c",
+    "initial_key_version": 1,
+    "initial_status": 200,
+    "key_material_exposed": false,
+    "previous_key_disabled": true,
+    "restore_status": 200,
+    "restored_key_version": 1,
+    "rotated_ciphertext_digest": "0f843a0a2a205fff1f68c91793a5426ee6e4326972a0ea60fd3208fbee30b3e4",
+    "rotated_key_version": 2,
+    "rotation_status": 200
+  },
+  "passed": true,
+  "reason": "relationship_satisfied"
+}

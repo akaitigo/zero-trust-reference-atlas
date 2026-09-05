@@ -1,0 +1,52 @@
+extensions:
+  basicauth/server:
+    htpasswd:
+      inline: |
+        telemetry-writer:{SHA}6NBNukNH3PMqaoX7tOmKz348A1Y=
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+        auth:
+          authenticator: basicauth/server
+processors:
+  batch: {}
+  attributes/redact:
+    actions:
+      - key: authorization
+        action: delete
+exporters:
+  file:
+    path: /runtime/telemetry/otlp.json
+    rotation:
+      max_megabytes: 10
+      max_days: 1
+      max_backups: 2
+  file/traces:
+    path: /runtime/telemetry/otlp-traces.json
+    rotation:
+      max_megabytes: 10
+      max_days: 1
+      max_backups: 2
+  file/metrics:
+    path: /runtime/telemetry/otlp-metrics.json
+    rotation:
+      max_megabytes: 10
+      max_days: 1
+      max_backups: 2
+service:
+  extensions: [basicauth/server]
+  pipelines:
+    logs:
+      receivers: [otlp]
+      processors: [attributes/redact, batch]
+      exporters: [file]
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file/traces]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file/metrics]

@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-tranche-005-runtime-plan-v1",
+  "atlas_id": "zero-trust-reference-atlas",
+  "tranche_id": "zt-tranche-005",
+  "status": "planned-runtime-required",
+  "runtime_execution_performed": false,
+  "compose_started": false,
+  "human_review_performed": false,
+  "semantic_credit": 0,
+  "completion_effect": "none",
+  "bindings": {
+    "schema": {
+      "path": "schemas/tranche-runtime-plan.schema.json",
+      "digest": "sha256:df05cae5272489192cf753a313e0ed552a396cb0ca1456b4f7039cae3cff2d01"
+    },
+    "negative_fixture": {
+      "path": "fixtures/tranche-005/plan-negative.fixture.json",
+      "digest": "sha256:a885e01eacf2e84956a63f882a1e20b7075af0a0c98bf14ab53899e5e72ff924"
+    },
+    "closure_plan": {
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:45bd04a6598b52d36326404b15dd67844b663555cccb1c4c3cc7ab28cdd592ce"
+    },
+    "scenario_index": {
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:9d9b0e2a0b9bbfac207d2b20732e5666d429e793f634c2385e6b8ee38d1b8cd8"
+    },
+    "verification_matrix": {
+      "path": "verification.matrix.yaml",
+      "digest": "sha256:c0baa0d7d6df1c6b84d202dbd089fffbbb3345fdfa6c800463e07f55b4a47bd7"
+    },
+    "root_candidate": {
+      "path": "inventory/core-v2-root-candidate.json",
+      "digest": "sha256:51719b5b92d8e909c149604cc076585cbbc827ccf7bb7d74844b695d56f4a54d"
+    },
+    "prior_tranche_contract": {
+      "path": "evidence/contracts/tranche-004.contract.json",
+      "digest": "sha256:b07eaacfe2aa68fe46eb3029155a3e82c49e26f1770c4c4a004b190b21380900"
+    },
+    "reference_system": {
+      "path": "integration/reference-system.yaml",
+      "digest": "sha256:5ad74a03a34bd9f8daac6e464deddf91165818d903aa63a0789f64d22428604e"
+    },
+    "compose_definition": {
+      "path": "integration/compose.yaml",
+      "digest": "sha256:f1aec317f144f3b093504523c2c68e304389f1455390f066422f4c8bc1b06e2a"
+    },
+    "dedicated_runtime_runner": {
+      "path": "cmd/ztdedicated/main.go",
+      "digest": "sha256:59154123e778798bf169de1835d0fb674311c996eb897b001b97a8ca78476450"
+    },
+    "dedicated_tranche_reporter": {
+      "path": "scripts/report_dedicated_tranche.py",
+      "digest": "sha256:66f3969ba4b16963f53ae147c20b4a1b6f084589e92336b5c4fcfd0a3a467eec"
+    },
+    "identity_device_runtime": {
+      "path": "cmd/ztcomponent/main.go",
+      "digest": "sha256:a10d90bf477c1975d7cf6e7990f7092e6fb05dd6eb81baa2c5c44cd38ecbb3b1"
+    },
+    "opa_policy": {
+      "path": "integration/opa/zero_trust.rego",
+      "digest": "sha256:fbb35e0ced1f36a9e36cffea03c4d846be36e95d2cb1fbc540cdcc52dd33a111"
+    },
+    "openfga_contract": {
+      "path": "integration/openfga/README.md",
+      "digest": "sha256:dc542eecdb93e56859a3790d12c2574b4e0aebb8defc882d06ef7779ab3e5c38"
+    }
+  },
+  "runtime_readiness": {
+    "ready": false,
+    "runner_accepts_tranche": true,
+    "harness_present": true,
+    "dedicated_surface_handlers": [
+      {
+        "behavior_id": "data.in-transit",
+        "path": "cmd/ztdedicated/main.go",
+        "source_digest": "sha256:59154123e778798bf169de1835d0fb674311c996eb897b001b97a8ca78476450",
+        "dispatch_case": "case \"data.in-transit\":",
+        "handler_function": "runDataInTransitCell",
+        "required_assertions": [
+          "plaintext-or-untrusted-transport-rejected",
+          "mtls-peer-identity-validated",
+          "authorized-encrypted-path-remains-available"
+        ],
+        "implemented": true
+      },
+      {
+        "behavior_id": "device.inventory-binding",
+        "path": "cmd/ztdedicated/main.go",
+        "source_digest": "sha256:59154123e778798bf169de1835d0fb674311c996eb897b001b97a8ca78476450",
+        "dispatch_case": "case \"device.inventory-binding\":",
+        "handler_function": "runDeviceInventoryBindingCell",
+        "required_assertions": [
+          "request-device-and-inventory-identity-mismatch-rejected",
+          "matching-inventory-bound-path-remains-available",
+          "decision-correlates-device-identity"
+        ],
+        "implemented": true
+      },
+      {
+        "behavior_id": "device.posture-outage",
+        "path": "cmd/ztdedicated/main.go",
+        "source_digest": "sha256:59154123e778798bf169de1835d0fb674311c996eb897b001b97a8ca78476450",
+        "dispatch_case": "case \"device.posture-outage\":",
+        "handler_function": "runDevicePostureOutageCell",
+        "required_assertions": [
+          "unavailable-or-stale-posture-does-not-permit",
+          "failure-mode-is-explicit-and-policy-bound",
+          "posture-recovery-requires-fresh-evaluation"
+        ],
+        "implemented": true
+      },
+      {
+        "behavior_id": "device.quarantine-remediation",
+        "path": "cmd/ztdedicated/main.go",
+        "source_digest": "sha256:59154123e778798bf169de1835d0fb674311c996eb897b001b97a8ca78476450",
+        "dispatch_case": "case \"device.quarantine-remediation\":",
+        "handler_function": "runDeviceQuarantineRemediationCell",
+        "required_assertions": [
+          "quarantined-device-denied-protected-resource",
+          "remediation-path-remains-available",
+          "quarantine-cannot-bypass-policy-enforcement"
+        ],
+        "implemented": true
+      }
+    ],
+    "blockers": [],
+    "execution_route": {
+      "harness_path": "integration/scripts/tranche-005.sh",
+      "runner_path": "cmd/ztdedicated/main.go",
+      "reporter_path": "scripts/report_dedicated_tranche.py",
+      "compose_path": "integration/compose.yaml",
+      "compose_project": "zero-trust-definitive-lab",
+      "required_services": [
+        "keycloak",
+        "notification",
+        "opa",
+        "openfga",
+        "posture",
+        "authz",
+        "authz-openfga",
+        "resource",
+        "envoy",
+        "envoy-openfga",
+        "otel",
+        "runner"
+      ],
+      "runner_command": "go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output <staging-directory>",
+      "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>",
+      "evidence_root": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005"
+    },
+    "planned_runner_selection_contract": {
+      "path": "cmd/ztdedicated/main.go",
+      "requested_tranche_id": "zt-tranche-005",
+      "requested_scenario": "failure",
+      "required_cli_flags": [
+        "--tranche-id",
+        "--output"
+      ],
+      "supported_tranche_ids": [
+        "zt-tranche-001",
+        "zt-tranche-002",
+        "zt-tranche-003",
+        "zt-tranche-004",
+        "zt-tranche-005",
+        "zt-tranche-014",
+        "zt-tranche-024",
+        "zt-tranche-047",
+        "zt-tranche-070"
+      ],
+      "requested_tranche_supported": true,
+      "rejects_unknown_flags": true,
+      "rejects_duplicate_flags": true,
+      "rejects_empty_values": true,
+      "rejects_malformed_tranche_ids": true,
+      "rejects_positional_args": true,
+      "output_requires_explicit_staging_root": true,
+      "canonical_live_root_forbidden_prefix": "evidence/scenarios/dedicated-runtime-tranches",
+      "unsupported_tranche_fail_closed": true,
+      "status": "supported-unverified"
+    },
+    "planned_harness_contract": {
+      "path": "integration/scripts/tranche-005.sh",
+      "present": true,
+      "status": "present-unverified",
+      "script_digest": "sha256:c8c90d206fc3a4267172ffd8578ff3bc045239c33f01cb16488fe0f6a9269d16",
+      "directory_binding": {
+        "path": "integration/scripts/up.sh",
+        "digest": "sha256:c50e144ac2cf94d4d1f60360d044ab84959ed341a637d49157a4b8edb50786d5"
+      },
+      "reference_entrypoints": [
+        {
+          "path": "integration/scripts/tranche-001.sh",
+          "digest": "sha256:ab419e1ce9bc7dccb45ef82c7c4c70a6e72346b7796f8f48f29ad846195e93de"
+        },
+        {
+          "path": "integration/scripts/tranche-002.sh",
+          "digest": "sha256:87ac4f6c4d445b4d9cf9ed84d1258de22fee5cb997351932a8d2d47a5092a444"
+        },
+        {
+          "path": "integration/scripts/tranche-003.sh",
+          "digest": "sha256:6dd649a0ac2c2babce2302db08a467a9148a368272b9560ad984336d65bfafa9"
+        },
+        {
+          "path": "integration/scripts/tranche-004.sh",
+          "digest": "sha256:35917bedbd0e2c4441833803c7f5333dcf8aa5a0902e95cb8dea50bdef7165bc"
+        },
+        {
+          "path": "integration/scripts/tranche-014.sh",
+          "digest": "sha256:e7518f7cda7ed826dfbaa0f16e673ba8130f8decc9a80607953b05eb2bb5617e"
+        },
+        {
+          "path": "integration/scripts/tranche-024.sh",
+          "digest": "sha256:453c663000a8955426577422eb680f6e8948a5aad92a5b2af93c43f12c1f4619"
+        },
+        {
+          "path": "integration/scripts/tranche-047.sh",
+          "digest": "sha256:38458d21c0511cca10f62a355761e347d48ae8ce92e69015048e668353269a8b"
+        },
+        {
+          "path": "integration/scripts/tranche-070.sh",
+          "digest": "sha256:fcff2ee2ea57f601dacc7fed2d07819e74e7dacac5e81dd9c24b16c936ad4eca"
+        }
+      ],
+      "required_services": [
+        "keycloak",
+        "notification",
+        "opa",
+        "openfga",
+        "posture",
+        "authz",
+        "authz-openfga",
+        "resource",
+        "envoy",
+        "envoy-openfga",
+        "otel",
+        "runner"
+      ],
+      "staging_root_template": "/private/tmp/zero-trust-tranche-005.XXXXXX",
+      "forbidden_output_prefix": "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005",
+      "service_scope_bound": true,
+      "staging_root_confined": true,
+      "live_root_write_forbidden": true,
+      "compose_cleanup_declared": true,
+      "runner_command_declared": true,
+      "reporter_command_declared": true,
+      "exclusive_slot_gate_declared": true,
+      "minimum_free_bytes_declared": true,
+      "capacity_check_declared": true,
+      "preflight_report_declared": true,
+      "preflight_contract": {
+        "exclusive_slot_env": "ZERO_TRUST_TRANCHE_005_EXCLUSIVE_SLOT",
+        "exclusive_slot_required_value": "granted",
+        "minimum_free_bytes": 6442450944,
+        "observed_free_bytes_command": "df -Pk / | awk 'NR==2 {print $4 * 1024}'",
+        "required_report_fields": [
+          "exclusive_slot_grant",
+          "minimum_free_bytes",
+          "observed_free_bytes_before_start",
+          "compose_services",
+          "runner_command",
+          "reporter_command",
+          "evidence_root"
+        ],
+        "fail_closed_on_missing_slot": true,
+        "fail_closed_on_slot_mismatch": true,
+        "fail_closed_on_capacity_below_minimum": true,
+        "same_run_capacity_binding_required": true
+      },
+      "single_run_contract": {
+        "runner_invocations": 1,
+        "reporter_invocations": 1,
+        "exact_cells": 8,
+        "attempts_per_cell": 1,
+        "retries": 0,
+        "same_run_identity_field": "run_session_id",
+        "shared_tranche_id": "zt-tranche-005",
+        "required_variant_profiles": [
+          "keycloak-opa-envoy-otel",
+          "keycloak-openfga-envoy-otel"
+        ],
+        "required_behavior_ids": [
+          "data.in-transit",
+          "device.inventory-binding",
+          "device.posture-outage",
+          "device.quarantine-remediation"
+        ],
+        "runner_command": "go run ./cmd/ztdedicated --tranche-id zt-tranche-005 --output <staging-directory>",
+        "reporter_command": "python3 scripts/report_dedicated_tranche.py --tranche-id zt-tranche-005 --run-input <staging-directory>"
+      },
+      "post_run_refresh_contract": {
+        "commands": [
+          "python3 scripts/generate_reference_proofs.py",
+          "python3 scripts/generate_evidence_dependency.py --record-rerun run.dedicated-tranches --record-rerun run.reference-proofs --record-rerun run.closure-plan"
+        ],
+        "run_ids": [
+          "run.dedicated-tranches",
+          "run.reference-proofs",
+          "run.closure-plan"
+        ],
+        "required_outputs": [
+          "evidence/scenarios/dedicated-runtime-tranches/zt-tranche-005/results.json",
+          "evidence/scenarios/index.json",
+          "evidence/scenarios/closure-plan.json",
+          "evidence/dependency-graph.json",
+          "evidence/rerun-ledger.json"
+        ]
+      },
+      "required_phases": [
+        "preflight-capacity-report",
+        "compose-up",
+        "service-health-check",
+        "dedicated-runner-execution",
+        "atomic-reporter-publication",
+        "compose-down"
+      ],
+      "publish_contract": {
+        "atomic_publish_required": true,
+        "publish_on_full_pass_only": true,
+        "retain_prior_success_on_failure": true,
+        "mixed-generation_forbidden": true,
+        "same_run_identity_required": true
+      }
+    },
+    "execution_prerequisites": {
+      "heavy_runtime_allowed_now": false,
+      "preflight_status": "blocked",
+      "compose_start_requires_explicit_slot": true,
+      "compose_start_requires_capacity_report": true,
+      "minimum_free_bytes": 6442450944,
+      "blocked_reasons": [
+        {
+          "id": "gap.tranche-005.preflight.heavy-slot",
+          "required": "ZERO_TRUST_TRANCHE_005_EXCLUSIVE_SLOT=granted のsame-run grantが得られるまでcomposeを開始しない"
+        },
+        {
+          "id": "gap.tranche-005.preflight.capacity-check",
+          "required": "same-run preflightで observed_free_bytes_before_start >= 6442450944 を確認するまでcomposeを開始しない"
+        },
+        {
+          "id": "gap.tranche-005.preflight.capacity-report",
+          "required": "exclusive slot / minimum_free_bytes / free bytes / service / command / evidence root を同一preflight reportへ固定する"
+        }
+      ],
+      "required_capacity_report_fields": [
+        "exclusive_slot_grant",
+        "minimum_free_bytes",
+        "observed_free_bytes_before_start",
+        "compose_services",
+        "runner_command",
+        "reporter_command",
+        "evidence_root"
+      ]
+    }
+  },
+  "counts": {
+    "behavior_rows": 4,
+    "variant_profiles": 2,
+    "required_cells": 8,
+    "runtime_closed_cells": 0,
+    "runtime_gap_cells": 8,
+    "completion_eligible_cells": 0
+  },
+  "cells": [
+    {
+      "id": "cell.data.in-transit.failure.keycloak-opa-envoy-otel",
+      "proof_obligation_id": "proof.behavior.data.in-transit.failure",
+      "behavior_id": "data.in-transit",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.data.in-transit.failure.keycloak-opa-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "plaintext-or-untrusted-transport-rejected",
+          "mtls-peer-identity-validated",
+          "authorized-encrypted-path-remains-available"
+        ],
+        "failure_stimulus": "attempt protected-resource access without a trusted transport identity"
+      }
+    },
+    {
+      "id": "cell.data.in-transit.failure.keycloak-openfga-envoy-otel",
+      "proof_obligation_id": "proof.behavior.data.in-transit.failure",
+      "behavior_id": "data.in-transit",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.data.in-transit.failure.keycloak-openfga-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "plaintext-or-untrusted-transport-rejected",
+          "mtls-peer-identity-validated",
+          "authorized-encrypted-path-remains-available"
+        ],
+        "failure_stimulus": "attempt protected-resource access without a trusted transport identity"
+      }
+    },
+    {
+      "id": "cell.device.inventory-binding.failure.keycloak-opa-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.inventory-binding.failure",
+      "behavior_id": "device.inventory-binding",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.inventory-binding.failure.keycloak-opa-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "request-device-and-inventory-identity-mismatch-rejected",
+          "matching-inventory-bound-path-remains-available",
+          "decision-correlates-device-identity"
+        ],
+        "failure_stimulus": "present a valid subject token with a mismatched device inventory identity"
+      }
+    },
+    {
+      "id": "cell.device.inventory-binding.failure.keycloak-openfga-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.inventory-binding.failure",
+      "behavior_id": "device.inventory-binding",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.inventory-binding.failure.keycloak-openfga-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "request-device-and-inventory-identity-mismatch-rejected",
+          "matching-inventory-bound-path-remains-available",
+          "decision-correlates-device-identity"
+        ],
+        "failure_stimulus": "present a valid subject token with a mismatched device inventory identity"
+      }
+    },
+    {
+      "id": "cell.device.posture-outage.failure.keycloak-opa-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.posture-outage.failure",
+      "behavior_id": "device.posture-outage",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.posture-outage.failure.keycloak-opa-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "unavailable-or-stale-posture-does-not-permit",
+          "failure-mode-is-explicit-and-policy-bound",
+          "posture-recovery-requires-fresh-evaluation"
+        ],
+        "failure_stimulus": "make the posture signal unavailable for a protected request"
+      }
+    },
+    {
+      "id": "cell.device.posture-outage.failure.keycloak-openfga-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.posture-outage.failure",
+      "behavior_id": "device.posture-outage",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.posture-outage.failure.keycloak-openfga-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "unavailable-or-stale-posture-does-not-permit",
+          "failure-mode-is-explicit-and-policy-bound",
+          "posture-recovery-requires-fresh-evaluation"
+        ],
+        "failure_stimulus": "make the posture signal unavailable for a protected request"
+      }
+    },
+    {
+      "id": "cell.device.quarantine-remediation.failure.keycloak-opa-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.quarantine-remediation.failure",
+      "behavior_id": "device.quarantine-remediation",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-opa-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.quarantine-remediation.failure.keycloak-opa-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "quarantined-device-denied-protected-resource",
+          "remediation-path-remains-available",
+          "quarantine-cannot-bypass-policy-enforcement"
+        ],
+        "failure_stimulus": "request a protected resource from a quarantined device while probing the remediation path"
+      }
+    },
+    {
+      "id": "cell.device.quarantine-remediation.failure.keycloak-openfga-envoy-otel",
+      "proof_obligation_id": "proof.behavior.device.quarantine-remediation.failure",
+      "behavior_id": "device.quarantine-remediation",
+      "scenario": "failure",
+      "variant_profile_id": "keycloak-openfga-envoy-otel",
+      "status": "planned",
+      "completion_eligible": false,
+      "semantic_credit": 0,
+      "authority_atomic_binding": null,
+      "execution_contract": {
+        "dedicated_runtime_required": true,
+        "first_attempt_required": true,
+        "attempts": 1,
+        "retries": 0,
+        "atomic_publish_required": true,
+        "retain_prior_success_on_failure": true
+      },
+      "required_runtime_roles": [
+        "identity",
+        "policy",
+        "enforcement",
+        "telemetry"
+      ],
+      "required_artifacts": [
+        "token",
+        "decision",
+        "log",
+        "trace",
+        "metric"
+      ],
+      "required_bindings": [
+        "source_digest",
+        "harness_digest",
+        "runtime_identity"
+      ],
+      "oracle": {
+        "id": "oracle.device.quarantine-remediation.failure.keycloak-openfga-envoy-otel",
+        "dedicated": true,
+        "assertions": [
+          "quarantined-device-denied-protected-resource",
+          "remediation-path-remains-available",
+          "quarantine-cannot-bypass-policy-enforcement"
+        ],
+        "failure_stimulus": "request a protected resource from a quarantined device while probing the remediation path"
+      }
+    }
+  ]
+}

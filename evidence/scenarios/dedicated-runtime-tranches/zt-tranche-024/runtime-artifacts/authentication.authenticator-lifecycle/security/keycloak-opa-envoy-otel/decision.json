@@ -1,0 +1,31 @@
+{
+  "assertions": [
+    "keycloak-binding-action-notification",
+    "lost-password-credential-revoked",
+    "rotated-authenticator-accepted",
+    "unauthorized-recovery-rejected",
+    "credential-state-restored"
+  ],
+  "decision_id": "runtime-decision-dadd1094f1d8-000002",
+  "expected": {
+    "binding_notification": true,
+    "old_authenticator_rejected": true,
+    "original_login": true,
+    "pep_status": 200,
+    "recovery_abuse_rejected": true,
+    "restored": true,
+    "rotated_login": true
+  },
+  "observed": {
+    "binding_notification": true,
+    "notification_digest": "sha256:d751ea467ed00ed5b722df3ac5c896b90ce991efb81ba90708ccf95708c8e3a7",
+    "old_authenticator_rejected": true,
+    "original_login": true,
+    "pep_status": 200,
+    "recovery_abuse_rejected": true,
+    "restored": true,
+    "rotated_login": true
+  },
+  "passed": true,
+  "reason": "policy_satisfied"
+}

@@ -1,0 +1,32 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "authz"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "zero-trust-definitive-lab"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1788121625314568879",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "{\"component\":\"authz\",\"decision_id\":\"runtime-decision-781d6101450e-000007\",\"error_class\":\"*errors.errorString\",\"event\":\"decision\",\"reason\":\"missing_or_invalid_bearer\",\"result\":\"deny\"}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "assertions": [
+    "idp-issued-short-lived-token",
+    "issued-at-precedes-expiry",
+    "request-occurs-after-expiry",
+    "expired-token-fail-closed",
+    "client-lifespan-restored"
+  ],
+  "decision_id": "runtime-decision-0fd38587f43c-000005",
+  "expected": {
+    "bounded_lifetime_seconds": 3,
+    "client_configuration_restored": true,
+    "expired_reason": "inactive_or_unverifiable_token",
+    "expired_status": 403,
+    "issued_before_expiry": true,
+    "request_after_expiry": true
+  },
+  "observed": {
+    "client_configuration_restored": true,
+    "expired_reason": "inactive_or_unverifiable_token",
+    "expired_status": 403,
+    "expires_at": 1788615316,
+    "issued_at": 1788615313,
+    "lifetime_seconds": 3,
+    "observed_at": 1788615317
+  },
+  "passed": true,
+  "reason": "inactive_or_unverifiable_token"
+}

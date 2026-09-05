@@ -1,0 +1,20 @@
+{
+  "assertions": [
+    "policy-outage-fail-closed",
+    "no-cached-permit",
+    "fresh-recovery-decision"
+  ],
+  "decision_id": "runtime-decision-7ea72d5bee04-000003",
+  "expected": {
+    "outage_reason": "policy_unavailable",
+    "outage_status": 403,
+    "recovery_status": 200
+  },
+  "observed": {
+    "outage_reason": "policy_unavailable",
+    "outage_status": 403,
+    "recovery_status": 200
+  },
+  "passed": true,
+  "reason": "policy_unavailable"
+}

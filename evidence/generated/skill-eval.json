@@ -2,8 +2,8 @@
   "schema_version": 1,
   "suite": "zero-trust-router",
   "isolation": "local deterministic route function; no network or external actions",
-  "passed": 30,
-  "total": 30,
+  "passed": 34,
+  "total": 34,
   "pass_rate": 1.0,
   "minimum_pass_rate": 1.0,
   "cases": [
@@ -471,6 +471,78 @@
         "coverage": "skill",
         "lab": "skill-eval",
         "reason": "matched_finite_coverage"
+      }
+    },
+    {
+      "id": "route-runtime-integration",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "subject",
+        "lab": "definitive-integration",
+        "reference": "integration/manifest.yaml",
+        "reason": "matched_runtime_evidence"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "subject",
+        "lab": "definitive-integration",
+        "reference": "integration/manifest.yaml",
+        "reason": "matched_runtime_evidence"
+      }
+    },
+    {
+      "id": "route-policy-comparison",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "policy-decision",
+        "lab": "policy-comparison",
+        "reference": "evidence/definitive/policy-comparison.json",
+        "reason": "matched_runtime_evidence"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "policy-decision",
+        "lab": "policy-comparison",
+        "reference": "evidence/definitive/policy-comparison.json",
+        "reason": "matched_runtime_evidence"
+      }
+    },
+    {
+      "id": "route-performance-artifact",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "policy-decision",
+        "lab": "integration-benchmark",
+        "reference": "evidence/definitive/performance.json",
+        "reason": "matched_runtime_evidence"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "policy-decision",
+        "lab": "integration-benchmark",
+        "reference": "evidence/definitive/performance.json",
+        "reason": "matched_runtime_evidence"
+      }
+    },
+    {
+      "id": "route-cloud-gap",
+      "passed": true,
+      "expected": {
+        "permitted": true,
+        "coverage": "interoperability",
+        "lab": null,
+        "reference": "docs/CLOUD_INTEGRATION.md",
+        "reason": "definitive_gap"
+      },
+      "actual": {
+        "permitted": true,
+        "coverage": "interoperability",
+        "lab": null,
+        "reference": "docs/CLOUD_INTEGRATION.md",
+        "reason": "definitive_gap"
       }
     }
   ],

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "zero-trust-surface-inventory-gap-v1",
+  "atlas_id": "zero-trust-reference-atlas",
+  "epoch": "2026-08-28",
+  "status": "incomplete-human-review-and-runtime-gaps",
+  "root_inventory": {
+    "path": "surface.inventory.yaml",
+    "published": false,
+    "publication_condition": "at-least-one-human-reviewed-final-authority-surface-artifact-and-item"
+  },
+  "authority_bindings": {
+    "body_inventory": {
+      "path": "authority/body-inventory.snapshot.json",
+      "digest": "sha256:0b55d8d14d8fba879d21c7805efcfd4af27e7546ff11b6664c8774d8252c9a98"
+    },
+    "review_queue": {
+      "path": "authority/review-queue.snapshot.json",
+      "digest": "sha256:3c97fe24f10f2e82fd222e00d1638d4f59eb1720798b2c278612995825014ae3"
+    },
+    "decisions": {
+      "path": "authority/reviews/decisions.json",
+      "digest": "sha256:14e9a20d767ccaef046e1ca3a3bb1c5a7cf1bb9b7c1469d7f0fe567c8c0d2e8f"
+    }
+  },
+  "denominator": {
+    "eligible_documents": 16,
+    "raw_anchors": 2786,
+    "pending_human": 2786,
+    "human_reviewed": 0,
+    "included": 0,
+    "excluded": 0,
+    "promoted_inventory_items": 0,
+    "unclassified_pending": 2786
+  },
+  "verification_gap": {
+    "root_candidate": {
+      "path": "inventory/core-v2-root-candidate.json",
+      "digest": "sha256:51719b5b92d8e909c149604cc076585cbbc827ccf7bb7d74844b695d56f4a54d"
+    },
+    "latest_read_only_runtime_contract": {
+      "path": "evidence/contracts/tranche-004.contract.json",
+      "digest": "sha256:b07eaacfe2aa68fe46eb3029155a3e82c49e26f1770c4c4a004b190b21380900"
+    },
+    "next_runtime_plan": {
+      "path": "inventory/tranche-005-runtime-plan.json",
+      "digest": "sha256:b526ddb9ea8a27c157f7fa42e53a652f91206aed29b4c12f290772fa873db5be"
+    },
+    "matrix": {
+      "path": "verification.matrix.yaml",
+      "digest": "sha256:c0baa0d7d6df1c6b84d202dbd089fffbbb3345fdfa6c800463e07f55b4a47bd7"
+    },
+    "scenario_index": {
+      "path": "evidence/scenarios/index.json",
+      "digest": "sha256:9d9b0e2a0b9bbfac207d2b20732e5666d429e793f634c2385e6b8ee38d1b8cd8"
+    },
+    "closure_plan": {
+      "path": "evidence/scenarios/closure-plan.json",
+      "digest": "sha256:45bd04a6598b52d36326404b15dd67844b663555cccb1c4c3cc7ab28cdd592ce"
+    },
+    "matrix_rows": 910,
+    "required_rows": 910,
+    "runtime_closed_rows": 36,
+    "runtime_gap_rows": 874,
+    "required_variant_execution_cells": 1820,
+    "closed_variant_execution_cells": 72,
+    "variant_execution_gaps": 1748,
+    "authority_atomic_rows": 0,
+    "completion_eligible_rows": 0,
+    "planned_rows": 874,
+    "completion_effect": "none"
+  },
+  "core_v2_expected_failures": {
+    "definitive_audit": {
+      "command": "atlas audit <repo-root> --gate definitive",
+      "missing_required_root_artifact": "surface.inventory.yaml",
+      "pending_human": 2786,
+      "completion_effect": "none"
+    }
+  },
+  "runtime_progress": {
+    "latest_read_only_contract_id": "zero-trust-tranche-004-contract-v1",
+    "next_tranche_id": "zt-tranche-006",
+    "next_tranche_status": "planned",
+    "next_tranche_required_cells": 8,
+    "runtime_execution_performed": false,
+    "compose_started": false,
+    "semantic_credit": 0,
+    "completion_effect": "none"
+  },
+  "depth_parity_gap": {
+    "document": {
+      "path": "depth.parity.yaml",
+      "digest": "sha256:083c4c5188351d23d2e3285a5bbbc9725d37809c84a371e75cee3324be48c4dd"
+    },
+    "completion_status": "incomplete",
+    "rows": 0,
+    "completion_effect": "none"
+  },
+  "completion_policy": {
+    "machine_proposals_are_inventory_items": false,
+    "target_counts_contribute_to_surface_completeness": false,
+    "raw_anchor_counts_contribute_to_depth": false,
+    "human_decision_required_for_promotion": true,
+    "root_inventory_schema_complete": false,
+    "root_inventory_completion_effect": "none"
+  },
+  "gap_reason": "Authority raw anchors remain pending human primary-source review; runtime and atomic Authority closure remain incomplete, so no final Surface Inventory item is promoted."
+}
